@@ -1,0 +1,304 @@
+\BookChapter{第 33 章}{有理函数域的地方、剩余域与除子}
+
+\section{33.1　有限域上的函数值与闭点}
+
+在 $k=\mathbb F_5$ 上，逐点代入得到
+
+\begin{ATGdisplay}
+\begin{array}{c|rrrrr}
+t&0&1&2&3&4\\ \hline
+t^2+2&2&3&1&1&3\\
+t^5-t&0&0&0&0&0
+\end{array}
+\end{ATGdisplay}
+
+第一行处处非零，第二行处处为零。然而在多项式环 $k[t]$ 中，$t^2+2$ 是非常数不可约多项式，$t^5-t$ 也不是零多项式。作为 $k$ 上的多项式相等与作为有限集 $k$ 上的函数相等是两个不同的条件。
+
+为考察第一行的零点，令 $\theta$ 是商环 $k[t]/(t^2+2)$ 中 $t$ 的像。每个元素唯一写成 $a+b\theta$，其中 $a,b\in k$，且 $\theta^2=3$。由
+
+\begin{ATGdisplay}
+(a+b\theta)(a-b\theta)=a^2-3b^2.
+\end{ATGdisplay}
+
+可知每个非零元素都有逆元。事实上，若 $b\ne0$ 且右端为零，就有 $(a/b)^2=3$，但模 $5$ 的非零平方只有 $1,4$。若 $b=0$，则右端为零要求 $a=0$。故商环是有 $25$ 个元素的域。在这个域中，$t^2+2$ 有两个根 $\theta,-\theta$，同时
+
+\begin{ATGdisplay}
+\theta^4=9=4,\qquad \theta^5-\theta=3\theta .
+\end{ATGdisplay}
+
+故 $t^5-t$ 在 $\theta$ 处非零。固定 $k$ 的自同构 $a+b\theta\mapsto a-b\theta$ 交换这两个根。在基域上，宜将这一对共轭根合起来视作一个二次闭点，并以该商域为它的剩余域。下文将用赋值给出这个定义，证明闭点的次数正是相应共轭轨道的长度。
+
+\section{33.2　唯一分解与有理函数}
+
+以下设 $k=\mathbb F_p$，其中 $p$ 为素数。多项式的相等按各次幂的系数定义，首项系数等于一的多项式称为首一多项式。正次数多项式若不能分解为两个正次数多项式的乘积，则称为不可约多项式。
+
+\Claim{引理 33.1（带余除法与贝祖等式）} 对 $A,B\in k[t]$ 且 $B\ne0$，有唯一的 $Q,R\in k[t]$ 满足
+
+\begin{ATGdisplay}
+A=BQ+R,\qquad R=0\ \text{或}\ \deg R<\deg B .
+\end{ATGdisplay}
+
+此外，$A,B$ 的首一最大公因式可写成 $UA+VB$，其中 $U,V\in k[t]$。
+
+\noindent \Strong{证明。} 若 $\deg A\ge\deg B$，可从 $A$ 中减去 $B$ 的适当单项式倍数，消去最高次项。反复操作时次数严格下降，故有限步后得到所求分解。两份余式之差若非零，既是 $B$ 的倍数又有次数小于 $\deg B$，矛盾。因此余式唯一，商也唯一。
+
+$A,B$ 与 $B,R$ 的公因子相同。反复作带余除法，最后一个非零余式经首一化即为最大公因式。每一步余式均为前两项的多项式线性组合，逐步回代即得第二个断言。$\square$
+
+例如在 $\mathbb F_5[t]$ 中有
+
+\begin{ATGdisplay}
+t^2+2=(t-1)(t+1)+3.
+\end{ATGdisplay}
+
+因 $3^{-1}=2$，移项后得到
+
+\begin{ATGdisplay}
+1=2(t^2+2)-2(t-1)(t+1).
+\end{ATGdisplay}
+
+由同一等式，$t-1$ 模 $t^2+2$ 的逆为 $-2(t+1)$，而 $t^2+2$ 模 $t-1$ 的逆为 $2$。
+
+\Claim{命题 33.2} 每个非零有理函数 $f\in K^\times$，其中 $K=k(t)$，都有唯一分解
+
+\begin{ATGdisplay}
+f=c\prod_P P^{m_P},\qquad
+c\in k^\times,\quad m_P\in\mathbb Z.
+\end{ATGdisplay}
+
+这里 $P$ 遍历 $k[t]$ 中首一不可约多项式，且只有有限多个 $m_P$ 非零。
+
+\noindent \Strong{证明。} 若 $P\nmid A$，则 $\gcd(P,A)=1$，由引理 33.1 有
+
+\begin{ATGdisplay}
+UP+VA=1.
+\end{ATGdisplay}
+
+这表明 $A$ 在模 $P$ 的商环中可逆。若又有 $P\mid AB$，将等式乘以 $B$ 得 $P\mid B$，所以不可约多项式有素性。
+
+对正次数多项式按次数归纳，分解为常数与首一不可约多项式的乘积。若有两种分解，第一种中的每个首一不可约因子都整除第二种的某个因子，因首一且不可约，两因子相等。逐个约去即可证明唯一性。最后对分式 $A/B$ 的分子分母分别分解，同一因子的指数相减。若另有表示 $C/D$，由 $AD=BC$ 及多项式分解唯一性，得到相同的指数差与常数因子。$\square$
+
+\section{33.3　有限地方及其剩余域}
+
+\Claim{定义 33.3} 对首一不可约多项式 $P$，定义 $v_P(f)=\operatorname{ord}_P f=m_P$，并令 $v_P(0)=+\infty$。称 $P$ 对应的地方为有限地方，也称有限闭点。若 $v_P(f)>0$，则 $f$ 在 $P$ 处有 $v_P(f)$ 阶零点。若 $v_P(f)<0$，则有 $-v_P(f)$ 阶极点。阶非负时称 $f$ 在该点正则。
+
+由分解可知 $v_P$ 满足离散赋值公理
+
+\begin{ATGdisplay}
+\begin{aligned}
+v_P(fg)&=v_P(f)+v_P(g),\\
+v_P(f+g)&\ge\min\{v_P(f),v_P(g)\}.
+\end{aligned}
+\end{ATGdisplay}
+
+第一式由指数相加得到。对第二式，先提出两项共有的较低次幂，余下两项的分母均可取为不含 $P$ 的多项式，故和仍在该点正则。若两项的阶不同，提出公因子后恰有一项模 $P$ 非零，故不等式取等号。
+
+记正则函数环与正阶函数组成的理想为
+
+\begin{ATGdisplay}
+\mathcal O_P=\{f:v_P(f)\ge0\},\qquad
+\mathfrak m_P=\{f:v_P(f)>0\}.
+\end{ATGdisplay}
+
+对 $f=A/B\in\mathcal O_P$，约分后有 $P\nmid B$。定义 $f(P)=\bar A\bar B^{-1}$，取值于剩余域
+
+\begin{ATGdisplay}
+k(P)=k[t]/(P)
+\end{ATGdisplay}
+
+引理 33.1 保证该逆元存在。若改用另一分式表示，交叉相乘后模 $P$ 取余可知结果相同。每个剩余类都可由多项式表示，而取值为零恰当 $v_P(f)>0$，因此 $\mathcal O_P/\mathfrak m_P\simeq k(P)$。特别地 $\mathfrak m_P$ 为极大理想，环外的负阶函数没有这种有限取值。
+
+若 $d=\deg P$，以 $\theta$ 表示 $t$ 在 $k(P)$ 中的像，则 $1,\theta,\ldots,\theta^{d-1}$ 构成一组 $k$ 基。故 $[k(P):k]=d$，$\#k(P)=p^d$。称此扩张次数为闭点的次数。一次点 $P=t-a$ 的剩余域是 $k$，取值就是通常的代入 $t=a$。章首表格因此只涉及五个一次有限点。
+
+\section{33.4　无穷远点和射影直线}
+
+有理函数 $t$ 在有限点 $P=t$ 有一阶零点，在其余有限点的阶均为零。为了确定它的极点，令 $s=1/t$，考察 $s=0$ 对应的赋值。若 $f=A(t)/B(t)$，$a=\deg A,b=\deg B$，首项系数为 $a_0,b_0$，则
+
+\begin{ATGdisplay}
+f(1/s)=s^{b-a}
+ \frac{a_0+a_1s+\cdots+a_as^a}
+      {b_0+b_1s+\cdots+b_bs^b}.
+\end{ATGdisplay}
+
+右端分式的分子和分母常数项均非零，因而 $s=0$ 处的阶为 $b-a$。称这一地方为无穷远点，记作 $\infty$。于是
+
+\begin{ATGdisplay}
+v_\infty(f)=\deg B-\deg A.
+\end{ATGdisplay}
+
+其值不依赖于分式表示。若 $a=b$，则 $f(\infty)=a_0/b_0$。若 $a<b$，则 $f(\infty)=0$。若 $a>b$，则 $f$ 在此处有极点。无穷远点的剩余域仍为 $k$，次数为一。这里的无穷远点与有限点一样，均给出离散赋值。
+
+这两个仿射坐标给出射影直线 $\mathbb P^1_k$ 的标准覆盖。取任一扩域 $L/k$，以 $[X:Y]$ 表示 $L^2$ 中非零向量在同时乘以非零标量下的等价类。$Y\ne0$ 时取 $t=X/Y$，$X\ne0$ 时取 $s=Y/X$，交集上有 $ts=1$。无穷远点是 $[1:0]$，有限点 $a$ 对应 $[a:1]$。因此 $\mathbb P^1(\mathbb F_5)$ 有 $5+5-4=6$ 个有理点。闭点还包括在扩域上才能分解为有理点的高次点。
+
+\Claim{定理 33.4（有理函数域的地方分类）} 设 $v$ 是 $k(t)$ 上非平凡的离散赋值，规范化为 $v(K^\times)=\mathbb Z$。则 $v=v_\infty$ 或 $v=v_P$，其中 $P$ 为唯一的首一不可约多项式。
+
+\noindent \Strong{证明。} 对 $c\in k^\times$，由 $c^{p-1}=1$ 得 $v(c)=0$。若 $v(f)<v(g)$，则 $v(f+g)=v(f)$，否则把 $f$ 写成 $(f+g)-g$ 就与赋值不等式矛盾。
+
+若 $v(t)<0$，非零多项式 $A$ 的最高次项是唯一具有最小赋值的项，故 $v(A)=(\deg A)v(t)$。所有分式的赋值都是 $v(t)$ 的整数倍，规范化推出 $v(t)=-1$，即 $v=v_\infty$。
+
+若 $v(t)\ge0$，所有多项式赋值非负。根据命题 33.2 及非平凡性，必有某个首一不可约多项式 $P$ 满足 $v(P)>0$。若另一个 $Q$ 也有正赋值，贝祖等式 $UP+VQ=1$ 的左端有正赋值，矛盾。于是 $v(f)=m_Pv(P)$，规范化给出 $v(P)=1$，故 $v=v_P$。$\square$
+
+\section{33.5　弗罗贝尼乌斯轨道与闭点的次数}
+
+在有限扩域上，弗罗贝尼乌斯映射 $\phi(z)=z^p$ 保持加法和乘法。若 $x^p=y^p$，则 $(x-y)^p=0$，故 $x=y$。因集合有限，它是双射，且逐点固定 $k$。其不动元恰为 $k$，因为 $X^p-X$ 至多有 $p$ 个不同根，而 $k$ 的元素已给出全部根。
+
+例如在章首的二次扩域中，$\theta^5=-\theta$，所以
+
+\begin{ATGdisplay}
+(a+b\theta)^5=a-b\theta .
+\end{ATGdisplay}
+
+这正是交换两个共轭根的自同构。
+
+\Claim{定理 33.5} 若首一不可约多项式 $P$ 的次数为 $d$，且 $\theta=t\bmod P$，则 $P$ 的全部根为
+
+\begin{ATGdisplay}
+\theta,\theta^p,\ldots,\theta^{p^{d-1}}.
+\end{ATGdisplay}
+
+这些根两两不同，构成一个长度为 $d$ 的弗罗贝尼乌斯轨道。
+
+\noindent \Strong{证明。} 由于 $P$ 的系数为不动元，
+
+\begin{ATGdisplay}
+P(\theta^p)=P(\theta)^p=0 .
+\end{ATGdisplay}
+
+故 $\theta$ 的轨道均由 $P$ 的根组成。设轨道长度为 $l$，则 $l\le d$。令
+
+\begin{ATGdisplay}
+Q(X)=\prod_{j=0}^{l-1}(X-\theta^{p^j}).
+\end{ATGdisplay}
+
+对系数施行 $\phi$，各因子循环置换，因此 $Q$ 的系数都在 $k$ 中。又 $Q(\theta)=0$，将 $Q$ 除以 $P$ 后，余式次数小于 $d$ 且在 $\theta$ 处消失。由 $1,\theta,\ldots,\theta^{d-1}$ 线性无关，余式为零，故 $P\mid Q$。于是 $d\le l$，两者相等且 $Q=P$。$\square$
+
+因此在代数闭包上，每个有限闭点对应一组共轭的几何点 $[\theta^{p^j}:1]$。反过来，任一代数元素都有首一最小多项式，它必不可约，否则某个更低次因子已在该元素处消失。定理 33.5 表明，两个几何点属于同一个闭点恰当其坐标在同一个弗罗贝尼乌斯轨道中。
+
+对有限多个多项式，可在一个有限扩域内同时分解它们。取一个次数至少为二的不可约因子，用相应商域添入一个根，再除去所得的一次因子。每步待处理的总次数至少降低一，且每次扩域均为有限次，故过程终止于有限域。可参看 \href{https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf\#page=9}{Keith Conrad 的有限域讲义第 9 至 11 页}。
+
+\section{33.6　剩余域范数及其行列式表示}
+
+不同闭点的函数值一般位于不同扩域。为定义它们在基域中的乘积，需将每个值沿所有共轭嵌入相乘。
+
+\Claim{定义 33.6} 设 $P$ 为次数 $d$ 的闭点。对 $z\in k(P)$，定义范数
+
+\begin{ATGdisplay}
+N_P(z)=\prod_{j=0}^{d-1} z^{p^j}
+ =z^{\,1+p+\cdots+p^{d-1}} .
+\end{ATGdisplay}
+
+在无穷远处取 $N_\infty=\operatorname{id}_k$。
+
+由定理 33.5，$\phi^d$ 固定 $\theta$，因而固定 $k(P)$ 中每个元素。对上式施行 $\phi$ 只会置换各因子，故 $N_P(z)\in k$。由定义还有 $N_P(zw)=N_P(z)N_P(w)$。若 $z\in k$，即便它的轨道长度为一，也有 $N_P(z)=z^d$。
+
+例如取 $P=t^2+2$，$\theta^2=3$，得
+
+\begin{ATGdisplay}
+\begin{aligned}
+N_P(\theta)&=\theta(-\theta)=2,\\
+N_P(1+\theta)&=(1+\theta)(1-\theta)=3,\\
+N_P(2)&=2^2=4 .
+\end{aligned}
+\end{ATGdisplay}
+
+将乘以 $z$ 视为 $k(P)$ 上的 $k$ 线性变换 $m_z$。在这个二次例子中，用基 $1,\theta$ 得到
+
+\begin{ATGdisplay}
+[m_{a+b\theta}]=
+\begin{pmatrix}a&3b\\ b&a\end{pmatrix},
+\qquad \det[m_{a+b\theta}]=a^2-3b^2 .
+\end{ATGdisplay}
+
+\Claim{命题 33.7} 对任意 $z\in k(P)$ 有
+
+\begin{ATGdisplay}
+\det m_z=N_P(z).
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 写 $z=H(\theta)$。在幂基下，$m_z$ 的矩阵以 $H(X)X^i$ 模 $P(X)$ 的余式为各列，$0\le i<d$。将矩阵的系数扩张到包含全部根的域 $L$，此时它在 $L[X]/(P)$ 上表示乘以 $H$。取新的坐标映射，将 $A$ 送到
+
+\begin{ATGdisplay}
+\bigl(A(\theta),A(\theta^p),\ldots,
+ A(\theta^{p^{d-1}})\bigr).
+\end{ATGdisplay}
+
+此映射可逆，因为次数小于 $d$ 且在 $d$ 个不同点均为零的多项式只能是零，源与靶又同为 $d$ 维。每个坐标处的代入不受模 $P$ 取余的影响，故 $m_z$ 在新坐标中是对角矩阵，第 $j$ 个对角元为 $H(\theta^{p^j})=z^{p^j}$。行列式在换基下不变，且扩张标量不改变原行列式的值，故所得等式在 $k$ 中成立。$\square$
+
+关于一般有限扩张的相应定义，见 \href{https://kconrad.math.uconn.edu/blurbs/galoistheory/tracenorm.pdf}{Conrad 的迹和范数讲义}。把定理 33.5 的根分解在 $X=0$ 处取值，还有
+
+\begin{ATGdisplay}
+N_P(\theta)=(-1)^d P(0).
+\end{ATGdisplay}
+
+一次点 $P=t-a$ 的结果为 $a$，二次点 $P=t^2+2$ 的结果为 $2$。这一符号将在第 34 章两个多项式的结式中再次出现。
+
+\section{33.7　除子与次数公式}
+
+\Claim{定义 33.8} 射影直线上的除子是闭点的有限整数线性组合。其次数按闭点次数加权，即
+
+\begin{ATGdisplay}
+D=\sum_x n_x[x],\qquad
+\deg D=\sum_x n_x\deg x .
+\end{ATGdisplay}
+
+非零系数所在的点组成支集 $\operatorname{supp}D$。有限闭点常记为 $[P]$，一次点 $[t-a]$ 简写为 $[a]$。对非零有理函数 $f$ 定义主除子
+
+\begin{ATGdisplay}
+\operatorname{div}(f)=\sum_x v_x(f)[x].
+\end{ATGdisplay}
+
+赋值公理给出 $\operatorname{div}(fg)=\operatorname{div}(f)+\operatorname{div}(g)$。
+
+\Claim{定理 33.9} 射影直线上的主除子恰为零次除子。具有同一主除子的两个函数相差一个非零常数因子。
+
+\noindent \Strong{证明。} 首一不可约多项式 $P$ 只有一个有限零点，且在无穷远处的阶为 $-\deg P$。因而
+
+\begin{ATGdisplay}
+\operatorname{div}(P)=[P]-(\deg P)[\infty].
+\end{ATGdisplay}
+
+右端次数为零。常数函数的主除子为零，用命题 33.2 分解任意 $f$ 即知 $\deg\operatorname{div}(f)=0$。反过来，若 $D$ 的次数为零，令 $f=\prod_P P^{n_P}$。其各有限点处的阶均符合要求，无穷远处的阶为 $-\sum_Pn_P\deg P=n_\infty$，故 $\operatorname{div}(f)=D$。若另有 $g$ 给出同一除子，$f/g$ 的所有有限阶均为零，因而是常数。$\square$
+
+定义 $|f|_x=p^{-(\deg x)v_x(f)}$，则主除子次数为零等价于绝对值的乘积公式
+
+\begin{ATGdisplay}
+\prod_x |f|_x=p^{-\deg\operatorname{div}(f)}=1.
+\end{ATGdisplay}
+
+例如在 $k=\mathbb F_5$ 上取
+
+\begin{ATGdisplay}
+f(t)=\frac{t^2+2}{t-1}
+\end{ATGdisplay}
+
+则 $\operatorname{div}(f)=[t^2+2]-[1]-[\infty]$。若忽略闭点次数，系数之和为 $-1$。按次数加权才得到 $2-1-1=0$。这里的二次点在分裂域中有两个几何点，范数中有两个共轭因子，次数公式中也有相同的重数。
+
+\section{33.8　有理函数在除子上的取值}
+
+若 $\operatorname{supp}D$ 与 $\operatorname{supp}\operatorname{div}(g)$ 不交，则对每个 $n_x\ne0$ 的点都有 $g(x)\in k(x)^\times$。定义
+
+\begin{ATGdisplay}
+g(D)=\prod_{n_x\ne0} N_x(g(x))^{n_x}.
+\end{ATGdisplay}
+
+负重数对应取倒数。由于范数保持乘法，$g(D)$ 对函数乘法及除子加法分别满足乘法公式。特别地，对 $c\in k^\times$ 有 $c(D)=c^{\deg D}$。
+
+仍取上例的 $f$，令 $g=(t-2)/(t-3)$。有 $g(\infty)=1$，$g(1)=1/2=3$。在二次点 $P=t^2+2$，利用共轭乘积求得
+
+\begin{ATGdisplay}
+N_P(g(P))=\frac{2^2-3}{3^2-3}=1
+ \quad\text{于 }\mathbb F_5 .
+\end{ATGdisplay}
+
+因此 $g(\operatorname{div} f)=1/3=2$。另一方面，$\operatorname{div}(g)=[2]-[3]$，而 $f(2)=1,f(3)=3$，故 $f(\operatorname{div}g)=2$。第 34 章将证明这个对称性，并处理两个主除子支集相交时普通取值无定义的情形。
+
+\section{33.9　习题}
+
+\Exercise{33.1} 设 $a_d$ 为 $\mathbb F_p[t]$ 中首一不可约 $d$ 次多项式的个数。证明 $\sum_{d\mid n}d a_d=p^n$。求 $\mathbb P^1_{\mathbb F_5}$ 上一次、二次、三次闭点各有多少个。
+
+\Exercise{33.2} 在 $\mathbb F_5(t)$ 中，取 $P=t^2+2$ 与 $D=2[P]-[1]-3[\infty]$。求主除子为 $D$ 的全部函数。对 $g=(t-2)/(t-3)$ 计算 $g(D)$，并验证它等于 $f(\operatorname{div}g)$，其中 $\operatorname{div}f=D$。
+
+\section{33.10　习题解答}
+
+\Solution{33.1} 多项式 $X^{p^n}-X$ 的导数为 $-1$，所以它在分裂域中有 $p^n$ 个不同根。一个元素为根恰当其弗罗贝尼乌斯轨道长度整除 $n$。由定理 33.5，每个 $d$ 次首一不可约多项式对应一个长度为 $d$ 的轨道，故按轨道求和得到等式。取 $p=5$，先得 $a_1=5$，再得 $a_2=(25-5)/2=10$ 与 $a_3=(125-5)/3=40$。无穷远点为一次点，因此射影直线上三类闭点的数目依次为 $6,10,40$。
+
+\Solution{33.2} 因 $\deg D=2\cdot2-1-3=0$，由定理 33.9，全部解为 $f=cP^2/(t-1)$，$c\in\mathbb F_5^\times$。正文的计算给出 $N_P(g(P))=1$，又有 $g(1)=3$，$g(\infty)=1$，故 $g(D)=1/3=2$。另一方面，$P(2)=P(3)=1$，于是 $f(2)=c$，$f(3)=c/2$，所以 $f(\operatorname{div}g)=2$，与常数 $c$ 无关。

@@ -1,0 +1,383 @@
+\BookChapter{第 14 章}{模比较的等价判据与参数的最优性}
+
+模比较的定义同时控制映射的大小、二进分母、直和重数和两类误差。若放宽其中某项，须区分两个命题。一是给定的实现是否仍满足高度约束，二是能否另选一组局部映射使原比较成立。例如第 11 章的秩一近似在两个角上分别具有极大的绝对值和分母。以下将证明，若对所有局部系数统一控制其中一种量，便足以恢复原模比较。反之，允许各因子独自选择受控的量，则展平秩单调性就会失效。
+
+\section{14.1　重数与精度的量词}
+
+在含至少两点的集合 $S$ 上固定二进有理张量 $X,Y$。依照 \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{A01 定义 5.1}，$X\preceq_{\mathrm M}Y$ 要求对每个 $\eta>0$ 和正整数 $c$，存在常数 $K$，使所有充分大的 $n$ 都有分解
+
+\begin{ATGdisplay}
+X^{\otimes n}=P_n+G_n+L_n .
+\end{ATGdisplay}
+
+其中 $P_n$ 是 $m_n$ 个 $Y^{\otimes n}$ 的直和在高度至多为 $Kn$ 的二进有理局部映射下的像，且
+
+\begin{ATGdisplay}
+m_n\le2^{\eta n},\quad
+(G_n)_i\in2^{cn}\mathbb Z,\quad
+\|L_n\|_\infty\le2^{-cn}.
+\end{ATGdisplay}
+
+检验以下一列参数已经充分，
+
+\begin{ATGdisplay}
+(\eta,c)=(1,1),\quad (1/2,2),\quad (1/3,3),\quad\ldots
+\end{ATGdisplay}
+
+因为对任意 $\eta,c$，可取 $j$ 使 $1/j\le\eta$ 且 $j\ge c$。同理，可将两项误差的精度率分别记作 $c_G,c_L$，只须能同时达到任意指定的一对正整数。取 $c=\max(c_G,c_L)$ 即能由原定义推出此要求，反向取 $c_G=c_L$ 即可。
+
+\subsection{14.1.1　固定正重数指数}
+
+在两点上，$m$ 个 $I_s^{\otimes n}$ 的直和就是 $I_{ms^n}$。精确限制到 $I_r^{\otimes n}$ 的充要条件为
+
+\begin{ATGdisplay}
+ms^n\ge r^n.
+\end{ATGdisplay}
+
+必要性由秩给出，充分性只需选取对应行列。对任意固定 $\eta_0>0$，取充分大的 $s$ 使
+
+\begin{ATGdisplay}
+1+\frac1s<2^{\eta_0}.
+\end{ATGdisplay}
+
+令 $r=s+1$。取 $m=\lceil(r/s)^n\rceil$，由于底数之间有严格不等式，充分大的 $n$ 均有 $m\le2^{\eta_0 n}$。所得精确限制只用零一映射。但引理 11.6 排除了 $I_{s+1}\preceq_{\mathrm M} I_s$。
+
+固定重数指数还可能破坏传递性。例如取 $\eta_0=1$，$I_2$ 可从 $I_1$ 得到，$I_4$ 可从 $I_2$ 得到。若 $I_4$ 可从 $I_1$ 得到，则在每个 $n$ 上把所用的至多 $2^n$ 个单位块补齐，即是从一份 $I_2^{\otimes n}$ 得到同样近似。对所有精度都能如此便推出 $I_4\preceq_{\mathrm M} I_2$，与展平秩矛盾。这个反证也覆盖允许两类误差的情形。
+
+\subsection{14.1.2　有限幂上的精确限制与渐近限制}
+
+\Claim{例 14.1} 令
+
+\begin{ATGdisplay}
+W=e_1\otimes e_0\otimes e_0
+ +e_0\otimes e_1\otimes e_0
+ +e_0\otimes e_0\otimes e_1 .
+\end{ATGdisplay}
+
+则 $W\preceq_{\mathrm M}D_{ABC}(2)$。然而对每个正整数 $n$，$W^{\otimes n}$ 都不是一份 $D_{ABC}(2)^{\otimes n}$ 的精确限制。
+
+\noindent \Strong{证明。} 沿第一因子取切片，切片空间中的矩阵形如
+
+\begin{ATGdisplay}
+\begin{pmatrix}b&a\\a&0\end{pmatrix},
+\qquad \det=-a^2 .
+\end{ATGdisplay}
+
+其中只有 $a=0$ 这一条直线含非零秩一矩阵，故该二维空间没有秩一基。若 $W$ 是两个纯张量的和，后两个因子给出的两个秩一矩阵必须张成该空间，矛盾。
+
+一般地，记 $n$ 次幂的第一因子切片空间为 $E_n$。按另两个因子的首个指标分块，矩阵形如
+
+\begin{ATGdisplay}
+\begin{pmatrix}B&A\\A&0\end{pmatrix},
+\end{ATGdisplay}
+
+其中 $A,B$ 可独立遍历 $E_{n-1}$。因此 $\dim E_n=2^n$。若 $A_{ij}\ne0$，抽取相应的两行两列，所得二阶子式为 $-A_{ij}^2$。所以秩一矩阵必有 $A=0$，再对 $B$ 归纳可知秩一矩阵仍只沿一个方向。若有 $2^n$ 个纯张量的分解，它们在后两因子上就给出 $E_n$ 的秩一基，不可能成立。
+
+为证明模比较，考虑多项式张量
+
+\begin{ATGdisplay}
+V(t)=(e_0+te_1)^{\otimes 3}-e_0^{\otimes 3}
+\end{ATGdisplay}
+
+常数项消去，一次项为 $tW$。于是 $V(t)^{\otimes n}$ 的 $t^n$ 系数为 $W^{\otimes n}$，总次数不超过 $3n$。在整数 $0,1,\ldots,3n$ 上作 Lagrange 插值，以
+
+\begin{ATGdisplay}
+p_j(t)=
+\prod_{\substack{0\le i\le 3n\\i\ne j}}\frac{t-i}{j-i}.
+\end{ATGdisplay}
+
+为基多项式。插值式和原式之差在 $3n+1$ 点为零，故各项系数相同。提取 $t^n$ 系数，得到
+
+\begin{ATGdisplay}
+W^{\otimes n}=\sum_{j=0}^{3n}([t^n]p_j(t))V(j)^{\otimes n}.
+\end{ATGdisplay}
+
+每个 $V(j)$ 是两个纯张量之和，插值系数可并入一个局部映射。因此存在重数 $3n+1$ 的精确有理限制。
+
+为统一控制系数，给定 $\eta>0$，固定一个充分大的块长 $j$ 使
+
+\begin{ATGdisplay}
+\frac{\log(3j+1)}{j}<\frac{\eta}{2}.
+\end{ATGdisplay}
+
+只在此块长作有理插值。将 $n=jt+r$ 分解，其中 $0\le r<j$，余数幂逐项展开。重数至多 $(3j+1)^t3^r$，最终低于 $2^{\eta n}$。所用矩阵由固定有限组矩阵取张量积得到，项的大小至多指数增长。由引理 11.5 的舍入估计，可达到任意固定精度率 $c$，同时保持线性高度界。这证明了
+
+\begin{ATGdisplay}
+W\preceq_{\mathrm M}D_{ABC}(2).
+\end{ATGdisplay}
+
+$\square$
+
+切片空间的论证针对精确限制。存在两种非零误差时，切片子式未必保持，上述例子尚未判定一份直和块是否足以实现带误差的比较。
+
+\section{14.2　固定精度率的反例}
+
+固定正整数 $c_0$。若只要求整除误差属于 $2^{c_0n}\mathbb Z$，从零张量即可近似标量 $2^{c_0}$，误差全部归入整除项。这个标量又可精确限制到 $1$，但 $1$ 到 $2^{c_0n}\mathbb Z$ 的距离为 $1$，不能由零张量近似得到。若只固定范数精度率，把标量改为 $2^{-c_0}$，全用范数误差，同理破坏传递性。
+
+\Claim{例 14.2（本原整数矩阵）} 令 $A=8c_0$，取
+
+\begin{ATGdisplay}
+X=\operatorname{diag}(1,2^A,2^A),\qquad Y=I_2 .
+\end{ATGdisplay}
+
+$X^{\otimes n}$ 的对角元素由三元字索引。若后两种字母共出现 $j$ 次，元素为 $2^{Aj}$，重数为 $\binom nj2^j$。当 $j\ge n/8$ 时，元素已被 $2^{c_0n}$ 整除。其余元素的数目满足
+
+\begin{ATGdisplay}
+\begin{aligned}
+\sum_{j<n/8}\binom nj2^j
+&\le 8^{n/8}(1+2/8)^n\\
+&=\bigl(2^{3/8}\cdot5/4\bigr)^n<2^n .
+\end{aligned}
+\end{ATGdisplay}
+
+这里对每一项乘以至少为 $1$ 的 $8^{n/8-j}$，再补全二项展开。故只需一份 $Y^{\otimes n}$，选择相应对角坐标并在一端乘所需系数，便可实现保留部分。高度至多 $An$，范数误差为零。虽然 $X,Y$ 的非零项最大公因数都为 $1$，固定整除精度率仍容许升秩。
+
+若固定的是范数精度率，取 $X=\operatorname{diag}(1,2^{-A},2^{-A})$，同样删去 $j\ge n/8$ 的对角项。所删各项不超过 $2^{-c_0n}$，整除误差为零。此例使用了二进有理代表。下面在单位阵上也给出反例。
+
+\Claim{命题 14.3（固定范数精度下的单位阵）} 取 $s=2^{2c_0+1}$。对所有充分大的 $n$，有从一份 $I_s^{\otimes n}$ 到 $I_{2s}^{\otimes n}$ 的近似限制，其整除误差为零，逐项范数误差至多为 $2^{-c_0n}$，局部系数高度至多为 $(2c_0+1)n$。
+
+\noindent \Strong{证明。} 令 $m=s^n$，取 $(2s)^n\times m$ 随机矩阵 $C$，各项独立等概率为 $\pm1$。任意两不同行的归一化内积 $B$ 是 $m$ 个独立随机符号的平均。由 $\cosh t\le e^{t^2/2}$ 和 Markov 不等式，
+
+\begin{ATGdisplay}
+\Pr(B>u)\le\exp(-tmu+mt^2/2).
+\end{ATGdisplay}
+
+取 $t=u$ 并利用对称性，得
+
+\begin{ATGdisplay}
+\Pr\{|B|>u\}\le 2\exp(-mu^2/2).
+\end{ATGdisplay}
+
+取 $u=2^{-c_0n}$，则 $mu^2=2^n$。对不同行对取并集，失败概率至多为
+
+\begin{ATGdisplay}
+(2s)^{2n}\exp(-2^n/2).
+\end{ATGdisplay}
+
+该式趋于零，故存在满足要求的 $C$。局部映射取 $C,C/m$，得到 $CC^{\mathsf T}/m$，主对角全为 $1$，其余项绝对值至多为 $u$。因 $m$ 是二的幂，高度界成立。$\square$
+
+这说明任一固定的精度率都不能对全部格式保证展平秩单调性。若先固定 $X,Y$，引理 11.6 的证明只需选取一个依赖于子式及秩的充分大精度率，两者并无矛盾。
+
+\subsection{14.2.1　两类误差的和与交}
+
+若强制同一个误差同时属于 $2^{cn}\mathbb Z$ 且绝对值不超过 $2^{-cn}$，就只能取零误差。从标量 $3$ 的 $n$ 次幂出发，无论直和重数多大，二进有理局部映射的输出总在 $3^n\mathbb Z[1/2]$ 中，不可能精确等于 $1$。而仅用范数误差可按引理 11.5 舍入 $3^{-n}$。仅用整除误差也可行，因为 $3^n$ 与 $2^{cn}$ 互素，存在
+
+\begin{ATGdisplay}
+0\le a<2^{cn},\qquad
+a3^n\equiv1\pmod{2^{cn}}.
+\end{ATGdisplay}
+
+在一端乘 $a$ 即可。这个算例表明两种误差的和不能换成交，尚未给出对一般张量完全删去一类误差的判据。
+
+\section{14.3　点集变换与高度}
+
+合并两个点时，直和块指标从单一的 $j$ 嵌入到 $(j,j)$，再作原来两张局部矩阵的张量积。目标和两项误差的坐标只作重排，高度系数至多相加。加入一个平凡因子时，在新点用一行全一矩阵将每个块指标送到唯一坐标，原误差不变。这给出引理 11.7 中两种操作的具体实现。
+
+若新增点须共享一个真正的二元指标，则其单点展平秩可能由 $1$ 升至 $2$。合并点也未必可逆，例如 $A,B$ 合并后，一个非零向量可线性映到按有序对编号的 $e_0\otimes e_0+e_1\otimes e_1$。分开时，$A$ 处展平秩排除了由单位产生该张量。若合并至只余一点，非零向量都相互可限制，两个非零向量的直和仍是非零向量，因而此时不存在取单位值 $1$ 的普通谱点。
+
+\Claim{命题 14.4（单侧高度条件）} 在定义 11.3 中，可将局部映射的高度条件分别换成以下任一条件，所得比较关系均保持不变。
+
+\begin{itemize}
+\item 所有局部矩阵可取实数，条目绝对值至多为 $2^{Kn}$。
+\item 所有局部矩阵为二进有理矩阵，条目分母整除 $2^{Kn}$，不限制绝对值。
+\end{itemize}
+
+\noindent \Strong{证明。} 原定义显然推出两项。设点数为 $p$，$Y$ 的坐标数为 $v$，其绝对值至多为 $2^a$，分母整除 $2^a$。可将 $a,K$ 向上取整。每个输出坐标最多由 $2^{\eta n}v^n$ 项构成，每项含一个输入坐标和 $p$ 个局部系数。
+
+第一种条件下，先取精度率 $c+1$，再把实数条目舍入到 $2^{-hn}\mathbb Z$。逐因子替换，每个未替换或已替换的条目绝对值都不超过 $2^{(K+1)n}$。输出坐标的总改变量至多为
+
+\begin{ATGdisplay}
+2^{\eta n}v^n\,2^{an}\,
+p\,2^{(p-1)(K+1)n}\,2^{-hn}.
+\end{ATGdisplay}
+
+在 $K$ 固定后取整数 $h$ 充分大，上式不超过 $2^{-(c+1)n}$。把改变量并入范数误差，整除误差保持不变。新高度系数可取 $\max(h,K+1)$。
+
+第二种条件下，对每个条目取
+
+\begin{ATGdisplay}
+u'=u-2^{hn}\left\lfloor u/2^{hn}\right\rfloor .
+\end{ATGdisplay}
+
+则 $0\le u'<2^{hn}$，既约分母不增加。例如模 $8$ 时 $1000+1/4$ 与 $-1/4$ 的代表分别为 $1/4$ 和 $7+3/4$。在每个乘积中逐个替换，改变的因子给出 $2^{hn}$ 的整数倍，其余 $p-1$ 个因子及输入至多带来指数 $((p-1)K+a)n$ 的分母。故取
+
+\begin{ATGdisplay}
+h=c+(p-1)K+a ,
+\end{ATGdisplay}
+
+每次改变量均属于 $2^{cn}\mathbb Z$。全部改动可并入整除误差，范数误差保持不变。$\square$
+
+两条条件须在整组映射中统一使用。若允许每个因子独立选择，取 $M=2^{cn}$，例 11.1 的第一个向量 $M^i$ 全为整数，第二个向量 $M^{-j}$ 的绝对值全不超过 $1$。两端单独都可取 $K=0$，但其外积将使单位标量足以近似任意高次的 $I_2$。另一方面，将原条件改为同时限制既约分子和分母的大小完全等价，因为原条件给出的分子上界为 $2^{2Kn}$，而分子有界自动控制绝对值。
+
+\section{14.4　高度常数对精度的依赖}
+
+设从标量 $3$ 近似得到 $1$，固定 $\eta=1$，若高度系数 $K$ 与精度率 $c$ 无关，则
+
+\begin{ATGdisplay}
+P_n\in3^n2^{-pKn}\mathbb Z,\qquad
+|P_n|\le 2^{(1+pK+\log3)n}.
+\end{ATGdisplay}
+
+取整数 $c>2+pK+\log3$。由 $L_n=1-P_n-G_n$，范数误差属于 $2^{-pKn}\mathbb Z$，又严格小于其最小正步长，故为零。再由 $|1-P_n|<2^{cn}$ 知整除误差也为零。这就要求 $P_n=1$，与分子含因子 $3$ 矛盾。因此即使允许起始幂次依赖于 $c$，也不能要求同一个 $K$ 适用于所有精度率。
+
+若把线性高度改为 $o(n)$，从单位得到标量 $2$ 就会失败。取 $\eta=1/4,c=2$，所有输出项之和的绝对值至多为 $2^{n/4+o(n)}$，而目标 $2^n$ 到 $2^{2n}\mathbb Z$ 的距离为 $2^n$。若只许整数映射，则从 $2$ 得到 $1$ 也会失败，因为输出与整除误差均为偶数。
+
+最后，仅由输出高度无法直接控制复合的稳定性。等式
+
+\begin{ATGdisplay}
+1=2^{n^2}+(1-2^{n^2})
+\end{ATGdisplay}
+
+中，若首项的输入 $1$ 发生 $2^{-cn}$ 的扰动，结果就会改变 $2^{n^2-cn}$。这一观察只排除了对原映射直接使用复合估计。若允许重构映射，第 12 章的提升引理将给出只用输出分母的判据。
+
+\section{14.5　由稀疏幂次判定比较}
+
+先看相邻可用幂次之比趋于 $1$ 的情形。假设 $X,Y$ 是整数张量，$Y$ 有单位坐标，且只在 $j^2$ 次幂上已知满足定义的实现。对 $j^2\le n<(j+1)^2$ 令 $r=n-j^2\le2j$。余下 $r$ 份目标可按坐标用 $C^r$ 个 $Y^{\otimes r}$ 的直和精确实现，$C$ 与 $n$ 无关。在平方幂处先取参数 $\eta/2,c+1$，则增加的对数重数 $r\log C=o(n)$。设 $\|X\|_\infty\le2^a$，补乘整数张量保持整除性，且
+
+\begin{ATGdisplay}
+(c+1)j^2-cn-ar=j^2-(c+a)r\longrightarrow+\infty ,
+\end{ATGdisplay}
+
+所以范数误差和高度也满足要求。若 $Y$ 为本原整数张量，用引理 11.7 的 Bézout 组合产生单位即可。此论证只需相对间隙趋于零。对任意稀疏序列，例如 $2^j$，可改用下一个定理。
+
+\Claim{定理 14.5（重数和分母的定量判据）} 设 $X,Y$ 为同一 $S$ 上的非零整数张量。在某一无界的幂次序列上，设 $A_n$ 是 $m_n$ 个 $Y^{\otimes n}$ 的直和的实限制，不要求给出局部映射的高度。假设有非负整数 $d_n,h_n$ 满足
+
+\begin{ATGdisplay}
+\begin{aligned}
+X^{\otimes n}&=A_n+G_n+L_n,\\
+(G_n)_i&\in2^{d_n}\mathbb Z,\qquad \|L_n\|_\infty\le2^{-d_n},\\
+d_n/n&\longrightarrow\infty,\qquad 2^{h_n}(L_n)_i\in\mathbb Z.
+\end{aligned}
+\end{ATGdisplay}
+
+沿此序列定义有限的上极限
+
+\begin{ATGdisplay}
+\begin{aligned}
+\rho&=\limsup_{n\to\infty}\frac{\log m_n}{n},\\
+\sigma&=\limsup_{n\to\infty}
+                      \frac{\log(2+h_n)}{n}.
+\end{aligned}
+\end{ATGdisplay}
+
+则任一模谱点 $\varphi$ 均满足
+
+\begin{ATGdisplay}
+\log\varphi(X)-\log\varphi(Y)\le\rho+\sigma .
+\end{ATGdisplay}
+
+尤其当 $\rho=\sigma=0$ 时有 $X\preceq_{\mathrm M}Y$。
+
+\noindent \Strong{证明。} 以下用 \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{A01 引理 6.2}，即定理 12.1 的第二种情形。先将 $Y$ 除以非零坐标的最大公因数，使其本原。此操作不改变有理谱值，原有实限制可在一个因子补乘相应标量。由 Bézout 等式和坐标展开，存在固定 $C$，使 $X$ 是 $C$ 个 $Y$ 的直和的整数限制。
+
+固定正整数 $j$，令 $b=\lceil n/j\rceil$，$r=jb-n<j$，取 $T=X^{\otimes j}$。将原分解同乘 $X^{\otimes r}$，所得
+
+\begin{ATGdisplay}
+A'_b=A_n\otimes X^{\otimes r}
+\end{ATGdisplay}
+
+是 $m_n C^r$ 个 $Y^{\otimes jb}$ 的直和的实限制。若不同 $n$ 给出相同 $b$，只取其中一个。整除性与分母不受影响，范数误差至多放大固定因子，故相对于 $b$ 的精度率仍趋于无穷。取 $h'_b=h_n$，由 $n/b\to j$ 得
+
+\begin{ATGdisplay}
+\begin{aligned}
+\limsup_b\frac{\log(m_n C^r)}b&\le j\rho,\\
+\limsup_b\frac{\log(2+h'_b)}b&\le j\sigma .
+\end{aligned}
+\end{ATGdisplay}
+
+设 $Y$ 的非零坐标为 $y_1,\ldots,y_s$。重复同一坐标 $j$ 次，在 $Y^{\otimes j}$ 中得到 $y_i^j$。这些数仍无公共素因子，故有整数 $a_i$ 满足
+
+\begin{ATGdisplay}
+\sum_{i=1}^s a_i y_i^j=1.
+\end{ATGdisplay}
+
+由此只用 $s$ 个 $Y^{\otimes j}$ 的直和就能精确产生单位，无需逐次重复原来的 Bézout 组合而用到 $s^j$ 个直和块。令 $R_j=\lfloor2^{j\rho}\rfloor+1$，取
+
+\begin{ATGdisplay}
+U=\left(\bigoplus_{i=1}^{R_j}Y^{\otimes j}\right)\oplus1 .
+\end{ATGdisplay}
+
+该张量含单位坐标，可由 $R_j+s$ 个 $Y^{\otimes j}$ 的直和作整数限制得到。对每个普通实谱点 $f$，
+
+\begin{ATGdisplay}
+\begin{aligned}
+f(A'_b)&\le m_n C^r f(Y)^{jb},\\
+f(U)^b&\ge R_j^b f(Y)^{jb}.
+\end{aligned}
+\end{ATGdisplay}
+
+由于 $\log R_j>j\rho$，最终 $m_n C^r<R_j^b$，这个不等式同时适用于所有 $f$。故定理 12.1 的严格谱不等式成立。令 $k_j=\lceil j\sigma\rceil$，由该定理，
+
+\begin{ATGdisplay}
+X^{\otimes j}\preceq_{\mathrm M}U\otimes D_S(2^{k_j}) .
+\end{ATGdisplay}
+
+在模谱点 $\varphi$ 上求值，
+
+\begin{ATGdisplay}
+\begin{aligned}
+\varphi(X)^j
+&\le 2^{k_j}\varphi(U)\\
+&\le 2^{k_j}(R_j+s)\varphi(Y)^j .
+\end{aligned}
+\end{ATGdisplay}
+
+事实上 $\varphi(U)=R_j\varphi(Y)^j+1$ 且 $\varphi(Y)\ge1$，还可将 $s$ 换成 $1$。取对数并除以 $j$，令 $j\to\infty$，由 $k_j/j\to\sigma$ 和 $\log(R_j+s)/j\to\rho$ 得结论。两者为零时再用定理 11.9。$\square$
+
+\Claim{推论 14.6（稀疏幂次判据）} 对固定非零整数张量 $X,Y$，模比较成立当且仅当存在定理 14.5 所述的无界序列，且 $\log m_n=o(n)$ 和 $\log(2+h_n)=o(n)$。必要性中可预先指定任意无界幂次集合，再从中选取该序列。
+
+\noindent \Strong{证明。} 充分性刚已证明。反之，在定义 11.3 中取 $\eta=1/j,c=j$。取得高度系数 $K_j$ 和起始幂次后，从指定集合选取严格递增的 $n_j$，使它还不小于 $\lceil K_j\rceil$。因输入为整数张量，各输出分母整除同一个二的幂，其上界为
+
+\begin{ATGdisplay}
+2^{p\lceil K_j\rceil n_j}\le 2^{p n_j^2}.
+\end{ATGdisplay}
+
+故可取 $h_{n_j}=pn_j^2$ 和 $d_{n_j}=jn_j$，且 $\log m_{n_j}/n_j\le1/j$。这正是所需条件。$\square$
+
+若 $Y=0$ 而 $X\ne0$，取其非零整数坐标 $x$，则 $1\le|x|^n<2^{d_n-1}$ 最终成立，无法满足误差要求。若 $X=0$ 则可直接取零限制。二进有理代表可同乘一个固定的二次幂清除分母，取 $n$ 次幂后精度指数的变化为 $O(n)$，不影响精度率趋于无穷。由于 $X^{\otimes n}$ 与 $G_n$ 都是整数张量，控制 $L_n$ 的二进分母等价于控制 $A_n$ 的二进分母。例如 $h_n=n^5$ 或 $2^{\lfloor\sqrt n\rfloor}$ 均满足本判据。
+
+\section{14.6　单侧高度的进一步放宽}
+
+在推论 14.6 中，若 $\log m_n=o(n)$ 且局部系数为二进有理数，分母整除 $2^{H_n}$，其中 $\log(2+H_n)=o(n)$，则输出分母指数可取 $pH_n$，不必再限制系数大小。
+
+若只知局部实系数绝对值不超过 $2^{H_n}$，且 $\log(2+H_n)=o(n)$，令
+
+\begin{ATGdisplay}
+b_n=\min\{\lfloor d_n/2\rfloor,n^2\}.
+\end{ATGdisplay}
+
+仍有 $b_n/n\to\infty$。将局部系数舍入到 $b_n+(p-1)(\lceil H_n\rceil+1)+Cn$ 位二进小数，其中常数 $C$ 取充分大。按命题 14.4 的逐因子估计，输入系数及求和项数的对数为 $O(n)$，所以总舍入误差至多 $2^{-b_n}$。合并原误差后仍有 $b_n-1$ 位精度。输出分母指数至多为保留位数的 $p$ 倍，其对数仍为 $o(n)$，故可应用推论 14.6。此论证要求控制局部系数的绝对值。若只知最终 $A_n$ 的绝对值而没有分母信息，逐项舍入可能破坏实限制，不能据此得出同一结论。
+
+\section{14.7　两项损失的同时取等}
+
+\Claim{例 14.7} 取 $Y=1$，$X=I_{ab}$，其中 $a,b\ge2$ 为整数。将 $X^{\otimes n}$ 视为 $a^n$ 个 $I_{b^n}$ 的直和，每一块以例 11.1 的秩一矩阵近似，
+
+\begin{ATGdisplay}
+M=2^{n^2},\qquad P_{ij}=M^{i-j},\quad 0\le i,j<b^n .
+\end{ATGdisplay}
+
+块外取零。严格下三角项被 $2^{n^2}$ 整除，严格上三角项的绝对值不超过 $2^{-n^2}$。整个近似由 $a^n$ 个单位的直和得到，且可取
+
+\begin{ATGdisplay}
+d_n=n^2,\qquad h_n=n^2(b^n-1).
+\end{ATGdisplay}
+
+于是 $\rho=\log a,\sigma=\log b$。两点谱点为矩阵秩，定理 14.5 中的两边相等，
+
+\begin{ATGdisplay}
+\log(ab)=\log a+\log b .
+\end{ATGdisplay}
+
+令 $a=1$ 得到只有分母损失的例子。令 $b=1$ 则没有误差，全部差值来自重数。
+
+\section{14.8　习题}
+
+\Exercise{14.1} 对固定实数 $\eta_0>0$，只把定义 11.3 中的重数指数固定为 $\eta_0$，其余条件不变。以 $I_r$ 为目标、$I_s$ 为输入，证明 $r\le2^{\eta_0}s$ 是必要条件，严格不等式是充分条件。由此证明每个固定的正重数指数都破坏传递性。
+
+\Exercise{14.2} 在定理 14.5 中，证明可将上界 $\rho+\sigma$ 改进为沿给定序列的 $\liminf_n n^{-1}\log(m_n(2+h_n))$。构造一个两项上极限不同步的例子，说明改进可以严格。
+
+\section{14.9　习题解答}
+
+\Solution{14.1} 必要性按推论 14.6 的对角选取法，固定 $\eta_0$，依次取 $c=j$ 并令 $n_j\ge\lceil K_j\rceil$。在定理 14.5 中有 $\rho\le\eta_0,\sigma=0$，故 $\log(r/s)\le\eta_0$。若严格小于，则取重数 $\lceil(r/s)^n\rceil$，最终满足界并可精确投影。记 $q=2^{\eta_0}>1$。在 $(\sqrt q,q)$ 内选有理数 $a/b$，其中 $a,b$ 为正整数。由充分性，$I_{ab}$ 可以由 $I_{b^2}$ 得到，$I_{a^2}$ 可以由 $I_{ab}$ 得到。但 $a^2/b^2>q$，必要性排除了 $I_{a^2}$ 与 $I_{b^2}$ 间的直接比较。
+
+\Solution{14.2} 选子序列使两项之和趋于给定下极限。由有界性再选子序列，使各项分别收敛。对该序列应用定理 14.5 即得改进。取 $X=I_2,Y=1$，偶数幂用 $2^n$ 个单位精确产生，令 $h_n=0$。奇数幂用例 14.7 中 $a=1,b=2$ 的近似。两项各自上极限均为 $1$，而和的极限为 $1$，严格小于 $2$。

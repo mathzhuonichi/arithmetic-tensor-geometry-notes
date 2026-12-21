@@ -1,0 +1,385 @@
+\BookChapter{第 34 章}{结式、驯符号与射影直线上的 Weil 互反律}
+
+\section{34.1　主除子支集相交时的取值问题}
+
+在 $K=k(t)$ 中取 $f=t,g=t-1$，其中 $k=\mathbb F_p$。两函数的主除子分别为
+
+\begin{ATGdisplay}
+[0]-[\infty],\qquad [1]-[\infty].
+\end{ATGdisplay}
+
+若只考虑有限点，则 $g(0)=-1$ 而 $f(1)=1$，在奇特征下二者不同。无穷远点是二者的共同极点，因此第 33 章定义的除子取值在这里无法直接使用。同样，取 $f=g=t$ 时，两个函数还在有限点 $0$ 处同时为零。若先把相同函数相除再取值，在每个地方得到的都是一，却不能解释 $t,t-1$ 的共同极点所需的负号。
+
+本章先比较两个互素多项式在彼此零点处的范数，确定交换次序时产生的符号。随后对任意两个非零有理函数在每个闭点处定义驯符号。其局部定义只需赋值和单位部分，在零点与极点重合时仍有意义。
+
+\section{34.2　两组共轭根的差积}
+
+设 $P,Q$ 是两个不同的首一不可约多项式，次数分别为 $m,n$。在一个共同分裂域内，记 $P$ 的根为 $\alpha_1,\ldots,\alpha_m$，$Q$ 的根为 $\beta_1,\ldots,\beta_n$。由定理 33.5 和剩余域范数的定义，
+
+\begin{ATGdisplay}
+N_P(Q(P))=\prod_{i=1}^m Q(\alpha_i).
+\end{ATGdisplay}
+
+这里的 $Q(P)$ 表示函数 $Q$ 在闭点 $P$ 的值，下文记作 $\overline Q_P$，以区别于多项式的复合。将两多项式分别按根分解，得到
+
+\begin{ATGdisplay}
+\begin{aligned}
+N_P(\overline Q_P)
+ &=\prod_{i=1}^m\prod_{j=1}^n(\alpha_i-\beta_j),\\
+N_Q(\overline P_Q)
+ &=\prod_{j=1}^n\prod_{i=1}^m(\beta_j-\alpha_i).
+\end{aligned}
+\end{ATGdisplay}
+
+交换两个多项式后，每一对根的差都变号，共有 $mn$ 对，因而
+
+\begin{ATGdisplay}
+N_P(\overline Q_P)=(-1)^{mn}N_Q(\overline P_Q).
+\end{ATGdisplay}
+
+这个符号来自每个差的方向。乘积在交换域中计算，改变各因子的排列次序本身不影响结果。
+
+例如在 $\mathbb F_5[t]$ 中取 $P=t^2+2,Q=t-1$。令 $\theta^2=3$，则 $N_P(\overline Q_P)=(\theta-1)(-\theta-1)=1-3=3$。另一方面，$P(1)=3$。此时 $mn=2$ 为偶数。若 $P=t-a,Q=t-b$ 且 $a\ne b$，所得两个值则为 $a-b$ 与 $b-a$。
+
+\section{34.3　结式的行列式表示}
+
+上述范数可以直接用基域上的线性映射计算。设 $F,G\in k[t]$ 具有正次数 $m,n$，首项系数分别为 $a,b$。令 $V_j$ 是次数小于 $j$ 的多项式空间，取有序基 $1,t,\ldots,t^{j-1}$。通过模 $F$ 取余将 $k[t]/(F)$ 与 $V_m$ 识别。用 $M_{G\mid F}$ 表示乘以 $G$ 再模 $F$ 取余的线性映射。
+
+\Claim{定义 34.1（结式）} 按以下约定定义 $F,G$ 的结式，也称结果式。
+
+\begin{ATGdisplay}
+\operatorname{Res}(F,G)=a^n\det M_{G\mid F}.
+\end{ATGdisplay}
+
+当 $F=P$ 为首一不可约多项式时，由命题 33.7 有 $\operatorname{Res}(P,G)=N_P(\overline G_P)$。一般地，结式非零当且仅当 $F,G$ 互素。事实上，若互素，贝祖等式给出 $G$ 模 $F$ 的逆。若有公因子 $H$ 且 $\deg H>0$，则 $F/H$ 在商环中非零，却被 $G$ 消去，因而乘法映射有非零核。
+
+\Claim{命题 34.2（Sylvester 矩阵与换序公式）} 在上述有序基下，令
+
+\begin{ATGdisplay}
+\begin{aligned}
+L_{F,G}:V_m\oplus V_n&\longrightarrow V_{m+n},\\
+(B,A)&\longmapsto BG+AF .
+\end{aligned}
+\end{ATGdisplay}
+
+则 $\det L_{F,G}=\operatorname{Res}(F,G)$，并且
+
+\begin{ATGdisplay}
+\boxed{\operatorname{Res}(F,G)=
+ (-1)^{mn}\operatorname{Res}(G,F)}.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 在按次数递增的幂基中，矩阵的列依次为下列多项式的系数向量。
+
+\begin{ATGdisplay}
+G,tG,\ldots,t^{m-1}G,\quad
+F,tF,\ldots,t^{n-1}F .
+\end{ATGdisplay}
+
+这是 Sylvester 矩阵的一种排列。为计算行列式，在靶空间改用有序基
+
+\begin{ATGdisplay}
+1,t,\ldots,t^{m-1},F,tF,\ldots,t^{n-1}F.
+\end{ATGdisplay}
+
+这些多项式的次数依次为 $0,\ldots,m+n-1$，它们在原幂基下的坐标矩阵为上三角矩阵，对角线上前 $m$ 项为一，后 $n$ 项为 $a$，行列式为 $a^n$。
+
+设 $BG=QF+R$，其中 $Q\in V_n,R\in V_m$。由于 $BG+AF=R+(Q+A)F$，在新靶基中 $L_{F,G}$ 的矩阵为
+
+\begin{ATGdisplay}
+\begin{pmatrix}
+M_{G\mid F}&0\\
+*&I_n
+\end{pmatrix}.
+\end{ATGdisplay}
+
+左下块表示求商的线性映射。按末 $n$ 列展开可知行列式为 $\det M_{G\mid F}$。换回原靶基即得
+
+\begin{ATGdisplay}
+\det L_{F,G}=a^n\det M_{G\mid F}
+            =\operatorname{Res}(F,G).
+\end{ATGdisplay}
+
+交换 $F,G$ 后，矩阵的两组列互换，原先前 $m$ 列分别越过后 $n$ 列，共有 $mn$ 次相邻对换，从而得到换序公式。$\square$
+
+在行列式线上，这里交换的是直和 $V_m\oplus V_n$ 的两个基块。第 31 章交换张量因子时，逆序对数则是 $\binom m2\binom n2$。两个符号来自不同的线性映射。有关结式与 Sylvester 矩阵的约定，参看 \href{https://people.reed.edu/~jpb/alg/notes/101.pdf}{Reed College 的结果式讲义}。
+
+\Claim{例 34.3} 取 $F=t^2+2,G=t-1$，各列依次为 $G,tG,F$，得到
+
+\begin{ATGdisplay}
+[L_{F,G}]=
+\begin{pmatrix}
+-1&0&2\\
+1&-1&0\\
+0&1&1
+\end{pmatrix}.
+\end{ATGdisplay}
+
+行列式为 $3$。将末列移到最前方需要两次相邻对换，故 $\operatorname{Res}(G,F)$ 仍为 $3$。这一计算同时验证了先排 $G$ 的各倍式、后排 $F$ 的各倍式的约定。
+
+\section{34.4　局部参数与驯符号}
+
+\Claim{定义 34.4} 设 $x$ 为射影直线的闭点，称满足 $v_x(\pi)=1$ 的有理函数 $\pi$ 为该点的局部参数。有限点 $P$ 处可取 $\pi=P$，无穷远处可取 $\pi=1/t$。对 $f,g\in K^\times$ 写
+
+\begin{ATGdisplay}
+\begin{aligned}
+m&=v_x(f), & f&=\pi^m u,\\
+n&=v_x(g), & g&=\pi^n w .
+\end{aligned}
+\end{ATGdisplay}
+
+其中 $u,w$ 都是局部环 $\mathcal O_x$ 的单位。定义驯符号（tame symbol）
+
+\begin{ATGdisplay}
+\partial_x(f,g)=(-1)^{mn}
+ \frac{u(x)^n}{w(x)^m}\ \in k(x)^\times .
+\end{ATGdisplay}
+
+负指数按剩余域乘法群中的逆元解释。
+
+\Claim{命题 34.5} 驯符号与局部参数的选择无关，关于两个输入分别满足乘法性，并且
+
+\begin{ATGdisplay}
+\partial_x(g,f)=\partial_x(f,g)^{-1},\qquad
+\partial_x(f,f)=(-1)^{v_x(f)}.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 若 $\pi'=\pi c$ 是另一局部参数，则 $v_x(c)=0$，相应的单位部分变为 $uc^{-m},wc^{-n}$。分子与分母同时乘以 $c(x)^{-mn}$，故比值不变。也可直接写为
+
+\begin{ATGdisplay}
+\partial_x(f,g)=(-1)^{mn}
+   \left(\frac{f^n}{g^m}\right)(x).
+\end{ATGdisplay}
+
+右边的分式在函数域中先行约分，它的阶为 $mn-nm=0$，因此总能取非零值。即使 $f,g$ 都在 $x$ 处消失，也可如此定义。
+
+若 $f_i=\pi^{m_i}u_i$，则 $f_1f_2$ 的阶为 $m_1+m_2$，单位部分为 $u_1u_2$。代入定义得
+
+\begin{ATGdisplay}
+\partial_x(f_1f_2,g)
+ =\partial_x(f_1,g)\partial_x(f_2,g).
+\end{ATGdisplay}
+
+交换 $f,g$，符号因子不变，分式取逆，故所得值为原值的逆。由此又得第二个变量的乘法性。最后令 $g=f$，因 $m^2\equiv m\pmod2$，得到最后一个断言。$\square$
+
+特别地，若 $m=0$ 则 $\partial_x(f,g)=f(x)^n$，若 $n=0$ 则 $\partial_x(f,g)=g(x)^{-m}$。两者都是单位时符号为一。若 $f=g=\pi$，则 $\partial_x(\pi,\pi)=-1$，说明取逆的反对称性并不推出对角线上恒为一。
+
+\section{34.5　Steinberg 关系}
+
+\Claim{引理 34.6} 若 $h\in K\setminus\{0,1\}$，则
+
+\begin{ATGdisplay}
+\partial_x(h,1-h)=1
+\quad\text{对每一个 }x.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 若 $h$ 在 $x$ 处有零点，则 $1-h$ 在该点的值为一，结论成立。若 $1-h$ 在此处有零点，交换两输入即可。二者均为单位时也已知结论。余下情形是 $h$ 有极点。令 $m=v_x(h)<0$，写 $h=\pi^m u$，则
+
+\begin{ATGdisplay}
+1-h=\pi^m(\pi^{-m}-u)
+\end{ATGdisplay}
+
+因为 $-m>0$，括号内的单位在 $x$ 处取值 $-u(x)$，所以两个函数有相同阶数。由定义得
+
+\begin{ATGdisplay}
+\partial_x(h,1-h)
+=(-1)^{m^2}\left(\frac{u(x)}{-u(x)}\right)^m
+=(-1)^{m^2+m}=1.
+\end{ATGdisplay}
+
+$\square$
+
+若把定义中的 $(-1)^{mn}$ 去掉，在奇特征下每个奇数阶极点都会使引理失效。这是判断符号约定的一条局部依据。以下证明全局乘积公式时可直接用双乘性及结式计算。
+
+\Claim{例 34.7} 设 $f=at+b,g=ct+d$，其中 $ac\ne0$ 且 $ad-bc\ne0$。在 $x=-b/a$ 处，$g(x)=(ad-bc)/a$，故驯符号为 $a/(ad-bc)$。在 $x=-d/c$ 处，符号为 $f(x)=-(ad-bc)/c$。无穷远处取局部参数 $1/t$，两函数阶均为 $-1$，单位部分分别取值 $a,c$，故符号为 $-c/a$。三个值的乘积正好等于一。这个例子中首项系数在无穷远处直接进入了公式。
+
+\section{34.6　射影直线上的 Weil 互反律}
+
+\Claim{定理 34.8} 设 $k=\mathbb F_p$，$f,g\in k(t)^\times$。令 $x$ 遍历射影直线的全部闭点，包含无穷远点。则
+
+\begin{ATGdisplay}
+\boxed{\prod_{x\in\mathbb P^1_k\ {\rm closed}}
+ N_x\bigl(\partial_x(f,g)\bigr)=1}.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 仅在两个主除子支集的并集上才可能出现非平凡因子，因而乘积是有限的。记左端为 $W(f,g)$。驯符号和剩余域范数都保持乘法，所以 $W$ 也具有双乘性，并满足 $W(g,f)=W(f,g)^{-1}$。由命题 33.2，只需考虑非零常数和首一不可约多项式组成的生成元对。
+
+若两输入均为常数，各点的赋值全为零，故 $W=1$。若 $f=c\in k^\times,g=P$，其中 $\deg P=m$，则有限点 $P$ 处的驯符号为 $c$，取范数后得 $c^m$。无穷远处 $v_\infty(P)=-m$，贡献 $c^{-m}$，故总乘积为一。
+
+若 $f=g=P$，则在 $P$ 处驯符号为 $-1$，范数为 $(-1)^m$。无穷远处两个单位部分相同，阶均为 $-m$，驯符号为 $(-1)^{m^2}$。两因子之积为一，因为 $m(m+1)$ 为偶数。
+
+最后设 $f=P,g=Q$ 为不同的首一不可约多项式，次数分别为 $m,n$。只有三个点需要计算。
+
+\begin{ATGdisplay}
+\begin{aligned}
+N_P(\partial_P(P,Q))&=N_P(\overline Q_P)^{-1},\\
+N_Q(\partial_Q(P,Q))&=N_Q(\overline P_Q),\\
+\partial_\infty(P,Q)&=(-1)^{mn}.
+\end{aligned}
+\end{ATGdisplay}
+
+最后一式中两个单位部分的值分别为 $P,Q$ 的首项系数，均为一。前两项乘积由命题 34.2 得
+
+\begin{ATGdisplay}
+\frac{\operatorname{Res}(Q,P)}{\operatorname{Res}(P,Q)}
+=(-1)^{mn}.
+\end{ATGdisplay}
+
+因 $P,Q$ 互素，分母非零。再乘无穷远处的因子即得一。对任一有理函数的分母，只需将相应生成元上的等式取逆，故定理成立。$\square$
+
+这给出了 \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf\#page=244}{Weibel《K 理论》公式 III.6.5.3} 在有理函数域中的乘法表述。上述证明使用了有理函数的唯一分解，没有预设一般曲线上的 Weil 互反律。
+
+\section{34.7　共同零点与共同极点的计算}
+
+取 $f=t,g=t-1$，在 $0$ 处有 $\partial_0(f,g)=g(0)^{-1}=-1$，在 $1$ 处有 $\partial_1(f,g)=f(1)=1$。两者在无穷远处均有一阶极点，故 $\partial_\infty(f,g)=-1$。有限两处的乘积与无穷远处的符号相乘即为一。
+
+\Claim{例 34.9} 在 $\mathbb F_5(t)$ 中取
+
+\begin{ATGdisplay}
+f=t(t-1),\qquad g=\frac{t}{t-2}.
+\end{ATGdisplay}
+
+两函数的主除子支集只在有限点 $0$ 相交，且都在那里有一阶零点。以 $t$ 为局部参数，单位部分分别在零点取值 $-1$ 与 $-1/2$。于是
+
+\begin{ATGdisplay}
+-\frac{-1}{-1/2}=-2=3
+ \quad\text{于 }\mathbb F_5 .
+\end{ATGdisplay}
+
+在 $1$ 处只有 $f$ 有一阶零点，得 $1/g(1)=4$。在 $2$ 处只有 $g$ 有一阶极点，得 $1/f(2)=3$。无穷远处 $f$ 有二阶极点，$g$ 取值一，故各点情形如下。
+
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}}
+\toprule\rowcolor{Mist}
+\Strong{点} & \Strong{$v_x(f)$} & \Strong{$v_x(g)$} & \Strong{$\partial_x(f,g)$} \\
+\midrule\endhead
+$0$ & $1$ & $1$ & $3$ \\
+\addlinespace[2pt]
+$1$ & $1$ & $0$ & $4$ \\
+\addlinespace[2pt]
+$2$ & $0$ & $-1$ & $3$ \\
+\addlinespace[2pt]
+$\infty$ & $-2$ & $0$ & $1$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+这些点均为一次点，乘积为 $3\cdot4\cdot3\cdot1=36=1$ 于 $\mathbb F_5$。若遗漏共同零点的 $(-1)^{mn}$，则乘积为 $-1$。
+
+换用坐标 $s=1/t$，得到 $f=(1-s)/s^2$ 与 $g=1/(1-2s)$。原来的 $0$ 对应 $s$ 的无穷远点。在该点两函数的阶仍均为一。取参数 $1/s$，其单位部分的值仍为 $-1$ 和 $-1/2$，符号不变。可见修正因子由局部的两个阶决定，与该点在哪一张仿射坐标图上无关。
+
+\section{34.8　支集不交时的除子取值}
+
+\Claim{推论 34.10} 若 $\operatorname{div}f$ 与 $\operatorname{div}g$ 的支集不交，则
+
+\begin{ATGdisplay}
+f(\operatorname{div}g)=g(\operatorname{div}f).
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 每个闭点处至少一个赋值为零，故局部符号中的 $(-1)^{mn}$ 恒为一。把 $\operatorname{div}g$ 上的因子归入分子，把 $\operatorname{div}f$ 上的因子归入分母，得到
+
+\begin{ATGdisplay}
+1=W(f,g)=\frac{f(\operatorname{div}g)}
+                    {g(\operatorname{div}f)}.
+\end{ATGdisplay}
+
+两处分式取值都在 $k^\times$ 中，交叉相乘即得所求。$\square$
+
+这一形式也见 \href{https://arxiv.org/pdf/1304.2131\#page=10}{Hess 与 Massierer 的定理 4.4}。第 33 章末的例子正是本推论的特例。若 $a,b,c,d$ 为 $k$ 中两两不同的元素，令
+
+\begin{ATGdisplay}
+f=\frac{t-a}{t-b},\qquad g=\frac{t-c}{t-d}.
+\end{ATGdisplay}
+
+二者在无穷远处取值均为一，主除子分别是 $[a]-[b]$ 与 $[c]-[d]$。推论化成
+
+\begin{ATGdisplay}
+\frac{(c-a)(d-b)}{(c-b)(d-a)}
+=\frac{(a-c)(b-d)}{(a-d)(b-c)} .
+\end{ATGdisplay}
+
+在一次点的情形，仅用交换差的次序即可验证。对高次点，两边的取值可能位于次数不同的剩余域中，结式给出了范数之间的比较。
+
+\Claim{推论 34.11（坐标函数的除子取值）} 若 $h$ 在 $0,\infty$ 两点正则且非零，令 $D=\operatorname{div}h$，则
+
+\begin{ATGdisplay}
+\boxed{t(D)=\frac{h(0)}{h(\infty)}} .
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 由 $\operatorname{div}t=[0]-[\infty]$，应用推论 34.10 得 $t(D)=h(\operatorname{div}t)=h(0)/h(\infty)$。$\square$
+
+若 $h(0)=h(\infty)=1$，则 $t(D)=1$。第 35 章的射线类群计算将用到这个等式。也可直接写 $h=c\prod_{P\ne t}P^{n_P}$。由于 $v_\infty(h)=0$，有 $\sum_Pn_P\deg P=0$ 且 $h(\infty)=c$。用第 33 章的范数公式得
+
+\begin{ATGdisplay}
+\begin{aligned}
+t(D)&=\prod_P \bigl((-1)^{\deg P}P(0)\bigr)^{n_P}\\
+&=\prod_P P(0)^{n_P}=\frac{h(0)}c .
+\end{aligned}
+\end{ATGdisplay}
+
+例如 $h=(t^2+2)/(t-1)^2$ 在 $\mathbb F_5$ 上满足 $h(0)=2,h(\infty)=1$。坐标 $t$ 在二次点的范数为 $2$，在 $1$ 处的值为 $1$，因而 $t(D)=2\cdot1^{-2}=2$。
+
+\section{34.9　多项式的二次互反律}
+
+\Claim{推论 34.12} 设 $p$ 为奇素数，$P,Q$ 为 $\mathbb F_p[t]$ 中两个不同的首一不可约多项式。以 $\left(\frac QP\right)$ 表示 $\overline Q_P$ 在 $k(P)$ 中的二次特征。则
+
+\begin{ATGdisplay}
+\boxed{\left(\frac QP\right)\left(\frac PQ\right)
+  =(-1)^{\frac{p-1}{2}\deg P\deg Q}} .
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 令 $m=\deg P$。在有 $p^m$ 个元素的域中，非零平方恰有 $(p^m-1)/2$ 个。沿用命题 30.2 的乘法置换和多项式根数论证，将 $p-1$ 改为 $p^m-1$，即得欧拉判别法。于是对 $z\in k(P)^\times$ 有
+
+\begin{ATGdisplay}
+\begin{aligned}
+\chi_{k(P)}(z)
+ &= z^{(p^m-1)/2}\\
+ &=\left(z^{1+p+\cdots+p^{m-1}}\right)^{(p-1)/2}\\
+ &=\chi_p(N_P(z)).
+\end{aligned}
+\end{ATGdisplay}
+
+首尾的 $\pm1$ 可由奇特征下的像唯一识别为整数符号。对本章开头的等式 $N_P(\overline Q_P)=(-1)^{mn}N_Q(\overline P_Q)$ 施行 $\chi_p$，再用第一补充律即得结论。$\square$
+
+有理数域上不同奇素数的互反符号由二进地方给出。这里每个剩余域中 $2$ 都可逆，$\left(\frac QP\right)\left(\frac PQ\right)$ 正是对无穷远处的驯符号 $(-1)^{mn}$ 取二次特征所得的值。
+
+\section{34.10　三点张量能够确定的局部信息}
+
+仍设 $p$ 为奇素数，令 $c_x=N_x(\partial_x(f,g))\in k^\times$。在两个主除子支集的并集上，以 $M_{c_x,p}$ 表示乘以 $c_x$ 在 $\mathbb F_p$ 上的置换，取第 31 章的整数张量
+
+\begin{ATGdisplay}
+B(I-P_{M_{c_x,p}}).
+\end{ATGdisplay}
+
+在推论 31.9 的假设下，二倍渐近谱代价的奇偶性确定 $\chi_p(c_x)$。对相应差映射取有限直和，所得谱代价为整数恰当
+
+\begin{ATGdisplay}
+\prod_x\chi_p(c_x)=1.
+\end{ATGdisplay}
+
+此式是定理 34.8 在二次特征下的像。仅有这些符号，无法在一般的局部数据中检验原乘积是否为一。例如 $\mathbb F_5^\times$ 中 $1,4$ 有相同的二次特征，将一个因子从 $1$ 换成 $4$ 会改变乘积。
+
+保留完整的谱代价可以区分 $1,4$，却不能区分 $2,3$。事实上，乘以 $2$ 和乘以 $3$ 是互逆置换，两者均固定零，并在非零元上形成一个四循环。对应的差映射秩均为 $5-2=3$，谱代价均为 $5+3/2$。因此两组数据 $(2,3)$ 与 $(2,2)$ 的逐项谱代价相同，乘积却分别为 $1$ 与 $4$。这里比较的是任意局部数据的可分辨性。第二组不可能单独构成一对有理函数的全部非平凡局部因子，因为它违反定理 34.8。
+
+剩余域乘法算子的行列式保留了 $k^\times$ 中的范数，单个置换差映射的秩则只保留循环数。第 35 章将以阶为四的阿廷群为例，讨论如何利用多个不同的乘法置换区分互逆元素。
+
+\section{34.11　习题}
+
+\Exercise{34.1} 设 $F,G$ 的次数分别为 $m,n$，首项系数分别为 $a,b$，且在 $k[t]$ 中互素。只使用无穷远点的局部参数及定理 34.8，求有限点处 $N_x(\partial_x(F,G))$ 的乘积，并对两个一次多项式核对结果。
+
+\Exercise{34.2} 在 $\mathbb F_3[t]$ 中取 $P=t^3-t+1$，$Q=t+1$。证明两者均不可约，计算 $N_P(\overline Q_P)$、$N_Q(\overline P_Q)$ 以及两个二次剩余符号。再验证三处驯符号的范数乘积为一。
+
+\section{34.12　习题解答}
+
+\Solution{34.1} 取 $s=1/t$，则 $F=s^{-m}u,G=s^{-n}w$，且 $u(0)=a,w(0)=b$。所以
+
+\begin{ATGdisplay}
+\partial_\infty(F,G)=(-1)^{mn}a^{-n}b^m,\qquad
+\prod_{x\ne\infty}N_x(\partial_x(F,G))
+=(-1)^{mn}a^n b^{-m}.
+\end{ATGdisplay}
+
+若 $F=at+b_0,G=bt+d_0$，则有限两处分别贡献 $a/(ad_0-bb_0)$ 与 $-(ad_0-bb_0)/b$，其积为 $-a/b$。
+
+\Solution{34.2} 每个 $c\in\mathbb F_3$ 都满足 $c^3=c$，故 $P(c)=1$。三次多项式若可约则有一次因子，故 $P$ 不可约。$Q$ 为一次式，当然不可约。先有 $N_Q(\overline P_Q)=P(-1)=1$，再用换序公式得 $N_P(\overline Q_P)=(-1)^3=-1$。由于 $\chi_3(-1)=-1$，两个符号分别为 $\left(\frac QP\right)=-1$ 和 $\left(\frac PQ\right)=1$。在 $P,Q,\infty$ 三处，驯符号的范数依次为 $(-1)^{-1},1,-1$，其积为一。

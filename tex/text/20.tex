@@ -1,0 +1,253 @@
+\BookChapter{第 20 章}{外代数恒等式与端口位置的凸插值}
+
+设同一张量的一个端口可置于 $a$ 或 $b$，两种构造的谱上界分别为 $c_a,c_b$。给定 $0<t<1$，要在
+
+\begin{ATGdisplay}
+z=(1-t)a+tb
+\end{ATGdisplay}
+
+处实现该端口，并使调整后的谱上界至多为 $(1-t)c_a+tc_b$ 加上次线性误差。随机选取一种端点配置只能给出上界的平均，输出位置仍在端点。若先取许多份再逐份移到中点，则每个 $N$ 位指标需要另加 $\|a-b\|N/2$ 的二点几何量，足以改变主项。
+
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=23}{A01 第 23–24 页} 给出一种直接作用于张量的插值构造。它允许各端点的近似误差不同，要求其理想张量相同。构造的核心是把恒等映射分解为有符号的整数矩阵之和，再为每个求和项选择适当的起始配置。凸组合的权重只用于比较上界。
+
+\section{20.1　外乘与内乘}
+
+令 $V=\mathbb F^p$，有序基为 $e_1,\ldots,e_p$，对偶基为 $e_1^*,\ldots,e_p^*$。在外代数上定义
+
+\begin{ATGdisplay}
+L_i u=e_i\wedge u,\qquad D_j u=\iota_{e_j^*}u.
+\end{ATGdisplay}
+
+$L_i$ 将次数增加一，$D_j$ 将次数减少一。对有序子集 $U=\{u_1<\cdots<u_d\}$，记
+
+\begin{ATGdisplay}
+e_U=e_{u_1}\wedge\cdots\wedge e_{u_d},
+\qquad n_i(U)=|\{u\in U:u<i\}|.
+\end{ATGdisplay}
+
+约定 $e_\varnothing=1\in\bigwedge^0 V$，它是非零基向量。基上的公式为
+
+\begin{ATGdisplay}
+\begin{aligned}
+L_i e_U&=
+\begin{cases}
+0&i\in U,\\
+(-1)^{n_i(U)}e_{U\cup\{i\}}&i\notin U,
+\end{cases}\\
+D_j e_U&=
+\begin{cases}
+(-1)^{n_j(U)}e_{U\setminus\{j\}}&j\in U,\\
+0&j\notin U.
+\end{cases}
+\end{aligned}
+\end{ATGdisplay}
+
+因此这两类矩阵的元素均属于 $\{0,1,-1\}$。例如简记 $e_{\{1,3\}}=e_{13}$，则
+
+\begin{ATGdisplay}
+L_2e_{13}=-e_{123},\quad D_3e_{123}=e_{12},\quad
+D_2e_{13}=0,\quad D_1e_1=e_\varnothing.
+\end{ATGdisplay}
+
+\Claim{引理 20.1（反对易关系）} 在每个齐次分量上均有
+
+\begin{ATGdisplay}
+D_jL_i+L_iD_j=[i=j]\operatorname{id}.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 若 $i=j$，当 $i\notin U$ 时仅 $D_iL_i e_U$ 非零，插入与删除的符号相同，乘积为 $1$。当 $i\in U$ 时仅 $L_iD_i e_U$ 非零，同样得到 $e_U$。
+
+若 $i\ne j$，两项同时非零的条件为 $i\notin U,j\in U$。此时两项均以 $e_{(U\setminus\{j\})\cup\{i\}}$ 为基向量，符号的指数分别为
+
+\begin{ATGdisplay}
+n_i(U)+n_j(U)+[i<j],\qquad
+n_j(U)+n_i(U)-[j<i].
+\end{ATGdisplay}
+
+二者相差一，故相消。条件不成立时两项均为零。$\square$
+
+例如 $D_3L_2e_{13}=-e_{12}$，而 $L_2D_3e_{13}=e_{12}$。若省去外代数符号，两项之和就成为 $2e_{12}$，恒等式失效。
+
+\BookFigure{shelf}{图 20.1　外乘与内乘的反交换关系。初始外积的指标为一与三，外乘指标为二。两种复合的符号由基向量的相对次序确定。}
+
+\section{20.2　辅助指标与相邻次数的维数比}
+
+设 $R_d=\dim\bigwedge^d V=\binom pd$，$1\le d<p$。将引理 20.1 写成矩阵系数形式，
+
+\begin{ATGdisplay}
+[i=j][U=V']=(D_jL_i)_{V',U}+(L_iD_j)_{V',U}.
+\end{ATGdisplay}
+
+这里 $j$ 是原指标，$i$ 是新指标，$U,V'$ 是分居 $a,b$ 的两个 $d$ 元子集指标。左端恰好为恒等传递与维数 $R_d$ 的独立二点对角张量之积。独立性来自两个等式分属不同的变量。
+
+若 $j$ 位于 $b$，$i$ 要位于 $a$，第一项可按中间次数展开，
+
+\begin{ATGdisplay}
+(D_jL_i)_{V',U}
+=\sum_{|W|=d+1}(L_i)_{W,U}(D_j)_{V',W}.
+\end{ATGdisplay}
+
+右端两个因子分别在 $a,b$ 局部计算，$W$ 由二点对角张量 $D_{\{a,b\}}(R_{d+1})$ 提供。若 $j$ 位于 $a$ 而 $i$ 要位于 $b$，第二项有展开
+
+\begin{ATGdisplay}
+(L_iD_j)_{V',U}
+=\sum_{|W|=d-1}(D_j)_{W,U}(L_i)_{V',W}.
+\end{ATGdisplay}
+
+此时中间指标维数为 $R_{d-1}$。以下先以 $\|a-b\|$ 为单位。对最终要产生的 $R_d$ 维辅助因子预先扣除 $\log R_d$，这两个方向相应的调整值为
+
+\begin{ATGdisplay}
+\log\frac{R_{d+1}}{R_d},\qquad
+\log\frac{R_{d-1}}{R_d}.
+\end{ATGdisplay}
+
+每项单独可能消去某些本应保留的系数。例如 $i=j\in U$ 时第一项为零。因此上述扣除仅在完整求和中有效，不能对单项断言已经得到独立辅助因子。若原指标已在所需输出地点，则可在该点局部执行两次操作，另提供一个 $R_d$ 维二点对角张量，使另一端具有所需的辅助指标。这种实现对两个求和项均可用，调整值增量为零。
+
+\Claim{例 20.2} 当 $p=4$ 时，各次维数依次为 $1,4,6,4,1$。取 $d=1$，两种维数比分别为 $6/4,1/4$。取 $d=2$，两者均为 $4/6$。后一情形两个调整值都为负，但各自对应不同的求和项，而且有利的起始端点不同。这些值仅是完整构造中的分项上界。
+
+\Claim{引理 20.3（次数选择）} 设 $h\ge2$ 为整数，$p=2^h$。对每个实数 $c\in[-h,h]$，存在整数 $1\le d<p$ 满足
+
+\begin{ATGdisplay}
+\log(R_{d+1}/R_d)\le c+1,\qquad
+\log(R_{d-1}/R_d)\le-c+1.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 有
+
+\begin{ATGdisplay}
+\frac{R_{d+1}}{R_d}=\frac{p-d}{d+1},
+\qquad
+\frac{R_{d-1}}{R_d}=\frac{d}{p-d+1}.
+\end{ATGdisplay}
+
+当 $0\le c\le h$ 时取 $d=\lceil p/(1+2^c)\rceil$。由 $p-d\le2^cd$ 得第一比至多为 $2^c$。若 $d\ge2$，则 $(1+2^c)(d-1)<p$，即 $p-d+1>2^c(d-1)$。结合 $d\le2(d-1)$ 得第二比至多为 $2^{1-c}$。若 $d=1$，第二比为 $1/p\le2^{-c}$。对于 $c<0$，对 $-c$ 作上述选择后取互补次数 $p-d$，由二项式系数的对称性即得。$\square$
+
+\section{20.3　恒等映射的递归分解}
+
+将一个 $h$ 位指标的恒等映射逐次分解为若干项。每一项都带有规定的辅助端口。以下称一个求和项为一个分支。为描述某一分支已有的实现方式，赋予它一个区间 $[l,r]$，表示下表中的上界。每次分解产生的至多一个单位的误差另计。
+
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{C{\dimexpr0.3333\linewidth-2\tabcolsep\relax}C{\dimexpr0.3333\linewidth-2\tabcolsep\relax}C{\dimexpr0.3333\linewidth-2\tabcolsep\relax}}
+\toprule\rowcolor{Mist}
+\Strong{起点} & \Strong{终点} & \Strong{调整值上界} \\
+\midrule\endhead
+$b$ & $a$ & $r$ \\
+\addlinespace[2pt]
+$a$ & $b$ & $-l$ \\
+\addlinespace[2pt]
+任一端点 & 同一端点 & $0$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+初始的恒等映射对应于 $[-h,h]$，因为一个 $2^h$ 维二点对角张量可实现任一方向的传递。区间的两端描述方向相反的两个上界。
+
+\Claim{引理 20.4（区间细分）} 设已有分支对应 $[l,r]$，且 $l\le c\le r$。附加一对新的辅助端口后，可将此分支分为分别对应 $[l,c]$ 和 $[c,r]$ 的两个分支。每次细分使各上界的加性误差至多增加一个单位。
+
+\noindent \Strong{证明。} 将父分支的输出指标与引理 20.1 中的 $j$ 收缩，用引理 20.3 选取次数。对第一项，若起点为 $b$，可先把父分支的输出保留在 $b$，再按 $d+1$ 次展开传到 $a$，调整值至多为 $c+1$。若从 $a$ 到 $b$，则先用父分支原有的上界 $-l$ 到达 $b$，随后在 $b$ 局部执行第一项，另提供 $R_d$ 维辅助因子，新增调整值为零。起止同点也可这样处理。因此第一项对应 $[l,c]$。对第二项用 $d-1$ 次展开改善从 $a$ 到 $b$ 的上界至 $-c+1$，其余上界沿用父分支，故对应 $[c,r]$。两项之和由反对易关系给出父分支与新辅助对角张量的乘积。$\square$
+
+例如 $h=8$，连续二等分两次，四个区间为
+
+\begin{ATGdisplay}
+[-8,-4],\qquad[-4,0],\qquad[0,4],\qquad[4,8].
+\end{ATGdisplay}
+
+在最后一个区间，反向上界 $-4$ 与正向上界 $8$ 同时出现。求和时全部四个分支都必须保留。一般地，二等分 $s$ 次后，每个区间的长度均为 $2^{1-s}h$，累积取整误差至多为 $s$。
+
+\section{20.4　内点的两种实现}
+
+设 $z=(1-t)a+tb$。对末端区间 $[l,r]$，再以 $c=r$ 应用一次反对易关系。此次两项的新输出都在 $z$。对第一项，先把父分支输出放到 $b$。从 $a$ 到 $z$ 使用 $R_d$ 维指标，在 $z$ 外乘，再从 $z$ 到 $b$ 使用 $R_{d+1}$ 维指标。扣除整段上的辅助几何量后，本步的调整值为
+
+\begin{ATGdisplay}
+\begin{aligned}
+&t\log R_d+(1-t)\log R_{d+1}-\log R_d\\
+&\qquad=(1-t)\log(R_{d+1}/R_d)
+\le(1-t)r+1.
+\end{aligned}
+\end{ATGdisplay}
+
+第二项先将父分支输出放到 $a$，在 $a$ 内乘后经 $R_{d-1}$ 维指标到 $z$，再经 $R_d$ 维指标到 $b$。本步调整值为
+
+\begin{ATGdisplay}
+t\log(R_{d-1}/R_d)\le-tr+1.
+\end{ATGdisplay}
+
+将父分支的传递上界加回，暂略去 $O(s+1)$ 的取整误差，得到
+
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{C{\dimexpr0.1500\linewidth-2\tabcolsep\relax}C{\dimexpr0.4300\linewidth-2\tabcolsep\relax}C{\dimexpr0.4200\linewidth-2\tabcolsep\relax}}
+\toprule\rowcolor{Mist}
+\Strong{原起点} & \Strong{第一项经 $b$} & \Strong{第二项经 $a$} \\
+\midrule\endhead
+$a$ & $-l+(1-t)r$ & $-tr$ \\
+\addlinespace[2pt]
+$b$ & $(1-t)r$ & $r-tr$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+第一行两项都不超过 $-tr+(r-l)$，第二行两项均等于 $(1-t)r$。若原起点为 $a,b$ 的概率分别为 $1-t,t$，则每一个末端分支的期望增量至多为
+
+\begin{ATGdisplay}
+\begin{aligned}
+&(1-t)\bigl(-tr+(r-l)\bigr)+t(1-t)r\\
+&\qquad=(1-t)(r-l)\le2^{1-s}h.
+\end{aligned}
+\end{ATGdisplay}
+
+乘回 $\|a-b\|$ 并计入取整误差，就得到该块的实际几何上界。例如 $t=1/2$，区间 $[4,8]$ 给出的两个起点上界为 $0,4$，均值为 $2$。改为 $[7,8]$ 时为 $-3,4$，均值降为 $1/2$。分支中的负调整值在这里参与抵消。
+
+\section{20.5　多端口的联合插值}
+
+\Claim{定理 20.5（A01 的端点插值构造）} 设待移动的端口数固定，总位数为 $O(N)$。第 $i$ 个端口可在固定点 $a_i,b_i$ 之间选择，令 $\mu$ 为所有端口联合配置上的任意概率分布，边缘概率为 $t_i=\Pr_\mu(e_i=b_i)$。对 $\mu$ 支集内的每种配置 $e$，设有同一理想张量的构造，谱上界为 $c(e)$。则对每个固定 $\epsilon>0$，当 $N$ 充分大时，存在将各端口置于
+
+\begin{ATGdisplay}
+z_i=(1-t_i)a_i+t_i b_i
+\end{ATGdisplay}
+
+的构造，其调整后的谱上界至多为
+
+\begin{ATGdisplay}
+\sum_e\mu(e)c(e)+\epsilon N.
+\end{ATGdisplay}
+
+独立辅助对角张量共 $O_\epsilon(N)$ 位。各起始构造可以带有不同的误差，若它们满足同一类高精度条件，输出仍满足相应条件。
+
+\noindent \Strong{证明。} 省略无需移动的端口。用基注入将各指标编码成 $h$ 位块，末块补零，最后投影回指定的基集合。固定端口数下，块数为 $q=O(N/h+1)$。对每块作 $s$ 次二等分并作最后一次内点分解。
+
+首先使各项的辅助空间一致。对每块的有限分解树，在每个内部节点都规定一对相应的辅助端口。沿某条分支执行时，对不在这条分支上的节点直接提供相应的二点对角张量，原样保留到输出。其谱上界与预扣的几何量相同。于是所有分支的输出空间一致。由叶向根逐次相加，利用引理 20.1，每次合并都恢复父分支并产生一个独立的对角因子。对全部块取积，所有乘积分支之和在理想张量上就等于所求张量与全部辅助因子的乘积。
+
+其次为每个乘积分支选择起始配置。记该分支从配置 $e$ 出发的调整增量上界为 $u(e)$。选取使 $c(e)+u(e)$ 最小的一个整套配置，则
+
+\begin{ATGdisplay}
+\min_{e\in\operatorname{supp}\mu}(c(e)+u(e))
+\le\sum_e\mu(e)c(e)+\mathbb E_\mu u(e).
+\end{ATGdisplay}
+
+每块的增量仅依赖相应端口的起点，按期望的线性性，上节的边缘概率估计逐块相加即可。这里不需要各端口独立。由于所有配置给出同一理想张量，各项选择不同配置不会影响前述求和恒等式。即使 $t_i$ 无理，矩阵系数中也没有概率权重。
+
+再次估计求和的代价。每块末端分支至多有 $2^{s+1}$ 个，故乘积分支至多有 $2^{(s+1)q}$ 个。用覆盖固定终点集的对角张量选择求和项，增加的谱上界至多为该终点集的宽度乘 $(s+1)q$。连同区间长度、取整及补零带来的误差，额外开销的上界为
+
+\begin{ATGdisplay}
+O\bigl((N/h+1)(2^{-s}h+s+1)\bigr).
+\end{ATGdisplay}
+
+先取 $s$ 足够大，再取 $h$ 足够大，使 $2^{-s}$ 与 $(s+1)/h$ 均充分小。固定这两个整数后再令 $N$ 增大，额外上界即小于 $\epsilon N$。每块所需的辅助空间只依赖 $s,h$，故总位数为 $O_{s,h}(N)$。
+
+最后处理误差。每个乘积分支只使用一次所选起始张量，对其施加由整数矩阵、添入对角因子、基置换和收缩组成的线性映射。每块只有有限多种固定大小的矩阵，按块取张量积后最大绝对行和至多为 $2^{O_{s,h}(N)}$。再对所有分支求和仍为此量级。将各配置的误差视为一个直和向量，有限种配置的精度指数取最小值，分母指数取最大值。由引理 18.4，输出两类误差满足所需条件。特别地，整个构造从未将两份不同的近似张量相乘。$\square$
+
+这里若直接在张量系数上乘以 $1/2$，偶数系数就可能变成奇数。若把两个近似张量取积，绝对值无界的整除误差还会与范数误差相乘。上述分支选择与整数线性结构同时排除了这两种问题。下一章只需两种高度相关的整套配置及 $t_i=1/2$ 的情形。
+
+\section{20.6　习题}
+
+\Exercise{20.1} 两个端口只允许同时位于 $a$ 或同时位于 $b$，两种配置等概率。第一个端口从 $a,b$ 出发的上界分别为 $0,10$，第二个端口为 $10,0$。计算逐端口取最小值之和、整套配置的最小值及期望。说明定理 20.5 的选择步骤为何使用联合配置。
+
+\Exercise{20.2} 令 $p=2^h$，其中 $h\ge2$。证明当 $c=0$ 时可令 $d=p/2$，两个维数比均小于 $1$。再取 $U$ 满足 $i\in U$，说明第一求和项无法单独产生规定的辅助对角张量。若将第二项变号，举例证明非对角项不再消失。
+
+\section{20.7　习题解答}
+
+\Solution{20.1} 逐端口最小值之和为 $0$，这要求同时选用两种互斥配置。两个允许的整套配置的总上界均为 $10$，故最小值及期望均为 $10$。边缘概率只用于计算期望，真正选择配置必须在联合支集上进行。
+
+\Solution{20.2} 两个维数比均为 $p/(p+2)$。若 $i\in U$，则 $D_iL_i e_U=0$，而恒等传递在 $i=j,V'=U$ 的系数应为 $1$。再取 $i=2,j=3,U=\{1,3\}$，第一项为 $-e_{12}$，第二项为 $e_{12}$。将第二项变号后得到 $-2e_{12}$，与 $i\ne j$ 时应有的零值不同。这也说明分支若使用不同的理想输入，求和恒等式可能失效。

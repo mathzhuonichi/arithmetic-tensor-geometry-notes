@@ -55,3 +55,21 @@ if checks.exists():
     expected = {str(p.relative_to(root)) for p in archive.rglob('*') if p.is_file() and not p.name.startswith('.')}
     require(expected <= checked, '输出目录存在未登记文件', expected - checked)
     print('清单中所有', len(checked), '份文件的 SHA-256 一致。')
+import re
+from urllib.parse import unquote
+latex = root / 'tex'
+chapters = sorted((latex/'text').glob('*.tex'))
+require(len(chapters)==49 and len(list((latex/'figures').glob('*.pdf')))==22,'XeLaTeX 工程不完整')
+count = 0
+for ch in chapters:
+    md = next(ms.glob(ch.stem+'-*.md'))
+    a = re.findall(r'\$\$\n(.*?)\n\$\$|\$([^$\n]+)\$', md.read_text(encoding='utf8'), re.S)
+    b = re.findall(r'\\begin\{ATGdisplay\}\n(.*?)\n\\end\{ATGdisplay\}|\$([^$\n]+)\$', ch.read_text(encoding='utf8'), re.S)
+    require([tuple(y.strip() for y in x) for x in a]==[tuple(y.strip() for y in x) for x in b],ch,'公式次序或内容不同')
+    count += len(a)
+require(count==12801,'公式总数',count)
+print('49 份分章 TeX 稿与定稿逐式相符，共', count, '个数学环境。')
+for article in (root/'README.md',root/'文献目录.md'):
+    for loc in re.findall(r'\]\(([^)\n]+)\)',article.read_text(encoding='utf8')):
+        if loc.startswith(('https://','http://','#')):continue
+        require((article.parent/unquote(loc.split('#')[0])).exists(),article,loc)

@@ -1,0 +1,90 @@
+\BookChapter{导论}{中国剩余定理与有限关系的局部分解}
+
+\section{互素模数对应的坐标}
+
+\href{https://ctext.org/sunzi-suan-jing/juan-xia/zhs}{《孙子算经》卷下}的同余问题为
+
+\begin{ATGdisplay}
+x\equiv 2\pmod 3,\qquad x\equiv3\pmod5,\qquad
+x\equiv2\pmod7 .
+\end{ATGdisplay}
+
+在 $\mathbb Z/105\mathbb Z$ 中，$70,21,15$ 分别在对应的一个模数下余一，在另两个模数下余零。因此
+
+\begin{ATGdisplay}
+x\equiv 2\cdot70+3\cdot21+2\cdot15\equiv23\pmod{105}.
+\end{ATGdisplay}
+
+这三个系数的作用可以由映射
+
+\begin{ATGdisplay}
+\pi\colon\mathbb Z/105\mathbb Z\longrightarrow
+\mathbb Z/3\mathbb Z\times\mathbb Z/5\mathbb Z\times\mathbb Z/7\mathbb Z
+\end{ATGdisplay}
+
+说明。$\pi$ 取三个余数。其核为零，因为同时被三个两两互素的数整除就被它们的积整除。上式的三个系数是乘积环中三个标准幂等元的原像。它们给出了 $\pi$ 的逆映射。古典算法可参阅\href{https://www.ndl.go.jp/math/e/s1/c2.html}{日本国立国会图书馆的算题说明}。
+
+这里要利用的性质是，乘积环中的每个分量可以独立指定。若模数并不互素，这个结论一般不再成立。然而，取值之间的相容条件仍可能分解为一组彼此独立的等式。
+
+\section{重叠模数与共享指标}
+
+考虑四元关系
+
+\begin{ATGdisplay}
+\mathcal R=\{(x,a,b,c):a=x\bmod6,\ b=x\bmod10,\ c=x\bmod15\},
+\end{ATGdisplay}
+
+其中 $x$ 取遍 $\mathbb Z/30\mathbb Z$，其余三个坐标分别取相应剩余类。先消去 $x$。所得三元关系恰由
+
+\begin{ATGdisplay}
+a\equiv b\pmod2,\qquad a\equiv c\pmod3,\qquad b\equiv c\pmod5
+\end{ATGdisplay}
+
+确定。必要性来自对同一整数取余。充分性则由三组同余式分别给出唯一的 $u\bmod2,v\bmod3,w\bmod5$，再用中国剩余定理恢复 $x$。
+
+将四个因子标为 $A,B,C,D$。在各自的取值集合上作以下双射。
+
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}}
+\toprule\rowcolor{Mist}
+\Strong{因子} & \Strong{原坐标} & \Strong{新坐标} & \Strong{取值数} \\
+\midrule\endhead
+$A$ & $x$ & $(u,v,w)$ & $30$ \\
+\addlinespace[2pt]
+$B$ & $a$ & $(u,v)$ & $6$ \\
+\addlinespace[2pt]
+$C$ & $b$ & $(u,w)$ & $10$ \\
+\addlinespace[2pt]
+$D$ & $c$ & $(v,w)$ & $15$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+表中同名的字母表示相等约束。例取 $x=23$，则 $(a,b,c)=(5,3,8)$，对应 $(u,v,w)=(1,2,3)$。
+
+\BookFigure{sunzi}{图 导论.1　四元余数关系的三个素数分量。同一三角形的三个顶点对应同一个共享指标。}
+
+每个双射仅依赖原来的一个坐标。经过这种局部置换，关系 $\mathcal R$ 化为三个独立共享指标的乘积。它们的取值数和出现位置为
+
+\begin{ATGdisplay}
+(2,\{A,B,C\}),\quad (3,\{A,B,D\}),\quad (5,\{A,C,D\}).
+\end{ATGdisplay}
+
+若只关心关系的基数，答案是 $2\cdot3\cdot5=30$。若研究各因子间的依赖性，则还须保留每个指标的出现位置。例如将 $B$ 与其余三因子分开，跨越此二分的恰为 $u,v$。将 $A,B$ 与 $C,D$ 分开，三个指标全部跨越二分。第 1 章将证明，对应的矩阵秩分别为 $6$ 与 $30$。
+
+\section{可解性与局部分解的区别}
+
+以下三元关系具有不同的结构。
+
+\begin{ATGdisplay}
+\mathcal L=\{(i,j,k)\in\mathbb F_2^3:i+j+k=0\}.
+\end{ATGdisplay}
+
+投影到任意两个坐标都是双射。由此，任给两个坐标可以唯一求出第三个。将 $k$ 写为 $i,j$ 的函数，所得二阶拉丁方的每一行和每一列都恰含两个符号各一次。
+
+但在 $\mathcal L$ 上不可能从两个不同坐标中分别提取同一个非恒定函数。设 $f(i)=g(j)$ 对所有 $(i,j,k)\in\mathcal L$ 成立。因 $(i,j)$ 遍历整个笛卡儿积，固定 $i$ 即知 $g$ 为常数，继而 $f$ 也为常数。其余两个投影同理。
+
+因此，若局部运算限于重新编号，$\mathcal L$ 不能分解为独立共享指标的乘积。否则，任一取值数大于一的共享指标都提供上述非恒定函数。若所有指标均只在一个因子出现，三个坐标的允许集合必为直积，与 $\lvert\mathcal L\rvert=4$ 及三个投影均满射矛盾。
+
+以下将有限关系表示为零一张量，并把局部置换扩大为局部线性映射。第 4 章将证明，在这个更大的变换类中，实数域上的 $\mathcal L$ 与一个二值对角张量等价。这里已经出现了两个需要始终区别的条件，即局部运算的类型与系数域的选择。

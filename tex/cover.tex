@@ -1,0 +1,26 @@
+\begin{titlepage}
+  \pagecolor{Ink}\color{white}
+  \vspace*{10mm}
+  \noindent\textsf{\small ARITHMETIC TENSOR GEOMETRY}\par
+  \vspace{16mm}
+  \noindent{\heiti\fontsize{31}{41}\selectfont 算术张量几何讲义}\par
+  \vspace{5mm}
+  \noindent{\large 从有限关系、谱点到互反律}\par
+  \vfill
+  \centering
+  \begin{tikzpicture}[x={(.99cm,-.52cm)},y={(-.99cm,-.52cm)},z={(0cm,1.06cm)}]
+   \foreach \i in {0,...,4}{
+     \foreach \j in {0,...,4}{
+       \draw[Mist!45!Ink,line width=.28pt] (\i,\j,0)--(\i,\j,4);
+       \draw[Mist!45!Ink,line width=.28pt] (\i,0,\j)--(\i,4,\j);
+       \draw[Mist!45!Ink,line width=.28pt] (0,\i,\j)--(4,\i,\j);
+       \foreach \k in {0,...,4}{\fill[Mist] (\i,\j,\k) circle (.75pt);}
+     }
+   }
+   \draw[orange!75!white,line width=1.2pt] (4,0,0)--(4,0,4)--(4,4,4)--(0,4,4);
+  \end{tikzpicture}\par
+  \vfill
+  \noindent\color{Mist}\rule{\linewidth}{.4pt}\par
+  \noindent\small 算术与几何\hfill 数学研究讲义\quad 修订本\par
+\end{titlepage}
+\nopagecolor

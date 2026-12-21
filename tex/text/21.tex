@@ -1,0 +1,222 @@
+\BookChapter{第 21 章}{远点解码与边界通量下界的证明}
+
+本章证明引理 18.8。沿用该引理的假设，固定理想边界张量 $T_N$、近似张量 $A_N$ 和统一谱上界 $M_N$。证明将支集元素本身作为一个新的共享指标。每个方向区域已指定一组能确定整个支集元素的输入端口。我们为每个区域构造一个解码地点，使该地点只需接收本区域选中的指标，随后将这些地点上的共同输出组成一个对角张量。
+
+\section{21.1　方向区域的极点表示}
+
+若终点集 $S_0$ 只有一点 $x$，各方向的输入总位数均为 $a_N$，故 $W(g)=a_N x\cdot g$。由球面对称性 $F_N=0$，结论从 $M_N\ge0$ 得到。以下设 $|S_0|\ge2$。
+
+\Claim{引理 21.1} 在原分界超平面中加入所有坐标超平面，必要时将原输入集限制到更细的方向区域。存在一个与 $N$ 无关的有限点集 $P$，其元素 $v_U$ 与细分后的方向区域 $U$ 一一对应，使得对每个 $g\in U\cap\mathbb S^{k-1}$，
+
+\begin{ATGdisplay}
+v_U\cdot g>\max_{v\in P\setminus\{v_U\}}v\cdot g,
+\qquad v_U\cdot g>\max_{x\in S_0}\|x\|.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 对每个分界超平面选取非零法向量 $n_i$，坐标超平面取相应的标准基向量。固定 $L>\max_{x\in S_0}\|x\|$，对每个区域任取 $g_U\in U$，令
+
+\begin{ATGdisplay}
+v_U=L\sum_i\operatorname{sgn}(n_i\cdot g_U)n_i.
+\end{ATGdisplay}
+
+各符号在区域内恒定。对 $g\in U\cap\mathbb S^{k-1}$，有
+
+\begin{ATGdisplay}
+v_U\cdot g=L\sum_i|n_i\cdot g|
+\ge L\sum_{i=1}^k|g_i|\ge L.
+\end{ATGdisplay}
+
+不同区域至少有一个符号不同，因为给定符号型对应开半空间的交，必为凸集。改变任何一个符号都严格减小相应投影，其余项也不可能增大。取 $P=\{v_U\}_U$ 即得。$\square$
+
+这些点都是 $\operatorname{conv}(P)$ 的暴露点，以下依手稿称为极点。记区域 $U$ 对应的输入集为 $I(v_U)$。平面上只用坐标轴分区时，未放大的极点为 $(\pm1,\pm1)$。若再加入 $g_1=g_2$，其法向量可取 $n=(1,-1)$。原第一象限内的两个候选极点分别由 $(1,1)$ 加、减 $n$ 得到，投影差为 $2(g_1-g_2)$，最大点恰在新增分界处改变。
+
+\BookFigure{pole}{图 21.1　六个极点的支撑函数。取最大值的极点随方向改变，两个相邻极点取值相等的方向给出角区边界。}
+
+\section{21.2　合并端口及基指标的复制}
+
+第 19、20 章要求待操作的端口种类数固定，而边界端口数允许随 $N$ 增长。对每个端口 $j$ 记录位置 $x_j$ 以及集合
+
+\begin{ATGdisplay}
+E_j=\{v\in P:j\in I(v)\}.
+\end{ATGdisplay}
+
+仅将 $(x_j,E_j)$ 完全相同的端口合并为一个张量积因子。合并后维数相乘，位数相加。在每个方向上，原来各组要么全部入选，要么全部不选，故输入投影的双射性及通量逐项保留。仅按位置合并则可能把某一方向不需要的指标强制并入输入，改变通量。
+
+合并后的端口数至多为 $|S_0|2^{|P|}$，可用一维因子补足为固定个数 $m$。这样将每个端口分成 $h$ 位块时，补零损失至多为 $mh$。若对 $N$ 个一位端口分别补零，则损失可能为 $(h-1)N$，无法作为低阶项处理。
+
+以下暂略下标 $N$，记 $a=\log|\mathcal R|$，$M=M_N$，$\mathcal R=\operatorname{supp}(T)$。对 $u=(u_1,\ldots,u_m)\in\mathcal R$ 写 $\varepsilon_u=T(u)\in\{1,-1\}$。定义
+
+\begin{ATGdisplay}
+\widetilde T=\sum_{u\in\mathcal R}\varepsilon_u
+\bigotimes_{v\in P}\bigotimes_{j=1}^m e_{u_j}.
+\end{ATGdisplay}
+
+每个 $v$ 都有一个完整的指标组，所有组取同一个 $u$，且系数仅出现一次。例如 $|P|=4$ 时该张量有 $|\mathcal R|$ 个支集元素，而 $T^{\otimes4}$ 有 $|\mathcal R|^4$ 个。对负系数，四次张量幂中的相同四元组还会给出错误的正号。
+
+复制使用基映射 $e_i\mapsto e_i\otimes e_i$ 的线性延拓。例如 $e_0+e_1$ 的像为 $e_0\otimes e_0+e_1\otimes e_1$。映射 $v\mapsto v\otimes v$ 还会产生交叉项，因而不能用作这里的局部线性映射。
+
+\section{21.3　两种端点配置的中点}
+
+固定充分大的实数 $H>0$，本章用它表示几何放大倍数。将 $\widetilde T$ 的端口 $(v,j)$ 放在 $Hv+x_j$。这是 $2Hv$ 与 $2x_j$ 的中点，恰好对应以下两种联合配置。
+
+第一种配置将同一 $v$ 的各端口全部放在 $2Hv$。用 $D_{2HP}(|\mathcal R|)$ 共享支集元素 $u$。在每个极点局部生成 $u$ 的所有坐标，并在一个固定极点乘以 $\varepsilon_u$。所得张量恰为 $\widetilde T$，谱上界为
+
+\begin{ATGdisplay}
+\Delta(2HP)\log|\mathcal R|=2H\Delta(P)a.
+\end{ATGdisplay}
+
+第二种配置将同一 $j$ 的全部端口放在 $2x_j$。把近似张量 $A$ 的位置放大两倍，再在各地点局部复制相应基指标。由统一谱上界的尺度性质，此构造的上界为 $2M$。若将 $A$ 换成 $T$，所得仍为 $\widetilde T$，包括每个支集元素的符号。
+
+这两种配置各赋概率 $1/2$。由定理 20.5，在 $Hv+x_j$ 处可得到 $\widetilde T$ 的近似与辅助对角张量，调整后的上界至多为
+
+\begin{ATGdisplay}
+H\Delta(P)a+M+\epsilon N.
+\end{ATGdisplay}
+
+这里每个求和分支至多使用一次 $A$，因此高精度条件由整数线性映射的稳定性保持。两种配置中的端口位置高度相关，使用的是联合分布的插值结论。
+
+\section{21.4　复制到外层极点}
+
+对理想张量 $\widetilde T$，第 $j$ 个指标在下列每个地点均可读，
+
+\begin{ATGdisplay}
+A_j=HP+x_j=\{Hv+x_j:v\in P\}.
+\end{ATGdisplay}
+
+要在各外层极点恢复共同的 $u$，只需将该指标复制到
+
+\begin{ATGdisplay}
+C_j=\{(H+1)v:v\in P,\ j\in I(v)\}.
+\end{ATGdisplay}
+
+某些 $C_j$ 可以为空。对每个 $j$ 逐点使用命题 19.5，复制后将新地点加入可读集合。各次宽度增量相加，除可任意减小的线性误差外，调整上界的增加量至多为
+
+\begin{ATGdisplay}
+E_H=\sum_{j=1}^m r_j\bigl(\Delta(A_j\cup C_j)-\Delta(A_j)\bigr).
+\end{ATGdisplay}
+
+\Claim{例 21.2（一维配置）} 原始端点为 $0,1$，共享一个 $a$ 位指标。右向以右端口为输入，左向以左端口为输入。取 $P=\{-2,2\}$。在中点配置中，两个左端口位于 $-2H,2H$，两个右端口位于 $-2H+1,2H+1$。为左端口加入 $-2H-2$，凸包长度从 $4H$ 增至 $4H+2$。为右端口加入 $2H+2$，长度从 $4H$ 增至 $4H+1$。于是 $E_H=3a$。
+
+外层极点间距为 $4H+4$，其共享指标几何量为 $(4H+4)a$。若对该对角张量应用高精度下界，所得比较为
+
+\begin{ATGdisplay}
+(4H+4)a\le4Ha+M+3a+\text{误差项}.
+\end{ATGdisplay}
+
+消去公共项即得到 $M\ge a-\text{误差项}$。其中保留下来的 $a$ 正是原始端点的通量。
+
+\section{21.5　支撑函数的极限}
+
+\Claim{引理 21.3} 在上述配置下，存在只依赖固定几何数据及总位数线性上界的函数 $\eta(H)\to0$，使所有 $N$ 均满足
+
+\begin{ATGdisplay}
+\left|E_H-\bigl(a\Delta(P)-F_N\bigr)\right|
+\le\eta(H)N.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 记 $h_X(g)=\max_{x\in X}x\cdot g$。对任意非分界方向 $g$，令 $v$ 为 $P$ 中唯一的最大投影点。则
+
+\begin{ATGdisplay}
+h_{A_j}(g)=Hv\cdot g+x_j\cdot g.
+\end{ATGdisplay}
+
+若 $j\in I(v)$，则 $(H+1)v$ 在 $C_j$ 中投影最大，且由引理 21.1 严格超过 $h_{A_j}(g)$。故支撑函数增量为 $(v-x_j)\cdot g$。若 $j\notin I(v)$，每个新点 $(H+1)w$ 均有 $w\ne v$，且
+
+\begin{ATGdisplay}
+h_{A_j}(g)-(H+1)w\cdot g
+=H(v-w)\cdot g+(x_j-w)\cdot g.
+\end{ATGdisplay}
+
+对固定 $g$，右端随 $H$ 趋于正无穷。因此对几乎处处的 $g$，
+
+\begin{ATGdisplay}
+h_{A_j\cup C_j}(g)-h_{A_j}(g)
+\longrightarrow [j\in I(v)](v-x_j)\cdot g.
+\end{ATGdisplay}
+
+每个新增点 $(H+1)w$ 与原点集中的 $Hw+x_j$ 相距 $\|w-x_j\|$，故左端非负且一致有界，界可取 $\max_{w\in P}\|w\|+\max_{x\in S_0}\|x\|$。用支配收敛定理，积分误差趋于零。更重要的是，$(x_j,E_j)$ 只有固定有限种可能，故对这些类型取积分误差的最大值，仍得一个只随 $H$ 趋于零的量。再乘以总位数 $\sum_jr_j=O(N)$ 即得一致误差界。
+
+对极限函数按 $r_j$ 加权求和，由每个方向的输入总位数为 $a$，
+
+\begin{ATGdisplay}
+\begin{aligned}
+\sum_{j\in I(v)}r_j(v-x_j)\cdot g
+&=a\,h_P(g)-\sum_{j\in I_g}r_jx_j\cdot g.
+\end{aligned}
+\end{ATGdisplay}
+
+两项积分分别为 $a\Delta(P)$ 与 $F_N$，结论成立。$\square$
+
+这里一般不能要求对所有方向在同一个有限 $H$ 处同时稳定。方向趋于分界时，$(v-w)\cdot g$ 可以趋于零。在平面上也可先删去各分界附近总长度任意小的弧，在剩下的闭弧上取所有正投影差的共同正下界，从而得到一致稳定性。被删去的弧则由上面的统一界控制。
+
+\section{21.6　解码与对角张量乘积}
+
+固定 $\mathcal R$ 的一个枚举。在 $(H+1)v$ 处，利用 $p_{I(v)}$ 的逆映射，将接收的输入组送到对应支集元素的基向量。对不在所指定编码范围内的输入，局部映射取零。理想张量上，各极点所得指标相同。选一个极点再乘 $\varepsilon_u$，由 $\varepsilon_u^2=1$ 消去原符号。对中点配置中剩余的全部原端口施加全一线性泛函。每个解码指标恰好对应一个 $u$，故求和不会产生重数。
+
+设 $V_N$ 为插值与复制产生的全部独立辅助对角张量之积。理想输出为
+
+\begin{ATGdisplay}
+Y_N=D_{(H+1)P}(|\mathcal R|)\otimes V_N.
+\end{ATGdisplay}
+
+其几何量与实际构造上界 $c_N$ 分别满足
+
+\begin{ATGdisplay}
+\begin{aligned}
+w(Y_N)&=(H+1)\Delta(P)a+w(V_N),\\
+c_N&\le H\Delta(P)a+M+E_H+w(V_N)+2\epsilon N.
+\end{aligned}
+\end{ATGdisplay}
+
+这里已将全部复制步骤的精度预算合计为 $\epsilon N$。由引理 21.3，
+
+\begin{ATGdisplay}
+w(Y_N)-c_N
+\ge F_N-M_N-\eta(H)N-2\epsilon N.
+\end{ATGdisplay}
+
+结果中 $H\Delta(P)a$ 和辅助因子的几何量都精确抵消。为使这个差值给出矛盾，尚须验证 $c_N$ 是高精度定理要求的谱上界，并验证误差和终点集条件。
+
+\section{21.7　对全部普通谱点的比较}
+
+固定 $H$ 及分块参数后，取所有原地点、端点、中点、外层极点及辅助端点的并集 $S$。它为固定有限集，不使用的地点补一维因子即可。对 $S$ 上任意普通谱点 $f$，令
+
+\begin{ATGdisplay}
+t_f=\max_{\substack{Q\subseteq S\\|Q|\ge2}}
+\frac{\log f(D_Q(2))}{\Delta(Q)}
+\ge\frac1{\Delta(S)}>0.
+\end{ATGdisplay}
+
+最后一个不等式由 $Q=S$ 和 $f(D_S(2))=2$ 得到。二点子集给出的不等式说明 $S$ 到 $\log f$ 的谱伪度量空间的自然映射是 $t_f$-Lipschitz 的。合并零距离点并用 A01 命题 3.3 嵌入完备普通谱空间，原有谱值保持。因此从 $x_j$ 到 $2x_j$ 所对应的谱位置是 $2t_f$-Lipschitz 的，第二种端点构造的对数谱值至多为 $2t_f M_N$。
+
+其他构造只使用对角张量、局部限制及有限求和。按 $t_f$ 的定义，每个共享指标的对数谱值至多为 $t_f$ 乘其几何量。求和所需的选择指标亦在固定的 $S$ 上。各分支选择起始配置时，是在乘共同因子 $t_f$ 之前比较数值上界，因而选择本身与 $f$ 无关。于是对实际近似输出 $Y'_N$ 有
+
+\begin{ATGdisplay}
+\log f(Y'_N)\le t_f c_N
+\end{ATGdisplay}
+
+对每个 $f$ 同时成立。这正是 \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=18}{A01 定理 6.1} 所需的终点谱上界。
+
+原始支集指标有 $a\le b_N=O(N)$ 位，全部辅助因子也只有 $O_{\epsilon,H}(N)$ 位。每个分支至多一次使用 $A_N$。外乘、内乘、基指标复制、完整插值检验、带符号的解码与全一泛函均为整数矩阵。固定操作参数后，连同分支求和，其最大绝对行和至多为 $2^{O(N)}$。故由引理 18.4，$Y_N-Y'_N$ 满足原来的高精度条件。
+
+由上述 A01 定理 6.1，在只有范数误差时有 $c_N\ge w(Y_N)-o(N)$。兼有整除误差时，准确形式为
+
+\begin{ATGdisplay}
+c_N+\Delta(S)\log(2+h_N)\ge w(Y_N)-o(N).
+\end{ATGdisplay}
+
+因 $S$ 固定且 $\log(2+h_N)=o(N)$，此时亦有 $w(Y_N)-c_N\le o(N)$。
+
+\Claim{引理 18.8 的证明完成。} 若沿某个无界子列有 $M_N\le F_N-\delta N$，其中 $\delta>0$ 固定，先选 $H$ 使 $\eta(H)<\delta/4$，再选 $\epsilon$ 使 $2\epsilon<\delta/4$，随后固定相应分块参数。于是沿该子列有 $w(Y_N)-c_N\ge\delta N/2$。最后让 $N$ 趋于无穷，与 A01 定理 6.1 矛盾。整个归约只在最后对独立对角张量之积使用高精度下界。$\square$
+
+\section{21.8　习题}
+
+\Exercise{21.1} 将例 21.2 中两个方向选取的端口交换，重新计算 $E_H$ 和最终下界。再将原始两点改为数轴上的 $x_0<x_1$，取极点 $\pm L$，$L>\max(|x_0|,|x_1|)$，求按最大投影选择时的增量。
+
+\Exercise{21.2} 设平面上 $P$ 固定。证明引理 21.3 的误差函数可取为 $O(1/H)$。提示使用极点对的投影差。
+
+\section{21.9　习题解答}
+
+\Solution{21.1} 交换后左指标送到右侧，长度增加 $2$，右指标送到左侧，长度增加 $3$，故 $E_H=5a$，下界变为 $M\ge-a-o(N)$，与负通量一致。一般地，左指标向左增加 $L+x_0$，右指标向右增加 $L-x_1$，故 $E_H=(2L-(x_1-x_0))a$。外层距离相对于内层增加 $2L$，最终留下 $(x_1-x_0)a$。
+
+\Solution{21.2} 若最大极点为 $v$，而某个 $w\ne v$ 的新增点仍能改变支撑函数，则 $0<(v-w)\cdot g\le C/H$，其中 $C=\max_{w,x}\|w-x\|$。取 $v-w$ 为极轴，可行角度满足 $|\cos\varphi|\le C/(H\|v-w\|)$。对固定的不同极点对，此集合总弧长为 $O(1/H)$。极点对有限，取并集后仍为该阶。被积函数一致有界，故各类型积分误差均为 $O(1/H)$，最后乘总位数即可。

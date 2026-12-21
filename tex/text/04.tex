@@ -1,0 +1,426 @@
+\BookChapter{第 4 章}{拉丁方张量与有限阿贝尔群的傅里叶分解}
+
+导论中的加法关系具有两种看似相反的性质。任意两个坐标唯一决定第三个坐标，但任意一个坐标同另一个坐标之间都没有非平凡的共同函数。前一性质可以从支集的投影看出。后一性质则依赖所选坐标基。下面先确定改变系数域或允许改变基时，哪些结论仍然成立。
+
+\section{4.1　拉丁方与二维投影}
+
+\Claim{定义 4.1} 设 $X,Y,Z$ 都有 $d$ 个元素。若函数 $L\colon X\times Y\to Z$ 在固定任一变量时都是另一个变量到 $Z$ 的双射，则称 $L$ 为 $d$ 阶拉丁方。其图
+
+\begin{ATGdisplay}
+\Gamma_L=\{(i,j,L(i,j)):i\in X,\ j\in Y\}
+\end{ATGdisplay}
+
+的指示张量记为 $T_L$。
+
+等价地，$\Gamma_L$ 到任意两个坐标的投影都是双射。例如取 $X=Y=Z=\mathbb Z/3\mathbb Z$，$L(i,j)=i+j$。按照 \href{https://doi.org/10.1007/978-3-662-57265-8_36}{Aigner、Ziegler 第 36 章}的正交阵列表示，将允许的三元组逐列排列，得到
+
+\begin{ATGdisplay}
+\begin{pmatrix}
+0&0&0&1&1&1&2&2&2\\
+0&1&2&0&1&2&0&1&2\\
+0&1&2&1&2&0&2&0&1
+\end{pmatrix}.
+\end{ATGdisplay}
+
+每两行中九种有序对各出现一次。若将每行独立地作符号置换，这个性质不变。在张量表示中，这些变换恰是局部置换矩阵的作用。
+
+\Claim{命题 4.2} 任意 $d$ 阶拉丁方张量在任意域上都有三个展平秩 $d$。因而
+
+\begin{ATGdisplay}
+R_K(T_L)\ge d,\qquad C(T_L)=\Delta(ABC)\log d.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 固定第一指标作为行指标。每行支集大小为 $d$。对每个列指标 $(j,k)$，恰有一个 $i$ 满足 $L(i,j)=k$，故各行支集两两不交。各行线性无关，另外两种展平同理。最后应用第 2 章的积分公式，每次非平凡分离的对数秩均为 $\log d$。$\square$
+
+这与 $D_{ABC}(d)$ 的展平秩完全相同。但当 $d>1$ 时，两者不可能经局部置换互化，因为支集大小分别为 $d^2$ 和 $d$。由此产生两个独立问题。允许可逆线性变换时，这两个张量是否等价？若等价，变换的系数可以取在哪个域中？
+
+\section{4.2　循环群加法张量}
+
+记 $T_d$ 为循环群 $\mathbb Z/d\mathbb Z$ 的加法张量，约定下标按模 $d$ 取值，
+
+\begin{ATGdisplay}
+T_d=\sum_{i,j=0}^{d-1}e_i\otimes e_j\otimes e_{i+j}.
+\end{ATGdisplay}
+
+若 $d=ab$ 且 $\gcd(a,b)=1$，在三个因子上同时施加余数双射 $i\mapsto(i\bmod a,i\bmod b)$。由同余与加法相容，
+
+\begin{ATGdisplay}
+T_{ab}\simeq T_a\otimes T_b.
+\end{ATGdisplay}
+
+特别地，$T_6\simeq T_2\otimes T_3$。此处等价仅用了置换。对 $d=4$，二进制展开虽然给出一个集合双射，却不保持逐位加法。例如 $1+1=2$ 在模四意义下成立，而在 $\mathbb F_2^2$ 中每个向量与自身相加都等于零。以下的基变换将不再要求指标集上的群同构。
+
+\subsection{4.2.1　二阶情形的秩分解}
+
+$T_2$ 关于第一指标的展平为
+
+\begin{ATGdisplay}
+\begin{array}{c|cccc}
+i\ \backslash\ (j,k)&00&01&10&11\\ \hline
+0&1&0&0&1\\
+1&0&1&1&0
+\end{array}
+\end{ATGdisplay}
+
+将两行分别相加和相减，得到
+
+\begin{ATGdisplay}
+\begin{pmatrix}
+1&1&1&1\\
+1&-1&-1&1
+\end{pmatrix}.
+\end{ATGdisplay}
+
+把两行分别还原为关于 $(j,k)$ 的方阵。第一行给出全一矩阵，第二行给出
+
+\begin{ATGdisplay}
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+=\begin{pmatrix}1\\-1\end{pmatrix}
+\begin{pmatrix}1&-1\end{pmatrix}.
+\end{ATGdisplay}
+
+两者恰好均为秩一。令 $p=(1,1)^{\mathsf T}$，$m=(1,-1)^{\mathsf T}$，变换矩阵为
+
+\begin{ATGdisplay}
+F=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\end{ATGdisplay}
+
+从而 $(F\otimes I\otimes I)T_2=e_0\otimes p\otimes p+e_1\otimes m\otimes m$。若 $\operatorname{char}K\ne2$，则 $F^{-1}=F/2$，$Fp=2e_0,Fm=2e_1$。由此既得到局部等价 $T_2\simeq D_{ABC}(2)$，也得到最短纯张量分解
+
+\begin{ATGdisplay}
+T_2=\tfrac12(p\otimes p\otimes p+m\otimes m\otimes m).
+\end{ATGdisplay}
+
+此等式的逐项验证只需计算 $(1+(-1)^{i+j+k})/2$。相应下界来自命题 4.2。这个例子说明，从一个展平先寻找秩一切片的基，能够构造同时作用于三个因子的变换。
+
+\BookFigure{xor}{图 4.1　二阶加法张量的特征展开。常值特征与符号特征的三重乘积的平均值等于偶和关系的指示函数。}
+
+\subsection{4.2.2　从秩一切片导出循环群的特征标}
+
+在第一因子上以某个行向量 $(f(i))_i$ 收缩 $T_d$，所得 $(j,k)$ 矩阵为 $M_{jk}=f(k-j)$。若矩阵非零且秩为一，所有行均为第一行的非零倍数。第一行非零，循环平移保持非零性。若 $f(0)=0$，则所有行在第零列均为零，由 $M_{j0}=f(-j)$ 得 $f=0$，矛盾。故可归一化为 $f(0)=1$。
+
+取由第零行、第 $j$ 行及第零列、第 $k$ 列组成的子式。它的行列式为零，等价于
+
+\begin{ATGdisplay}
+f(k-j)=f(-j)f(k),\qquad f(0)=1.
+\end{ATGdisplay}
+
+反之，上式直接给出列向量 $f(-j)$ 与行向量 $f(k)$ 的外积。令 $x=-j,y=k$，所得方程为 $f(x+y)=f(x)f(y)$。由于 $f(x)f(-x)=1$，$f$ 是从加法群到 $K^\times$ 的群同态，即一个循环群的特征标。
+
+在循环群上，$f$ 由 $f(1)=z$ 唯一确定，而且 $z^d=1$。故要用这种方法得到 $d$ 个独立切片，必须有足够多的 $d$ 次单位根。例如在实数域中，$d=3$ 时只有平凡特征。这一缺陷不能通过换另一组实系数行向量消除，因上述推导已经刻画了全部非零秩一切片。
+
+\section{4.3　有限傅里叶变换与对角化}
+
+取复数 $\zeta=\exp(2\pi i/d)$。更一般地，设 $K$ 中存在本原 $d$ 次单位根 $\zeta$ 且 $d$ 在 $K$ 中可逆。几何级数求和给出正交关系
+
+\begin{ATGdisplay}
+\sum_{a=0}^{d-1}\zeta^{ra}=
+\begin{cases}
+d,& d\mid r,\\
+0,& d\nmid r .
+\end{cases}
+\end{ATGdisplay}
+
+将 $f_u(i)=\zeta^{ui}$ 排成矩阵。行列相乘并使用正交关系得到变换及其逆
+
+\begin{ATGdisplay}
+b_u=\sum_{i=0}^{d-1}\zeta^{ui}a_i,\qquad
+a_i=\frac1d\sum_{u=0}^{d-1}\zeta^{-ui}b_u .
+\end{ATGdisplay}
+
+\Claim{定理 4.3（循环群加法张量的对角化）} 在上述域条件下，$T_d$ 与 $D_{ABC}(d)$ 局部等价。特别地，$R_K(T_d)=d$。
+
+\noindent \Strong{证明。} 前两个因子使用指数分别为 $ui,vj$ 的傅里叶矩阵，第三因子使用指数为 $-wk$ 的矩阵。输出的 $(u,v,w)$ 坐标为
+
+\begin{ATGdisplay}
+\begin{aligned}
+\sum_{i,j}\zeta^{ui+vj-w(i+j)}
+&=\left(\sum_i\zeta^{(u-w)i}\right)
+  \left(\sum_j\zeta^{(v-w)j}\right)\\
+&=d^2\,\mathbf 1_{u=v=w}.
+\end{aligned}
+\end{ATGdisplay}
+
+除去非零标量 $d^2$ 即得对角张量。三处变换均可逆，结论成立。$\square$
+
+也可以直接写出逆变换的秩分解，
+
+\begin{ATGdisplay}
+(T_d)_{ijk}=\frac1d\sum_{u=0}^{d-1}
+\zeta^{ui}\zeta^{uj}\zeta^{-uk}.
+\end{ATGdisplay}
+
+在复数域上，这一分解并不需要 $d$ 为素数。对于一般有限阿贝尔群 $G$，由有限阿贝尔群结构定理把 $G$ 写成循环群的直积。各循环分量的加法分别进行，故相应张量是各循环加法张量的积。由定理 4.3 立刻得到
+
+\begin{ATGdisplay}
+T_G\simeq_{\mathbb C} D_{ABC}(|G|),\qquad
+H(T_G)=\Delta(ABC)\log|G|.
+\end{ATGdisplay}
+
+最后一个等式对整个平面上的每个相容复谱系统成立。前面命题 4.2 的展平结论适用于任意拉丁方，而本段的对角化实质上利用了群结构。
+
+\section{4.4　局部可读性与附加因子}
+
+若 $I\subseteq S$ 中每个位置的基向量都赋有一个取值于同一集合的标号，并且在张量的支集上这些标号恒相等，则称该标号在 $I$ 上局部可读。这是 \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{A01 第 4 节}中可读性的坐标表述。选取基是定义的一部分。对角张量的标准基指标在每个因子上均可读。对于 $T_d$，其标准基支集的任意两坐标投影均满，因此不存在可由两个不同位置同时读出的非恒定标号。定理 4.3 表明改变基以后情况可以改变。
+
+现在考虑四因子张量
+
+\begin{ATGdisplay}
+Q_d=\sum_{i,j}e_i\otimes e_j\otimes e_{i+j}\otimes e_i .
+\end{ATGdisplay}
+
+新增的第四指标等于原来的第一指标。若对所有位置作傅里叶变换，指数依次为 $ui,vj,-wk,si$，则
+
+\begin{ATGdisplay}
+\sum_{i,j}\zeta^{ui+vj-w(i+j)+si}
+=d^2\,\mathbf 1_{u+s=w}\,\mathbf 1_{v=w}.
+\end{ATGdisplay}
+
+第一个与第四个频率相加后才等于第三个频率。因此傅里叶变换没有把四个频率变成一个共同频率。更强的结论由展平得到。关于 $AB\mid CD$，行 $(i,j)$ 对应唯一的列 $(i+j,i)$，反向也唯一，故展平是 $d^2$ 阶置换矩阵。$D_{ABCD}(d)$ 在同一二分的秩只有 $d$，两者在 $d>1$ 时不可能局部等价。
+
+\Claim{命题 4.4（附加共享指标）} 在任意平面配置下，
+
+\begin{ATGdisplay}
+H(Q_d)\ge (AD+BC)\log d.
+\end{ATGdisplay}
+
+当线段 $AD$ 与 $BC$ 相交时取等号。
+
+\noindent \Strong{证明。} $i$ 已在 $A,D$ 上可读。在 $B,C$ 上分别附加这个指标，得到 $Q_d^+$，其支集元为
+
+\begin{ATGdisplay}
+i,\qquad(i,j),\qquad(i,i+j),\qquad i.
+\end{ATGdisplay}
+
+在 $C$ 处将 $(i,i+j)$ 变为 $(i,j)$ 是局部置换。故 $Q_d^+\simeq D_{ABCD}(d)\otimes D_{BC}(d)$。这里的关键是附加指标后的增量。引用 A01 推论 4.1 的式 (4.1)，若一个 $d$ 值指标已在 $I$ 上可读，现将同一指标附加至 $J$，则
+
+\begin{ATGdisplay}
+H(V^+)-H(V)
+\le \bigl(\Delta(I\cup J)-\Delta(I)\bigr)\log d .
+\end{ATGdisplay}
+
+应用于 $I=\{A,D\},J=\{B,C\}$，得到
+
+\begin{ATGdisplay}
+\begin{aligned}
+(\Delta(ABCD)+BC)\log d
+&\le H(Q_d)+(\Delta(ABCD)-AD)\log d,\\
+H(Q_d)&\ge(AD+BC)\log d.
+\end{aligned}
+\end{ATGdisplay}
+
+若 $O\in AD\cap BC$，从 $O$ 向四个端点分别取一条 $d$ 维线张量。$O$ 处的联合基向量有四个指标，取将其映为相应 $Q_d$ 坐标的线性泛函，便得到 $Q_d$。因此
+
+\begin{ATGdisplay}
+H(Q_d)\le (OA+OB+OC+OD)\log d=(AD+BC)\log d.
+\end{ATGdisplay}
+
+$\square$
+
+例如当 $AD,BC$ 是单位正方形的对角线时，$H(Q_d)=2\sqrt2\log d$。若它们是对边，上述下界一般不取等号。为精确计算后一情形，需要分析全部二分。
+
+\section{4.5　有限阿贝尔群码的展平公式}
+
+设 $G_s$ 是有限阿贝尔群，$\mathcal C$ 是 $\prod_{s\in S}G_s$ 的子群。称 $\mathcal C$ 为有限阿贝尔群码，$T_{\mathcal C}$ 为其指示张量。对于二分 $L\mid R$，记 $\pi_L,\pi_R$ 为坐标投影。此处的群运算用于描述支集，与指示张量的系数域无关。
+
+\Claim{定理 4.5（投影计数公式）} 在任意域上，
+
+\begin{ATGdisplay}
+\boxed{\displaystyle
+r_{T_{\mathcal C}}(L)=
+\frac{|\pi_L\mathcal C|\,|\pi_R\mathcal C|}{|\mathcal C|}.}
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 删除零行、零列后，展平的行数为 $|\pi_L\mathcal C|$，列数为 $|\pi_R\mathcal C|$。若行 $u,u'$ 在某一列 $v$ 上都非零，则
+
+\begin{ATGdisplay}
+(u',v)-(u,v)=(u'-u,0)\in\mathcal C .
+\end{ATGdisplay}
+
+于是对任一 $(u,w)\in\mathcal C$，有
+
+\begin{ATGdisplay}
+(u,w)+(u'-u,0)=(u',w)\in\mathcal C .
+\end{ATGdisplay}
+
+交换两行即得支集相同。不相同的非空行支集因而两两不交。它们的指示向量线性无关。又每行的非零元个数都等于投影 $\pi_L$ 在 $\mathcal C$ 上的核的大小，即 $|\mathcal C|/|\pi_L\mathcal C|$。将列数除以每个行支集的大小就得到不同非空行的个数。$\square$
+
+这一论证实际上给出展平的分块形式。经行列置换，可以把所有非零块化为相互分离的全一矩形块。一般零一矩阵不具备这个性质。例如矩阵
+
+\begin{ATGdisplay}
+\begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\end{ATGdisplay}
+
+的两行支集相交而不相等，若仅用非空行数、列数与支集大小代入上式将得到非整数 $4/3$。
+
+\Claim{例 4.6} $Q_d$ 的支集为群同态 $(i,j)\mapsto(i,j,i+j,i)$ 的像，阶为 $d^2$。七个无序二分的投影基数如下。
+
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{C{\dimexpr0.3700\linewidth-2\tabcolsep\relax}C{\dimexpr0.2100\linewidth-2\tabcolsep\relax}C{\dimexpr0.2100\linewidth-2\tabcolsep\relax}C{\dimexpr0.2100\linewidth-2\tabcolsep\relax}}
+\toprule\rowcolor{Mist}
+\Strong{二分类型} & \Strong{左投影阶} & \Strong{右投影阶} & \Strong{展平秩} \\
+\midrule\endhead
+单点与其余三点 & $d$ & $d^2$ & $d$ \\
+\addlinespace[2pt]
+$AD\mid BC$ & $d$ & $d^2$ & $d$ \\
+\addlinespace[2pt]
+$AB\mid CD$ 或 $AC\mid BD$ & $d^2$ & $d^2$ & $d^2$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+前三个坐标中任意两个都能恢复 $i,j$。第四个与第一个相同，故 $AD$ 的投影阶仅为 $d$。表中的各项均由这两点得到。
+
+\section{4.6　从二分函数到凸包公式}
+
+\Claim{引用定理 4.7（有限阿贝尔群码）} \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=92}{A01 附录 A，定理 A.1}给出有限阿贝尔群码指示张量在相容欧氏谱系统下的取值公式。就本文使用的平面情形而言，
+
+\begin{ATGdisplay}
+H(T_{\mathcal C})=C(T_{\mathcal C}).
+\end{ATGdisplay}
+
+这里 $C$ 是第 2 章定义的对数展平秩积分。定理 4.5 只负责计算被积函数，不能代替这个谱定理。第 3 章的反例说明，随意去掉群码条件会使等式失效。
+
+对一个固定二分，若 $I$ 同时与两侧相交则置 $\delta_I=1$，否则为零。设 $d>1$。由例 4.6，$Q_d$ 在此二分下的秩 $r$ 满足
+
+\begin{ATGdisplay}
+\frac{\log r}{\log d}
+=\delta_{ABCD}+\delta_{AD}\delta_{BC}.
+\end{ATGdisplay}
+
+事实上，只有 $AB\mid CD$ 和 $AC\mid BD$ 同时分离 $A,D$ 与 $B,C$。为了把乘积项也化成半周长，只需注意，分离 $A,D$ 却不分离 $B,C$ 的二分恰好以 $A$ 或 $D$ 为单点侧。对应的指示函数分别为 $\delta_{ABCD}-\delta_{BCD}$ 和 $\delta_{ABCD}-\delta_{ABC}$。因此
+
+\begin{ATGdisplay}
+\begin{aligned}
+\delta_{AD}\delta_{BC}
+&=\delta_{AD}-(\delta_{ABCD}-\delta_{BCD})\\
+&\qquad-(\delta_{ABCD}-\delta_{ABC}).
+\end{aligned}
+\end{ATGdisplay}
+
+对直线积分，利用定理 2.1 和引用定理 4.7，得到
+
+\begin{ATGdisplay}
+\boxed{\displaystyle
+\frac{H(Q_d)}{\log d}
+=AD+\Delta(ABC)+\Delta(BCD)-\Delta(ABCD).}
+\end{ATGdisplay}
+
+设 $A,B,C,D$ 按循环顺序构成单位正方形。此时 $AD=BC=1$，两个三角形半周长都为 $1+1/\sqrt2$，所以
+
+\begin{ATGdisplay}
+\frac{H(Q_d)}{\log d}
+=1+2(1+1/\sqrt2)-2=1+\sqrt2.
+\end{ATGdisplay}
+
+它严格大于命题 4.4 的下界 $2$。
+
+\subsection{4.6.1　投影区间与等号条件}
+
+令 $I_\theta,J_\theta$ 分别为线段 $AD,BC$ 沿 $u_\theta$ 的投影区间。分离四点的平移参数区间为 $\operatorname{conv}(I_\theta\cup J_\theta)$。同时分离两对点所需的参数在 $I_\theta\cap J_\theta$ 中。由两个闭区间的长度关系
+
+\begin{ATGdisplay}
+\begin{aligned}
+&|\operatorname{conv}(I_\theta\cup J_\theta)|+|I_\theta\cap J_\theta|\\
+&\quad=|I_\theta|+|J_\theta|+\operatorname{dist}(I_\theta,J_\theta)
+\end{aligned}
+\end{ATGdisplay}
+
+得到另一种表达式，
+
+\begin{ATGdisplay}
+\frac{H(Q_d)}{\log d}
+=AD+BC+\frac12\int_0^\pi\operatorname{dist}(I_\theta,J_\theta)\,d\theta.
+\end{ATGdisplay}
+
+若两线段相交，所有方向的投影都相交。若两线段不交，因它们紧且凸，沿最近点的连线方向投影时两个区间严格分离。由连续性，在该方向的一个邻域上距离为正。因此对于 $d>1$，命题 4.4 的等号条件也是必要条件。
+
+\BookFigure{latin}{图 4.2　正方形对边的两个投影区间。深色粗线表示区间的交集。}
+
+在单位正方形上还可直接对同时分离的区间长度积分。取 $AD,BC$ 竖直，则交集长度为 $(|\sin t|-|\cos t|)_+$。计算得
+
+\begin{ATGdisplay}
+\begin{aligned}
+\frac12\int_0^\pi (|\sin t|-|\cos t|)_+\,dt
+&=\int_{\pi/4}^{\pi/2}(\sin t-\cos t)\,dt\\
+&=\sqrt2-1 .
+\end{aligned}
+\end{ATGdisplay}
+
+加上四点凸包半周长二即得前述结果。
+
+\section{4.7　重复坐标与两坐标恢复性质}
+
+将 $S$ 分为 $m\ge3$ 个非空组 $X_1,\ldots,X_m$。设 $\mathcal C$ 的阶为 $d^2$，同组坐标均为同一个满射指标的重复，每个指标有 $d$ 个可能值，任取不同的两组都能唯一确定整个码字。
+
+\Claim{推论 4.8} 在引用定理 4.7 的条件下，设 $d\ge2$，记 $H=H(T_{\mathcal C})$，则
+
+\begin{ATGdisplay}
+\boxed{\displaystyle
+\frac{H}{\log d}=
+\sum_{\nu=1}^m\Delta(S\setminus X_\nu)
+-(m-2)\Delta(S).}
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 考察一个非平凡二分。某一侧若仅与一组相交，其投影阶为 $d$，否则为 $d^2$。两侧不可能都仅与一组相交。由定理 4.5，$\log r/\log d$ 在前一种情形为一，在两侧均与至少两组相交时为二。
+
+从 $S$ 删除 $X_\nu$ 后，原二分变为平凡，当且仅当某一侧完全包含于 $X_\nu$。因此下式至多有一个求和项由一减为零，
+
+\begin{ATGdisplay}
+\frac{\log r}{\log d}=
+\sum_{\nu=1}^m\delta_{S\setminus X_\nu}-(m-2)\delta_S .
+\end{ATGdisplay}
+
+对平凡二分两端均为零。积分即得推论。$\square$
+
+例如 $d$ 为素数时，在 $\mathbb F_d^2$ 上取线性形式 $j$ 及 $i+aj$，其中 $a$ 取遍互不相同的剩余类。任意两个系数向量线性无关，故给出至多 $d+1$ 组。对合数 $d$，同一构造须要求所选各 $a-b$ 均为单位。取 $X_1=\{A,D\},X_2=\{B\},X_3=\{C\}$，得到四因子公式的另一种形式。两种表达式的相等性可由三角形周长直接验证。
+
+\section{4.8　特征二与整数提升}
+
+回到 $T_2$。在 $\mathbb F_2$ 上，傅里叶矩阵的两行相同。这个事实只说明原有的构造失效。为了排除其他可能的可逆变换，需要一个基不变量。
+
+令 $D_2=D_{ABC}(2)$。关于第一指标取两个切片，分别得到
+
+\begin{ATGdisplay}
+\begin{aligned}
+D_2\qquad&
+\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+\begin{pmatrix}0&0\\0&1\end{pmatrix},\\[4pt]
+T_2\qquad&
+\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{aligned}
+\end{ATGdisplay}
+
+在 $\mathbb F_2$ 上，两个线性无关切片生成的子空间恰有三个非零元。将三个非零元按秩排序，得到
+
+\begin{ATGdisplay}
+D_2\quad (1,1,2),\qquad T_2\quad (1,2,2).
+\end{ATGdisplay}
+
+第一因子的可逆变换仅改变切片空间的基，后两个因子的可逆变换保持矩阵秩。因此两张量在 $\mathbb F_2$ 上不局部等价。
+
+现在把系数改回整数，固定模二的约化，允许每个坐标增加任意偶数。考察极值
+
+\begin{ATGdisplay}
+\inf_{\substack{Z\ \text{为整数张量}\\Z\equiv T_2\pmod2}}\mathcal P(Z).
+\end{ATGdisplay}
+
+$Z=T_2$ 给出上界 $\Delta(ABC)$。下界不能直接对 $Z$ 应用前述可逆换基，因为变换含有分母二，换基未必保持同余。第 5 章先在矩阵情形处理分母与整除指数的竞争。第 29 章将返回这里的三因子问题。
+
+\section{4.9　习题}
+
+\Exercise{4.1} 证明 $R_{\mathbb R}(T_3)\ge4$，并说明为什么这个结论比“三阶傅里叶矩阵含非实数”更强。
+
+\Exercise{4.2} 设 $p$ 是奇素数，$A,B,C,D$ 为单位正方形的四个顶点。在各位置分别取指标 $i,j,i+j,i+2j$，其中 $i,j\in\mathbb F_p$。求对数谱值。
+
+\Exercise{4.3} 证明 $R_{\mathbb F_2}(T_2)=3$。
+
+\section{4.10　习题解答}
+
+\Solution{4.1} 若存在长度三的实秩分解，则各因子上的三个向量都必须线性无关，否则相应展平秩小于三。用第一因子的对偶基收缩可在切片空间得到三个线性无关的秩一矩阵。但已证明所有非零秩一切片经归一化都来自实特征。三阶循环群只有平凡实特征，矛盾。这里排除了所有长度为三的实秩分解。
+
+\Solution{4.2} 任意两项对应的线性形式都独立。由推论 4.8，值为 $[4(1+1/\sqrt2)-4]\log p=2\sqrt2\log p$。
+
+\Solution{4.3} 若秩为二，利用三个展平秩均为二可推出它与 $D_2$ 局部等价，矛盾。将后两指标的切片空间看作由 $I$ 和交换矩阵 $P$ 生成。全一矩阵 $J=I+P$ 与 $E_{00},E_{11}$ 都是秩一矩阵，而且 $I=E_{00}+E_{11}$，$P=J+I$。故三个纯张量已经足够。

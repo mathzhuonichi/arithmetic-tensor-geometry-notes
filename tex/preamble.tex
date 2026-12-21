@@ -1,0 +1,68 @@
+% 中文排版与数学宏。Fandol 宋体、黑体和楷体随 TeX Live 安装。
+\usepackage[paperwidth=178mm,paperheight=252mm,left=20mm,right=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,mathtools}
+% 按正文字号缩放花体数学字母。
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5 <6.5-7.5>rsfs7 <7.5->rsfs10}{}
+\usepackage{graphicx,adjustbox,array,booktabs,longtable}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[unicode,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{132C47}
+\definecolor{Navy}{HTML}{15487A}
+\definecolor{Copper}{HTML}{974321}
+\definecolor{Mist}{HTML}{E6EDF6}
+\hypersetup{pdftitle={算术张量几何讲义},pdfsubject={从有限关系、谱点到互反律},
+ colorlinks,linkcolor=Ink,urlcolor=Navy}
+\ctexset{
+ chapter={name={},number={},format=\raggedright\heiti\Huge\color{Ink},beforeskip=0pt,afterskip=20pt},
+ section={format=\raggedright\heiti\Large\color{Navy},beforeskip=14pt,afterskip=7pt},
+ subsection={format=\raggedright\heiti\large\color{Copper},beforeskip=12pt,afterskip=6pt}
+}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{Navy}\small\heiti 算术张量几何讲义}
+\fancyhead[R]{\color{Navy}\footnotesize\heiti\nouppercase{\leftmark}}
+\fancyfoot[R]{\color{Navy}\small\thepage}
+\fancyfoot[L]{\color{Navy}\footnotesize\hyperlink{atgcontents}{目录}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\color{Navy}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parskip}{0.38em plus 0.06em minus 0.03em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.38}
+\widowpenalty=5000
+\clubpenalty=5000
+\raggedbottom
+% 采用书稿中的题名与编号，保证各版交叉引用一致。
+\newcommand{\BookPart}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{part}{#1}}
+\newcommand{\BookChapter}[2]{%
+  \chapter*{{\large\color{Copper}#1}\\[.2em]{\LARGE\adjustbox{max width=.994\linewidth}{#2}}}
+  \markboth{#1\enspace #2}{#1\enspace #2}
+  \addcontentsline{toc}{chapter}{#1　#2}}
+\newcommand{\Claim}[1]{\par\Needspace{3\baselineskip}\noindent{\color{Navy}\heiti #1}\quad\ignorespaces}
+\newcommand{\Exercise}[1]{%
+  \Claim{\hypertarget{question-#1}{\hyperlink{answer-#1}{\color{Navy}习题 #1}}}}
+\newcommand{\Solution}[1]{%
+  \Claim{\hypertarget{answer-#1}{\hyperlink{question-#1}{\color{Navy}解答 #1}}}}
+\newcommand{\Strong}[1]{{\heiti\color{Ink}#1}}
+\newcommand{\BookFigure}[2]{%
+  \par\addvspace{6pt}\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=.91\linewidth]{figures/#1.pdf}\par
+    \vspace{2pt}{\small\color{Navy}\raggedright #2\par}
+  \end{minipage}\par\addvspace{5pt}}
+% 保持公式原字号，仅在超出正文宽度时等比缩小行间公式。
+\newenvironment{ATGdisplay}{%
+ \begin{equation*}\begin{adjustbox}{max width=.996\linewidth}$\displaystyle
+}{%
+ $\end{adjustbox}\end{equation*}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}

@@ -1,0 +1,178 @@
+\BookChapter{第 5 章}{整除约束与矩阵逼近的秩下界}
+
+设 $Z$ 是有理矩阵。若 $Z$ 与单位矩阵在通常范数下充分接近，则秩不能显著降低。若 $Z$ 是整数矩阵且 $Z\equiv I\pmod2$，则由行列式的奇偶性得到满秩。现在将两个条件分别施加于误差的两个加数。即使两个误差的精度都很高，结论仍可能改变。
+
+\section{5.1　绝对值与赋值}
+
+非零有理数有唯一的分解 $x=2^h u/v$，其中 $u,v$ 是互素奇整数，$v>0$。记 $v_2(x)=h$，并置 $v_2(0)=+\infty$。二进绝对值定义为
+
+\begin{ATGdisplay}
+|x|_2=2^{-v_2(x)},\qquad |0|_2=0 .
+\end{ATGdisplay}
+
+赋值对乘法可加。若 $v_2(x)\le v_2(y)$，从两项中提出 $2^{v_2(x)}$，余下部分通分后的分母为奇数。若严格小于，通分后的分子必为奇数。因此
+
+\begin{ATGdisplay}
+v_2(x+y)\ge\min\{v_2(x),v_2(y)\},
+\end{ATGdisplay}
+
+且两赋值不同时取等号。等价地，$|x+y|_2\le\max\{|x|_2,|y|_2\}$。例如 $12+40=52$，三者的赋值分别为 $2,3,2$。
+
+下面将使用一个关于大小与整除的初等事实。若 $u\ne0$ 且 $u\in2^k\mathbb Z$，其中 $k$ 允许为负整数，则 $|u|\ge2^k$。把条件弱化为 $v_2(u)\ge k$ 就不再成立，因为可以出现任意大的奇分母。控制分母的实际含义正在于此。
+
+\Claim{例 5.1（费马二平方和定理）} 设 $p\equiv1\pmod4$ 为素数。把模 $p$ 的非零元按互逆配对，得到 $(p-1)!\equiv-1\pmod p$。另一方面，把 $j$ 与 $p-j$ 配对，因 $(p-1)/2$ 为偶数，令 $u=((p-1)/2)!$，便得 $u^2\equiv-1\pmod p$。对 $0\le i,j\le\lfloor\sqrt p\rfloor$，数对的个数超过 $p$，故有两对不同的 $(i,j)$ 给出相同的 $i+uj\bmod p$。取坐标差 $x,y$，得
+
+\begin{ATGdisplay}
+x+uy\equiv0\pmod p,\qquad
+p\mid x^2+y^2,\qquad
+0<x^2+y^2<2p.
+\end{ATGdisplay}
+
+故 $x^2+y^2=p$。例如 $p=13$ 时，$u=6!\equiv5$，可以取 $x=3,y=2$。此证明可参阅 \href{https://doi.org/10.1007/978-3-662-57265-8_4}{Aigner 与 Ziegler《数学天书中的证明》第 4 章}。同一方法也见于\href{https://doi.org/10.1007/978-3-662-57265-8_8}{第 8 章的无理性证明}，其中清除分母使严格介于零与一之间的量成为整数，产生矛盾。
+
+面积提供了与矩阵估计更接近的例子。三角形的二倍有向面积等于两条边向量的行列式。若将单位正方形分成奇数 $n$ 个等面积三角形，每个行列式都等于 $\pm2/n$，其二进绝对值为 $1/2$。Monsky 的证明由三色引理得到一个行列式，其二进绝对值至少为一，因而排除此种剖分。适用于任意实坐标的证明还要把赋值延拓到实数域，详见\href{https://doi.org/10.1007/978-3-662-57265-8_22}{原书第 22 章}。本章的矩阵结论只需二进有理数的整除性质。
+
+\section{5.2　分母不受约束时的反例}
+
+令 $M=2^q$，$q\ge1$，并取
+
+\begin{ATGdisplay}
+Z=\begin{pmatrix}1&M^{-1}\\M&1\end{pmatrix}.
+\end{ATGdisplay}
+
+第二行是第一行的 $M$ 倍，故 $\operatorname{rank}Z=1$。然而
+
+\begin{ATGdisplay}
+I_2=Z+
+\begin{pmatrix}0&0\\-M&0\end{pmatrix}
++\begin{pmatrix}0&-1/M\\0&0\end{pmatrix}.
+\end{ATGdisplay}
+
+右端第二项逐项属于 $2^q\mathbb Z$，第三项的 Frobenius 范数为 $2^{-q}$。当 $q$ 增大时，两种精度同时提高，但秩仍为一。原因在于计算行列式时非对角项的乘积 $M\cdot M^{-1}$ 恰为一，可以完全抵消对角项。参见 \href{https://hexagonmath.org/pdf/2612.02380v1\#page=1}{X06 第 1 节}。
+
+若将右上项限制在 $2^{-b}\mathbb Z$，其中 $b<q$，则它与任一 $2^q$ 的整数倍之积都属于 $2^{q-b}\mathbb Z$，不可能等于一。高维情形要对一个非零子式中的所有乘积作相同的估计。
+
+\section{5.3　同一非零子式的两个界}
+
+\Claim{定理 5.2（A01 定理 2.1 的单位矩阵情形）} 设 $r\ge1$，$b\ge0,q\ge1$ 为整数，并设
+
+\begin{ATGdisplay}
+\begin{aligned}
+I_r&=Z+G+L,\\
+2^bZ&\ \text{逐项为整数},\qquad G\in2^q\mathbb Z^{r\times r},\\
+\|L\|_F&\le\varepsilon\sqrt r,\qquad 0\le\varepsilon<1 .
+\end{aligned}
+\end{ATGdisplay}
+
+若 $R=\operatorname{rank} Z$，则
+
+\begin{ATGdisplay}
+R\ge(1-\varepsilon^2)r\,
+\frac{q-\log\left(1+\varepsilon/\sqrt{1-\varepsilon^2}\right)}{q+b}.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 记 $B=Z+G=I_r-L$，$s=\operatorname{rank}B$。首先证明 $B$ 有一个阶数足够大的非零子式。
+
+在 $\ker B$ 中选取标准正交基 $u_1,\ldots,u_{r-s}$，扩充为整个空间的标准正交基。由于 $Lu_j=u_j$ 对 $j\le r-s$ 成立，若记 $L$ 的各行为 $a_i$，则
+
+\begin{ATGdisplay}
+\begin{aligned}
+\|L\|_F^2
+&=\sum_{i=1}^r\sum_{j=1}^r(a_i\cdot u_j)^2\\
+&=\sum_{j=1}^r\|Lu_j\|^2 .
+\end{aligned}
+\end{ATGdisplay}
+
+右端前 $r-s$ 项之和为 $r-s$，故
+
+\begin{ATGdisplay}
+r-s\le\|L\|_F^2\le\varepsilon^2r,\qquad
+s\ge(1-\varepsilon^2)r>0 .
+\end{ATGdisplay}
+
+取 $B$ 的 $s$ 个线性无关列，再在所得矩阵中取 $s$ 个线性无关行。记所取方阵为 $B'$，行列式为 $D\ne0$。行标与列标无需一致。例如矩阵
+
+\begin{ATGdisplay}
+\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}
+\end{ATGdisplay}
+
+的秩为二，所有二阶主子式都为零，前两行与后两列却给出单位矩阵。
+
+\noindent \Strong{整除下界。} 先设 $R\le s$。按行多重线性展开 $\det B'$。每项由 $j$ 行取自 $Z$、$s-j$ 行取自 $G$ 的矩阵给出。若 $j>R$，则取自 $Z$ 的行已线性相关，该项为零。否则由各行的公因子可知，该项属于
+
+\begin{ATGdisplay}
+2^{q(s-j)-bj}\mathbb Z
+\subseteq 2^{qs-(q+b)R}\mathbb Z .
+\end{ATGdisplay}
+
+求和保持此整除关系，故 $D\ne0$ 蕴含
+
+\begin{ATGdisplay}
+|D|\ge 2^{qs-(q+b)R}.
+\end{ATGdisplay}
+
+例如 $s=3,R=1,q=3,b=1$，非零项中至多一行取自 $Z$，最低指数为 $3+3-1=5$。论证只统计所取行的个数，不要求预先确定非零子式的位置。
+
+\noindent \Strong{体积上界。} 对应于同一行列指标的单位矩阵子块至多有 $s$ 个非零元，范数不超过 $\sqrt s$。由三角不等式，
+
+\begin{ATGdisplay}
+\|B'\|_F\le\sqrt s+\varepsilon\sqrt r .
+\end{ATGdisplay}
+
+记 $B'$ 的各列长度为 $\ell_1,\ldots,\ell_s$。依次减去当前列在先前各列张成空间上的正交投影，行列式不变，各列长度不增。最终各列互相垂直，行列式的绝对值等于列长之积。这就证明了 \href{https://doi.org/10.1007/978-3-662-57265-8_7}{Hadamard 不等式}。进一步由算术平均与几何平均不等式，
+
+\begin{ATGdisplay}
+\begin{aligned}
+|D|^{2/s}
+&\le(\ell_1^2\cdots\ell_s^2)^{1/s}\\
+&\le\frac{\ell_1^2+\cdots+\ell_s^2}{s}\\
+&\le\frac{(\sqrt s+\varepsilon\sqrt r)^2}{s}.
+\end{aligned}
+\end{ATGdisplay}
+
+从而
+
+\begin{ATGdisplay}
+|D|\le\left(1+\varepsilon\sqrt{r/s}\right)^s.
+\end{ATGdisplay}
+
+结合两个估计并取对数得到
+
+\begin{ATGdisplay}
+(q+b)R\ge s\bigl(q-\log(1+\varepsilon\sqrt{r/s})\bigr).
+\end{ATGdisplay}
+
+由 $s\ge(1-\varepsilon^2)r$，括号内的量至少为 $q-\log(1+\varepsilon/\sqrt{1-\varepsilon^2})$。若此下界非负，代入 $s$ 的下界即得定理。若为负，结论由 $R\ge0$ 成立。若 $R>s$，定理右端至多为 $(1-\varepsilon^2)r\le s$，也成立。$\square$
+
+\subsection{5.3.1　两个极端情形}
+
+当 $L=0$ 时，$Z=I_r-G$ 自动为整数矩阵，可以重新取 $b=0$。于是定理给出 $R=r$。当 $G=0$ 时，核空间估计已经直接给出 $R\ge(1-\varepsilon^2)r$，不需要任何分母假设。两项误差同时出现时，才需要把两个估计作用在同一个子式上。
+
+在前面的二阶反例中，$b=q$，$\varepsilon=2^{-q}/\sqrt2>0$。定理右端严格小于一。对 $q\ge1$，$\varepsilon/\sqrt{1-\varepsilon^2}\le1/\sqrt7$，括号内仍严格为正，故由秩的整数性得到 $R\ge1$。若略去尾数对下界的影响，将会误判等号情形。
+
+\section{5.4　共享指标张量的任意展平}
+
+\Claim{推论 5.3} 将定理 5.2 的 $I_r$ 换为共享指标张量 $Y$，相对误差条件换为 $\|L\|_F\le\varepsilon\|Y\|_F$。对任意非平凡二分 $J\mid J^c$，在原不等式中以 $r_Y(J),r_Z(J)$ 分别代替 $r,R$，结论仍然成立。
+
+\noindent \Strong{证明。} 在两侧删去局部相等条件不成立的坐标，并使跨越二分的指标按同一顺序排列。所得展平矩阵为全一矩阵与 $I_r$ 的 Kronecker 积。若共有 $m$ 个单位矩阵块，则 $\|Y\|_F^2=mr$。相应的 $m$ 个误差块的平方范数之和至多为 $\varepsilon^2mr$。至少有一块的误差平方不超过 $\varepsilon^2r$。在这一块上应用定理 5.2 即可，因为取子矩阵不增加秩。$\square$
+
+推论中的二分是预先固定的。换一个二分，所选子块与非零子式一般随之改变。第 3 章表明，即使保住每个展平秩，也不能直接得到整个谱系统上的下界。这正是下一章需要引入新估计的原因。
+
+\section{5.5　习题}
+
+\Exercise{5.1} 设 $Z$ 为 $16$ 阶半整数矩阵，$G$ 的每项都是 $256$ 的整数倍，且 $\|I_{16}-Z-G\|_F\le1$。求定理 5.2 给出的整数下界。
+
+\Exercise{5.2} 证明当 $G=0$ 且不限制分母时，核空间给出的不等式对每个 $0\le R\le r$ 都能取等号。
+
+\Needspace{15\baselineskip}
+\section{5.6　习题解答}
+
+\Solution{5.1} 代入 $b=1,q=8,\varepsilon=1/4$，右端为
+
+\begin{ATGdisplay}
+\frac{15}{9}\left(8-\log(1+1/\sqrt{15})\right)>12.
+\end{ATGdisplay}
+
+又因该值小于 $40/3$，直接估计 $\log(1+1/\sqrt{15})>1/5$ 得其小于 $13$，故下界为 $13$。
+
+\Solution{5.2} 取 $Z$ 为对角矩阵，前 $R$ 个对角元为一，其余为零。则 $\|I_r-Z\|_F^2=r-R$，代入即得所述等式。$R=0$ 时采用核空间估计的端点 $\varepsilon=1$。

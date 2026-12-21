@@ -1,0 +1,97 @@
+\BookChapter{附录 B}{展平的行列式因子与平面谱值}
+
+矩阵的各阶子式生成的理想确定其 Smith 不变因子。对一个整数张量，也可逐一计算所有展平矩阵的这些理想。在各单个因子上分别作整可逆换基，所有展平的行列式因子均保持不变。固定一个二分后，该展平还允许分别在两侧的联合空间上换基。本附录证明，即使保留每个二分的全部行列式因子，也不能由此恢复任一相容平面谱系统在一般张量上的取值。
+
+\section{B.1　三点上的加权展平秩}
+
+在实轴上取 $A=0,B=1,C=2$。记 $r_X(T)$ 为分离单点 $X$ 的展平秩。若用固定权重构造
+
+\begin{ATGdisplay}
+J(T)=a\log r_A(T)+b\log r_B(T)+c\log r_C(T),
+\end{ATGdisplay}
+
+并要求 $J$ 在所有二阶线张量上的值等于相应距离，则
+
+\begin{ATGdisplay}
+a+b=1,\qquad b+c=1,\qquad a+c=2.
+\end{ATGdisplay}
+
+解得 $a=c=1,b=0$。可见即使允许使用不能由直线切割实现的二分，系数也无选择余地。
+
+令 $U=D_{AB}(d)$，$V=D_{BC}(d)$，未列出的因子各取一维空间。对 $U\oplus V$ 的每一个展平，秩都是相应两个秩之和，故
+
+\begin{ATGdisplay}
+J(U\oplus V)=2\log(d+1).
+\end{ATGdisplay}
+
+另一方面，若 $J$ 是归一化的对数谱值，则 $\Delta(ABC)=2$，对应谱点必须为 $2^{J/2}$。直和可加性要求
+
+\begin{ATGdisplay}
+2^{J(U\oplus V)/2}=2\sqrt d .
+\end{ATGdisplay}
+
+当 $d>1$ 时，$d+1>2\sqrt d$，矛盾。以下改用全部行列式因子，并允许任意函数形式。
+
+\section{B.2　行列式因子相同的张量}
+
+对整数矩阵 $M$，记 $\mathfrak d_j(M)$ 为全部 $j$ 阶子式生成的理想，$\mathfrak d_0(M)=\mathbb Z$。在给定格式下，记录所有 $\mathfrak d_j$ 与记录全部 Smith 不变因子等价，参见第 8 章及 \href{https://www.jstor.org/stable/108738}{Smith 的原文}。
+
+\Claim{引理 B.1} 若一个零一矩阵的各行支集均非空且两两不交，行数为 $d$，则其非零 Smith 不变因子由 $d$ 个一组成。
+
+\noindent \Strong{证明。} 从每一行的支集选一列。各列互异，按所选行的次序排列后得到一个单位子矩阵。因此 $\mathfrak d_j(M)=\mathbb Z$ 对 $0\le j\le d$ 均成立，对 $j>d$ 则为零理想。$\square$
+
+\Claim{命题 B.2} 设 $A,B,C$ 为单位正三角形的顶点。对任意 $d\ge25$，存在同格式的两个整系数张量，所有对应展平具有相同的 Smith 不变因子，但任一相容的普通复平面谱系统都严格区分二者。
+
+\noindent \Strong{证明。} 在 $(\mathbb Z^d)^{\otimes3}$ 中，简记 $e_i\otimes e_j\otimes e_k=e_{ijk}$，置
+
+\begin{ATGdisplay}
+Y=\sum_{i=0}^{d-1} e_{iii},\qquad
+U=\sum_{j=1}^{d-1}(e_{0jj}+e_{j0j}+e_{jj0}).
+\end{ATGdisplay}
+
+这是第 3 章的构造。对 $U$ 的第一展平，第零行可选列 $(1,1)$，第 $j$ 行可选列 $(0,j)$。由引理 B.1，其 $d$ 个非零不变因子全为一。其余情形由对称性及转置不变性得到。$Y$ 的每个展平也有相同性质。
+
+按零指标的位置把 $U$ 分成三项。每项投影到其实际使用的局部子空间后，局部等价于维数 $d-1$ 的线张量。投影与自然嵌入给出双向限制，故谱值相同。由命题 3.6 和定理 3.4，
+
+\begin{ATGdisplay}
+H(U)\le \log(d-1)+\frac32\log3,\qquad
+ H(Y)=\frac32\log d .
+\end{ATGdisplay}
+
+右侧上界严格小于 $H(Y)$ 的条件为 $27(d-1)^2<d^3$。当 $d=25$ 时，$15552<15625$，而 $x^3/(x-1)^2$ 在 $x>3$ 上严格递增。$\square$
+
+取 $d=24$ 时 $27\cdot23^2>24^3$。因此 $25$ 是这一上界在 $d\ge2$ 内首次给出严格分离的整数。此计算没有确定所有可能反例的最小格式。
+
+特别地，将各展平分别在每个 $\mathbb Z/p^a\mathbb Z$ 上化为标准形，所得全部数据仍不能区分 $U$ 和 $Y$。问题在于，对 $A\mid BC$ 作标准形约化，可以在 $B\otimes C$ 上使用任意整可逆变换。张量的局部等价则要求这个变换分解为 $M_B\otimes M_C$，还须在其余展平中使用同一组局部变换。
+
+\section{B.3　群码张量在固定凸包中的变化}
+
+对定理 4.7 的有限阿贝尔群码，全部展平秩连同点的具体位置足以计算谱值。若只给出各展平秩及全体点的凸包，仍有不唯一性。
+
+设 $A,B,C$ 不共线，令 $D$ 在线段 $AC$ 上移动。取 $d>1$，考虑
+
+\begin{ATGdisplay}
+Q_d=\sum_{i,j\in\mathbb Z/d\mathbb Z}
+ e_i\otimes e_j\otimes e_{i+j}\otimes e_i .
+\end{ATGdisplay}
+
+\Claim{命题 B.3} 当 $D$ 从 $A$ 移至 $C$ 时，$H(Q_d)$ 严格递增，且
+
+\begin{ATGdisplay}
+\frac{H(Q_d)}{\log d}
+=\Delta(ABC)+\frac{AD+BD-AB}{2}.
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 由第 4 章的二分公式，除 $\Delta(ABC)$ 外的增量等于同时分离 $A,D$ 与 $B,C$ 的直线的测度。忽略经过指定点的零测集。若一条直线分离 $A,D$，因 $D$ 位于 $AC$ 上，$C$ 必与 $D$ 同侧。故同时分离两对点的条件等价于在三角形 $ABD$ 中把 $D$ 与 $A,B$ 分开。第 2 章的三角形公式给出所求测度。端点处可合并同处的因子，或用命题 3.5 取极限。
+
+设 $A,D_1,D_2,C$ 依次共线，$D_1\ne D_2$。由严格三角不等式，
+
+\begin{ATGdisplay}
+BD_1<BD_2+D_1D_2,\qquad AD_2=AD_1+D_1D_2.
+\end{ATGdisplay}
+
+故 $AD_2+BD_2>AD_1+BD_1$。$\square$
+
+\BookFigure{slide}{图 B.1　沿固定三角形的一边移动第四点。凸包保持不变，四因子群码张量的对数谱值随位置变化。}
+
+在 $D=A$ 时，增量为零。在 $D=C$ 时，公式化为 $(AC+BC)\log d$，恰是两条线段相交的情形。整个开区间内四个因子的坐标表达式不变，所有展平矩阵也保持不变。变化的量是各二分所占的直线测度。

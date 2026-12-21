@@ -1,0 +1,200 @@
+\BookChapter{第 3 章}{张量直和、渐近谱与欧氏谱系统}
+
+\section{3.1　直和与普通和}
+
+固定有限因子集 $S$，$|S|\ge2$。设 $T\in\bigotimes_s V_s$，$U\in\bigotimes_s W_s$。将 $V_s,W_s$ 分别按自然嵌入送入 $V_s\oplus W_s$，再将两个像相加，得到
+
+\begin{ATGdisplay}
+T\oplus U\in\bigotimes_{s\in S}(V_s\oplus W_s).
+\end{ATGdisplay}
+
+展开右边，直和仅在全部取 $V_s$ 和全部取 $W_s$ 的两个分量上可能非零。特别地，直和重数等价于在全部因子上添加一个共享指标，
+
+\begin{ATGdisplay}
+\underbrace{T\oplus\cdots\oplus T}_{m\text{ 份}}\simeq D_S(m)\otimes T.
+\end{ATGdisplay}
+
+若 $V_s=W_s$，还可在原空间中计算普通和 $T+U$。两种和的关系为
+
+\begin{ATGdisplay}
+T+U\le T\oplus U .
+\end{ATGdisplay}
+
+事实上，各因子上的折叠映射 $(v,w)\mapsto v+w$ 将直和的两个非零分量分别送回原空间。对于 $T=I_2$ 与 $U=-I_2$，普通和为零，张量积为 $-I_4$，直和则为
+
+\begin{ATGdisplay}
+\begin{pmatrix}
+1&0&0&0\\0&1&0&0\\0&0&-1&0\\0&0&0&-1
+\end{pmatrix}.
+\end{ATGdisplay}
+
+对每个非平凡二分，直和的展平是两个展平矩阵的分块对角和，另有若干零行和零列。因此 $r_{T\oplus U}(J)=r_T(J)+r_U(J)$。
+
+\section{3.2　对数展平秩积分的直和障碍}
+
+在实轴的 $0,1,2$ 三点依次标记 $A,B,C$。令 $U=D_{AB}(d)$，$V=D_{BC}(d)$。由第 2 章，$C(T)=\log r_T(A)+\log r_T(C)$。可得
+
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}C{\dimexpr0.2500\linewidth-2\tabcolsep\relax}}
+\toprule\rowcolor{Mist}
+\Strong{张量} & \Strong{$r(A)$} & \Strong{$r(C)$} & \Strong{$C$ 的值} \\
+\midrule\endhead
+$U$ & $d$ & $1$ & $\log d$ \\
+\addlinespace[2pt]
+$V$ & $1$ & $d$ & $\log d$ \\
+\addlinespace[2pt]
+$U\oplus V$ & $d+1$ & $d+1$ & $2\log(d+1)$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+若将一个全体共享的二值指标所对应的量 $\Delta(S)=2$ 作为直和引起的最大增量，就需要
+
+\begin{ATGdisplay}
+C(U\oplus V)\le\max\{C(U),C(V)\}+\Delta(S).
+\end{ATGdisplay}
+
+上表给出的左、右两边之差为
+
+\begin{ATGdisplay}
+2\log(d+1)-\log d-2
+=\log\frac{(d+1)^2}{4d}.
+\end{ATGdisplay}
+
+它对 $d>1$ 为正，且随 $d$ 无界增长。问题来自极大值与积分的次序。第一种二分下 $U$ 的秩较大，第二种二分下 $V$ 的秩较大。逐个二分取得的较大值无法由同一项实现。
+
+\BookFigure{cuts}{图 3.1　直线三点上的直和。两个二分的最大展平秩来自不同的直和分量，展平积分与谱点计算给出不同结果。}
+
+\section{3.3　谱点与距离}
+
+\Claim{定义 3.1（普通谱点）} 在固定域 $K$ 和至少含两点的固定因子集 $S$ 上，考虑所有有限维 $S$ 标记张量的局部等价类。谱点是一个非负实值函数 $F_S$，满足
+
+\begin{ATGdisplay}
+\begin{aligned}
+F_S(0)&=0,\quad F_S(1)=1,\\
+U\le T&\ \Longrightarrow\ F_S(U)\le F_S(T),\\
+F_S(T\oplus U)&=F_S(T)+F_S(U),\\
+F_S(T\otimes U)&=F_S(T)F_S(U).
+\end{aligned}
+\end{ATGdisplay}
+
+这里 $1$ 是各因子一维、坐标为一的张量。所有非零纯张量均与它相互限制，因而谱值为一。由直和可加性，$F_S(D_S(d))=d$。每个二分的展平秩都是谱点，但通常不能单独实现给定的欧氏距离。
+
+\Claim{引理 3.2} 给定谱点 $F_S$ 和常数 $a>0$，令 $H=a\log F_S$，且 $H(0)=-\infty$。则
+
+\begin{ATGdisplay}
+d_H(x,y)=H(D_{\{x,y\}}(2))\quad(x\ne y),\qquad d_H(x,x)=0
+\end{ATGdisplay}
+
+为伪度量。对非空子集 $I\subseteq S$ 与 $I$ 上任意生成树 $\mathcal T$，有
+
+\begin{ATGdisplay}
+\max_{x,y\in I}d_H(x,y)
+\le H(D_I(2))\le\sum_{xy\in E(\mathcal T)}d_H(x,y).
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 从非零张量抽取一个非零坐标得到 $F_S(T)\ge1$。对称性显然。将 $D_{AB}(2)\otimes D_{BC}(2)$ 在 $B$ 处收缩，得到 $D_{AC}(2)$，故
+
+\begin{ATGdisplay}
+d(A,C)\le d(A,B)+d(B,C).
+\end{ATGdisplay}
+
+对 $D_I(2)$，将除 $x,y$ 以外各因子上的每个基向量映为一，得到两点张量，这给出左端不等式。反之，在树的每条边上作二值线的张量积。每个顶点仅保留所有邻接指标相同的基向量，并将其映到对应的单个基向量。由树的连通性，结果恰为 $D_I(2)$。单点集的情形直接成立。$\square$
+
+对单位正三角形，如果每条边取值一，上、下界分别为二和一，尚不能决定三元对角张量的值。第 10 章将说明限制在三点上定义谱点与在整个平面上定义谱系统之间的差异。
+
+\section{3.4　有限子集间的相容性}
+
+\Claim{定义 3.3（平面上的普通谱系统）} 对平面中每个至少含两点的有限集 $S$，给定谱点 $F_S$ 和一个待定的尺度 $\delta(S)>0$，记 $H_S=\delta(S)\log F_S$。同一点处的因子先合并为一个因子。单点集上约定非零张量的 $H$ 为零，$\delta(S)=0$。各处均取 $H(0)=-\infty$。要求满足下列条件。
+
+\begin{enumerate}
+\item 任意两点上的二值线的对数谱值等于其欧氏距离。
+\item 若 $I\subset S$，将 $I$ 上的张量 $T$ 在 $S\setminus I$ 各处补以一维单位因子，得到 $\widetilde T$，则 $H_I(T)=H_S(\widetilde T)$。
+\end{enumerate}
+
+由第一条及 $F_S(D_S(2))=2$，两点集的尺度已由距离确定。对更多点，尺度仍待确定。由第二条，当 $I$ 至少有两点时，
+
+\begin{ATGdisplay}
+F_I(T)=F_S(\widetilde T)^{\delta(S)/\delta(I)}
+\qquad (\delta(I)>0).
+\end{ATGdisplay}
+
+这个幂次不与直和可加性矛盾。$\widetilde{T\oplus U}$ 在新增位置的局部空间仍为一维，而 $\widetilde T\oplus\widetilde U$ 在每个新增位置都有一个二维直和因子。后者含有前者所没有的共享选择指标。
+
+\Claim{定理 3.4（欧氏谱的存在性与共享指标公式，引用）} 在本文使用的实数域或复数域上，平面存在上述相容系统。对任意这样的系统，任意非空有限集 $I$ 的尺度都满足 $\delta(I)=\Delta(I)$。因而对任意 $d\ge1$，有
+
+\begin{ATGdisplay}
+H(D_I(d))=\Delta(I)\log d .
+\end{ATGdisplay}
+
+后一个等式的推导如下。在 $I$ 上先由 $F_I(D_I(d))=d$ 得 $H_I(D_I(d))=\delta(I)\log d$，再由刚性代入半周长。若把 $I$ 嵌入更大的点集，则用相容性补上其余因子。单点集的结论由约定直接得到。
+
+存在性与尺度的刚性分别依赖 \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{E01 的定理 1.1 与 5.3}。第 2 章的投影积分证明了候选数值与展平秩的关系，但不足以证明此定理。
+
+由此，$H(Y)=w(Y)$ 对每个共享指标乘积成立。上一节的实轴例在此给出 $F_S(U)=F_S(V)=\sqrt d$，故 $H(U\oplus V)=2+\log d$。这个值与投影积分的差恰是前述反例中计算出的正数。
+
+\section{3.5　位置变化与加法估计}
+
+\Claim{命题 3.5（移动一个因子）} 保持其余因子不动，将一个 $q$ 维因子从 $x$ 移到 $y$。对任意非零张量，有
+
+\begin{ATGdisplay}
+\big|H(T;x)-H(T;y)\big|\le |x-y|\log q .
+\end{ATGdisplay}
+
+\noindent \Strong{证明。} 引入 $D_{\{x,y\}}(q)$，在 $x$ 处把原指标同该线的一端收缩。所得张量恰将原指标移到了 $y$。由限制单调性与张量积可加性，增加量至多 $\|x-y\|_2\log q$。交换 $x,y$ 得反向不等式。若某一位置已有因子，按约定将同处空间合并。$\square$
+
+因此，同时移动有限多个指标时，只需将上界相加。这个结论对所有系统一致，故也适用于谱上确界。对一般张量，它不涉及同一系统在整体相似变换下的齐次性。
+
+\Claim{命题 3.6（和的上界）} 设 $T_1,\ldots,T_m$ 具有相同格式，$|S|\ge2$。由折叠映射和直和可加性，
+
+\begin{ATGdisplay}
+\begin{aligned}
+H_S\left(\sum_jT_j\right)
+&\le\Delta(S)\log\left(\sum_j2^{H_S(T_j)/\Delta(S)}\right)\\
+&\le\max_jH_S(T_j)+\Delta(S)\log m.
+\end{aligned}
+\end{ATGdisplay}
+
+当各项均为零时按扩展实数的约定理解。记同一系数域上所有普通平面谱系统的逐点上确界为 $\mathcal P$。取上确界保留上式第二个估计，且有
+
+\begin{ATGdisplay}
+\mathcal P(T\otimes U)\le\mathcal P(T)+\mathcal P(U),
+\qquad \mathcal P(T^{\otimes n})=n\mathcal P(T).
+\end{ATGdisplay}
+
+第一式中不能随意以等号代替不等号，因为两个上确界可能由不同的系统逼近。后面将反复使用这个区别。
+
+\section{3.6　全部展平秩相同的反例}
+
+设 $A,B,C$ 为边长一的正三角形顶点。取 $d=32$，令 $Y=D_{ABC}(d)$，并令
+
+\begin{ATGdisplay}
+U=\sum_{j=1}^{d-1}
+(e_0\otimes e_j\otimes e_j+
+e_j\otimes e_0\otimes e_j+
+e_j\otimes e_j\otimes e_0).
+\end{ATGdisplay}
+
+关于任一单点的展平中，第零行支集为 $(j,j)$，$1\le j<d$，第 $j$ 行支集为 $(0,j),(j,0)$。各行支集非空且互不相交，故 $r_U(J)=r_Y(J)=d$ 对每个非平凡二分成立。
+
+按零指标的位置把 $U$ 分为三项，每项经删除无用坐标后是 $d-1$ 维线张量。于是由命题 3.6，
+
+\begin{ATGdisplay}
+\mathcal P(U)\le\log 31+\tfrac32\log 3
+<\tfrac32\log 32=\mathcal P(Y).
+\end{ATGdisplay}
+
+严格性等价于 $27\cdot31^2<32^3$。从而 $Y\not\le U$。该例见 A01 第 3 页。这里所用的障碍对普通限制已经有效。第 6 章将讨论带算术误差时能否保持这一类下界。
+
+\section{3.7　习题}
+
+\Exercise{3.1} 对任意非零 $T$ 证明 $F_S(T)\le R_K(T)$，并给出 $F_S(T)$ 的一个由张量幂的秩表示的上界。
+
+\Exercise{3.2} 设 $S$ 为单位等边三角形的三个顶点，$U=D_{AB}(2)$，$V=D_{AC}(2)$。分别计算 $H_S(U+V)$ 的一般上界和 $H_S(U\oplus V)$ 的精确值。普通和取在各局部空间等大、用零补齐后的格式中。
+
+\section{3.8　习题解答}
+
+\Solution{3.1} 由命题 1.4，$T\le D_S(R_K(T))$。利用归一化及乘法性得到 $F_S(T)\le\inf_{n\ge1}R_K(T^{\otimes n})^{1/n}$。这一思想在零差错通信中也有应用，相关背景见 \href{https://arxiv.org/abs/1807.00169}{Zuiddam 的论文}。
+
+\Solution{3.2} $\Delta(S)=3/2$，故 $F_S(U)=F_S(V)=2^{2/3}$，而 $H_S(U\oplus V)=\frac32\log(2\cdot 2^{2/3})=5/2$。折叠映射给出普通和的上界 $5/2$。
