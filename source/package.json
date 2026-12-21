@@ -1,0 +1,16 @@
+{
+  "name": "arithmetic-tensor-geometry-source",
+  "private": true,
+  "scripts": {
+    "web": "node build.cjs",
+    "pdf": "node publish.cjs",
+    "test": "node test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "katex": "0.15.2",
+    "playwright-core": "1.66.1"
+  }
+}

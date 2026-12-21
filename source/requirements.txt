@@ -1,0 +1,5 @@
+pymupdf==2.3
+pikepdf==10.18.5
+lxml==6.2.1
+pillow==13.0.0
+packaging==26.4

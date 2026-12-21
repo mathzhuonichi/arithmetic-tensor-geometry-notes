@@ -1,0 +1,10 @@
+/build/
+/qa/
+/node_modules/
+/.venv/
+/printed.pdf
+/online.png
+/order.json
+/layout.json
+__pycache__/
+.DS_Store
