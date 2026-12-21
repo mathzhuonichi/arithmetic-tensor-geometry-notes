@@ -1,0 +1,144 @@
+﻿来源编号,来源题名,列入书目的编号,列入书目的题名,来源材料
+A01,Arithmetic tensor geometry,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A01,Arithmetic tensor geometry,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,main.tex
+A01,Arithmetic tensor geometry,E04,The logarithmic exponent of finite Fourier transforms,main.tex
+A01,Arithmetic tensor geometry,E06,The matrix multiplication exponent is nine fourths,main.tex
+A01,Arithmetic tensor geometry,E07,An exponential bound for sunflowers,main.tex
+A01,Arithmetic tensor geometry,P07,An Upper Bound of 9/4 for the Matrix Multiplication Exponent,main.tex
+A01,Arithmetic tensor geometry,P08,Complex Matrix Multiplication Below 2.258 and Rectangular Bounds,main.tex
+A02,Adelic comparison for tensors and Hodge filtrations,A01,Arithmetic tensor geometry,main.tex
+A02,Adelic comparison for tensors and Hodge filtrations,A03,Monodromy and algebraic relations among periods,main.tex
+A02,Adelic comparison for tensors and Hodge filtrations,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A02,Adelic comparison for tensors and Hodge filtrations,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,main.tex
+A02,Adelic comparison for tensors and Hodge filtrations,E06,The matrix multiplication exponent is nine fourths,main.tex
+A03,Monodromy and algebraic relations among periods,A01,Arithmetic tensor geometry,main.tex
+A03,Monodromy and algebraic relations among periods,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A03,Monodromy and algebraic relations among periods,A04,Schanuel’s conjecture,main.tex
+A03,Monodromy and algebraic relations among periods,A05,The Mumford–Tate conjecture for abelian varieties,main.tex
+A03,Monodromy and algebraic relations among periods,A06,Algebraic independence of odd zeta values,main.tex
+A03,Monodromy and algebraic relations among periods,A08,The p-adic Schanuel conjecture,main.tex
+A04,Schanuel’s conjecture,A03,Monodromy and algebraic relations among periods,main.tex
+A05,The Mumford–Tate conjecture for abelian varieties,A01,Arithmetic tensor geometry,main.tex
+A05,The Mumford–Tate conjecture for abelian varieties,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A05,The Mumford–Tate conjecture for abelian varieties,A03,Monodromy and algebraic relations among periods,main.tex
+A06,Algebraic independence of odd zeta values,A03,Monodromy and algebraic relations among periods,main.tex
+A07,The conjectures of Leopoldt and Gross–Kuz’min,A01,Arithmetic tensor geometry,main.tex
+A07,The conjectures of Leopoldt and Gross–Kuz’min,A04,Schanuel’s conjecture,main.tex
+A07,The conjectures of Leopoldt and Gross–Kuz’min,A08,The p-adic Schanuel conjecture,main.tex
+A07,The conjectures of Leopoldt and Gross–Kuz’min,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A07,The conjectures of Leopoldt and Gross–Kuz’min,E06,The matrix multiplication exponent is nine fourths,main.tex
+A07,The conjectures of Leopoldt and Gross–Kuz’min,P07,An Upper Bound of 9/4 for the Matrix Multiplication Exponent,main.tex
+A08,The p-adic Schanuel conjecture,A01,Arithmetic tensor geometry,main.tex
+A08,The p-adic Schanuel conjecture,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A08,The p-adic Schanuel conjecture,A03,Monodromy and algebraic relations among periods,main.tex
+A08,The p-adic Schanuel conjecture,A04,Schanuel’s conjecture,main.tex
+A08,The p-adic Schanuel conjecture,A07,The conjectures of Leopoldt and Gross–Kuz’min,main.tex
+A08,The p-adic Schanuel conjecture,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A09,The abc conjecture,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A09,The abc conjecture,A10,Vojta’s conjecture and strong Bombieri–Lang,main.tex
+A09,The abc conjecture,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A09,The abc conjecture,P07,An Upper Bound of 9/4 for the Matrix Multiplication Exponent,main.tex
+A10,Vojta’s conjecture and strong Bombieri–Lang,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A10,Vojta’s conjecture and strong Bombieri–Lang,A09,The abc conjecture,main.tex
+A10,Vojta’s conjecture and strong Bombieri–Lang,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A11,Effective Zilber–Pink for mixed Shimura varieties,A01,Arithmetic tensor geometry,main.tex
+A11,Effective Zilber–Pink for mixed Shimura varieties,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A11,Effective Zilber–Pink for mixed Shimura varieties,A03,Monodromy and algebraic relations among periods,main.tex
+A11,Effective Zilber–Pink for mixed Shimura varieties,P05,The abelian Zilber–Pink conjecture,main.tex
+A11,Effective Zilber–Pink for mixed Shimura varieties,P06,Elliptic squares and Zilber–Pink for curves in A2,main.tex
+A12,The extended Riemann hypothesis for Dedekind zeta functions,A01,Arithmetic tensor geometry,main.tex
+A12,The extended Riemann hypothesis for Dedekind zeta functions,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A12,The extended Riemann hypothesis for Dedekind zeta functions,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A12,The extended Riemann hypothesis for Dedekind zeta functions,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,main.tex
+A12,The extended Riemann hypothesis for Dedekind zeta functions,E06,The matrix multiplication exponent is nine fourths,main.tex
+A12,The extended Riemann hypothesis for Dedekind zeta functions,P03,The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re s > 7/8,main.tex
+A13,Beal’s conjecture and primes of order three,A09,The abc conjecture,main.tex
+A13,Beal’s conjecture and primes of order three,A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,main.tex
+A13,Beal’s conjecture and primes of order three,A16,Absolute spectral height inequalities on the projective line,main.tex
+A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,A09,The abc conjecture,main.tex
+A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,A10,Vojta’s conjecture and strong Bombieri–Lang,main.tex
+A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,A12,The extended Riemann hypothesis for Dedekind zeta functions,main.tex
+A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,A15,Simultaneous adelic comparison and arithmetic tensor geometry,main.tex
+A15,Simultaneous adelic comparison and arithmetic tensor geometry,A01,Arithmetic tensor geometry,main.tex
+A15,Simultaneous adelic comparison and arithmetic tensor geometry,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A15,Simultaneous adelic comparison and arithmetic tensor geometry,A09,The abc conjecture,main.tex
+A15,Simultaneous adelic comparison and arithmetic tensor geometry,A12,The extended Riemann hypothesis for Dedekind zeta functions,main.tex
+A15,Simultaneous adelic comparison and arithmetic tensor geometry,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A16,Absolute spectral height inequalities on the projective line,A01,Arithmetic tensor geometry,main.tex
+A16,Absolute spectral height inequalities on the projective line,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A16,Absolute spectral height inequalities on the projective line,A09,The abc conjecture,main.tex
+A16,Absolute spectral height inequalities on the projective line,A10,Vojta’s conjecture and strong Bombieri–Lang,main.tex
+A16,Absolute spectral height inequalities on the projective line,A12,The extended Riemann hypothesis for Dedekind zeta functions,main.tex
+A16,Absolute spectral height inequalities on the projective line,A14,The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions,main.tex
+A16,Absolute spectral height inequalities on the projective line,A15,Simultaneous adelic comparison and arithmetic tensor geometry,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,A01,Arithmetic tensor geometry,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,A12,The extended Riemann hypothesis for Dedekind zeta functions,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,A15,Simultaneous adelic comparison and arithmetic tensor geometry,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,A20,The Tate conjecture for divisors in positive characteristic,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,P01,Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank,main.tex
+A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,P02,The Selmer converse for elliptic curves at every prime,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,A01,Arithmetic tensor geometry,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,A12,The extended Riemann hypothesis for Dedekind zeta functions,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,A15,Simultaneous adelic comparison and arithmetic tensor geometry,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,A20,The Tate conjecture for divisors in positive characteristic,main.tex
+A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,P02,The Selmer converse for elliptic curves at every prime,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A01,Arithmetic tensor geometry,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A02,Adelic comparison for tensors and Hodge filtrations,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A09,The abc conjecture,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A12,The extended Riemann hypothesis for Dedekind zeta functions,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A15,Simultaneous adelic comparison and arithmetic tensor geometry,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,A20,The Tate conjecture for divisors in positive characteristic,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,A01,Arithmetic tensor geometry,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,A04,Schanuel’s conjecture,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,A09,The abc conjecture,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,A17,On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,A18,Finiteness of Tate–Shafarevich groups of abelian varieties over number fields,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,A19,The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,E01,Euclidean geometry in the asymptotic spectrum of tensors,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,E04,The logarithmic exponent of finite Fourier transforms,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,E05,The logarithmic exponent of integer multiplication on tapes,main.tex
+A20,The Tate conjecture for divisors in positive characteristic,E06,The matrix multiplication exponent is nine fourths,main.tex
+E01,Euclidean geometry in the asymptotic spectrum of tensors,E02,"Paths, trees and grids separate Valiant’s hierarchy",references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,E04,The logarithmic exponent of finite Fourier transforms,references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,E05,The logarithmic exponent of integer multiplication on tapes,references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,E06,The matrix multiplication exponent is nine fourths,references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,E07,An exponential bound for sunflowers,references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,P07,An Upper Bound of 9/4 for the Matrix Multiplication Exponent,references.bib
+E01,Euclidean geometry in the asymptotic spectrum of tensors,P14,The Exponential Time Hypothesis is False,references.bib
+E02,"Paths, trees and grids separate Valiant’s hierarchy",E01,Euclidean geometry in the asymptotic spectrum of tensors,references.bib
+E02,"Paths, trees and grids separate Valiant’s hierarchy",E03,Circuit lower bounds for Hamiltonian cycle and the permanent,references.bib
+E03,Circuit lower bounds for Hamiltonian cycle and the permanent,E01,Euclidean geometry in the asymptotic spectrum of tensors,references.bib
+E03,Circuit lower bounds for Hamiltonian cycle and the permanent,E02,"Paths, trees and grids separate Valiant’s hierarchy",references.bib
+E03,Circuit lower bounds for Hamiltonian cycle and the permanent,E05,The logarithmic exponent of integer multiplication on tapes,references.bib
+E03,Circuit lower bounds for Hamiltonian cycle and the permanent,E06,The matrix multiplication exponent is nine fourths,references.bib
+E03,Circuit lower bounds for Hamiltonian cycle and the permanent,P10,A cubic lower bound for border determinantal complexity of the permanent,references.bib
+E03,Circuit lower bounds for Hamiltonian cycle and the permanent,P14,The Exponential Time Hypothesis is False,references.bib
+E04,The logarithmic exponent of finite Fourier transforms,E01,Euclidean geometry in the asymptotic spectrum of tensors,references.bib
+E04,The logarithmic exponent of finite Fourier transforms,E05,The logarithmic exponent of integer multiplication on tapes,references.bib
+E04,The logarithmic exponent of finite Fourier transforms,P11,Integer multiplication below n log n,references.bib
+E04,The logarithmic exponent of finite Fourier transforms,P12,An explicit power saving for the exact discrete Fourier transform,references.bib
+E04,The logarithmic exponent of finite Fourier transforms,P13,Finite tensor savings and exact Fourier circuits,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,E01,Euclidean geometry in the asymptotic spectrum of tensors,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,E04,The logarithmic exponent of finite Fourier transforms,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,P11,Integer multiplication below n log n,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,P12,An explicit power saving for the exact discrete Fourier transform,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,P13,Finite tensor savings and exact Fourier circuits,references.bib
+E05,The logarithmic exponent of integer multiplication on tapes,P14,The Exponential Time Hypothesis is False,references.bib
+E06,The matrix multiplication exponent is nine fourths,E01,Euclidean geometry in the asymptotic spectrum of tensors,references.bib
+E06,The matrix multiplication exponent is nine fourths,E03,Circuit lower bounds for Hamiltonian cycle and the permanent,references.bib
+E06,The matrix multiplication exponent is nine fourths,P07,An Upper Bound of 9/4 for the Matrix Multiplication Exponent,references.bib
+E06,The matrix multiplication exponent is nine fourths,P08,Complex Matrix Multiplication Below 2.258 and Rectangular Bounds,references.bib
+E06,The matrix multiplication exponent is nine fourths,P09,Staggered extraction for exact matrix multiplication over every field,references.bib
+E06,The matrix multiplication exponent is nine fourths,P14,The Exponential Time Hypothesis is False,references.bib
+E07,An exponential bound for sunflowers,E01,Euclidean geometry in the asymptotic spectrum of tensors,references.bib

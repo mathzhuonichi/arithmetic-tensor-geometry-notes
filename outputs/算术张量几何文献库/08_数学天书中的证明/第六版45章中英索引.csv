@@ -1,0 +1,46 @@
+﻿章号,分部,中文主题（自拟）,英文原题,英文起页,英文止页,章节 DOI 链接,S04 PDF 起页,S04 PDF 止页
+1,数论,素数无穷性的六种证明,Six proofs of the infinity of primes,3,8,https://doi.org/10.1007/978-3-662-57265-8_1,10,15
+2,数论,伯特兰公设,Bertrand’s postulate,9,14,https://doi.org/10.1007/978-3-662-57265-8_2,16,21
+3,数论,二项式系数与完全幂,Binomial coefficients are (almost) never powers,15,18,https://doi.org/10.1007/978-3-662-57265-8_3,22,25
+4,数论,两平方和表示,Representing numbers as sums of two squares,19,26,https://doi.org/10.1007/978-3-662-57265-8_4,26,33
+5,数论,二次互反律,The law of quadratic reciprocity,27,34,https://doi.org/10.1007/978-3-662-57265-8_5,34,41
+6,数论,有限除环的交换性,Every finite division ring is a field,35,38,https://doi.org/10.1007/978-3-662-57265-8_6,42,45
+7,数论,谱定理与阿达马最大行列式问题,The spectral theorem and Hadamard’s determinant problem,39,46,https://doi.org/10.1007/978-3-662-57265-8_7,46,53
+8,数论,无理性的证明,Some irrational numbers,47,53,https://doi.org/10.1007/978-3-662-57265-8_8,54,60
+9,数论,巴塞尔问题的四种证明,Four times $\pi^2/6$,55,64,https://doi.org/10.1007/978-3-662-57265-8_9,61,70
+10,几何,希尔伯特第三问题与多面体剖分,Hilbert’s third problem: decomposing polyhedra,67,75,https://doi.org/10.1007/978-3-662-57265-8_10,72,80
+11,几何,平面直线与图的分解,Lines in the plane and decompositions of graphs,77,82,https://doi.org/10.1007/978-3-662-57265-8_11,81,86
+12,几何,斜率问题,The slope problem,83,87,https://doi.org/10.1007/978-3-662-57265-8_12,87,91
+13,几何,欧拉公式的三种应用,Three applications of Euler’s formula,89,94,https://doi.org/10.1007/978-3-662-57265-8_13,92,97
+14,几何,柯西刚性定理,Cauchy’s rigidity theorem,95,98,https://doi.org/10.1007/978-3-662-57265-8_14,98,101
+15,几何,圆环能否构成博罗米安环,The Borromean rings don’t exist,99,106,https://doi.org/10.1007/978-3-662-57265-8_15,102,109
+16,几何,相互接触的单纯形,Touching simplices,107,110,https://doi.org/10.1007/978-3-662-57265-8_16,110,113
+17,几何,大点集中的钝角,Every large point set has an obtuse angle,111,116,https://doi.org/10.1007/978-3-662-57265-8_17,114,119
+18,几何,博尔苏克猜想,Borsuk’s conjecture,117,123,https://doi.org/10.1007/978-3-662-57265-8_18,120,126
+19,分析,集合、函数与连续统假设,"Sets, functions, and the continuum hypothesis",127,142,https://doi.org/10.1007/978-3-662-57265-8_19,128,143
+20,分析,不等式,In praise of inequalities,143,150,https://doi.org/10.1007/978-3-662-57265-8_20,144,151
+21,分析,代数基本定理,The fundamental theorem of algebra,151,153,https://doi.org/10.1007/978-3-662-57265-8_21,152,154
+22,分析,正方形能否剖分为奇数个等面积三角形,One square and an odd number of triangles,155,162,https://doi.org/10.1007/978-3-662-57265-8_22,155,162
+23,分析,波利亚的多项式定理,A theorem of Pólya on polynomials,163,168,https://doi.org/10.1007/978-3-662-57265-8_23,163,168
+24,分析,范德瓦尔登积和式猜想,Van der Waerden’s permanent conjecture,169,177,https://doi.org/10.1007/978-3-662-57265-8_24,169,177
+25,分析,利特尔伍德与奥福德引理,On a lemma of Littlewood and Offord,179,182,https://doi.org/10.1007/978-3-662-57265-8_25,178,181
+26,分析,余切函数与赫格洛茨技巧,Cotangent and the Herglotz trick,183,188,https://doi.org/10.1007/978-3-662-57265-8_26,182,187
+27,分析,布丰投针问题,Buffon’s needle problem,189,192,https://doi.org/10.1007/978-3-662-57265-8_27,188,191
+28,组合数学,抽屉原理与双计数,Pigeon-hole and double counting,195,205,https://doi.org/10.1007/978-3-662-57265-8_28,193,203
+29,组合数学,矩形铺砌,Tiling rectangles,207,211,https://doi.org/10.1007/978-3-662-57265-8_29,204,208
+30,组合数学,有限集上的三个定理,Three famous theorems on finite sets,213,217,https://doi.org/10.1007/978-3-662-57265-8_30,209,213
+31,组合数学,洗牌,Shuffling cards,219,228,https://doi.org/10.1007/978-3-662-57265-8_31,214,223
+32,组合数学,格路径与行列式,Lattice paths and determinants,229,234,https://doi.org/10.1007/978-3-662-57265-8_32,224,229
+33,组合数学,凯莱树计数公式,Cayley’s formula for the number of trees,235,240,https://doi.org/10.1007/978-3-662-57265-8_33,230,235
+34,组合数学,恒等式与双射,Identities versus bijections,241,246,https://doi.org/10.1007/978-3-662-57265-8_34,236,241
+35,组合数学,有限域挂谷问题,The finite Kakeya problem,247,251,https://doi.org/10.1007/978-3-662-57265-8_35,242,246
+36,组合数学,拉丁方的补全,Completing Latin squares,253,258,https://doi.org/10.1007/978-3-662-57265-8_36,247,252
+37,图论,积和式与熵方法,Permanents and the power of entropy,261,270,https://doi.org/10.1007/978-3-662-57265-8_37,254,263
+38,图论,迪尼茨问题,The Dinitz problem,271,276,https://doi.org/10.1007/978-3-662-57265-8_38,264,269
+39,图论,平面图五色定理,Five-coloring plane graphs,277,280,https://doi.org/10.1007/978-3-662-57265-8_39,270,273
+40,图论,美术馆守卫问题,How to guard a museum,281,284,https://doi.org/10.1007/978-3-662-57265-8_40,274,277
+41,图论,图兰图论定理,Turán’s graph theorem,285,289,https://doi.org/10.1007/978-3-662-57265-8_41,278,282
+42,图论,零差错通信,Communicating without errors,291,300,https://doi.org/10.1007/978-3-662-57265-8_42,283,292
+43,图论,克内泽图的色数,The chromatic number of Kneser graphs,301,305,https://doi.org/10.1007/978-3-662-57265-8_43,293,297
+44,图论,友谊定理,Of friends and politicians,307,309,https://doi.org/10.1007/978-3-662-57265-8_44,298,300
+45,图论,计数中的概率方法,Probability makes counting (sometimes) easy,311,319,https://doi.org/10.1007/978-3-662-57265-8_45,301,309

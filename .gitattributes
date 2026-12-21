@@ -1,0 +1,6 @@
+outputs/** -text
+*.pdf binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.woff2 binary

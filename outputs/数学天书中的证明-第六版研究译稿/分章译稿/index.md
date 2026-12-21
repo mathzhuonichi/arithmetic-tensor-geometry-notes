@@ -1,0 +1,343 @@
+# 中英索引
+
+[全书目录](README.md)
+
+以下数字为英文第六版印刷页码。
+
+## 原书第 323 页
+
+- acyclic directed graph　**无圈有向图**　230
+- addition theorems　**加法定理**　184
+- adjacency matrix　**邻接矩阵**　298
+- adjacent vertices　**相邻顶点**　80
+- alternating diagram　**交替图**　100
+- antichain　**反链**　213
+- arithmetic mean　**算术平均**　143
+- arithmetic-geometric mean inequality　**算术平均与几何平均不等式**　43, 143, 172
+- art gallery theorem　**美术馆定理**　282
+- average degree　**平均度**　90
+- average number of divisors　**约数的平均个数**　198
+- Bernoulli numbers　**Bernoulli 数**　60, 186
+- Bertrand’s postulate　**Bertrand 假设**　9
+- Besicovitch set　**Besicovitch 集**　247
+- bijection　**双射**　127, 241
+- Binet–Cauchy formula　**Binet–Cauchy 公式**　231, 237
+- binomial coefficient　**二项式系数**　15
+- bipartite graph　**二部图**　81, 273
+- birthday paradox　**生日悖论**　219
+- Bolyai–Gerwien Theorem　**Bolyai–Gerwien 定理**　67
+- Borromean rings　**Borromean 圆环**　99
+- Borsuk’s conjecture　**Borsuk 猜想**　117
+- Borsuk–Ulam theorem　**Borsuk–Ulam 定理**　302
+- Brégman’s theorem　**Brégman 定理**　261
+- Bricard’s condition　**Bricard 条件**　71
+- Brouwer’s fixed point theorem　**Brouwer 不动点定理**　203
+- Brunnian links　**Brunn 型链环**　100
+- Buffon’s needle problem　**Buffon 投针问题**　189
+- Calkin–Wilf tree　**Calkin–Wilf 树**　129
+- Cantor–Bernstein theorem　**Cantor–Bernstein 定理**　134
+- capacity of a graph　**图的容量**　292
+- capacity of a polynomial　**多项式的容量**　171
+- cardinal number　**基数**　127
+- cardinality　**集合的基数**　127, 139
+- Cauchy’s arm lemma　**Cauchy 的手臂引理**　96
+- Cauchy’s minimum principle　**Cauchy 极小值原理**　151
+- Cauchy’s rigidity theorem　**Cauchy 刚性定理**　95
+- Cauchy–Schwarz inequality　**Cauchy–Schwarz 不等式**　143
+- Cayley’s formula　**Cayley 公式**　235
+- center　**中心**　35
+- centralizer　**中心化子**　35
+- centrally symmetric　**中心对称的**　75
+- chain　**链**　213
+- channel　**信道**　291
+- Chebyshev polynomials　**Chebyshev 多项式**　168
+- Chebyshev’s theorem　**Chebyshev 定理**　164
+- chromatic number　**色数**　271, 301
+- circles, linked　**互相套住的圆**　100
+- class formula　**类公式**　36
+- clique　**团**　81, 285, 292
+- clique number　**团数**　287
+- combinatorially equivalent　**组合等价的**　75
+- comparison of coefficients　**比较系数**　59
+- complete bipartite graph　**完全二部图**　81
+- complete graph　**完全图**　80
+- complex polynomial　**复多项式**　163
+- components of a graph　**图的连通分支**　81
+- conditional entropy　**条件熵**　262
+- cone lemma　**锥引理**　70
+- confusion graph　**混淆图**　291
+- congruent　**全等的**　75
+- connected　**连通的**　81
+- connected components　**连通分支**　81
+- continuum　**连续统**　133
+- continuum hypothesis　**连续统假设**　136
+- convex function　**凸函数**　173
+- convex polytope　**凸多胞体**　73
+- convex vertex　**凸顶点**　282
+- cosine polynomial　**余弦多项式**　167
+- countable　**可数的**　127
+- coupon collector’s problem　**赠卡收集者问题**　220
+- critical family　**临界族**　216
+- crossing lemma　**交叉引理**　317
+- crossing number　**交叉数**　316
+- crossing relation　**交叉关系**　103
+- cube　**立方体**　74
+
+## 原书第 324 页
+
+- cycle　**圈**　81
+- $C_4$-condition　**$C_4$ 条件**　307
+- $C_4$-free graph　**不含 $C_4$ 的图**　200
+- degree　**度**　90
+- dense　**稠密的**　138
+- derivative in $x_n$　**关于 $x_n$ 的偏导数**　170
+- determinants　**行列式**　229
+- diagram of a knot　**纽结图**　105
+- dihedral angle　**二面角**　71
+- dimension　**维数**　133
+- dimension of a graph　**图的维数**　196
+- Dinitz problem　**Dinitz 问题**　271
+- directed graph　**有向图**　273
+- division ring　**除环**　35
+- double counting　**双计数**　198
+- doubly stochastic matrix　**双随机矩阵**　169
+- dual graph　**对偶图**　89, 277
+- edge of a graph　**图的边**　80
+- edge of a polyhedron　**多面体的棱**　74
+- elementary polygon　**基本多边形**　93
+- entropy　**熵**　261, 262
+- equal size　**大小相等**　127
+- equicomplementability　**可全等拼接性**　68
+- equicomplementable polyhedra　**可全等拼接的多面体**　67
+- equidecomposability　**可全等分割性**　68
+- equidecomposable polyhedra　**可全等分割的多面体**　67
+- equivalent links　**等价链环**　105
+- Erdős–Ko–Rado theorem　**Erdős–Ko–Rado 定理**　214
+- Euler’s criterion　**Euler 判别法**　28
+- Euler’s function　**Euler 函数**　32
+- Euler’s polyhedron formula　**Euler 多面体公式**　89
+- Euler’s series　**Euler 级数**　55
+- even function　**偶函数**　186
+- expectation　**期望**　116
+- face　**面**　74, 89
+- facet　**超面**　74
+- Farkas Lemma　**Farkas 引理**　176
+- Fermat number　**Fermat 数**　3
+- finite field　**有限域**　35
+- finite fields　**有限域**　32
+- finite Kakeya problem　**有限 Kakeya 问题**　248
+- finite set system　**有限集系**　213
+- forest　**森林**　81
+- formal power series　**形式幂级数**　241
+- four-color theorem　**四色定理**　277
+- Fox $n$-labeling　**Fox $n$ 标号**　103
+- friendship theorem　**友谊定理**　307
+- fundamental theorem of algebra　**代数学基本定理**　151
+- Gale’s theorem　**Gale 定理**　303
+- Gauss lemma　**Gauss 引理**　29
+- Gauss sum　**Gauss 和**　31
+- general position　**一般位置**　303
+- geometric mean　**几何平均**　143
+- Gessel–Viennot lemma　**Gessel–Viennot 引理**　229
+- girth　**围长**　314
+- golden section　**黄金分割**　295
+- graph　**图**　80
+- graph coloring　**图的着色**　277
+- graph of a polytope　**多胞体的图**　74
+- Gregory–Leibniz series　**Gregory–Leibniz 级数**　61
+- Gurvits’ Proposition　**Gurvits 命题**　171
+- $H$-stable　**$H$ 稳定的**　171
+- Hadamard determinant problem　**Hadamard 行列式问题**　42
+- Hadamard matrix　**Hadamard 矩阵**　43
+- Hadamard’s inequality　**Hadamard 不等式**　43
+- harmonic mean　**调和平均**　143
+- harmonic number　**调和数**　12
+- Heine–Borel theorem　**Heine–Borel 定理**　40
+- Herglotz trick　**Herglotz 技巧**　183
+- Hilbert’s third problem　**Hilbert 第三问题**　67
+- homogeneous　**齐次的**　170
+- hyper-binary representation　**超二进制表示**　130
+- incidence matrix　**关联矩阵**　79, 198
+- incident　**关联的**　80
+- indegree　**入度**　273
+- independence number　**独立数**　291, 301, 315
+- independent set　**独立集**　81, 271
+- induced subgraph　**诱导子图**　81, 272
+- inequalities　**不等式**　143
+- infinite products　**无穷乘积**　241
+- initial ordinal number　**初始序数**　140
+- intersecting family　**相交族**　214, 301
+- involution　**对合**　22
+- irrational numbers　**无理数**　47
+- isomorphic graphs　**同构图**　81
+- Jacobi determinants　**Jacobi 行列式**　57
+- Kakeya conjecture　**Kakeya 猜想**　248
+- Kakeya needle set　**Kakeya 针集**　247
+- kernel　**核**　273
+
+## 原书第 325 页
+
+- Kneser graph　**Kneser 图**　301
+- Kneser’s conjecture　**Kneser 猜想**　302
+- knot　**纽结**　105
+- knot theory　**纽结理论**　99
+- knots and links　**纽结和链环**　99
+- labeled tree　**标号树**　235
+- Lagrange’s theorem　**Lagrange 定理**　4
+- Latin rectangle　**拉丁矩形**　254
+- Latin square　**拉丁方**　253, 271
+- Latin squares　**拉丁方**　265
+- lattice　**点阵**　93
+- lattice basis　**点阵的基**　94
+- lattice paths　**格路径**　229
+- lattice points　**格点**　30
+- law of quadratic reciprocity　**二次互反律**　28
+- Legendre symbol　**Legendre 符号**　27
+- Legendre’s theorem　**Legendre 定理**　10
+- lexicographically smallest solution　**按字典顺序最小的解**　70
+- line graph　**线图**　276
+- linear extension　**线性扩张**　210
+- linearity of expectation　**期望的线性性**　116, 190
+- link　**链环**　105
+- linked circles　**互相套住的圆**　100
+- list chromatic number　**列表色数**　272
+- list coloring　**列表着色**　272, 278
+- Littlewood–Offord problem　**Littlewood–Offord 问题**　179
+- log-convex function　**对数凸函数**　173
+- loop　**环**　80
+- Lovász umbrella　**Lovász 伞**　294
+- Lovász’ theorem　**Lovász 定理**　297
+- Lyusternik–Shnirel’man theorem　**Lyusternik–Shnirel’man 定理**　302
+- Markov’s inequality　**Markov 不等式**　116
+- marriage theorem　**婚姻定理**　216
+- matching　**匹配**　274
+- matrix of rank $1$　**秩为 $1$ 的矩阵**　119
+- matrix-tree theorem　**矩阵树定理**　237
+- mean square average　**均方根**　44
+- Mersenne number　**Mersenne 数**　4
+- Minc’s conjecture　**Minc 猜想**　261
+- Minkowski symmetrization　**Minkowski 对称化**　113
+- mirror image　**镜像**　75
+- monomial　**单项式**　248
+- monotone subsequences　**单调子序列**　196
+- Monsky’s Theorem　**Monsky 定理**　157
+- multiple edges　**重边**　80
+- museum guards　**博物馆的保安**　281
+- Mycielski graph　**Mycielski 图**　314
+- near-triangulated plane graph　**近三角剖分平面图**　278
+- nearly-orthogonal vectors　**近乎正交的向量**　118
+- needles　**针**　189
+- neighbors　**邻点**　80
+- Newman’s function　**Newman 函数**　131
+- non-Archimedean real valuation　**非阿基米德实赋值**　156
+- non-Archimedean valuation　**非阿基米德赋值**　160
+- obtuse angle　**钝角**　111
+- odd function　**奇函数**　184
+- order of a group element　**群元素的阶**　4
+- ordered abelian group　**有序阿贝尔群**　160
+- ordered set　**有序集**　139
+- ordinal number　**序数**　139
+- orthonormal representation　**单位正交表示**　294
+- orthogonal matrix　**正交矩阵**　39
+- outdegree　**出度**　273
+- $p$-adic value　**$p$ 进赋值**　156
+- partial Latin square　**部分拉丁方**　253
+- partition　**分拆**　241
+- partition identities　**分拆恒等式**　241
+- path　**路**　81
+- path matrix　**路径矩阵**　229
+- pearl lemma　**珍珠引理**　69
+- Pell’s equation　**Pell 方程**　15
+- pentagonal numbers　**五角数**　243
+- perfect matching　**完美匹配**　261
+- periodic function　**周期函数**　184
+- permanent　**积和式**　169, 261
+- Petersen graph　**Petersen 图**　301
+- Pick’s theorem　**Pick 定理**　93
+- pigeon-hole principle　**鸽笼原理**　195
+- planar graph　**可平面图**　89
+- plane graph　**平面图**　89, 278
+- point configuration　**点的构图**　83
+- polygon　**多边形**　73
+- polyhedron　**多面体**　67, 73
+- polynomial with real roots　**根全为实数的多项式**　146, 166
+- polytope　**多胞体**　111
+- prime field　**素域**　20
+- prime number　**素数**　3, 9
+- prime number theorem　**素数定理**　12
+- probabilistic method　**概率方法**　311
+- probability distribution　**概率分布**　286
+- probability space　**概率空间**　116
+
+## 原书第 326 页
+
+- product of graphs　**图的乘积**　291
+- projective plane　**射影平面**　201
+- quadratic nonresidue　**二次非剩余**　27
+- quadratic reciprocity　**二次互反律**　28
+- quadratic residue　**二次剩余**　27
+- rainbow triangle　**彩虹三角形**　157
+- Ramsey number　**Ramsey 数**　312
+- random variable　**随机变量**　116, 262
+- rate of transmission　**传输率**　291
+- red-blue segment　**红蓝线段**　159
+- Reidemeister moves　**Reidemeister 变换**　99, 105
+- Riemann zeta function　**Riemann $\zeta$ 函数**　62
+- riffle shuffles　**流插洗牌**　225
+- Rogers–Ramanujan identities　**Rogers–Ramanujan 恒等式**　245
+- rooted forest　**有根森林**　239
+- roots of unity　**单位根**　37
+- scalar product　**内积**　118
+- Schönhardt’s polyhedron　**Schönhardt 多面体**　282
+- segment　**线段**　68
+- Shannon capacity　**Shannon 容量**　292
+- shuffling cards　**洗牌**　219
+- simple graph　**简单图**　80
+- simplex　**单纯形**　74
+- size of a set　**集合的大小**　127
+- slope problem　**斜率问题**　83
+- spectral theorem　**谱定理**　39
+- speed of convergence　**收敛速度**　59
+- Sperner’s lemma　**Sperner 引理**　203
+- Sperner’s theorem　**Sperner 定理**　213
+- spherical dome　**半球顶**　101
+- squares　**平方数**　20
+- stable matching　**稳定匹配**　274
+- star　**星**　79
+- Stern’s diatomic series　**Stern 双原子序列**　128
+- Stirling’s formula　**Stirling 公式**　13
+- stopping rules　**停止规则**　222
+- subgraph　**子图**　81
+- sums of two squares　**两个平方数之和**　19
+- support of a random variable　**随机变量的支集**　262
+- Sylvester’s theorem　**Sylvester 定理**　15
+- Sylvester–Gallai theorem　**Sylvester–Gallai 定理**　77, 92
+- system of distinct representatives　**相异代表系**　215
+- tangential rectangle　**相切矩形**　146
+- tangential triangle　**相切三角形**　146
+- top-in-at-random shuffles　**顶牌随机插入洗牌法**　221
+- touching simplices　**相切单纯形**　107
+- tree　**树**　81
+- triangle-free graph　**无三角形图**　314
+- trivial knot　**平凡纽结**　105
+- trivial link　**平凡链环**　105
+- Turán graph　**Turán 图**　285
+- two square theorem　**两平方和定理**　19
+- $2$-colorable set system　**可用两色着色的集系**　311
+- umbrella　**伞**　294
+- unimodal　**单峰的**　14
+- unit $d$-cube　**单位 $d$ 维立方体**　74
+- valuation ring　**赋值环**　160
+- valuations　**赋值**　155, 160
+- Van der Waerden’s conjecture　**van der Waerden 猜想**　169
+- vertex　**顶点**　74, 80
+- vertex degree　**顶点的度**　90, 199, 272
+- vertex-disjoint path system　**顶点不交路径族**　229
+- volume　**体积**　98
+- weighted directed graph　**带权有向图**　229
+- well-ordering theorem　**良序定理**　139
+- windmill graph　**风车图**　307
+- winged shape　**带翼图形**　23
+- winged square　**带翼正方形**　23
+- zero-error capacity　**零差错容量**　292
+- Zorn’s lemma　**Zorn 引理**　161

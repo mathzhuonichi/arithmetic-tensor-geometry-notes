@@ -1,0 +1,461 @@
+TY  - RPRT
+ID  - A01
+TI  - Arithmetic tensor geometry
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A01 算术张量几何
+ER  - 
+
+TY  - RPRT
+ID  - A02
+TI  - Adelic comparison for tensors and Hodge filtrations
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A02 张量与霍奇滤过的阿代尔比较
+ER  - 
+
+TY  - RPRT
+ID  - A03
+TI  - Monodromy and algebraic relations among periods
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A03 单值群与周期之间的代数关系
+ER  - 
+
+TY  - RPRT
+ID  - A04
+TI  - Schanuel’s conjecture
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Schanuels-conjecture-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A04 沙努尔猜想
+ER  - 
+
+TY  - RPRT
+ID  - A05
+TI  - The Mumford–Tate conjecture for abelian varieties
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A05 阿贝尔簇的 Mumford–Tate 猜想
+ER  - 
+
+TY  - RPRT
+ID  - A06
+TI  - Algebraic independence of odd zeta values
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A06 奇数点泽塔值的代数独立性
+ER  - 
+
+TY  - RPRT
+ID  - A07
+TI  - The conjectures of Leopoldt and Gross–Kuz’min
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A07 Leopoldt 与 Gross–Kuz’min 猜想
+ER  - 
+
+TY  - RPRT
+ID  - A08
+TI  - The p-adic Schanuel conjecture
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A08 沙努尔猜想的进数版本
+ER  - 
+
+TY  - RPRT
+ID  - A09
+TI  - The abc conjecture
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A09 abc 猜想
+ER  - 
+
+TY  - RPRT
+ID  - A10
+TI  - Vojta’s conjecture and strong Bombieri–Lang
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A10 Vojta 猜想与强 Bombieri–Lang 猜想
+ER  - 
+
+TY  - RPRT
+ID  - A11
+TI  - Effective Zilber–Pink for mixed Shimura varieties
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A11 混合志村簇上的有效 Zilber–Pink 问题
+ER  - 
+
+TY  - RPRT
+ID  - A12
+TI  - The extended Riemann hypothesis for Dedekind zeta functions
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/11
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A12 戴德金泽塔函数的扩展黎曼假设
+ER  - 
+
+TY  - RPRT
+ID  - A13
+TI  - Beal’s conjecture and primes of order three
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/14
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A13 比尔猜想与重数为三的素因子
+ER  - 
+
+TY  - RPRT
+ID  - A14
+TI  - The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/14
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A14 Erdős–Mollin–Walsh 猜想与强力数间隙
+ER  - 
+
+TY  - RPRT
+ID  - A15
+TI  - Simultaneous adelic comparison and arithmetic tensor geometry
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/14
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A15 同时阿代尔比较与算术张量几何
+ER  - 
+
+TY  - RPRT
+ID  - A16
+TI  - Absolute spectral height inequalities on the projective line
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/14
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A16 射影直线上的绝对谱高度不等式
+ER  - 
+
+TY  - RPRT
+ID  - A17
+TI  - On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/19
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A17 有理数域上椭圆曲线的 BSD 秩猜想
+ER  - 
+
+TY  - RPRT
+ID  - A18
+TI  - Finiteness of Tate–Shafarevich groups of abelian varieties over number fields
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/19
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A18 数域上阿贝尔簇的 Tate–Shafarevich 群的有限性
+ER  - 
+
+TY  - RPRT
+ID  - A19
+TI  - The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/19
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A19 有理数域上椭圆曲线及其对称幂的黎曼假设
+ER  - 
+
+TY  - RPRT
+ID  - A20
+TI  - The Tate conjecture for divisors in positive characteristic
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/12/19
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf
+KW  - 算术张量几何与应用
+N1  - A20 正特征域上除子的 Tate 猜想
+ER  - 
+
+TY  - RPRT
+ID  - E01
+TI  - Euclidean geometry in the asymptotic spectrum of tensors
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E01 张量渐近谱中的欧氏几何
+ER  - 
+
+TY  - RPRT
+ID  - E02
+TI  - Paths, trees and grids separate Valiant’s hierarchy
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E02 路径、树、网格与 Valiant 层级
+ER  - 
+
+TY  - RPRT
+ID  - E03
+TI  - Circuit lower bounds for Hamiltonian cycle and the permanent
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E03 哈密顿回路与积和式的电路下界
+ER  - 
+
+TY  - RPRT
+ID  - E04
+TI  - The logarithmic exponent of finite Fourier transforms
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E04 有限傅里叶变换的对数指数
+ER  - 
+
+TY  - RPRT
+ID  - E05
+TI  - The logarithmic exponent of integer multiplication on tapes
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E05 带式机器上整数乘法的对数指数
+ER  - 
+
+TY  - RPRT
+ID  - E06
+TI  - The matrix multiplication exponent is nine fourths
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E06 矩阵乘法指数
+ER  - 
+
+TY  - RPRT
+ID  - E07
+TI  - An exponential bound for sunflowers
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf
+KW  - 欧氏张量几何
+N1  - E07 向日葵族的指数界
+ER  - 
+
+TY  - RPRT
+ID  - P01
+TI  - Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/10/07
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf
+KW  - OpenAI早期关联稿
+N1  - P01 低 Selmer 余秩下的精确 BSD 公式
+ER  - 
+
+TY  - RPRT
+ID  - P02
+TI  - The Selmer converse for elliptic curves at every prime
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/10/07
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Selmer-converse-for-elliptic-curves-at-every-prime-October-7-2026/main.pdf
+KW  - OpenAI早期关联稿
+N1  - P02 各素数处椭圆曲线的 Selmer 逆命题
+ER  - 
+
+TY  - RPRT
+ID  - P03
+TI  - The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re s > 7/8
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/30
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P03 准黎曼假设与无零点半平面
+ER  - 
+
+TY  - RPRT
+ID  - P04
+TI  - The Quasi-Riemann Hypothesis (alternate 11/12 proof)
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/10/05
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf
+KW  - OpenAI早期关联稿
+N1  - P04 准黎曼假设的另一证明
+ER  - 
+
+TY  - RPRT
+ID  - P05
+TI  - The abelian Zilber–Pink conjecture
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Abelian-Zilber-Pink-Conjecture-September-24-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P05 阿贝尔簇的 Zilber–Pink 猜想
+ER  - 
+
+TY  - RPRT
+ID  - P06
+TI  - Elliptic squares and Zilber–Pink for curves in A2
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Elliptic-Squares-and-Zilber-Pink-for-Curves-in-A2-September-24-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P06 椭圆曲线的平方与仿射平面曲线的 Zilber–Pink 问题
+ER  - 
+
+TY  - RPRT
+ID  - P07
+TI  - An Upper Bound of 9/4 for the Matrix Multiplication Exponent
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/10/02
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P07 矩阵乘法指数的上界
+ER  - 
+
+TY  - RPRT
+ID  - P08
+TI  - Complex Matrix Multiplication Below 2.258 and Rectangular Bounds
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026.pdf
+KW  - OpenAI早期关联稿
+N1  - P08 复矩阵与长方形矩阵乘法的界
+ER  - 
+
+TY  - RPRT
+ID  - P09
+TI  - Staggered extraction for exact matrix multiplication over every field
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026.pdf
+KW  - OpenAI早期关联稿
+N1  - P09 任意域上精确矩阵乘法的交错提取
+ER  - 
+
+TY  - RPRT
+ID  - P10
+TI  - A cubic lower bound for border determinantal complexity of the permanent
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/24
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026.pdf
+KW  - OpenAI早期关联稿
+N1  - P10 积和式的边界行列式复杂度下界
+ER  - 
+
+TY  - RPRT
+ID  - P11
+TI  - Integer multiplication below n log n
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/23
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Integer-multiplication-below-n-log-n-September-23-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P11 整数乘法的早期上界
+ER  - 
+
+TY  - RPRT
+ID  - P12
+TI  - An explicit power saving for the exact discrete Fourier transform
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/25
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026/main.pdf
+KW  - OpenAI早期关联稿
+N1  - P12 精确离散傅里叶变换的幂次改进
+ER  - 
+
+TY  - RPRT
+ID  - P13
+TI  - Finite tensor savings and exact Fourier circuits
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/09/25
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/main.pdf
+KW  - OpenAI早期关联稿
+N1  - P13 有限张量的计算节省与精确傅里叶电路
+ER  - 
+
+TY  - RPRT
+ID  - P14
+TI  - The Exponential Time Hypothesis is False
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/10/25
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P14 指数时间假设
+ER  - 
+
+TY  - RPRT
+ID  - P15
+TI  - VP and VNP are different
+AU  - OpenAI
+PY  - 2026
+DA  - 2026/11/23
+UR  - https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf
+KW  - OpenAI早期关联稿
+N1  - P15 VP 与 VNP 的分离（早期稿）
+ER  - 
