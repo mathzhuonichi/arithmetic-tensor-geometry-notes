@@ -1,0 +1,179 @@
+\ch{weiltame}{结式、驯符号与 Weil 互反律}{Resultants, tame symbols and Weil reciprocity}
+
+\bi{在 $K=k(t)$ 中取 $f=t,\ g=t-1$。两个主除子为}{In $K=k(t)$ take $f=t,\ g=t-1$. Their divisors are}
+\[
+                  [0]-[\infty],\qquad [1]-[\infty].
+\]
+\bi{在有限点，$g(0)=-1$，而 $f(1)=1$。奇特征下，这两个数相差一个负号。上一章的 \eq{diveval} 在此不能直接使用，因为两个函数在无穷远处都有极点。要比较它们的取值，须先弄清这个共同极点应当贡献什么。}{At the finite points $g(0)=-1$ and $f(1)=1$ differ by a sign in odd characteristic. Equation \eq{diveval} does not apply, since the functions have a common pole at infinity. To compare their values we must first find the contribution of this pole.}
+
+\sct{resultant}{共轭根的差积与结式}{Differences of conjugates and the resultant}
+\bi{设 $k=\F_q$。取两个不同的首一不可约多项式 $P,Q$，次数分别为 $d,e$。在共同分裂域中，$Q$ 在 $P$ 的任一根上的取值，其余共轭值由 Frobenius 给出。由 \eq{resnorm}，}{Let $k=\F_q$. Take distinct monic irreducibles $P,Q$ of degrees $d,e$. In a common splitting field evaluate $Q$ at one root of $P$. Frobenius supplies the remaining conjugate values. By \eq{resnorm},}
+\begin{equation}\label{eq:resultant}
+   N_P(Q\bmod P)
+    =\prod_{P(\alpha)=0}\prod_{Q(\beta)=0}(\alpha-\beta)
+    =(-1)^{de}N_Q(P\bmod Q).
+\end{equation}
+\bi{交换两组根后，每个差都变号，共有 $de$ 对。各因子的排列次序无关紧要。例如在 $\F_5$ 上取 $P=t^2+2,\ Q=t-1$，则 $N_P(Q\bmod P)=(\theta-1)(-\theta-1)=3=P(1)$。若取 $P=t-a,\ Q=t-b$，得到的则是 $a-b$ 和 $b-a$。}{Exchanging the two sets of roots reverses all $de$ differences. The order of factors in each product is immaterial. For example over $\F_5$ take $P=t^2+2,\ Q=t-1$. Then $N_P(Q\bmod P)=(\theta-1)(-\theta-1)=3=P(1)$. For $P=t-a,\ Q=t-b$ the values are $a-b$ and $b-a$.}
+
+\defin{resultant}{结式}{Resultant}
+\bi{设 $F,G\in k[t]$ 的次数分别为 $m,n>0$，首项系数为 $a,b$。以 $V_j$ 记次数小于 $j$ 的多项式空间，取有序基 $1,t,\ldots,t^{j-1}$。在 $V_m\simeq k[t]/(F)$ 上记乘以 $G$ 再取余的映射为 $M_{G\mid F}$。定义}{Let $F,G\in k[t]$ have degrees $m,n>0$ and leading coefficients $a,b$ respectively. Write $V_j$ for the polynomials of degree less than $j$ with ordered basis $1,t,\ldots,t^{j-1}$. On $V_m\simeq k[t]/(F)$ let $M_{G\mid F}$ be multiplication by $G$ followed by reduction. Define}
+\begin{equation}\label{eq:resdet}
+                \Resu(F,G)=a^n\det M_{G\mid F}.
+\end{equation}
+\bi{当 $F=P$ 首一不可约时，\rref{normdet} 给出 $\Resu(P,G)=N_P(G\bmod P)$。一般地，结式非零恰当 $F,G$ 互素。若互素，Bézout 等式给出 $G$ 模 $F$ 的逆。若有正次数公因子 $H$，则 $F/H$ 在商环中非零而被 $G$ 消去。}{When $F=P$ is monic irreducible, \rref{normdet} gives $\Resu(P,G)=N_P(G\bmod P)$. In general the resultant is nonzero precisely when $F,G$ are coprime. In that case Bézout's identity inverts $G$ modulo $F$. A common factor $H$ of positive degree would make $F/H$ a nonzero class annihilated by $G$.}
+
+\prop{sylvester}{Sylvester 矩阵与换序公式}{The Sylvester matrix and interchange of arguments}
+\bi{令 $L_{F,G}:V_m\oplus V_n\to V_{m+n}$ 将 $(B,A)$ 送到 $BG+AF$。在上述有序基下，}{Let $L_{F,G}:V_m\oplus V_n\to V_{m+n}$ send $(B,A)$ to $BG+AF$. In the indicated bases,}
+\[
+       \det L_{F,G}=\Resu(F,G)=(-1)^{mn}\Resu(G,F).
+\]
+\begin{pf}
+\bi{按次数递增排列的幂基下，矩阵的列为}{In ascending order of powers the columns of the matrix are}
+\[
+             G,tG,\ldots,t^{m-1}G,\quad F,tF,\ldots,t^{n-1}F .
+\]
+\bi{这就是一种次序下的 Sylvester 矩阵。将靶空间的基换成}{This is one ordering of the Sylvester matrix. Change the target basis to}
+\[
+              1,t,\ldots,t^{m-1},F,tF,\ldots,t^{n-1}F .
+\]
+\bi{这些向量在原基下的坐标矩阵为上三角矩阵，对角线上前 $m$ 项为一，后 $n$ 项为 $a$。若 $BG=QF+R$，则 $BG+AF=R+(Q+A)F$。新靶基下的矩阵为}{The matrix of these vectors in the original basis is upper triangular with $m$ ones followed by $n$ copies of $a$ on the diagonal. If $BG=QF+R$ then $BG+AF=R+(Q+A)F$. In the new target basis the matrix is}
+\[
+            \begin{pmatrix}M_{G\mid F}&0\\ *&I_n\end{pmatrix}.
+\]
+\bi{左下块记录商。换回原基，行列式为 $a^n\det M_{G\mid F}$。交换 $F,G$ 即交换两组列，须作 $mn$ 次相邻对换。}{The lower left block records the quotient. Returning to the original basis gives determinant $a^n\det M_{G\mid F}$. Exchanging $F,G$ interchanges the two blocks of columns and takes $mn$ adjacent swaps.}
+\end{pf}
+
+\bi{这里交换的是直和的两个基块。对照 \eq{flipsign}，交换张量因子时的逆序数为 $\binom m2\binom n2$。关于 Sylvester 矩阵的排列，亦见 \citeppr{resultant}{1}{Reed College, \textit{The Resultant}}。}{Here we exchange two blocks of a direct sum basis. Interchanging tensor factors in \eq{flipsign} gave $\binom m2\binom n2$ inversions. For conventions on the Sylvester matrix see also \citeppr{resultant}{1}{Reed College, \textit{The Resultant}}.}
+
+\exmp{resquad}{一次式与二次式的结式}{A linear and a quadratic polynomial}
+\bi{对 $F=t^2+2,G=t-1$，各列依次为 $G,tG,F$，故}{For $F=t^2+2,G=t-1$ the columns in order are $G,tG,F$, so}
+\[
+    [L_{F,G}]=\begin{pmatrix}-1&0&2\\1&-1&0\\0&1&1\end{pmatrix},
+    \qquad \det L_{F,G}=3 .
+\]
+\bi{将末列移至最前方需要两次相邻对换，所以 $\Resu(G,F)$ 仍为 $3$。}{Moving the last column to the front takes two adjacent swaps, so $\Resu(G,F)$ is again $3$.}
+
+\sct{tamesymbol}{局部参数与驯符号}{Local parameters and tame symbols}
+\defin{tamesymbol}{驯符号}{Tame symbol}
+\bi{闭点 $x$ 处的局部参数是满足 $v_x(\pi)=1$ 的函数。在有限点 $P$ 处可取 $\pi=P$，在无穷远处可取 $\pi=1/t$。对 $f,g\in K^\times$ 写}{A local parameter at a closed point $x$ is a function with $v_x(\pi)=1$. At a finite point $P$ take $\pi=P$, and at infinity take $\pi=1/t$. For $f,g\in K^\times$ write}
+\[
+        f=\pi^m u,\qquad g=\pi^n w,\qquad
+          m=v_x(f),\quad n=v_x(g),\quad u,w\in\oh_x^\times .
+\]
+\bi{在剩余域中定义}{Define in the residue field}
+\begin{equation}\label{eq:tame}
+       \partial_x(f,g)=(-1)^{mn}\frac{u(x)^n}{w(x)^m}
+          =(-1)^{mn}\left(\frac{f^n}{g^m}\right)\!(x)
+                        \in k(x)^\times .
+\end{equation}
+\bi{最后一个商的阶为零，所以两个函数即使同时为零或有极点，也可以先约去局部参数，再取值。}{The last quotient has order zero. Even at a common zero or pole we can cancel the local parameter before evaluating.}
+
+\prop{tameproperties}{驯符号的基本性质}{Basic properties of the tame symbol}
+\bi{驯符号与参数的选择无关，对两变量分别满足乘法公式，且}{The tame symbol is independent of the parameter, multiplicative in each argument and satisfies}
+\[
+ \partial_x(g,f)=\partial_x(f,g)^{-1},\qquad
+ \partial_x(f,f)=(-1)^m,\qquad \partial_x(f,-f)=1.
+\]
+\begin{pf}
+\bi{把 $\pi$ 换成 $a\pi$ 后，分子、分母同乘 $a(x)^{-mn}$。相乘时赋值相加而单位部分相乘，给出双乘性。交换变量使分式取倒数。取 $g=f$ 时用 $m^2\equiv m\pmod2$，再乘上 $\partial_x(f,-1)=(-1)^m$ 得末式。}{Replacing $\pi$ by $a\pi$ multiplies numerator and denominator by $a(x)^{-mn}$. On products the orders add and the units multiply, giving bimultiplicativity. Exchanging arguments inverts the fraction. For $g=f$ use $m^2\equiv m\pmod2$ and then multiply by $\partial_x(f,-1)=(-1)^m$ to get the last formula.}
+\end{pf}
+
+\lemma{steinberg}{Steinberg 关系}{The Steinberg relation}
+\bi{若 $h\ne0,1$，则在每处都有 $\partial_x(h,1-h)=1$。}{If $h\ne0,1$ then $\partial_x(h,1-h)=1$ at every place.}
+\begin{pf}
+\bi{若 $h$ 有零点，则 $1-h$ 取值一。反之亦然。若两个都是单位，结论显然。若 $v_x(h)=m<0$，则 $1-h$ 也有阶 $m$，且 $h/(1-h)$ 在该点取值 $-1$。于是 \eq{tame} 给出 $(-1)^{m^2+m}=1$。}{At a zero of $h$ the function $1-h$ has value one, and conversely. If both are units there is nothing to prove. For $v_x(h)=m<0$ the order of $1-h$ is also $m$ and $h/(1-h)$ has value $-1$. Thus \eq{tame} gives $(-1)^{m^2+m}=1$.}
+\end{pf}
+
+\exmp{linearplaces}{两个一次函数的局部因子}{Local factors of two linear functions}
+\bi{设 $f=at+b,g=ct+d$，$ac\ne0$，$D=ad-bc\ne0$。在 $-b/a$ 处，$g$ 取值 $D/a$，故驯符号为 $a/D$。在 $-d/c$ 处得到 $-D/c$。无穷远处两者的阶都为 $-1$，单位部分取值 $a,c$，故驯符号为 $-c/a$。三者乘积正好为一。}{Let $f=at+b,g=ct+d$ with $ac\ne0$ and $D=ad-bc\ne0$. At $-b/a$, the value of $g$ is $D/a$, so the symbol is $a/D$. At $-d/c$ the symbol is $-D/c$. At infinity both orders are $-1$ and the unit parts have values $a,c$, giving $-c/a$. The three symbols multiply to one. }
+
+
+\sct{weilprod}{射影直线上的 Weil 互反律}{Weil reciprocity on the projective line}
+\thm{weilrecip}{射影直线上的 Weil 互反律}{Weil reciprocity on the projective line}
+\bi{对 $f,g\in k(t)^\times$，遍取射影直线的闭点 $x$，包括无穷远点，则}{For $f,g\in k(t)^\times$, take the product over all closed points $x$ of the projective line, including infinity. Then}
+\begin{equation}\label{eq:weilprod}
+                  \prod_x N_x(\partial_x(f,g))=1 .
+\end{equation}
+\begin{pf}
+\bi{两主除子的支集之外，两个函数均为单位，故只有有限多个因子不等于一。把左端记为 $W(f,g)$。由 \rref{tameproperties} 和 \eq{ratfactor}，只须计算常数和首一不可约多项式间的配对。}{Outside the two divisor supports both functions are units. Thus only finitely many factors can differ from one. Write $W(f,g)$ for the left side. By \rref{tameproperties} and \eq{ratfactor} it suffices to pair constants and monic irreducibles.}
+
+\bi{当 $f=c\in k^\times$ 时，局部因子为 $c^{v_x(g)\deg x}$，故 $W(c,g)=c^{\deg\divi g}=1$。若 $f=P,g=Q$ 是不同的首一不可约多项式，次数分别为 $d,e$，则有限处的贡献是}{For $f=c\in k^\times$ the local factors are $c^{v_x(g)\deg x}$ and $W(c,g)=c^{\deg\divi g}=1$. For distinct monic irreducibles $f=P,g=Q$ of degrees $d,e$, the finite contribution is}
+\[
+       \frac{N_Q(P\bmod Q)}{N_P(Q\bmod P)}=(-1)^{de}
+\]
+\bi{其中用到了 \eq{resultant}。无穷远处的阶为 $-d,-e$，单位部分的值均为一，故还须乘 $(-1)^{de}$。最后当 $f=g=P$ 时，$P$ 处的贡献为 $N_P(-1)=(-1)^d$，无穷远处为 $(-1)^{d^2}$，乘积仍为一。}{by \eq{resultant}. At infinity the orders are $-d,-e$ and both unit parts have value one, contributing a second factor $(-1)^{de}$. Finally, for $f=g=P$ the contribution at $P$ is $N_P(-1)=(-1)^d$ and the one at infinity is $(-1)^{d^2}$. Again the product is one.}
+\end{pf}
+\bi{这是 \citeppr{weibel}{244}{Weibel, \textit{The K-book}, III.6.5.3} 在有理函数域情形的乘法表述。章首的 $f=t,g=t-1$ 在 $0,1,\infty$ 三处分别给出 $-1,1,-1$。共同极点的符号补上了有限处缺少的一因子。}{This is the multiplicative form of \citeppr{weibel}{244}{Weibel, \textit{The K-book}, III.6.5.3} for a rational function field. Our opening pair $f=t,g=t-1$ gives $-1,1,-1$ at $0,1,\infty$ respectively. The common pole supplies exactly the missing sign.}
+
+\exmp{commonzero}{共同零点的贡献}{Contribution of a common zero}
+\bi{在 $\F_5(t)$ 中取 $f=t(t-1),\ g=t/(t-2)$。在 $0$ 处二者均有一阶零点，单位部分取值 $-1,-1/2$。所以符号为 $-(-1)/(-1/2)=-2=3$。}{In $\F_5(t)$ take $f=t(t-1),\ g=t/(t-2)$. At $0$ both have a simple zero, with unit values $-1,-1/2$. The symbol is therefore $-(-1)/(-1/2)=-2=3$.}
+\[
+ \begin{array}{c|rrr}
+ x& v_x(f)&v_x(g)&\partial_x(f,g)\\ \hline
+ 0&1&1&3\\
+ 1&1&0&4\\
+ 2&0&-1&3\\
+ \infty&-2&0&1
+ \end{array}
+\]
+\bi{在 $1$ 处得 $1/g(1)=4$，在 $2$ 处得 $1/f(2)=3$。这些都是一次点，乘积 $3\cdot4\cdot3\cdot1=36=1$。若漏掉共同零点的符号就会得到 $-1$。改用 $s=1/t$，则 $f=(1-s)/s^2,\ g=1/(1-2s)$。原来的零点现在是 $s$ 的无穷远点，两阶仍为一，故修正因子也不变。}{At $1$ we get $1/g(1)=4$, and at $2$ we get $1/f(2)=3$. All points in the table have degree one and the product is $3\cdot4\cdot3\cdot1=36=1$. Omitting the sign at the common zero would give $-1$. With $s=1/t$ we have $f=(1-s)/s^2,\ g=1/(1-2s)$. The former zero is now the point at infinity for $s$. Both orders remain one, so the sign is unchanged.}
+
+\cor{dissupp}{支集不交时的取值公式}{Evaluation for disjoint supports}
+\bi{若 $\divi f$ 与 $\divi g$ 的支集不交，则}{When $\divi f$ and $\divi g$ have disjoint supports,}
+\begin{equation}\label{eq:disjoint}
+                     f(\divi g)=g(\divi f).
+\end{equation}
+\begin{pf}
+\bi{每处至少有一个阶为零。由 \eq{diveval} 和 \eq{tame}，\eq{weilprod} 左端便是 $f(\divi g)/g(\divi f)$。}{At each place at least one order vanishes. By \eq{diveval} and \eq{tame} the left side of \eq{weilprod} is $f(\divi g)/g(\divi f)$.}
+\end{pf}
+\bi{一般函数域上的陈述见 \citeppr{artin}{10}{Hess and Massierer, \textit{Tame Class Field Theory for Global Function Fields}, Theorem 4.4}。若 $a,b,c,d$ 两两不同，取 $f=(t-a)/(t-b),\ g=(t-c)/(t-d)$。两者在无穷远处均取值一，公式化为}{For general function fields see \citeppr{artin}{10}{Hess and Massierer, \textit{Tame Class Field Theory for Global Function Fields}, Theorem 4.4}. For pairwise distinct $a,b,c,d$ take $f=(t-a)/(t-b),\ g=(t-c)/(t-d)$. Both have value one at infinity, and the formula becomes}
+\[
+       \frac{(c-a)(d-b)}{(c-b)(d-a)}
+             =\frac{(a-c)(b-d)}{(a-d)(b-c)} .
+\]
+\bi{一次点的情形只须交换各差的次序。高次点的取值可能分属不同的扩域，结式的作用就是比较它们的范数。}{For rational points we need only reverse the differences. Values at higher-degree points can lie in different extensions. The resultant compares their norms.}
+
+\cor{tdiv}{坐标函数的取值}{Evaluation of the coordinate function}
+\bi{若 $h$ 在 $0,\infty$ 均为单位，则}{If $h$ is a unit at $0,\infty$, then}
+\begin{equation}\label{eq:tdiv}
+                      t(\divi h)=h(0)/h(\infty).
+\end{equation}
+\begin{pf}
+\bi{用 $\divi t=[0]-[\infty]$ 代入 \eq{disjoint} 即得。也可直接写 $h=c\prod_{P\ne t}P^{n_P}$。由 $v_\infty(h)=0$ 知 $\sum_P n_P\deg P=0$，$h(\infty)=c$。于是}{Substitute $\divi t=[0]-[\infty]$ in \eq{disjoint}. Alternatively write $h=c\prod_{P\ne t}P^{n_P}$. Since $v_\infty(h)=0$ we have $\sum_P n_P\deg P=0$ and $h(\infty)=c$. Therefore}
+\[
+  t(\divi h)=\prod_{P\ne t}\big((-1)^{\deg P}P(0)\big)^{n_P}
+            =\prod_{P\ne t}P(0)^{n_P}=\frac{h(0)}{h(\infty)} .
+\]
+\end{pf}
+
+\sct{polyrecip}{多项式二次互反律与局部乘子}{Polynomial quadratic reciprocity and local multipliers}
+\thm{polyrecip}{多项式二次互反律}{Polynomial quadratic reciprocity}
+\bi{设 $q$ 为奇数，$P,Q$ 是 $k[t]$ 中不同的首一不可约多项式，次数为 $d,e$。记 $\chi_P(Q)$ 为 $Q\bmod P$ 在 $k(P)$ 中的二次特征。则}{Let $q$ be odd and let $P,Q$ be distinct monic irreducible polynomials in $k[t]$ of degrees $d,e$. Write $\chi_P(Q)$ for the quadratic character of $Q\bmod P$ in $k(P)$. Then}
+\[
+                  \chi_P(Q)\chi_Q(P)=(-1)^{de(q-1)/2}.
+\]
+\begin{pf}
+\bi{将 \eq{euler} 中的乘法置换和根数论证用于 $q^d$ 元域，得到}{The permutation and root count in the proof of \eq{euler}, applied to a field of $q^d$ elements, give}
+\[
+      \chi_P(z)=z^{(q^d-1)/2}
+          =\left(z^{1+q+\cdots+q^{d-1}}\right)^{(q-1)/2}
+          =\chi_k(N_P(z))\qquad(z\ne0).
+\]
+\bi{将 $\chi_k$ 作用于 \eq{resultant}。因 $\chi_k(-1)=(-1)^{(q-1)/2}$ 且两个符号在奇特征中不同，即得整数等式。}{Apply $\chi_k$ to \eq{resultant}. Since $\chi_k(-1)=(-1)^{(q-1)/2}$ and the signs are distinct in odd characteristic, we obtain the claimed integer equality.}
+\end{pf}
+
+\bi{在有理数域上，二次互反律的符号来自二进处。在这里每个剩余域中的 $2$ 都是单位，相应的符号是无穷远处的驯符号 $(-1)^{de}$ 在二次特征下的像。}{Over the rationals the reciprocity sign came from the dyadic place. Here $2$ is a unit in every residue field. The sign is the quadratic character of the tame symbol $(-1)^{de}$ at infinity.}
+
+\para{由局部置换能恢复的信息}{What the local permutations determine}
+\bi{置 $c_x=N_x(\partial_x(f,g))$。在两支集之并上，对每个 $c_x$ 取它在整个 $k$ 上的乘法置换 $M_{c_x}$。由 \rref{permsign}，$2\cmin(B(I-P_{M_{c_x}}))$ 的奇偶给出置换符号。这个符号等于 $\chi_k(c_x)$，因为 \rref{zolotarev} 后的 Vandermonde 计算在任意奇数阶有限域中都成立。对差映射取直和，\eq{optbinary} 说明所得渐近最小值为整数恰当 $\prod_x\chi_k(c_x)=1$。}{Put $c_x=N_x(\partial_x(f,g))$. For each point in the union of the two supports take the permutation $M_{c_x}$ of the whole field $k$ given by multiplication by $c_x$. By \rref{permsign} the parity of $2\cmin(B(I-P_{M_{c_x}}))$ records its sign. This equals $\chi_k(c_x)$, since the Vandermonde argument after \rref{zolotarev} works in every finite field of odd order. For the direct sum of the difference maps, \eq{optbinary} says that the asymptotic minimum is integral precisely when $\prod_x\chi_k(c_x)=1$.}
+
+\bi{这只是 \eq{weilprod} 在二次特征下的像。在 $\F_5^\times$ 中，$1,4$ 的二次特征相同，替换其中一个却会改变乘积。即使保留整个渐近最小值，也无法区分 $2$ 与 $3$。两者给出互逆置换，都固定零，在非零元上形成一个四阶循环。相应的秩同为 $5-2=3$，渐近最小值同为 $5+3/2$。}{This recovers only the image of \eq{weilprod} under a quadratic character. In $\F_5^\times$, the elements $1,4$ have the same quadratic character, yet substituting one for the other changes a product. Even the full asymptotic minimum fails to distinguish $2$ from $3$. They induce inverse permutations, each fixing zero with one four-cycle on the nonzero elements. Both ranks are $5-2=3$ and both minima $5+3/2$.}
+
+\bi{例如，任意给定的两组局部数据 $(2,3)$ 与 $(2,2)$ 逐项给出同样的最小值，乘积却分别是 $1$ 和 $4$。由 \eq{weilprod}，后一组不可能是一对函数的全部非平凡局部因子。下一章将用几个不同的参照置换来区别这两个乘子。}{For example, abstract local data $(2,3)$ and $(2,2)$ give identical minima term by term, but their products are $1$ and $4$. By \eq{weilprod} the second list cannot be the full list of nontrivial local factors of a pair of functions. The next chapter uses several reference permutations to distinguish the two multipliers.}
+
+\exercises{weiltame}
+\task{infnorm}{\bi{在 $\F_3(t)$ 上取 $P=t^2+1,Q=t-1$，求 \eq{resultant} 的两端。}{Evaluate both sides of \eq{resultant} for $P=t^2+1,Q=t-1$ over $\F_3(t)$.}}{\bi{设 $i^2=-1$，则 $(i-1)(-i-1)=2$，而 $P(1)=2$。次数积为偶数。}{For $i^2=-1$ the product $(i-1)(-i-1)$ is two and $P(1)=2$. The product of the degrees is even.}}
+
+\task{steincheck}{\bi{利用 Steinberg 关系，证明 $\partial_x(h,1-h^{-1})=\partial_x(h,h-1)/\partial_x(h,h)=1$，其中 $h\ne0,1$。}{Use the Steinberg relation to show $\partial_x(h,1-h^{-1})=\partial_x(h,h-1)/\partial_x(h,h)=1$ for $h\ne0,1$.}}{\bi{对 $h^{-1}$ 应用 \rref{steinberg}，再对第一个变量取逆即可。也可用 $h-1=-(1-h)$ 及 $\partial_x(h,-1)=\partial_x(h,h)$。}{Apply \rref{steinberg} to $h^{-1}$ and invert the first argument. Alternatively use $h-1=-(1-h)$ and $\partial_x(h,-1)=\partial_x(h,h)$.}}
+\task{fintame}{\bi{互素多项式 $F,G$ 的次数为 $m,n$，首项系数为 $a,b$。只用无穷远处和 \eq{weilprod} 求有限处因子的乘积。用两个一次式核对。}{Let coprime $F,G$ have degrees $m,n$ and leading coefficients $a,b$. Find the finite product from infinity and \eq{weilprod} alone, and check with two linear polynomials.}}{\bi{无穷远处因子为 $(-1)^{mn}a^{-n}b^m$，所以有限处乘积为 $(-1)^{mn}a^nb^{-m}$。对 $F=at+c,G=bt+d$，有限因子为 $a/(ad-bc)$ 和 $-(ad-bc)/b$，乘积为 $-a/b$。}{Infinity contributes $(-1)^{mn}a^{-n}b^m$, so the finite product is $(-1)^{mn}a^nb^{-m}$. For $F=at+c,G=bt+d$ the finite factors are $a/(ad-bc)$ and $-(ad-bc)/b$ with product $-a/b$.}}
+\task{cubicres}{\bi{在 $\F_3[t]$ 中，证明 $P=t^3-t+1,\ Q=t+1$ 不可约，计算两边的范数和二次特征，并核对 \eq{weilprod}。}{In $\F_3[t]$ prove $P=t^3-t+1,\ Q=t+1$ irreducible. Compute the two norms and quadratic characters and verify \eq{weilprod}.}}{\bi{对所有 $c\in\F_3$ 有 $P(c)=1$，故三次式无一次因子。$Q$ 为一次式。$N_Q(P)=1$，由 \eq{resultant} 得 $N_P(Q)=-1$。于是 $\chi_P(Q)=-1,\ \chi_Q(P)=1$。在 $P,Q,\infty$ 三处驯符号的范数为 $-1,1,-1$。}{For all $c\in\F_3$ we have $P(c)=1$, so the cubic has no linear factor. $Q$ is linear. We have $N_Q(P)=1$ and \eq{resultant} gives $N_P(Q)=-1$. Thus $\chi_P(Q)=-1,\ \chi_Q(P)=1$. The norms of the symbols at $P,Q,\infty$ are $-1,1,-1$.}}

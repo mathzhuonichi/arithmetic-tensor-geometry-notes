@@ -1,0 +1,231 @@
+\ch{terminal}{固定端点上的高精度比较}{High-precision comparison at fixed terminals}
+
+\bi{在直线上的 $A=0,B=1,C=3$ 三点考虑}{At the three sites $A=0,B=1,C=3$ on the line, consider}
+\begin{equation}\label{eq:roundedtarget}
+ Y_m=D_{AB}(2^{m-\lceil\sqrt m\rceil})\ten
+              D_{BC}(3^{\lfloor m/\log3\rfloor}).
+\end{equation}
+\bi{两个指标的对数维数都与 $m$ 等价，谱值为 $3m+o(m)$。但连第一组指标也比 $m$ 个二元指标少 $\lceil\sqrt m\rceil$ 个，不能直接把 $Y_m$ 当成固定张量的 $m$ 次幂。要应用上章的提升定理，我们将从 $Y_m$ 中截取某个固定张量的幂，并为近似张量另造一个固定的比较对象。}{The logarithmic dimensions are both asymptotic to $m$, and the spectral value is $3m+o(m)$. Even the first label, though, falls short of $m$ binary labels by $\lceil\sqrt m\rceil$. We cannot treat $Y_m$ as the $m$-th power of a fixed tensor. To apply lifting, we shall extract powers of one fixed tensor from $Y_m$ and construct another fixed tensor for comparison with the approximants.}
+
+\sct{terminal}{端点集上的谱上界}{Spectral bounds on the terminals}
+\bi{固定 $F=\R$ 或 $\C$，取有限端点集 $S\subset\R^k$，$|S|\ge2$。写 $\mathcal I=\{P\subseteq S:|P|\ge2\}$。在这些点上取一个普通谱点 $\varphi$，它给出的距离可以与原来的 Euclidean 距离很不相同。令}{Fix $F=\R$ or $\C$ and a finite set of terminals $S\subset\R^k$ with $|S|\ge2$. Put $\mathcal I=\{P\subseteq S:|P|\ge2\}$. An ordinary spectral point $\varphi$ on these sites may induce distances very different from the given Euclidean ones. Define}
+\begin{equation}\label{eq:tf}
+       t_\varphi=\max_{P\in\mathcal I}
+                    \frac{\log\varphi(D_P(2))}{\D(P)} .
+\end{equation}
+\bi{这里 $\D$ 为 \eq{higherwidth} 中的归一化平均宽度。取 $P=S$，分子是一。其余二元对角张量都是 $D_S(2)$ 的限制。因此}{Here $\D$ is the normalized mean width of \eq{higherwidth}. For $P=S$ the numerator is one. Every other binary diagonal is a restriction of $D_S(2)$. Hence}
+\[
+      0<1/\D(S)\le t_\varphi\le1/\min_{P\in\mathcal I}\D(P).
+\]
+\bi{由两点项可知，将各端点映至 $\log\varphi$ 确定的度量商，所得映射的 Lipschitz 常数至多为 $t_\varphi$。定义还同时考虑了所有较大的共享子集。}{The two-site terms show that the map taking each terminal to its image in the metric quotient of $\log\varphi$ has Lipschitz constant at most $t_\varphi$. The definition takes account of larger sets of readers as well.}
+
+\exmp{line013}{三个共线端点}{Three collinear terminals}
+\bi{仍取 $A=0,B=1,C=3$。记 $r_A,r_C$ 为以相应坐标作行指标的平坦秩。由 \rref{cut}，}{Return to $A=0,B=1,C=3$. Let $r_A,r_C$ be the flattening ranks using the indicated coordinate for rows. By \rref{cut},}
+\begin{ctable}{cccc}
+\toprule
+$P$ & $\D(P)$ & $\log r_A(D_P(2))$ & $\log r_C(D_P(2))$\\
+\midrule
+$AB$ & 1 & 1 & 0\\
+$BC$ & 2 & 0 & 1\\
+$AC$ & 3 & 1 & 1\\
+$ABC$ & 3 & 1 & 1\\
+\bottomrule
+\end{ctable}
+\bi{故 $t_{r_A}=1$，$t_{r_C}=1/2$，最大值依次在 $AB$ 和 $BC$ 上达到。只取整个点集会把二者都低估为 $1/3$。若将 $AB$ 缩短到 $1/100$，则 $t_{r_A}\ge100$。}{Thus $t_{r_A}=1$ and $t_{r_C}=1/2$, attained on $AB$ and $BC$ respectively. Testing only the entire set would underestimate both by giving the value $1/3$. If $AB$ is shortened to $1/100$ then $t_{r_A}\ge100$.}
+
+\defin{terminalbound}{端点谱上界}{Spectral bound on the terminals}
+\bi{若对 $S$ 上每个普通 $F$ 谱点 $\varphi$ 都有}{A nonnegative number $c$ is a \emph{spectral bound on the terminals} for $U$ if every ordinary spectral point $\varphi$ over $F$ on $S$ satisfies}
+\[
+                   \log\varphi(U)\le t_\varphi c ,
+\]
+\bi{则称非负实数 $c$ 是 $U$ 的端点谱上界。约定 $\log\varphi(0)=-\infty$。}{with the convention $\log\varphi(0)=-\infty$.}
+
+\prop{terminalcalc}{端点谱上界的运算}{Calculus of spectral bounds}
+\bi{$D_P(q)$ 有端点谱上界 $\D(P)\log q$。限制保持上界，张量积的上界可相加。若同型张量 $U_1,\ldots,U_l$ 的非平凡因子只在 $P$ 上，各自有上界 $c_i$，则其普通和有上界}{A spectral bound for $D_P(q)$ is $\D(P)\log q$. Restriction preserves a bound, and bounds add under tensor product. If tensors $U_1,\ldots,U_l$ of the same format have nontrivial factors only on $P$ and bounds $c_i$ respectively, their ordinary sum has bound}
+\[
+                       \max_i c_i+\D(P)\log l .
+\]
+\begin{pf}
+\bi{前两项由 \rref{wiremetric}、乘性与单调性得到。对于和，置 $a=\log\varphi(D_P(2))$。由 \rref{rescale}，若 $a>0$，在 $P$ 上取直和，得}{The first assertions follow from \rref{wiremetric}, multiplicativity and monotonicity. For a sum put $a=\log\varphi(D_P(2))$. By \rref{rescale}, when $a>0$ a direct sum taken on $P$ gives}
+\[
+ \log\varphi\Big(\sum_i U_i\Big)
+ \le a\log\sum_i\varphi(U_i)^{1/a}
+ \le \max_i\log\varphi(U_i)+a\log l .
+\]
+\bi{代入 $a\le t_\varphi\D(P)$ 即可。若 $a=0$，所有支撑在 $P$ 上的非零张量在 $\varphi$ 处的值均为一。}{Use $a\le t_\varphi\D(P)$. If $a=0$ then all nonzero tensors supported on $P$ have value one at $\varphi$.}
+\end{pf}
+
+\bi{记 $Y=\bt_\nu D_{P_\nu}(q_\nu)$，定义}{For $Y=\bt_\nu D_{P_\nu}(q_\nu)$ put}
+\begin{equation}\label{eq:weight}
+                 w(Y)=\sum_\nu\D(P_\nu)\log q_\nu .
+\end{equation}
+\bi{这既是端点谱上界，又是每个全空间相容系统在 $Y$ 上的谱值。事实上，若 $H=\D(S)\log\varphi_0$ 来自整个平坦空间，则 $t_{\varphi_0}=1/\D(S)$。由此，任一端点谱上界均不小于 $\Pow(U)$。一般不能仅由这个推理反向断定 $\Pow(U)$ 是端点谱上界，因为有限点集上的谱点未必能延拓，见 \sectref{extlimits}。}{This is a spectral bound on the terminals and also the value of $Y$ in every compatible system on the whole space. Indeed, if $H=\D(S)\log\varphi_0$ comes from the whole flat then $t_{\varphi_0}=1/\D(S)$. In particular every terminal bound dominates $\Pow(U)$. The converse does not follow from this argument. Finite spectral points need not extend, as we saw in \sectref{extlimits}, so one cannot infer that $\Pow(U)$ itself is a terminal bound.}
+
+\para{系数域的延拓。}{Extending the field.}
+\bi{给定整个空间上的有理模谱系统，可以在 $F$ 上选取相容的普通谱系统，使所有有理张量的值不变。对有限多个相容性要求，取所涉各点的并集，由 \rref{strict} 的扩域结论延拓一次，再限制回各子集。每个有限谱都是紧的，相容性和有理张量上的指定值都是闭条件。对这些谱的乘积用有限交性质即得结论。}{Given a rational modular system on the whole space one may choose a compatible ordinary system over $F$ preserving all rational evaluations. For finitely many compatibility requirements take the union of the sites involved. Use the scalar extension assertion of \rref{strict} once on this union, then restrict to the subsets. Each spectrum is compact, and compatibility and prescribed rational evaluations are closed conditions. Apply the finite intersection property to the product of these spectra.}
+
+\sct{commonbound}{同时控制所有谱点的直和}{A direct sum for all spectral points}
+\bi{回到 \rref{line013}。要使 $\log\varphi(X)\ge6t_\varphi$ 对每个 $\varphi$ 成立，最大比值既可能在 $AB$ 上，也可能在 $BC$ 上。把每个可能的子集各列一项，取}{Return to \rref{line013}. To arrange $\log\varphi(X)\ge6t_\varphi$ for every $\varphi$ we must allow the maximizing subset to be $AB$ for one point and $BC$ for another. Give each possible subset its own summand and take}
+\[
+    X=D_{AB}(2^6)\oplus D_{BC}(2^3)\oplus D_{AC}(2^2)\oplus D_{ABC}(2^2).
+\]
+\bi{在三个端点上同时取直和。若 $P$ 实现 \eq{tf} 的最大值，投影到这一项便给出所需的下界。在直线上的相容系统中，各块的值都是 $6$，故 $H(X)=3\log(4\cdot 2^{6/3})=12$。将各指数放大 $100$ 倍，值变为 $606$。若改用张量积，它就会从 $24$ 变为 $2400$。直和引入的附加项始终是 $3\log4=6$。}{Take the direct sum at all three terminals. If $P$ realizes the maximum in \eq{tf}, projecting to its block gives the desired lower bound. In the system on the line every block has value $6$, giving $H(X)=3\log(4\cdot 2^{6/3})=12$. Multiply all exponents by $100$ and the value becomes $606$. A tensor product would grow from $24$ to $2400$. The extra term for the direct sum stays equal to $3\log4=6$.}
+
+\lemma{uniformX}{统一比较张量}{A common comparison tensor}
+\bi{在已给定的模谱平坦空间上，记谱泛函为 $H_*$。对 $u>0$，令 $J=|\mathcal I|$，取}{Let $H_*$ be the functional on a given modular flat. For $u>0$ put $J=|\mathcal I|$ and set}
+\begin{equation}\label{eq:commonX}
+         X(u)=\bigoplus_{P\in\mathcal I}D_P(2^{\lceil u/\D(P)\rceil}).
+\end{equation}
+\bi{这是含单位坐标的整数张量，且对每个普通 $F$ 谱点 $\varphi$ 都有}{This integral tensor has a unit entry. For every ordinary spectral point $\varphi$ over $F$,}
+\[
+     \log\varphi(X(u))\ge ut_\varphi,\qquad
+     H_*(X(u))\le u+\max_P\D(P)+\D(S)\log J .
+\]
+\begin{pf}
+\bi{第一式由投影到实现最大值的那一项得到。第二式中，各块的 $H_*$ 值因向上取整至多比 $u$ 大 $\D(P)$。将各块的值代入 \eq{tag} 即可。}{Project to a maximizing summand for the first inequality. For the second, rounding up can raise the $H_*$ value of a block above $u$ by at most $\D(P)$. Substitute these values in \eq{tag}.}
+\end{pf}
+
+\bi{若 $S$ 只有三点，只取三对即可，因为 \rref{behrend} 给出三点的上界，而 $\D(S)$ 恰是半周长。若各点共线，只取相邻点对即可。把任一子集按顺序连成路径，再将各段细分为原点集的相邻小段。长度之和恰为这个子集的宽度，由 \eq{tree} 可知最大比值已在某个相邻点对上达到。}{For a triangle the three pairs suffice, by \rref{behrend} and the half-perimeter formula for $\D(S)$. On a line only adjacent pairs are needed. Join the sites of a subset in order, subdividing the resulting path into intervals between consecutive sites of $S$. Their lengths sum to the width of the subset. By \eq{tree} a consecutive pair attains the maximum ratio.}
+
+\sct{hptheorem}{共享指标乘积的高精度下界}{A high-precision bound for products of shared labels}
+\thm{terminalhp}{固定端点上的高精度比较}{High-precision comparison at fixed terminals}
+\bi{设 $S\subset\R^k$ 为固定的有限端点集，所在维数有模谱平坦空间。设 $Y_m$ 是 $S$ 上共享指标的张量积，$w_m=w(Y_m)=O(m)$。设同型的 $F$ 张量 $A_m$ 有端点谱上界 $c_m$。允许 $m$ 只遍历一个无界的正整数序列。}{Let $S\subset\R^k$ be a fixed finite set of terminals in a dimension admitting a modular flat. Suppose $Y_m$ is a product of shared labels on $S$ with $w_m=w(Y_m)=O(m)$. Let $A_m$ be an $F$-tensor of the same format with terminal bound $c_m$. The parameter $m$ may range over any unbounded sequence of positive integers.}
+
+\bi{若 $\mx{Y_m-A_m}\le2^{-\lambda_m m}$，$\lambda_m\to\infty$，则 $c_m\ge w_m-o(m)$。若对某个固定偶整数 $D\ge2$ 有}{If $\mx{Y_m-A_m}\le2^{-\lambda_m m}$ with $\lambda_m\to\infty$, then $c_m\ge w_m-o(m)$. If instead for a fixed even integer $D\ge2$ we have}
+\[
+ \begin{aligned}
+     Y_m&=A_m+P_m+N_m,\qquad \lambda_m\to\infty,\\
+     (P_m)_i&\in D^{\lceil\lambda_m m\rceil}\Z,\qquad
+     \mx{N_m}\le D^{-\lambda_m m},\qquad D^{h_m}(N_m)_i\in\Z
+ \end{aligned}
+\]
+\bi{其中 $h_m$ 是非负整数，则}{for nonnegative integers $h_m$, then}
+\begin{equation}\label{eq:hp}
+                    c_m+\D(S)\log(2+h_m)\ge w_m-o(m).
+\end{equation}
+\bi{整除误差的大小没有限制。这是 \citeppr{atg}{18}{\textit{Arithmetic tensor geometry}, Theorem 6.1}。}{There is no size bound on the divisible error. This is \citeppr{atg}{18}{\textit{Arithmetic tensor geometry}, Theorem 6.1}.}
+\begin{pf}
+\prstep{极限比例。}{Limiting proportions.}
+\bi{在纯范数情形令 $\ell_m=0$，另一情形令 $\ell_m=m^{-1}\log(2+h_m)$。若结论不成立，必有 $\epsilon>0$ 和一个子列满足}{In the norm-only case put $\ell_m=0$, and otherwise $\ell_m=m^{-1}\log(2+h_m)$. Failure of the conclusion gives $\epsilon>0$ and a subsequence on which}
+\[
+             c_m/m+\ell_m\D(S)\le w_m/m-\epsilon.
+\]
+\bi{在每个单点指标上只保留一个坐标，目标的其余因子不变。对 $A_m$ 和误差取同一坐标，谱上界、两种精度及分母条件均保持。合并共享点集相同的指标，记 $P$ 上合并后的维数的对数为 $a_{m,P}$，缺项记零。则}{Keep one coordinate of each singleton label, leaving the other target factors unchanged. Applying the same coordinate selection to $A_m$ and the errors preserves the spectral bound, both precisions and the denominator condition. Combine labels shared on the same subset. Let $a_{m,P}$ be the logarithmic dimension of the resulting label on $P$, taking zero for an absent one. Thus}
+\[
+       w_m=\sum_{P\in\mathcal I}a_{m,P}\D(P),\qquad
+               \sum_P a_{m,P}\le w_m/\min_P\D(P)=O(m).
+\]
+\bi{所有归一化的量都有界。因 $\mathcal I$ 有限，可再取一子列，使}{All normalized quantities are bounded. Since $\mathcal I$ is finite we can pass to a further subsequence with}
+\[
+ a_{m,P}/m\to\rho_P,\quad \ell_m\to\ell,\quad
+ c_m/m\to c_*,\quad w_m/m\to y=\sum_P\rho_P\D(P).
+\]
+\bi{于是 $c_*+\ell\D(S)\le y-\epsilon$。取 $s>c_*$ 和 $\xi>0$ 使 $s+(\ell+\xi)\D(S)<y$。例如可取 $s=c_*+\epsilon/3$，$\xi=\epsilon/(3\D(S))$。}{Now $c_*+\ell\D(S)\le y-\epsilon$. Choose $s>c_*$ and $\xi>0$ so that $s+(\ell+\xi)\D(S)<y$. For instance take $s=c_*+\epsilon/3$ and $\xi=\epsilon/(3\D(S))$.}
+
+\prstep{从变化的目标中选出固定张量的幂。}{Extracting powers of a fixed tensor.}
+\bi{给定小量 $\zeta>0$ 与大整数 $h$，令}{For a small $\zeta>0$ and a large integer $h$ put}
+\[
+        b_P=\lfloor h(\rho_P-\zeta)_+\rfloor,\qquad
+        T=\bt_P D_P(2^{b_P}),\qquad W=\sum_P\D(P).
+\]
+\bi{则 $H_*(T)\ge hy-(h\zeta+1)W$。预留 $\zeta$ 是必要的。例如 $a_{m,P}=m-1$ 的极限比例是一，但若取 $b_P=h$，在 $m=hn$ 时仍差一个二元指标。}{Then $H_*(T)\ge hy-(h\zeta+1)W$. The margin $\zeta$ is essential. For instance $a_{m,P}=m-1$ gives limiting proportion one, but choosing $b_P=h$ would leave us one binary label short at $m=hn$.}
+
+\bi{取 $n=\lfloor m/h\rfloor$。若 $\rho_P\le\zeta$ 则 $b_P=0$，否则对充分大的 $m$ 有}{Set $n=\lfloor m/h\rfloor$. If $\rho_P\le\zeta$ then $b_P=0$. Otherwise for large $m$,}
+\[
+           nb_P\le nh(\rho_P-\zeta)\le m(\rho_P-\zeta)\le a_{m,P}.
+\]
+\bi{在每组中保留 $2^{nb_P}$ 个相同的指标值，并重排为 $n$ 组，即得 $T^n$。即使 $a_{m,P}$ 不是整数，所作的仍是整数维数之间的坐标投影。}{In each group retain the same $2^{nb_P}$ values at all its sites. Regroup them into $n$ copies to obtain $T^n$. Even if $a_{m,P}$ is not integral this is a coordinate projection between spaces of integer dimension.}
+
+\prstep{严格比较的两个方向。}{Two strict inequalities.}
+\bi{取 $X=X(sh)$ 如 \eq{commonX}。仅有范数误差时令 $k_0=0$，否则令 $k_0=\lceil h(\ell+\xi)\rceil$，再取 $X'=X\ten D_S(2^{k_0})$。记 $U=\max_P\D(P)+\D(S)\log J$。由 \rref{uniformX}，}{Take $X=X(sh)$ as in \eq{commonX}. Set $k_0=0$ for norm error alone and $k_0=\lceil h(\ell+\xi)\rceil$ otherwise. Put $X'=X\ten D_S(2^{k_0})$ and write $U=\max_P\D(P)+\D(S)\log J$. By \rref{uniformX},}
+\[
+ H_*(T)-H_*(X')\ge
+ h\big[y-s-(\ell+\xi)\D(S)-\zeta W\big]-W-U-\D(S).
+\]
+\bi{先选 $\zeta$ 使方括号内为正，再选 $h$ 使整个右端为正。固定这两个参数，便有 $H_*(T)>H_*(X')$。}{First choose $\zeta$ to make the bracket positive and then $h$ to make the right side positive. Keeping both fixed gives $H_*(T)>H_*(X')$.}
+
+\bi{另一方面，对 $A_m$ 作上述坐标投影，记结果为 $A$。由 $hn/m\to1$ 和 $s>c_*$，最终 $c_m<shn$，故对每个普通谱点}{On the other hand, let $A$ be the coordinate projection of $A_m$ just used. Since $hn/m\to1$ and $s>c_*$, eventually $c_m<shn$. For every ordinary spectral point we have}
+\[
+          \log\varphi(A)\le t_\varphi c_m<t_\varphi shn\le n\log\varphi(X).
+\]
+\bi{这一步只用了 $X$。因 $m/n\to h$，精度指数除以 $n$ 仍趋于无穷。双误差情形还有 $\log(2+h_m)/n\to h\ell<k_0$。重合的 $n$ 任留一个，仍得到无界序列。由 \rref{liftpure} 或 \rref{liftmixed}，$T\modle X'$。于是 $H_*(T)\le H_*(X')$，矛盾。}{Only $X$ was used here. Since $m/n\to h$, dividing the precision exponent by $n$ still gives a quantity tending to infinity. With two errors we also have $\log(2+h_m)/n\to h\ell<k_0$. Choose one representative for each repeated $n$. The sequence is still unbounded. By \rref{liftpure} or \rref{liftmixed}, $T\modle X'$. Hence $H_*(T)\le H_*(X')$, a contradiction.}
+\end{pf}
+
+\sct{precisionexamples}{取整误差与规模条件}{Rounding and the size hypothesis}
+\exmp{block120}{三点上的固定比较张量}{A fixed comparison on three sites}
+\bi{对 \eq{roundedtarget} 取 $h_m=\lfloor2^{m/8}\rfloor$，故 $\ell=1/8$。若有双误差逼近且 $c_m\le2m$，则 \eq{hp} 左边除以 $m$ 后的上极限至多为 $2+3/8=19/8$，小于 $w_m/m$ 的极限三。可以具体写出导致矛盾的张量。令}{In \eq{roundedtarget} take $h_m=\lfloor2^{m/8}\rfloor$, so $\ell=1/8$. If a two-error approximation had $c_m\le2m$, the left side of \eq{hp} divided by $m$ would have upper limit at most $2+3/8=19/8$, below the limit three of $w_m/m$. We can exhibit the tensors giving the contradiction. Choose}
+\[
+ s=\tfrac94,\quad \xi=\tfrac1{24},\quad h=120,\quad\zeta=\tfrac1{60},
+ \qquad T=D_{AB}(2^{118})\ten D_{BC}(2^{118}).
+\]
+\bi{此时 $H_*(T)=354$，而 $sh=270$。张量 $X(270)$ 的四个直和分量如下。}{Here $H_*(T)=354$ and $sh=270$. The four summands of $X(270)$ are as follows.}
+\begin{ctable}{cccc}
+\toprule
+$P$ & $\D(P)$ & \bi{二元指标数}{Binary labels} & \bi{分量的谱值}{Value of the summand}\\
+\midrule
+$AB$ & 1 & 270 & 270\\
+$BC$ & 2 & 135 & 270\\
+$AC$ & 3 & 90 & 270\\
+$ABC$ & 3 & 90 & 270\\
+\bottomrule
+\end{ctable}
+\bi{故 $H_*(X)=270+3\log4=276$。再取 $k_0=\lceil120(1/8+1/24)\rceil=20$，得 $H_*(X')=336$，仍比目标小 $18$。}{Thus $H_*(X)=270+3\log4=276$. With $k_0=\lceil120(1/8+1/24)\rceil=20$, we have $H_*(X')=336$, still $18$ below the target.}
+
+\bi{令 $n=\lfloor m/120\rfloor$。当 $m\ge14400$ 时，$\lceil\sqrt m\rceil\le m/60$，两个对数维数分别至少为 $118m/120$ 和 $m-\log3$，都不小于 $118n$。又 $2m\le240n+238<270n$，所以严格比较所需的不等式已成立。}{Put $n=\lfloor m/120\rfloor$. For $m\ge14400$ we have $\lceil\sqrt m\rceil\le m/60$. The logarithmic dimensions are at least $118m/120$ and $m-\log3$ respectively, both at least $118n$. Also $2m\le240n+238<270n$, giving the required strict spectral inequality.}
+
+\counterex{sizehyp}{目标的总对数维数}{Total logarithmic size of the target}
+\bi{令 $B_q$ 为 $q+1$ 阶矩阵，对角元为一，非对角元为 $-1/q$。它的行和为零，在坐标和为零的子空间上等于 $(1+1/q)I$，故秩为 $q$。张量幂 $B_q^b$ 与 $I_{(q+1)^b}$ 逐项相差至多 $1/q$，因为非对角项中至少有一个因子绝对值为 $1/q$。}{Let $B_q$ have size $q+1$, diagonal entries one and off-diagonal entries $-1/q$. The row sums vanish. On the subspace of vectors of coordinate sum zero it acts by $(1+1/q)I$, so its rank is $q$. The tensor power $B_q^b$ differs entrywise from $I_{(q+1)^b}$ by at most $1/q$, since an off-diagonal entry has a factor of magnitude $1/q$.}
+
+\bi{取 $q=2^{m^2},b=mq$，在相距一的两点上，误差至多为 $2^{-m^2}$，谱值之差却为}{Set $q=2^{m^2},b=mq$ and place the matrices at unit distance. The error is at most $2^{-m^2}$ but the difference in spectral values is}
+\[
+            b\log(1+1/q)=mq\log(1+1/q)\ge m
+\]
+\bi{因为 $(1+1/q)^q\ge2$。这里 $w_m=mq\log(q+1)$ 不是 $O(m)$，这就说明了规模条件的作用。}{since $(1+1/q)^q\ge2$. Here $w_m=mq\log(q+1)$ is not $O(m)$, explaining the size hypothesis.}
+
+\counterex{fewpoints}{只检验平坦秩的局限}{Testing only flattening ranks}
+\bi{在 \rref{line013} 的三个点上令 $A_m=Y_m=D_{AB}(2^m)\ten D_{BC}(2^m)$，完全没有误差。三个平坦秩给出的下界为}{On the sites of \rref{line013} take $A_m=Y_m=D_{AB}(2^m)\ten D_{BC}(2^m)$ with no error at all. The three flattening ranks give the following bounds.}
+\begin{ctable}{cccc}
+\toprule
+$\varphi$ & $t_\varphi$ & $\log\varphi(Y_m)$ & $\log\varphi(Y_m)/t_\varphi$\\
+\midrule
+$r_A$ & $1$ & $m$ & $m$\\
+$r_B$ & $1$ & $2m$ & $2m$\\
+$r_C$ & $1/2$ & $m$ & $2m$\\
+\bottomrule
+\end{ctable}
+\bi{若只检验平坦秩，$2m$ 已够。直线上的相容系统却给出 $3m$。因此定义中的全体普通谱点不能换成全体平坦秩。}{Testing just the flattenings would admit $2m$, whereas the system on the line gives $3m$. All flattening ranks together cannot replace the ordinary spectrum in the definition.}
+
+\sct{sharpden}{分母项的最优系数}{The sharp coefficient of the denominator term}
+\bi{在两个点上，\rref{precisionloss} 中的秩一矩阵已显示出分母的影响。对更多的点，希望构造一个简单张量，恰在对角线上取值一，其余项都是 $M$ 的非零整数次幂。三个点时，指数 $u+v-2w$ 提示再次使用 Behrend 构造。}{For two sites the rank-one matrix of \rref{precisionloss} already exhibits the effect of denominators. For more sites we want a simple tensor equal to one precisely on the diagonal, with every other entry a nonzero integral power of $M$. At three sites the exponent $u+v-2w$ suggests returning to Behrend’s construction.}
+
+\prop{sharpden}{任意固定点集上的最优性}{Sharpness on every fixed set}
+\bi{对每个含 $p\ge2$ 个点的固定端点集 $S$，即使要求 $A_m$ 为简单张量，\eq{hp} 中 $\log(2+h_m)$ 的系数也不能取小于 $\D(S)$ 的常数。}{On every fixed set $S$ of $p\ge2$ sites the coefficient of $\log(2+h_m)$ in \eq{hp} cannot be reduced below $\D(S)$, even when $A_m$ is required to be simple.}
+\begin{pf}
+\bi{取 $b=2^s$，把 $\{0,\ldots,b-1\}^s$ 中的向量按平方范数分组。取最大的一组，以 $K=(p-1)b$ 为底编码为整数集 $B_s$。则}{Put $b=2^s$ and partition $\{0,\ldots,b-1\}^s$ by squared norm. Encode the largest class in base $K=(p-1)b$ as a set $B_s$ of integers. Thus}
+\[
+     B_s\subseteq[0,K^s),\qquad |B_s|\ge b^s/(s(b-1)^2+1).
+\]
+\bi{若 $\sum_{i<p}u_i=(p-1)u_p$ 在 $B_s$ 中成立，两边都无进位，故对应的数字向量 $V_i$ 满足同一关系。于是}{A relation $\sum_{i<p}u_i=(p-1)u_p$ in $B_s$ has no carries on either side, so the digit vectors $V_i$ satisfy the same relation. It follows that}
+\[
+ \sum_{i<p}\nr{V_i-V_p}^2=\sum_{i<p}\nr{V_i}^2-(p-1)\nr{V_p}^2=0.
+\]
+\bi{因此所有 $u_i$ 相等。取 $m=\lfloor\log|B_s|\rfloor$，任留 $2^m$ 个元素。必要时取一子列使 $m$ 严格增加。以这些元素编号各点的基，令}{Hence the $u_i$ are all equal. Take $m=\lfloor\log|B_s|\rfloor$ and keep any $2^m$ elements. Pass to a subsequence on which $m$ increases strictly if necessary. Index the local bases by the retained elements and put}
+\[
+ Y_m=D_S(2^m),\qquad M=D^{m^2},\qquad
+ (A_m)_{u_1\ldots u_p}=M^{\,u_1+\cdots+u_{p-1}-(p-1)u_p}.
+\]
+\bi{指数是各点函数之和，故 $A_m$ 是简单张量，$c_m=0$。指数为零时恰在对角线上。正指数项的相反数并入整除误差，负指数项的相反数并入范数误差。两种精度指数均为 $m^2$，分母指数可取 $h_m=m^2(p-1)K^s$。由}{The exponent is a sum of one-site functions, so $A_m$ is simple and $c_m=0$. The exponent vanishes precisely on the diagonal. Negate the positive-exponent entries for the divisible error and the negative-exponent entries for the norm error. Both precision exponents are $m^2$. We may take $h_m=m^2(p-1)K^s$. Since}
+\[
+              m=s^2-O(s+\log s),\qquad
+              \log K^s=s^2+s\log(p-1),
+\]
+\bi{得 $\log(2+h_m)/m\to1$。而 $w_m=m\D(S)$，任何严格较小的系数都会导致线性偏差。}{we get $\log(2+h_m)/m\to1$. As $w_m=m\D(S)$, any strictly smaller coefficient leaves a linear deficit.}
+\end{pf}
+
+\bi{特别地，正三角形的半周长不能换成直径。另一方面，定理要求端点集固定，才能同时选出所有子集的极限比例，并把 $\D(S)\log J$ 当作常数。在格点区域的边界上，端点数会随区域增大。到 \chref{fibres} 中，我们将把邻近的端点移至同一网格点，并用 \eq{transport} 估计这一移动引起的误差。}{In particular the half-perimeter of an equilateral triangle cannot be replaced by its diameter. Keeping the terminals fixed allowed simultaneous extraction of limiting proportions and made $\D(S)\log J$ a constant. On boundaries of growing lattice regions the number of sites increases. In \chref{fibres} we will move nearby sites to a common grid point and use \eq{transport} to bound the resulting change.}
+
+\exercises{terminal}
+\task{scaleedge}{\bi{对单位正三角形的一个单点平坦秩 $\varphi$，计算 $t_\varphi$。}{Compute $t_\varphi$ for a singleton flattening rank $\varphi$ on the unit equilateral triangle.}}{\bi{分开的一对给出一，同侧的一对给出零，三点给出 $2/3$，故最大值为一。}{A separated pair gives one, the other pair zero and the triple $2/3$. The maximum is one.}}
+\task{linebounds}{\bi{设 $x_1<\cdots<x_p$。相邻点间各共享 $m_i$ 比特。求前 $j$ 点与其余点之间的平坦秩所对应的 $t_\varphi$。这些平坦秩强制的最小上界是多少？}{For $x_1<\cdots<x_p$ let neighboring pairs share $m_i$ bits. Compute $t_\varphi$ for the flattening separating the first $j$ sites. What is the smallest bound forced by these ranks?}}{\bi{令 $g_j=x_{j+1}-x_j$。跨越此二分的最小宽度是 $g_j$，故 $t_\varphi=1/g_j$。相应对数秩为 $m_j$，这族检验给出 $\max_j m_jg_j$，全谱则要求 $\sum_j m_jg_j$。}{Put $g_j=x_{j+1}-x_j$. The smallest width across this cut is $g_j$, hence $t_\varphi=1/g_j$. The logarithmic rank is $m_j$. The selected tests give $\max_j m_jg_j$, while the full spectrum requires $\sum_j m_jg_j$.}}
+\task{heightsharp}{\bi{在相距一的两点用 $A_{ij}=D^{m^2(i-j)}$ 逼近 $I_{2^m}$，直接验证 \eq{hp} 中的分母系数。}{At unit distance approximate $I_{2^m}$ by $A_{ij}=D^{m^2(i-j)}$ and verify the denominator coefficient in \eq{hp} directly.}}{\bi{矩阵秩为一，两种精度指数均为 $m^2$，分母指数为 $m^2(2^m-1)$。故其对数为 $m+O(\log m)$，与目标谱值 $m$ 的首项一致。}{The matrix has rank one, both precision exponents are $m^2$, and the denominator exponent is $m^2(2^m-1)$. Its logarithm $m+O(\log m)$ has the same leading term as the target value $m$.}}
+\task{interden}{\bi{设 $h_m\le2^{\alpha m+o(m)}$。由 \eq{hp} 求 $\liminf c_m/m$ 的下界。当 $0\le\alpha\le1$ 时，对 $Y_m=D_S(2^m)$ 构造取到下界的子列。}{If $h_m\le2^{\alpha m+o(m)}$, bound $\liminf c_m/m$ below using \eq{hp}. For $0\le\alpha\le1$ construct a subsequence attaining the bound for $Y_m=D_S(2^m)$.}}{\bi{下界为 $\max(0,\liminf w_m/m-\alpha\D(S))$。若 $\alpha=0$，取精确目标。否则以 $l$ 记 \rref{sharpden} 的对数维数，取 $m=\lceil l/\alpha\rceil$，同乘 $D_S(2^{m-l})$。精度指数 $l^2$ 除以 $m$ 仍趋于无穷，而分母项归一化后趋于 $\alpha\D(S)$，近似的上界为 $(m-l)\D(S)$。}{The bound is $\max(0,\liminf w_m/m-\alpha\D(S))$. For $\alpha=0$ take the exact target. Otherwise let $l$ denote the logarithmic dimension in \rref{sharpden}, take $m=\lceil l/\alpha\rceil$ and tensor with $D_S(2^{m-l})$. The exponent $l^2$ divided by $m$ still tends to infinity. The normalized denominator term tends to $\alpha\D(S)$, and the bound on the approximant is $(m-l)\D(S)$.}}

@@ -1,0 +1,12 @@
+% Run XeLaTeX on zh.tex or en.tex. See README.md for the build command.
+\documentclass[10pt,twoside,openany]{book}
+\input{style}
+\begin{document}
+\let\cleardoublepage\clearpage
+\frontmatter
+\input{text/front}
+\mainmatter
+\foreachchapter
+\backmatter
+\input{text/end}
+\end{document}

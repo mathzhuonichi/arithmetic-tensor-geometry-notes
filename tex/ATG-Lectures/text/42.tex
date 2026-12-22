@@ -1,0 +1,108 @@
+\ch{weil}{Weil 配对与分圆特征}{The Weil pairing and the cyclotomic character}
+
+\bi{上一章的行列式给每个连通分支标了一个剩余类。选定 $\zeta_N=\exp(2\pi\ii/N)$，便可把它写成一个单位根。若}{The determinant in the preceding chapter labels a component by a residue class. With $\zeta_N=\exp(2\pi\ii/N)$ we can write the label as a root of unity. For}
+\begin{equation}\label{eq:welifts}
+      P=p_0\bmod\Lambda_\tau,\quad Q=q_0\bmod\Lambda_\tau,\qquad
+      p_0=\frac{a+b\tau}{N},\quad q_0=\frac{c+d\tau}{N},
+\end{equation}
+\bi{定义 $e_{\rm an}(P,Q)=\zeta_N^{ad-bc}$。换格基或换代表元都不改变这个值。作为列的函数，行列式双线性且交替。若 $P$ 与 $P_0,Q_0$ 的配对都为一，则 $\zeta_N^{-b}=\zeta_N^a=1$，所以 $P=O$。这就证明了非退化性。即使 $N$ 为合数，配对值为本原根也恰好等价于两列构成基。}{put $e_{\rm an}(P,Q)=\zeta_N^{ad-bc}$. It is unchanged by a change of oriented lattice basis or of representatives. The determinant is bilinear and alternating in the columns. If $P$ pairs trivially with $P_0,Q_0$, then $\zeta_N^{-b}=\zeta_N^a=1$, whence $P=O$. This proves nondegeneracy. Even for composite $N$, the value is primitive exactly when the columns form a basis.}
+
+\bi{要计算 Galois 作用，还有个困难。域自同构未必连续，不能让它逐项作用在复指数的幂级数上。为此先用曲线上的有理函数重新构造配对，再比较两个公式。}{There is a difficulty with using this formula to compute the Galois action. Field automorphisms need not be continuous, so we cannot apply one term by term to the exponential series. We first construct a pairing with rational functions on the curve, then compare the formulas.}
+
+\sct{weildiv}{椭圆曲线上的主除子}{Principal divisors on an elliptic curve}
+\bi{令 $E$ 为代数闭域上的椭圆曲线，特征为零。用 $[A]$ 表示点除子。例如 $[A]+[B]$ 的次数是二，$[A+B]$ 的次数是一。}{Let $E$ be an elliptic curve over an algebraically closed field of characteristic zero. Write $[A]$ for the divisor of a point. Thus $[A]+[B]$ has degree two and $[A+B]$ has degree one.}
+
+\lemma{weilprincipal}{群和相等的两列点}{Two lists with equal group sums}
+\bi{若两列点长度相同，且 $\sum A_i=\sum B_i$ 在 $E$ 中成立，则 $\sum[A_i]-\sum[B_i]$ 为主除子。}{If two lists have the same length and $\sum A_i=\sum B_i$ in $E$, then $\sum[A_i]-\sum[B_i]$ is principal.}
+\begin{pf}
+\bi{以过 $A,B$ 的直线除以过 $A+B$ 的竖直线。第三个交点 $-(A+B)$ 抵消，所得函数 $\ell_{A,B}$ 满足}{Divide the line through $A,B$ by the vertical line through $A+B$. The third intersection $-(A+B)$ cancels, leaving a function $\ell_{A,B}$ with}
+\[
+          \divi(\ell_{A,B})=[A]+[B]-[A+B]-[O].
+\]
+\bi{重合时取切线。若 $B=-A$ 且 $A\ne O$，直接取 $x-x(A)$。有一点为 $O$ 时取常数一。令 $S_j=\sum_{i\le j} A_i$，将 $\ell_{S_{j-1},A_j}$ 从第二项起相乘，所得除子为 $\sum[A_i]-[S_m]-(m-1)[O]$。除以另一列的相应乘积即可。}{Use the tangent for coincident points. For $B=-A$ with $A\ne O$ use $x-x(A)$, and take the constant one if a point is $O$. Put $S_j=\sum_{i\le j} A_i$. Multiplying $\ell_{S_{j-1},A_j}$ from the second term onwards gives divisor $\sum[A_i]-[S_m]-(m-1)[O]$. Divide by the analogous product for the second list.}
+\end{pf}
+
+\bi{对 $P\in E[N]$ 取 $R$ 使 $NR=P$。乘 $N$ 的两个纤维 $R+E[N]$ 与 $E[N]$ 各有 $N^2$ 个点，群和之差为 $N^2R=NP=O$。因此可取有理函数 $g_P$ 满足}{For $P\in E[N]$ choose $R$ with $NR=P$. The two fibers $R+E[N]$ and $E[N]$ of multiplication by $N$ each have $N^2$ points and their sums differ by $N^2R=NP=O$. Thus a rational function $g_P$ exists with}
+\begin{equation}\label{eq:weildp}
+        \divi(g_P)=D_P=[N]^*([P]-[O])
+                     =\sum_{NX=P}[X]-\sum_{NX=O}[X].
+\end{equation}
+\bi{例如 $N=5,\ P=1/5$ 时，第一列由第二列平移 $1/25$ 得到。若曲线与点的坐标都是代数数，两个有限纤维中的点也都是代数点，上述直线构造给出的函数可取代数系数。}{For $N=5,\ P=1/5$ the first list is the second translated by $1/25$. If the curve and the points are algebraic, so are all the points in the two finite fibers. The line construction then gives a function with algebraic coefficients.}
+
+\sct{weilpair}{平移公式及其解析计算}{The translation formula and its analytic evaluation}
+
+\defin{weilquot}{Weil 配对}{The Weil pairing}
+\bi{沿用 \eq{weildp}，定义}{With the convention of \eq{weildp} define}
+\begin{equation}\label{eq:weilquot}
+                   e_{N,E}(P,Q)=\frac{g_P(X+Q)}{g_P(X)}
+                   \qquad(P,Q\in E[N]).
+\end{equation}
+
+\prop{weilequiv}{配对的等变性}{Equivariance of the pairing}
+\bi{上式与 $X$ 及 $g_P$ 的选取无关，取值于 $\mu_N$，对第二个变量为群同态。保持原点的同构保持配对，域自同构 $\sigma$ 满足}{The quotient is independent of $X$ and the choice of $g_P$, takes values in $\mu_N$ and is a homomorphism in the second variable. Isomorphisms preserving the origin preserve the pairing. For every field automorphism $\sigma$,}
+\begin{equation}\label{eq:weilequiv}
+                e_{N,E^\sigma}(\sigma P,\sigma Q)=\sigma e_{N,E}(P,Q).
+\end{equation}
+\begin{pf}
+\bi{因 $NQ=O$，平移 $Q$ 保持两个纤维。故商的除子为零，在光滑射影曲线上它是常数。换用另一个 $g_P$ 只差一个消去的常数。平移 $Q+Q'$ 时插入中间值 $g_P(X+Q)$，即得两个商的乘积，于是 $e_N(P,Q)^N=e_N(P,O)=1$。}{Since $NQ=O$, translation by $Q$ preserves both fibers. The quotient has divisor zero, so it is constant on the smooth projective curve. Another choice of $g_P$ differs by a constant which cancels. For translation by $Q+Q'$ insert the intermediate value $g_P(X+Q)$ to obtain the product of the two quotients. Thus $e_N(P,Q)^N=e_N(P,O)=1$.}
+
+\bi{将 $\sigma$ 同时作用于系数与点坐标，等式 \eq{weildp} 就变成 $\divi(\sigma g_P)=D_{\sigma P}$。代入 \eq{weilquot} 得 \eq{weilequiv}。对同构 $\phi$，改用 $g_P\circ\phi^{-1}$ 即可。}{Applying $\sigma$ to coefficients and point coordinates turns \eq{weildp} into $\divi(\sigma g_P)=D_{\sigma P}$. Substitute in \eq{weilquot} to obtain \eq{weilequiv}. For an isomorphism $\phi$ use $g_P\circ\phi^{-1}$ instead.}
+\end{pf}
+
+\thm{WP}{Weil 配对的行列式公式}{The determinant formula for the Weil pairing}
+\bi{取 \eq{welifts} 中的代表元，则 $e_{N,E}(P,Q)=\zeta_N^{ad-bc}$。因此这是一个非退化交替双线性配对。}{With representatives as in \eq{welifts} we have $e_{N,E}(P,Q)=\zeta_N^{ad-bc}$. In particular this is a perfect alternating bilinear pairing.}
+\begin{pf}
+\bi{令 $q=\exp(2\pi\ii\tau),\ w=\exp(2\pi\ii z)$，考虑下列 theta 乘积。}{Put $q=\exp(2\pi\ii\tau),\ w=\exp(2\pi\ii z)$ and consider the theta product}
+\[
+            \Theta(z)=(1-w)\prod_{j\ge1}(1-q^jw)(1-q^j/w).
+\]
+\bi{紧集上 $w$ 及其倒数有界，且 $|q|<1$，故尾项的对数级数局部一致绝对收敛。零点恰在 $w=q^j$，$j\in\Z$，每处只有一个因子为零，且为单零点。所以 $\Theta$ 的零点恰是格点。以 $qw$ 代 $w$，相邻因子约去后只剩 $(1-1/w)/(1-w)=-1/w$。即}{On compact sets $w$ and its inverse are bounded. Since $|q|<1$, the logarithms of the tail converge absolutely and locally uniformly. Precisely one factor has a simple zero at each $w=q^j$, $j\in\Z$. The zeros of $\Theta$ are therefore exactly the lattice points. Substituting $qw$ for $w$ cancels all but $(1-1/w)/(1-w)=-1/w$. Thus}
+\[
+       \Theta(z+1)=\Theta(z),\qquad
+       \Theta(z+\tau)=-\exp(-2\pi\ii z)\Theta(z).
+\]
+\bi{令 $R(z)=\Theta(z-p_0)/\Theta(z)$，则 $\tau$ 方向的乘子为 $\exp(2\pi\ii p_0)$。因此}{Put $R(z)=\Theta(z-p_0)/\Theta(z)$. Its multiplier in the $\tau$ direction is $\exp(2\pi\ii p_0)$. Consequently}
+\[
+             G_P(z)=\exp(-2\pi\ii bz)\,R(Nz)
+\]
+\bi{有周期 $1,\tau$。事实上，沿 $\tau$ 平移时后一个因子带来 $\exp(2\pi\ii Np_0)=\exp(2\pi\ii b\tau)$，恰被前一因子抵消。零极点给出 \eq{weildp}，故 $G_P/g_P$ 在紧环面上是常数。于是}{has periods $1,\tau$. Translation by $\tau$ contributes a factor $\exp(2\pi\ii Np_0)=\exp(2\pi\ii b\tau)$ from the second term, canceled by the first. The zeros and poles give \eq{weildp}, so $G_P/g_P$ is constant on the compact torus. Hence}
+\[
+ \frac{G_P(z+q_0)}{G_P(z)}
+   =\exp(2\pi\ii(dp_0-bq_0))=\exp\!\left(2\pi\ii\frac{ad-bc}{N}\right).
+\]
+\bi{这决定了符号。若交换 \eq{weilquot} 中两个变量的次序，答案就取逆。开头的行列式计算证明了其余断言。}{This fixes the sign. Interchanging the two arguments in \eq{weilquot} would invert the answer. The opening determinant calculation gives the remaining assertions.}
+\end{pf}
+\bi{对一般特征零域，可将等式中有限多个系数和坐标放进有限生成的子域，再将它嵌入 $\C$。一般代数构造及约定见 Sutherland，\citeppr{wp}{7}{定理 23.18}及 \citeppr{wp}{10}{注 23.21 和定理 23.23}。}{Over an arbitrary field of characteristic zero put the finitely many coefficients and coordinates in a finitely generated subfield and embed it in $\C$. For the algebraic construction and conventions see Sutherland, \citeppr{wp}{7}{Theorem 23.18} and \citeppr{wp}{10}{Remark 23.21 and Theorem 23.23}.}
+
+\sct{weildet}{挠点表示的外平方}{The exterior square of the torsion representation}
+\bi{取任一基 $(P,Q)$。双线性和交替性给出}{For any basis $(P,Q)$, bilinearity and alternation give}
+\begin{equation}\label{eq:wpdet}
+ e_N(aP+cQ,bP+dQ)=e_N(P,Q)^{ad-bc}.
+\end{equation}
+\bi{这就是外平方 $\bigwedge^2_{\Z/N\Z}E[N]\simeq\mu_N$。对 $E/\Q$，在此基中记 Galois 表示为 $\rho_N$，并令 $\sigma(\zeta_N)=\zeta_N^{\chi_N(\sigma)}$。}{This identifies $\bigwedge^2_{\Z/N\Z}E[N]\simeq\mu_N$. For $E/\Q$ write $\rho_N$ for the Galois representation in this basis and define the cyclotomic character by $\sigma(\zeta_N)=\zeta_N^{\chi_N(\sigma)}$.}
+\cor{weildet}{分圆特征}{The cyclotomic character}
+\bi{$\det\rho_N=\chi_N$。}{We have $\det\rho_N=\chi_N$.}
+\begin{pf}
+\bi{由 \eq{wpdet} 和 \eq{weilequiv}，$e_N(P,Q)$ 的 $\det\rho_N(\sigma)$ 次幂与其 $\chi_N(\sigma)$ 次幂相同。该根的阶为 $N$，故两指数模 $N$ 同余。}{By \eq{wpdet} and \eq{weilequiv} the powers of $e_N(P,Q)$ with exponents $\det\rho_N(\sigma)$ and $\chi_N(\sigma)$ agree. The root has order $N$, so the exponents agree modulo $N$.}
+\end{pf}
+
+\inputthm{weilmodel}{全级模曲线的有理模型}{A rational model for full level}
+\bi{全级有序基的粗模曲线定义在 $\Q$ 上。Galois 在几何点上将曲线与标记同时共轭。Weil 配对给出到本原 $N$ 次单位根概形的态射。见 \citeppr{modmodel}{100}{Milne，第 8 节}及 \citeppr{rszb}{9}{Rouse、Sutherland 和 Zureick-Brown 关于几何分支的讨论}。}{The coarse moduli curve of all ordered bases of full level is defined over $\Q$. Galois acts on geometric points by conjugating curve and marking together. The Weil pairing gives a morphism to the scheme of primitive $N$th roots. See \citeppr{modmodel}{100}{Milne, §8} and \citeppr{rszb}{9}{Rouse, Sutherland and Zureick-Brown on geometric components}.}
+
+\cor{weilfrob}{连通分支的定义域与 Frobenius}{Fields of definition and Frobenius on components}
+\bi{在这个模型中，标号为 $\zeta$ 的几何分支的最小定义域为 $\Q(\zeta)$。写 $\zeta=\zeta_N^u$，则对 $\ell\nmid N$，算术 Frobenius 在分支上的作用是 $u\mapsto\ell u$。}{In this model the component labeled by $\zeta$ has minimal field of definition $\Q(\zeta)$. Write $\zeta=\zeta_N^u$. At $\ell\nmid N$ arithmetic Frobenius acts on components by $u\mapsto\ell u$.}
+\begin{pf}
+\bi{由 \rref{levelcomp} 与 \rref{WP}，配对映射的每个几何纤维恰为一个分支。它在 $\Q(\zeta)$ 上有定义，而保持分支的自同构必须固定标号。由 \rref{cyclogalois} 及分圆域中 Frobenius 的公式即得结论。}{By \rref{levelcomp} and \rref{WP} each geometric fiber of the pairing map is one component. It is defined over $\Q(\zeta)$, and every automorphism stabilizing the component fixes its label. Apply \rref{cyclogalois} and the Frobenius formula in a cyclotomic field.}
+\end{pf}
+
+\bi{在 $N=5$ 时，$\Frob_2$ 是 $(1\ 2\ 4\ 3)$。几何 Frobenius 是逆置换。两者有相同的循环长度，却作用不同。一般地，对 $U_N$ 上乘 $u$ 的置换 $T_u$，令 $m=\varphi(N),\ d=\ord_N(u)$。由 \rref{permsign}，}{At $N=5$, $\Frob_2$ is $(1\ 2\ 4\ 3)$. Geometric Frobenius gives its inverse. The cycle lengths coincide although the actions differ. More generally, let $T_u$ denote multiplication by $u$ on $U_N$. Put $m=\varphi(N),\ d=\ord_N(u)$. By \rref{permsign},}
+\begin{equation}\label{eq:weilcnt}
+     \cmin(B(T_u-I))=m+\tfrac12(m-m/d).
+\end{equation}
+\bi{这里将置换矩阵视为二元域上的矩阵。当 $N=p$ 为奇素数时，\rref{zolotarev} 说明 \eq{weilcnt} 的两倍的奇偶性给出 $\Leg{u}{p}$。要区分两个同阶元素，须比较相对置换。}{Here the permutation matrices are over the binary field. For an odd prime $N=p$ the parity of twice \eq{weilcnt} gives $\Leg{u}{p}$ by \rref{zolotarev}. To distinguish two elements of the same order we shall compare their relative permutation.}
+
+\exercises{weil}
+\task{compositebasis}{\bi{取 $N=6,\ P=2P_0+3Q_0$。求 $P$ 及它与两个标准基向量配对值的阶。构造 $Q$ 使 $e_6(P,Q)=\zeta_6$。}{Set $N=6,\ P=2P_0+3Q_0$. Find the order of $P$ and the orders of its pairings with the standard basis vectors. Find $Q$ with $e_6(P,Q)=\zeta_6$.}}{\bi{点的阶为六，而配对值 $\zeta_6^{-3},\zeta_6^2$ 的阶为二和三。取 $Q=P_0+2Q_0$，得 $2\cdot2-3=1$。满阶点与两个标准基向量的配对都可以是非本原根。}{The point has order six but the values $\zeta_6^{-3},\zeta_6^2$ have orders two and three. Take $Q=P_0+2Q_0$, since $2\cdot2-3=1$. Neither standard pairing need be primitive.}}
+\task{geofrob}{\bi{对 $N=7,\ell=11$，比较算术与几何 Frobenius 的行列式、置换符号和 \eq{weilcnt} 的数值，再计算相对置换的值。}{For $N=7,\ell=11$ compare the determinants, signs and values in \eq{weilcnt} for arithmetic and geometric Frobenius. Compute the value for their relative permutation.}}{\bi{乘数为 $4$ 和 $2$，后者为 $(1\ 2\ 4)(3\ 6\ 5)$。两者符号均为正，数值均为 $8$。相对置换 $T_4^{-1}T_2=T_4$ 仍给出 $8$，恒等置换则给出 $6$。}{The multipliers are $4$ and $2$, the latter acting as $(1\ 2\ 4)(3\ 6\ 5)$. Both signs are positive and both values are $8$. The relative permutation $T_4^{-1}T_2=T_4$ again gives $8$, compared with $6$ for the identity.}}
+\task{nlev}{\bi{求 $N=8$ 时的分支数及 $\mathrm{Frob}_3$ 的轨道。}{For $N=8$ find the components and the orbits of $\mathrm{Frob}_3$.}}{\bi{四个分支，乘以 $3$ 的轨道为 $\{1,3\}$ 与 $\{5,7\}$。}{The four labels form the orbits $\{1,3\}$ and $\{5,7\}$ under multiplication by three.}}
+

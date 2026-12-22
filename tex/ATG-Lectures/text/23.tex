@@ -1,0 +1,104 @@
+\ch{applications}{整数提升与三点张量的逼近}{Integral lifts and approximation at three sites}
+
+\bi{给一个整数张量规定模二的剩余类。有时整个剩余类中的张量都能靠换基化成同一个张量。有时换基已经无能为力，而 \rref{parity} 仍能给出同一个下界。先看两个只差一个维数的例子。}{Fix the residue class of an integral tensor modulo two. In some cases every lift can be brought to a single tensor by changes of basis. In others the orbits differ, yet \rref{parity} gives the same lower bound. Two examples in consecutive dimensions illustrate the distinction.}
+
+\sct{pencillift}{二元与三元对角张量的提升}{Lifts of diagonals of sizes two and three}
+\prop{lift222}{二元对角张量的复等价类}{The complex orbit of the binary diagonal}
+\bi{若 $Z$ 为 $2\times2\times2$ 整数张量且 $Z\equiv e_{000}+e_{111}\pmod2$，则在 $\C$ 上 $Z$ 与二元对角张量局部等价。}{Let $Z$ be an integral $2\times2\times2$ tensor satisfying $Z\equiv e_{000}+e_{111}\pmod2$. Then over $\C$, $Z$ is locally equivalent to the binary diagonal.}
+\begin{pf}
+\bi{取 \sectref{pencil} 的矩阵束，有}{Form the pencil of \sectref{pencil}. Its determinant satisfies}
+\[
+          \det M_Z(x,y)=ax^2+bxy+cy^2\equiv xy\pmod2 .
+\]
+\bi{判别式 $b^2-4ac$ 是奇数，故在复射影直线上有两个不同的零点。取这两个方向的矩阵作新切片。它们都非零，否则行列式是线性式平方的倍数。将这两个秩一矩阵写成 $u_iv_i\topm$。若 $u_0,u_1$ 或 $v_0,v_1$ 相关，行列式就恒为零。用这两组向量作基，正好得到对角张量。}{The discriminant $b^2-4ac$ is odd, giving two distinct zeros on the complex projective line. Use the corresponding matrices as new slices. Neither is zero, for then the determinant would be a multiple of a square. Write these rank-one matrices as $u_iv_i\topm$. Dependence of either $u_0,u_1$ or $v_0,v_1$ would make the determinant identically zero. The two pairs of bases give the diagonal tensor.}
+\end{pf}
+\bi{于是，在单位正三角形上，每个相容的复谱泛函在这些提升上的值都恰为 $3/2$。}{On the unit equilateral triangle every compatible complex spectral functional thus takes the value $3/2$ on every lift.}
+
+\exmp{lift333}{三元对角张量的非等价提升}{An inequivalent lift of a size-three diagonal}
+\bi{令 $Z=D_{ABC}(3)+2e_{012}$。沿第一个指标取切片，它们张成}{Set $Z=D_{ABC}(3)+2e_{012}$. Slicing along the first index gives the space}
+\[
+              \Span\{E_{00}+2E_{12},E_{11},E_{22}\}.
+\]
+\bi{若第一项的系数为 $x\ne0$，取第 $0,1$ 行与第 $0,2$ 列，子式为 $2x^2$。故秩一切片只张成二维空间。对角张量的秩一切片却张成三维空间，二者不等价。尽管如此，\rref{parity} 仍给出 $\Pow(Z)\ge\tfrac32\log3$。}{For a nonzero coefficient $x\ne0$ of the first generator, rows $0,1$ and columns $0,2$ give minor $2x^2$. The rank-one slices span only two dimensions. Those of the diagonal span three, ruling out equivalence. Nevertheless \rref{parity} gives $\Pow(Z)\ge\tfrac32\log3$.}
+
+\sct{residuemin}{余数关系与四边形网络}{Residue relations and four-cycle networks}
+\prop{crtminimum}{同余类中的最小谱上确界}{The minimum over a congruence class}
+\bi{设 $M=\lcm(m_1,\ldots,m_s)$。将 $x\bmod M$ 放在 $A$，将 $x\bmod m_j$ 放在第 $j$ 个地点。设 $Y$ 为此关系的指示张量。记 $I_{p,h}=\{A\}\cup\{j:p^h\mid m_j\}$。则对任意给定的 Euclidean 位置，}{Put $M=\lcm(m_1,\ldots,m_s)$. Record $x\bmod M$ at $A$ and $x\bmod m_j$ at site $j$. Let $Y$ be the indicator tensor of this relation, and set $I_{p,h}=\{A\}\cup\{j:p^h\mid m_j\}$. For any fixed Euclidean placement,}
+\begin{equation}\label{eq:crtmin}
+       \min_{\substack{Z\ \text{\bi{整系数}{integral}}\\ Z\equiv Y\pmod2}}
+              \Pow(Z)=\sum_{p\mid M}\sum_{h=1}^{\nu_p(M)}
+                               \D(I_{p,h})\log p .
+\end{equation}
+\begin{pf}
+\bi{如 \eq{crtprice}，先按中国剩余定理分出素数幂，再将各分量写成 $p$ 进数字。约化到模 $p^f$ 恰好保留最低的 $f$ 位。第 $h$ 位由 $I_{p,h}$ 内各点共享。这些集合双射在各点只置换基，故保持整性与同余。由 \rref{parity} 得下界，取 $Z=Y$ 达到等号。}{As in \eq{crtprice}, separate the prime powers by the Chinese remainder theorem and expand each component in base $p$. Reduction modulo $p^f$ keeps exactly the lowest $f$ digits. Digit $h$ is shared at $I_{p,h}$. These set bijections permute bases at the sites, preserving integrality and congruence. Apply \rref{parity} for the lower bound and take $Z=Y$ for equality.}
+\end{pf}
+
+\exmp{crtbound}{四边形网络之和}{Sums of four-cycle networks}
+\bi{取模数 $6,10,15$，在单位正方形上按 \eq{fourcrt} 放置原数与三个余数。若整数张量 $Z\equiv Y\pmod2$ 来自四条边的独立指标，四个维数的乘积至少为 $30^{1+1/\sqrt2}>332$。这里可得精确值。沿 $AB\mid CD$ 和 $AD\mid BC$ 两个二分，$Y$ 都有三十阶单位子式。$Z$ 的相应子式为奇数。故 \rref{900} 的两个下界和构造原样适用，最小乘积仍为 $900$。}{Use moduli $6,10,15$ on the unit square as in \eq{fourcrt}. If an integral lift $Z\equiv Y\pmod2$ comes from independent labels on the four sides, their dimension product is at least $30^{1+1/\sqrt2}>332$. Here we can do better. Across both $AB\mid CD$ and $AD\mid BC$ the tensor $Y$ has an identity minor of size thirty. The corresponding minor of $Z$ has odd determinant. Both bounds and the construction of \rref{900} apply, giving minimum $900$.}
+
+\bi{现在设 $Z=\sum_{j=1}^m Z_j$，只要求总和整系数且满足同余条件。各项可用不同的边维数，令 $R$ 为它们的维数乘积的最大值。两个平坦秩的最大值可能来自不同的项，已不能把两个下界直接相乘。由 \eq{sum}，}{Now let $Z=\sum_{j=1}^m Z_j$ with integrality and congruence imposed only on the sum. The terms may use different side dimensions. Let $R$ be the largest dimension product. The two largest flattening ranks may come from different summands, so we cannot multiply the two bounds directly. By \eq{sum},}
+\[
+               (1+1/\sqrt2)\log30\le\Pow(Z)\le\log R+2\log m.
+\]
+\bi{取 $m=2$ 得 $R\ge84$。同一组局部矩阵也可用在单位边长的任意菱形上。写 $AC=2u,BD=2v$，则 $u^2+v^2=1$。由 \xref{rhombusbound}，}{For $m=2$ this yields $R\ge84$. The very same local matrices work on any rhombus of side one. Write $AC=2u,BD=2v$, so $u^2+v^2=1$. By \xref{rhombusbound},}
+\begin{equation}\label{eq:rhombus}
+       m^2R\ge30\cdot10^u3^v,\qquad
+       m^2 R\ge 30\cdot2^{\sqrt{(\log10)^2+(\log3)^2}} .
+\end{equation}
+\bi{第二式取 $(u,v)$ 与 $(\log10,\log3)$ 同向。对两项和，$R\ge97$。不用小数也能验证。取 $u=77/85,v=36/85$，则 $77^2+36^2=85^2$，且 $30^{85}10^{77}3^{36}>384^{85}$，故 $4R>384$。是否能取到这个下界，还须另作构造。}{The second bound takes $(u,v)$ in the direction of $(\log10,\log3)$. For two summands $R\ge97$. This can be checked without decimals. Take $u=77/85,v=36/85$. Then $77^2+36^2=85^2$ and $30^{85}10^{77}3^{36}>384^{85}$, so $4R>384$. Attainment would require a separate construction.}
+
+\begin{diagram}{同一网络在三种菱形上的放置。边长固定，三个共享指标所跨三角形的半周长随对角线改变。}{One network on three rhombi. The side lengths stay fixed while the half-perimeters change with the diagonals.}
+\foreach \xo/\cx/\cy in {0/.54/.841665,4.2/.707107/.707107,8.4/.906/.42329}{
+\begin{scope}[shift={(\xo,0)},scale=1.56]
+\draw[slate,dashed] (-\cx,0)--(\cx,0) (0,\cy)--(0,-\cy);
+\draw[sea,thick] (-\cx,0)--(0,\cy)--(\cx,0)--(0,-\cy)--cycle;
+\foreach \x/\y/\k/\pos in {-\cx/0/A/left,0/\cy/B/above,\cx/0/C/right,0/-\cy/D/below}{
+\fill[ink] (\x,\y)circle(1.5pt)node[\pos]{$\k$};}
+\draw[brick,very thick] (0,0)--(\cx,0)node[midway,below]{$u$};
+\draw[brick,very thick] (0,0)--(0,\cy)node[midway,left]{$v$};
+\end{scope}}
+\end{diagram}
+
+\bi{若对 $Y^n$ 允许 $m_n$ 项，最大乘积为 $R_n$，且 $\log m_n=o(n),\varepsilon_n\to0,b_n/q_n\to0$，则对每个固定菱形，\eq{main} 中 $K_L,K_G\le n\chi$，$\theta_n\to1$。故 $\log R_n\ge nw-o(n)$。先固定最优菱形再取极限，得}{For $Y^n$ allow $m_n$ terms with maximum product $R_n$ and suppose $\log m_n=o(n),\varepsilon_n\to0,b_n/q_n\to0$. On a fixed rhombus we have $K_L,K_G\le n\chi$ and $\theta_n\to1$ in \eq{main}. Hence $\log R_n\ge nw-o(n)$. Fixing the optimal rhombus before passing to the limit gives}
+\[
+         \liminf_{n\to\infty}\frac{\log R_n}n
+                      \ge\log30+\sqrt{(\log10)^2+(\log3)^2}.
+\]
+
+\sct{robustlittle}{平坦秩相等的三点张量的近似分离}{Approximation at equal flattening ranks}
+\bi{现在回到引言中的两个张量。在 $n$ 次幂上，每个非平凡二分给出的平坦秩都是 $32^n$。若把二分一侧的两个指标合在一起，甚至存在使两个矩阵完全相同的可逆换基。我们要排除的是三个地点各自作线性映射的情形。}{Return to the two tensors of the introduction. On their $n$th powers every nontrivial flattening has rank $32^n$. If the two indices on one side of a cut could be treated jointly, invertible changes of basis would identify the two matrices exactly. We now exclude even an approximation by separate maps at the three sites.}
+
+\thm{littlebound}{三点张量的逼近障碍}{An obstruction to approximation at three sites}
+\bi{记 $D_*=D_{ABC}(32)$，$U_{32}$ 如 \rref{little}。对 $n\ge22$，没有一个局部限制 $Z\le_F U_{32}^n$ 同时满足}{Write $D_*=D_{ABC}(32)$ and take $U_{32}$ from \rref{little}. For $n\ge22$ no local restriction $Z\le_F U_{32}^n$ can satisfy}
+\begin{equation}\label{eq:u32approx}
+ \begin{aligned}
+       D_*^n&= Z+L+G,\qquad 2Z,\ 2^{-31}G\ \text{\bi{逐项为整数}{integral entrywise}},\\
+       \fn L&\le\tfrac1{64}\fn{D_*^n}.
+ \end{aligned}
+\end{equation}
+\begin{pf}
+\bi{取单位正三角形。由 \eq{little} 和单调性，}{Use a unit equilateral triangle. By \eq{little} and monotonicity,}
+\begin{equation}\label{eq:u32gap}
+   w-\Pow(Z)\ge n\,s,\qquad
+   s=\tfrac{15}2-\log31-\tfrac32\log3>0.1683.
+\end{equation}
+\bi{在 \eq{chi} 中取重心，到三个顶点的距离都是 $1/\sqrt3$。故 $K_L,K_G\le 5n(\sqrt3-3/2)<1.1603n$。由 \eq{u32approx}，}{Use the centroid in \eq{chi}. Its distance to each vertex is $1/\sqrt3$, so $K_L,K_G\le 5n(\sqrt3-3/2)<1.1603n$. By \eq{u32approx},}
+\[
+      \alpha\le a=\log(67/64),\qquad
+      \beta=b'=\tfrac1{32},\qquad z=1-a-b'>0.9026.
+\]
+\bi{由 \rref{monopsi} 可在 $(a,b')$ 处估计整个商 \eq{psi}。若有这样的 $Z$，\eq{main} 就给出}{By \rref{monopsi} we can evaluate the whole quotient \eq{psi} at $(a,b')$. If such a $Z$ existed, \eq{main} would imply}
+\[
+          n\big(zs-(a+b')1.1603\big)
+                          \le\tfrac32\binh(z,a,b').
+\]
+\bi{这里 $a+b'<0.0974$，$\binh(z,a,b')<0.5487$。左边大于 $0.0388n$，右边小于 $0.8231$，故 $n\ge22$ 时不可能。}{Now $a+b'<0.0974$ and $\binh(z,a,b')<0.5487$. The left side exceeds $0.0388n$, while the right side is less than $0.8231$. This is impossible for $n\ge22$.}
+\end{pf}
+\bi{若只用 $\binh\le\log3$，把谱差和几何上界分别放宽为 $0.16n$ 和 $1.2n$，则得到 $0.024n<2.378$，仍能排除 $n\ge100$。保留实际熵值改善了充分条件。这里没有断言二十二是临界幂次。}{Using only $\binh\le\log3$ and relaxing the gap and geometric bound to $0.16n$ and $1.2n$ gives $0.024n<2.378$, enough to exclude $n\ge100$. Keeping the actual entropy sharpens the sufficient condition. The argument does not identify the least possible exponent.}
+
+\bi{若 $G=0$，还可以去掉整性假设，给出随 $n$ 增大而趋近于一的相对误差下界。为此只需估计近似张量与目标的夹角。这个估计将在 \chref{variants} 证明。}{With $G=0$ we can drop integrality and get a relative error bound approaching one as $n$ grows. It will suffice to estimate the angle between an approximation and its target. We prove that bound in \chref{variants}.}
+
+\exercises{applications}
+\task{crtminimum12}{\bi{对模数 $4,6,12$，将原数及三个余数依次放在单位正方形的 $A,B,C,D$ 上，求 \eq{crtmin} 的值。}{Take moduli $4,6,12$ with the original number and its three residues placed in order at $A,B,C,D$ on a unit square. Evaluate \eq{crtmin}.}}{\bi{二进制第一位由 $ABCD$ 共享，第二位在 $ABD$ 共享，三进制位在 $ACD$ 共享。故最小值为 $2+(1+1/\sqrt2)\log6$。}{The binary digits are shared on $ABCD$ and $ABD$. The ternary digit is shared on $ACD$, giving minimum $2+(1+1/\sqrt2)\log6$.}}
+\task{complex222}{\bi{\rref{lift222} 在实数域上是否成立？找一个实矩阵束，其系数模二给出二元对角张量，但行列式在实射影直线上没有零点。}{Does \rref{lift222} hold over the reals? Find a real pencil reducing to the binary diagonal modulo two whose determinant has no real projective zero.}}{\bi{取矩阵束的两行为 $(x+2y,2x)$、$(-2x,y)$，行列式为 $4x^2+xy+2y^2$，判别式为 $-31$。实对角张量的行列式有两个实零点。}{Use rows $(x+2y,2x)$ and $(-2x,y)$. The determinant $4x^2+xy+2y^2$ has discriminant $-31$. The real diagonal pencil has two real zeros.}}
+\task{gapdimension}{\bi{将 $32$ 换成 $d$，在 \eq{u32gap} 的方法下，给出固定误差参数使所有充分大幂次均不可能逼近的一个充分条件。}{Replace $32$ by $d$. Using the argument of \eq{u32gap}, give a sufficient condition on fixed error parameters to exclude approximation at all large powers.}}{\bi{令 $s_d=\tfrac32\log d-\log(d-1)-\tfrac32\log3$。只要 $\theta>0$ 且 $\theta s_d>(\alpha+\beta)(\sqrt3-3/2)\log d$，在 \eq{main} 中左边超过线性误差项的量就随 $n$ 线性增长，熵项却有界。}{Put $s_d=\tfrac32\log d-\log(d-1)-\tfrac32\log3$. If $\theta>0$ and $\theta s_d>(\alpha+\beta)(\sqrt3-3/2)\log d$, the left side of \eq{main} exceeds the linear error terms by a quantity growing linearly in $n$ while entropy stays bounded.}}

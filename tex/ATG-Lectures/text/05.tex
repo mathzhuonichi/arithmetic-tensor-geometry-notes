@@ -1,0 +1,228 @@
+\ch{spectrum}{渐近限制与 Strassen 谱}{Asymptotic restriction and the Strassen spectrum}
+
+\bi{由 \chref{addition} 中 $W$ 的三项分解，$W^{\ten100}$ 可以写成 $3^{100}$ 个简单张量之和。若对 \eq{Wt} 中的参数作插值，只需 $201\cdot2^{100}$ 项。这两个数相差约十五个数量级。}{Expanding the three-term decomposition of $W$ from \chref{addition} gives $3^{100}$ terms for $W^{\ten100}$. Interpolation in the parameter of \eq{Wt} cuts this down to $201\cdot2^{100}$, a saving of about fifteen orders of magnitude.}
+
+\sct{interpolation}{多项式插值与渐近秩}{Polynomial interpolation and asymptotic rank}
+\bi{把 \eq{Wt} 右边记作 $P(t)$。它是二次多项式。$P(t)^{\ten n}$ 每个坐标都是次数至多 $2n$ 的多项式，常数项是 $W^{\ten n}$ 的相应坐标。用同一组 $2n+1$ 个互异的非零实数 $t_j$ 作 Lagrange 插值，逐坐标得到同一线性组合}{Write $P(t)$ for the right side of \eq{Wt}. Each entry of $P(t)^{\ten n}$ is a polynomial of degree at most $2n$ whose constant term is the corresponding entry of $W^{\ten n}$. Lagrange interpolation at $2n+1$ distinct nonzero real numbers $t_j$ gives the same linear combination in every coordinate,}
+\[
+           W^{\ten n}=\sum_{j=1}^{2n+1}
+       \left(\prod_{i\ne j}\frac{-t_i}{t_j-t_i}\right)P(t_j)^{\ten n}.
+\]
+\bi{每项的秩至多为 $2^n$。以任意一点为行指标计算平坦秩，得到}{Each summand has rank at most $2^n$. Isolating any one site gives the lower bound in}
+\begin{equation}\label{eq:Winterp}
+             2^n\le R_{\R}(W^{\ten n})\le(2n+1)2^n.
+\end{equation}
+\bi{可见插值把一个含参数的退化式变成了有限项的精确分解。}{Thus a degeneration depending on a parameter leads to an exact finite decomposition.}
+
+\defin{asrank}{渐近秩与渐近次秩}{Asymptotic rank and subrank}
+\bi{记 $T^n=T^{\ten n}$，位置按同名合并。定义}{Write $T^n=T^{\ten n}$, always grouping factors at like sites. Define}
+\[
+    \widetilde R(T)=\lim_{n\to\infty}R(T^n)^{1/n},
+    \qquad \widetilde Q(T)=\lim_{n\to\infty}Q(T^n)^{1/n}.
+\]
+\bi{这里的乘法与 \chref{qr} 中计算 $C^q$ 的矩阵乘法不同。}{Here powers are tensor powers. In the computation of $C^q$ in \chref{qr} we used matrix multiplication.}
+
+\prop{fekete}{张量幂的增长率}{Growth rates of tensor powers}
+\bi{第一个极限是相应各项的下确界，第二个是上确界。}{The first limit is the infimum of its terms, the second their supremum.}
+\begin{pf}
+\bi{零张量显然。对 $T\ne0$，两个秩分解相乘，得到 $a_n=\log R(T^n)$ 满足 $a_{n+m}\le a_n+a_m$。固定 $m$，写 $n=qm+r,\ 0\le r<m$，约定 $a_0=0$。则}{The zero case is immediate. For $T\ne0$, multiply rank decompositions to see that $a_n=\log R(T^n)$ satisfies $a_{n+m}\le a_n+a_m$. Fix $m$, write $n=qm+r$ with $0\le r<m$, and set $a_0=0$. Then}
+\[
+   \frac{a_n}{n}\le\frac{q a_m+\max_{0\le j<m}a_j}{n},
+   \qquad \limsup_n a_n/n\le a_m/m .
+\]
+\bi{对 $m$ 取下确界。两个对角张量的限制也可相乘，故 $-\log Q(T^n)$ 满足同一个不等式。这是 Fekete 引理的证明。}{Take the infimum in $m$. Restrictions to two diagonals can also be multiplied, so $-\log Q(T^n)$ satisfies the same inequality. This is the proof of Fekete's lemma.}
+\end{pf}
+
+\bi{由 \eq{Winterp} 得 $\widetilde R_{\R}(W)=2$。这个极限没有反映出 $R(W^n)$ 比 $2^n$ 大多少。下面在特征二的域上估计两者的比值。}{By \eq{Winterp}, $\widetilde R_{\R}(W)=2$. This limit tells us little about the excess of $R(W^n)$ over $2^n$. We can estimate the ratio particularly well in characteristic two.}
+
+\sct{localpowers}{特征二的群代数与子集卷积}{Group algebras in characteristic two and subset convolution}
+\bi{令 $K$ 为特征二的域，$E_m=\F_2^m$，$N=2^m$。由 \chref{addition}，二元加法张量与 $W$ 等价。逐坐标相加就得到 $E_m$ 的加法，故 $W^m$ 的秩等于群代数 $K[E_m]$ 的乘法所需的最少双线性乘积数。这里对偶基用来读取两个输入的坐标。}{Let $K$ have characteristic two and put $E_m=\F_2^m$, $N=2^m$. By \chref{addition} the binary addition tensor is equivalent to $W$. Coordinatewise addition gives the group law of $E_m$. The rank of $W^m$ is therefore the bilinear complexity of multiplication in the group algebra $K[E_m]$, with dual bases reading off the two inputs.}
+
+\bi{设 $[a]$ 是与 $a$ 对应的基元，则 $[0]=1$，$[a][b]=[a+b]$。置 $z_i=[e_i]+1$。由于 $z_i^2=0$，有同构}{Write $[a]$ for the basis element indexed by $a$. Thus $[0]=1$ and $[a][b]=[a+b]$. Set $z_i=[e_i]+1$. Since $z_i^2=0$, there is an isomorphism}
+\[
+ A_m=K[z_1,\ldots,z_m]/(z_1^2,\ldots,z_m^2)\ \simeq\ K[E_m].
+\]
+\bi{事实上 $[e_i]=1+z_i$ 生成右端，而左端有 $N$ 个无平方因子的单项式 $z_S=\prod_{i\in S}z_i$ 构成的基。}{Indeed, $[e_i]=1+z_i$ generate the algebra on the right. The one on the left has as basis the $N$ squarefree monomials $z_S=\prod_{i\in S}z_i$.}
+
+\thm{finitepowers}{二元加法张量的幂}{Powers of the binary addition tensor}
+\[
+             2N-1 \ \le\ R_K(W^m)\ \le\ \binom{m+2}{2}N .
+\]
+\begin{pf}
+\bi{记 $\lambda(x)$ 为 $x$ 的常数项。它非零恰好是 $x$ 可逆的条件，因为理想 $(z_1,\ldots,z_m)$ 的 $m+1$ 次幂为零，求逆的几何级数在此处截断。任写一个乘法公式}{Write $\lambda(x)$ for the constant term of $x$. It is nonzero precisely when $x$ is a unit. Indeed, the ideal $(z_1,\ldots,z_m)$ has zero $m+1$-st power, so the geometric series for the inverse terminates. Consider any multiplication formula}
+\[
+        xy=\sum_{\nu=1}^r\alpha_\nu(x)\beta_\nu(y)c_\nu.
+\]
+\bi{取 $y=1$ 可知 $\alpha_\nu$ 张成 $A_m^*$。重排后可设 $\lambda,\alpha_1,\ldots,\alpha_{N-1}$ 构成一组基。取 $x$ 使 $\lambda(x)=1$ 而这 $N-1$ 个 $\alpha_\nu$ 全为零。此时左乘 $x$ 的秩为 $N$，右边至多剩 $r-N+1$ 项。下界得证。}{Putting $y=1$ shows that the $\alpha_\nu$ span $A_m^*$. Reorder them so that $\lambda,\alpha_1,\ldots,\alpha_{N-1}$ form a basis. Choose $x$ with $\lambda(x)=1$ on which these $N-1$ forms $\alpha_\nu$ vanish. Multiplication by $x$ has rank $N$, whereas the right side contains at most $r-N+1$ surviving terms. This proves the lower bound.}
+
+\bi{展开 $x=\sum_S x_Sz_S$，乘积的系数为 $(xy)_S=\sum_{A\sqcup B=S}x_Ay_B$。对 $U\subseteq\{1,\ldots,m\}$ 定义}{Write $x=\sum_S x_Sz_S$. The product has coefficients $(xy)_S=\sum_{A\sqcup B=S}x_Ay_B$. For $U\subseteq\{1,\ldots,m\}$ define}
+\[
+ X_i(U)=\sum_{\substack{A\subseteq U\\ |A|=i}}x_A,\qquad
+ Y_j(U)=\sum_{\substack{B\subseteq U\\ |B|=j}}y_B.
+\]
+\bi{令 $s=|S|$。容斥给出}{For $s=|S|$, inclusion and exclusion give}
+\begin{equation}\label{eq:subsetprod}
+ (xy)_S=\sum_{U\subseteq S}(-1)^{s-|U|}\sum_{i+j=s}X_i(U)Y_j(U).
+\end{equation}
+\bi{固定 $A,B$ 后，外层和中的系数为 $\sum_{A\cup B\subseteq U\subseteq S}(-1)^{s-|U|}$，仅当 $A\cup B=S$ 时非零。再加上 $|A|+|B|=s$，正好排除了交集。例如 $S=\{1,2\}$ 时，$X_1(S)Y_1(S)$ 多算了 $x_1y_1,x_2y_2$，两个单元素子集各减去一项。}{For fixed $A,B$ the outer sum contributes $\sum_{A\cup B\subseteq U\subseteq S}(-1)^{s-|U|}$, which vanishes unless $A\cup B=S$. The condition $|A|+|B|=s$ then forces disjointness. For example, when $S=\{1,2\}$, the two singletons remove the unwanted terms $x_1y_1,x_2y_2$ from $X_1(S)Y_1(S)$.}
+
+\bi{对每个 $U$ 只须算出 $i+j\le m$ 的全部乘积，随后各个 $S$ 共用这些乘积。这样的指标对有 $\binom{m+2}2$ 个。}{For each $U$ compute the products with $i+j\le m$ just once. All outputs $S$ use this same list, of length $\binom{m+2}2$.}
+\end{pf}
+
+\bi{特别地，$m>0$ 时秩严格大于 $2^m$，但 $\widetilde R_K(W)=2$。这里两个事实均由域内的计算得到，毋须为插值另添元素。}{Thus for $m>0$ the rank strictly exceeds $2^m$, although $\widetilde R_K(W)=2$. Both conclusions follow by calculation in the ground field, without adjoining interpolation points.}
+
+\sct{directsum}{张量直和与谱点公理}{Direct sums and the spectral axioms}
+\bi{在相同的空间中逐项相加，系数可能相消。另一种合并法是在每一点给两项各添一个不同的标记。各点的标记全为 $0$ 时填入 $T$，全为 $1$ 时填入 $U$，其余填零。所得是\term{直和}{direct sum} $T\oplus U$，位于 $\bt_{x\in S}(V_x\oplus W_x)$ 中。}{When arrays in the same spaces are added their entries may cancel. Instead give the two summands different tags at every site. Insert $T$ when all tags are $0$, $U$ when all are $1$, and zeros elsewhere. This is the \term{}{direct sum} $T\oplus U$ in $\bt_{x\in S}(V_x\oplus W_x)$.}
+\begin{diagram}{把各点的两个标记折回同一空间才得到普通和。}{Folding the two local blocks together gives ordinary addition.}
+\foreach \x/\y/\sym/\col in {0/0/T/sea,2.15/0/U/brick,5.2/.53/T/sea,6.25/-.52/U/brick,9.25/0/{T+U}/ink}{
+ \filldraw[fill=\col!8,draw=\col,thick] (\x,\y) rectangle ++(1.05,1.05);
+ \node[text=\col] at (\x+.525,\y+.525) {$\sym$};}
+ \draw[ink!45] (5.2,-.52) rectangle (7.3,1.58);
+ \node at (1.61,.54) {$\oplus$};\node at (4.2,.54) {$=$};
+ \node[slate] at (6.775,1.05) {$0$};\node[slate] at (5.725,0) {$0$};
+ \draw[->,thick,sea] (7.6,.525)--(8.9,.525);
+\end{diagram}
+\bi{尤其有 $T^{\oplus m}=D_S(m)\ten T$。这里每个点都可以按同一个指标选择直和分量。}{In particular, $T^{\oplus m}=D_S(m)\ten T$. Every site can select its summand by the same index.}
+\defin{phi}{谱点}{Spectral point}
+\bi{固定域和至少两个点。谱点是定义于这些点上任意有限维张量、取非负实数值的函数 $\varphi$。它在零张量上为零，在非零简单张量上为一，并满足}{Fix a field and at least two sites. A spectral point assigns a nonnegative real number $\varphi(T)$ to every finite-dimensional tensor on these sites. It is zero on zero and one on nonzero simple tensors, and satisfies}
+\[
+ \begin{aligned}
+ U\le T&\ \Longrightarrow\ \varphi(U)\le\varphi(T),\\
+ \varphi(T\oplus U)&=\varphi(T)+\varphi(U),\qquad
+ \varphi(T\ten U)=\varphi(T)\varphi(U).
+ \end{aligned}
+\]
+\bi{任一非平凡二分的平坦秩都是谱点。将块折叠给出 $\varphi(T+U)\le\varphi(T)+\varphi(U)$。由 $D_S(d)$ 是 $d$ 个单位的直和，$\varphi(D_S(d))=d$。在 $T^n$ 上使用秩与次秩的定义，开 $n$ 次根，得到}{Every nontrivial cut rank is a spectral point. Folding the blocks gives $\varphi(T+U)\le\varphi(T)+\varphi(U)$. Since $D_S(d)$ is a direct sum of $d$ units, $\varphi(D_S(d))=d$. Apply the definitions of rank and subrank to $T^n$ and take $n$th roots to get}
+\begin{equation}\label{eq:sandwich}
+              \widetilde Q(T)\le\varphi(T)\le\widetilde R(T).
+\end{equation}
+\bi{所有谱点组成张量的\term{渐近谱}{asymptotic spectrum}。}{The set of all spectral points is the \term{渐近谱}{asymptotic spectrum} of tensors.}
+
+
+\sct{axioms}{谱点公理的独立性与直和判据}{Independence of the axioms and a test for additivity}
+\bi{普通加法无法给出相同的公理。即使只取标量，$1+1$ 在特征二时为零，在其余情形与 $1$ 等价。两种情形都不能给它赋值 $2$。直和与普通和之间还有一个较隐蔽的关系，见下文的有界性判据。}{Ordinary addition cannot play the same role. Even for scalars, $1+1$ is zero in characteristic two and equivalent to $1$ otherwise. Neither alternative admits the value $2$. There is a subtler relation between the two additions, expressed by the boundedness criterion below.}
+
+\prop{indepaxiom}{三条公理的独立性}{Independence of the three axioms}
+\bi{在三点张量的等价类上，即使规定 $F(0)=0$ 和 $F(D_{ABC}(d))=d$，单调性、直和可加性、乘性仍彼此独立。}{On equivalence classes of three-site tensors the three axioms are independent even under the normalizations $F(0)=0$ and $F(D_{ABC}(d))=d$.}
+\begin{pf}
+\bi{令 $U=D_{AB}(2)$，$V=D_{BC}(2)$，记 $r_A,r_C$ 分别为以 $A,C$ 为行指标的平坦秩。这一对秩在 $U,V$ 上分别为 $(2,1),(1,2)$。几何平均 $\sqrt{r_A r_C}$ 单调且乘性，但在直和上取值 $3>2\sqrt2$。算术平均 $(r_A+r_C)/2$ 单调且对直和可加，在 $U\ten V$ 与 $U^2$ 上的值依次是 $2,5/2$，分居 $9/4$ 两侧。}{Put $U=D_{AB}(2)$, $V=D_{BC}(2)$. The singleton flattening ranks $r_A,r_C$ take the values $(2,1),(1,2)$ on $U,V$ respectively. Their geometric mean $\sqrt{r_A r_C}$ is monotone and multiplicative but takes the value $3>2\sqrt2$ on the sum. Their arithmetic mean $(r_A+r_C)/2$ is monotone and additive, but its values on $U\ten V$ and $U^2$ are $2,5/2$, on opposite sides of $9/4$.}
+
+\bi{要去掉单调性，设 $T\in X_A\ten X_B\ten X_C$，令}{To see why monotonicity is a separate condition, take $T\in X_A\ten X_B\ten X_C$ and put}
+\[
+ V_A(T)=\{(M\ten I\ten I)T:M\in\End(X_A)\},\quad
+ Z(T)=V_A(T)\cap V_B(T)\cap V_C(T)
+\]
+\bi{其中另两个空间依此定义。取 $F(T)=\dim Z(T)$。换基仅把自同态共轭。在 $A$ 处补零也不改变交空间，因为 $V_B,V_C$ 的新坐标都为零，$A$ 处的映射可以投影回原空间。将各因子缩至相应矩阵的列空间后，互为限制的两个张量在各点维数相等，且实现限制的映射必可逆，否则平坦秩降低。故 $F$ 只依赖等价类。}{with the other two spaces defined cyclically. Set $F(T)=\dim Z(T)$. Basis changes conjugate the endomorphisms. Padding at $A$ has no effect either, since the new coordinates vanish in $V_B,V_C$ and one can project the map at $A$ back to the old space. After trimming each factor to the image of its flattening, mutually restricting tensors have matching dimensions. The maps realizing a restriction must now be invertible, or some flattening rank would drop. Hence $F$ is defined on equivalence classes.}
+
+\bi{在 $V_A(T\oplus T')$ 中，$B,C$ 的块号相等。另两个空间也有相应条件，故交集只含两个对角块。分别投影，再用块对角映射拼合，便得 $Z(T\oplus T')=Z(T)\oplus Z(T')$。又因矩阵单位的张量积是一组基，$V_A(T\ten T')=V_A(T)\ten V_A(T')$，另两点也一样。取交仍成立，因为}{In $V_A(T\oplus T')$ the block indices at $B,C$ must agree. The three conditions together leave only the two diagonal blocks. Projecting onto the blocks and using block diagonal maps for the converse gives $Z(T\oplus T')=Z(T)\oplus Z(T')$. Tensor products of matrix units form a basis, so $V_A(T\ten T')=V_A(T)\ten V_A(T')$, and likewise at the other two sites. We may intersect these identities because}
+\[
+ \bigcap_i(L_i\ten M_i)=\Big(\bigcap_i L_i\Big)\ten\Big(\bigcap_i M_i\Big).
+\]
+\bi{事实上，矩阵属于 $L_i\ten M_i$ 恰当其列在 $L_i$、行在 $M_i$ 中，这一点把子空间的基补全即可看出。于是 $F$ 可加且乘性，零与单位的值也符合要求。}{Indeed a matrix belongs to $L_i\ten M_i$ precisely when its columns lie in $L_i$ and its rows in $M_i$, as is seen by extending bases of the subspaces. Thus $F$ is additive and multiplicative, with the required values at zero and one.}
+
+\bi{由于 $U,V$ 各有一个一维因子，$F(U)=F(V)=1$。在 $B$ 处施行 $e_i\ten e_j\mapsto\delta_{ij}e_i$，却有 $D_{ABC}(2)\le U\ten V$。左端的值是二，右端的值是一。}{Each of $U,V$ has a one-dimensional factor, so $F(U)=F(V)=1$. At $B$ the map $e_i\ten e_j\mapsto\delta_{ij}e_i$ gives $D_{ABC}(2)\le U\ten V$. The value on the left is two and that on the right is one.}
+\end{pf}
+
+\prop{boundedadd}{普通和的有界性判据}{A boundedness criterion for ordinary sums}
+\bi{设 $F$ 非负、单调、乘性，且 $F(0)=0$，$F(D_S(m))=m$。则 $F(T\oplus U)\ge F(T)+F(U)$。恒取等号的充要条件是存在与维数无关的常数 $C\ge1$，使一切同型张量满足}{Let $F$ be nonnegative, monotone and multiplicative, with $F(0)=0$ and $F(D_S(m))=m$. Then $F(T\oplus U)\ge F(T)+F(U)$. Equality holds identically if and only if there is a constant $C\ge1$ independent of dimensions such that tensors of the same format satisfy}
+\[
+              F(T+U)\le C\max\{F(T),F(U)\}.
+\]
+\begin{pf}
+\bi{设 $a=F(T),b=F(U)$。在 $(T\oplus U)^n$ 中，把恰有 $j$ 个 $T$ 的块合在一起。重排因子后，这一部分等价于 $D_S(\binom nj)\ten T^j\ten U^{n-j}$。投影到每一部分即得}{Put $a=F(T),b=F(U)$. In $(T\oplus U)^n$ group the blocks with exactly $j$ occurrences of $T$. Reordering factors identifies this group with $D_S(\binom nj)\ten T^j\ten U^{n-j}$. Projecting to each group gives}
+\[
+ F(T\oplus U)^n\ge \max_j\binom nj a^j b^{n-j}\ge\frac{(a+b)^n}{n+1}.
+\]
+\bi{开 $n$ 次根即得下界。反过来，将这 $n+1$ 部分分别补零后作普通和。两两相加，至多经过 $\lceil\log(n+1)\rceil$ 轮。于是}{Taking $n$-th roots gives the lower bound in the limit. Conversely, pad the $n+1$ groups with zeros and form their ordinary sum. Pairwise addition takes at most $\lceil\log(n+1)\rceil$ rounds, whence}
+\[
+ F(T\oplus U)^n\le C^{\lceil\log(n+1)\rceil}(a+b)^n.
+\]
+\bi{再取极限即得等号。若已知直和可加，则折叠两块给出 $C=2$。}{Passage to the limit gives equality. If additivity is known, folding the blocks gives $C=2$.}
+\end{pf}
+
+\sct{strassen}{Strassen 谱比较定理}{Strassen’s spectral comparison theorem}
+\bi{写 $X\lesssim Y$，如果有正整数 $m_n$ 满足 $\log m_n=o(n)$ 且对充分大的 $n$ 成立}{Write $X\lesssim Y$ if positive integers $m_n$ with $\log m_n=o(n)$ suffice, for every sufficiently large $n$, to give}
+\[
+                      X^n\le D_S(m_n)\ten Y^n .
+\]
+\bi{多出的指标平均每份只需 $o(1)$ 比特。作一次限制时没有这种余地。}{The extra label uses $o(1)$ bits per copy. There is no such allowance in a single restriction.}
+
+\inputthm{strict}{Strassen 谱比较的严格形式}{Strict spectral comparison}
+\bi{若 $X,Y\ne0$ 且每个谱点都满足 $\varphi(X)<\varphi(Y)$，则存在与 $n$ 无关的正整数 $C$，使所有 $n\ge1$ 都有 $X^n\le D_S(C)\ten Y^n$。采用 \citeppr{atg}{8}{\textit{Arithmetic tensor geometry} 命题 3.1} 的形式。该命题还说，扩充系数域不会改变原域张量上可能的联合谱值。}{If $X,Y\ne0$ and $\varphi(X)<\varphi(Y)$ for every spectral point, a single positive integer $C$ gives $X^n\le D_S(C)\ten Y^n$ for all $n\ge1$. We use the formulation of Strassen's theory in \citeppr{atg}{8}{\textit{Arithmetic tensor geometry}, Proposition 3.1}. It also states that extending the field leaves the possible joint spectral values on ground-field tensors unchanged.}
+
+\thm{comp}{渐近限制的判据}{A criterion for asymptotic restriction}
+\[
+             X\lesssim Y\quad\Longleftrightarrow\quad
+     \varphi(X)\le\varphi(Y)\quad\bi{\text{对所有谱点成立。}}{\text{for all spectral points.}}
+\]
+\begin{pf}
+\bi{必要性由取 $n$ 次根得到。反过来，先排除零张量的显然情形。固定 $k$，将 $X^k$ 与两份 $Y^k$ 的直和比较。谱不等式现在严格，故}{Necessity follows by taking $n$th roots. Conversely, set aside the immediate zero cases. Fix $k$ and compare $X^k$ to two copies of $Y^k$. The spectral inequalities are now strict. Thus}
+\[
+                    X^{kj}\le D_S(C_k2^j)\ten Y^{kj}\qquad(j\ge1).
+\]
+\bi{对 $n=kj+r$，余下 $r<k$ 份至多再花因子 $\max_{0\le r<k}R(X^r)$，因为每个非零 $Y^r$ 都能限制到标量一。若 $m_n$ 取最少的份数，就有 $\limsup_n n^{-1}\log m_n\le1/k$。令 $k\to\infty$。}{Write $n=kj+r$ with $0\le r<k$. A nonzero $Y^r$ restricts to the scalar one, so the remaining copies need only a factor $\max_{r<k}R(X^r)$. The minimum multiplicity $m_n$ therefore satisfies $\limsup_n n^{-1}\log m_n\le1/k$. Let $k\to\infty$.}
+\end{pf}
+
+\bi{这已经给出了渐近秩的公式 $\widetilde R(T)=\sup_\varphi\varphi(T)$。由 \eq{sandwich} 只需证上界。设 $a$ 大于右端。对非零 $T$，将 $T^k$ 与 $D_S(\lceil a^k\rceil)$ 作严格比较，得}{It follows that $\widetilde R(T)=\sup_\varphi\varphi(T)$. By \eq{sandwich} only the upper bound needs proof. Take $a$ larger than the right side. For nonzero $T$, strict comparison of $T^k$ and $D_S(\lceil a^k\rceil)$ gives}
+\[
+ R(T^{kj})\le C_k\lceil a^k\rceil^j.
+\]
+\bi{先取 $kj$ 次根，令 $j\to\infty$，再令 $k\to\infty$，即得 $\widetilde R(T)\le a$。}{Take $kj$-th roots, let $j\to\infty$ and then $k\to\infty$. This yields $\widetilde R(T)\le a$.}
+
+\sct{infimum}{渐近次秩的谱公式}{The spectral formula for asymptotic subrank}
+\bi{要用同样的论证求次秩，还要处理常数 $C_k$。从 $C_k$ 份 $T^{kj}$ 的直和能取得一个对角张量，未必就能从单独一份取得它。为此，先从少量额外的 $T$ 中取出直和所需的公共指标。}{For subrank we need a way to dispose of the constant $C_k$. A diagonal extracted from the sum of $C_k$ copies of $T^{kj}$ need not be obtainable from a single copy. We shall produce the common index of the direct sum from a few extra copies of $T$ itself.}
+
+\prop{connected}{二点对角张量的提取条件}{Extraction of a two-site diagonal}
+\bi{设 $T$ 有 $s\ge2$ 个点，每个非平凡二分的平坦秩都至少为二。则对任意两点 $A,B$，都有 $D_{AB}(2)\le T$。因此 $D_S(2)\le T^{s-1}$。}{If $T$ on $s\ge2$ sites has rank at least two at every nontrivial cut, then $T$ restricts to a binary wire between any chosen pair. Consequently $D_S(2)\le T^{s-1}$.}
+\begin{pf}
+\bi{在每一点插入一组变量 $x_i=(x_{i,1},x_{i,2},\ldots)$ 代表一个线性泛函。将 $T$ 收缩成多重线性的多项式}{At each site insert a list of variables $x_i=(x_{i,1},x_{i,2},\ldots)$ representing a linear functional. Contract $T$ to a multilinear polynomial}
+\[
+                  f=\sum_{j_1,\ldots,j_s}T_{j_1\ldots j_s}
+                                    \prod_i x_{i,j_i}.
+\]
+\bi{这个多项式不可约。事实上，各组的次数在乘积中相加，而每组的次数为一。若有两个非常数因子，每组只能出现在其中一个，且那个因子对此组齐一次。这意味着某个二分的平坦秩为一。}{This polynomial is irreducible. The degree in each group adds under products and is one in $f$. In a nontrivial factorization each group would belong to just one factor, homogeneous of degree one in it. This gives a rank-one cut.}
+
+\bi{在选中的两组中分别取一个出现的变量 $u$ 和 $v$，用下标表示偏导数。由多项式环的唯一分解，$f$ 不能整除次数较低的非零多项式 $f_u,f_v$，也不能整除其积。故}{Choose a variable $u$ occurring in the first selected group and $v$ in the second. Use subscripts for partial derivatives. By unique factorization $f$ divides neither of the nonzero lower-degree polynomials $f_u,f_v$, hence cannot divide their product. Thus}
+\[
+                \det\begin{pmatrix}f& f_v\\ f_u& f_{uv}\end{pmatrix}\ne0
+                   \quad\bi{\text{作为多项式。}}{\text{as a polynomial.}}
+\]
+\bi{这就是所求的二阶子式。选中两点的映射各有两行，一行为变量给出的泛函，另一行为对应于 $u$ 或 $v$ 的坐标泛函。其余各点各收缩一次。还须选到使行列式不为零的域内数值。它在所选两组中各齐一次，其他组各齐二次。一次式的系数由在基向量上的取值确定。二次式再加上在两两基向量之和的取值也够，因为 $q(e_i+e_j)-q(e_i)-q(e_j)$ 就是交叉项系数。逐组使用，连二元域上也有效。}{This is the desired two by two minor. At each chosen site take two rows, the variable functional and the coordinate functional for $u$ or $v$. Contract each other site once. To find a nonzero evaluation even over a finite field, note that the determinant has degree one in each selected group and is homogeneous quadratic in each remaining group. Linear forms are determined on basis vectors. For a quadratic form also use pairwise sums, since $q(e_i+e_j)-q(e_i)-q(e_j)$ is the mixed coefficient. Apply this one group at a time, even over the two-element field.}
+
+\bi{把所得可逆矩阵变成 $I_2$。用 $s-1$ 份给一棵生成树的每条边造一条线，在每点只保留相等的入射指标，便得到公共比特。}{Reduce the resulting invertible matrix to $I_2$. Use $s-1$ copies to make a wire on each edge of a spanning tree. At each site equate the incident labels, obtaining a common bit.}
+\end{pf}
+
+\thm{minspec}{次秩的谱公式}{The spectral formula for subrank}
+\bi{设 $T$ 是 $s=|S|\ge 2$ 个点上的张量。则}{For a tensor $T$ on $s=|S|\ge 2$ sites,}
+\[
+                     \widetilde Q(T)=\inf_\varphi\varphi(T).
+\]
+\begin{pf}
+\bi{由 \eq{sandwich} 只须证明下界。零张量显然。若某个二分的平坦秩为一，这个谱点已给出等号。否则由命题 \sref{connected}，每个谱值都至少为 $2^{1/(s-1)}$。固定 $1<a<\inf_\varphi\varphi(T)$，取充分大的 $k$。由严格比较，}{Only the lower bound needs proof by \eq{sandwich}. Zero is immediate. If a cut has rank one that spectral point gives equality. Otherwise Proposition \sref{connected} gives $\varphi(T)\ge2^{1/(s-1)}$ for every point. Take $1<a<\inf_\varphi\varphi(T)$ and fix large $k$. Strict comparison gives}
+\[
+         D_S(\lfloor a^k\rfloor^j)\le D_S(C_k)\ten T^{kj}\qquad(j\ge1).
+\]
+\bi{由命题 \sref{connected}，用 $b_k=(s-1)\lceil\log C_k\rceil$ 份 $T$ 就能供给 $D_S(C_k)$。因此 $Q(T^{kj+b_k})\ge\lfloor a^k\rfloor^j$。先令 $j\to\infty$，再令 $k\to\infty$，得 $\widetilde Q(T)\ge a$。}{By Proposition \sref{connected}, $b_k=(s-1)\lceil\log C_k\rceil$ copies of $T$ supply $D_S(C_k)$. Thus $Q(T^{kj+b_k})\ge\lfloor a^k\rfloor^j$. First take $j\to\infty$, then $k\to\infty$, to get $\widetilde Q(T)\ge a$.}
+\end{pf}
+
+\sct{slices}{切片秩与渐近限制的不可逆性}{Slice rank and asymptotic irreversibility}
+\bi{从 $D_{ABC}(2)$ 出发可以渐近地得到 $W$。反向限制将要求 $\widetilde Q(W)\ge2$。为了估计这个次秩，允许分解中的一项形如 $u_i B_{jk}$，也允许单独提出 $j$ 或 $k$。这样的项称为切片，所需的最少项数称为切片秩。局部线性映射把切片仍映为切片或零。}{Starting with $D_{ABC}(2)$ we can obtain $W$ asymptotically. The reverse restriction would require $\widetilde Q(W)\ge2$. To bound this subrank, allow a summand to have the form $u_i B_{jk}$, or either of the two forms singling out $j$ or $k$. Such a summand is a slice. The least number of slices needed is the slice rank. A local linear map takes a slice to a slice or to zero.}
+
+\prop{slice}{对角张量的切片秩}{Slice rank of a diagonal}
+\bi{$D_{ABC}(d)$ 的切片秩为 $d$。}{The slice rank of $D_{ABC}(d)$ is $d$.}
+\begin{pf}
+\bi{设三类切片分别有 $a,b,c$ 个。若 $a\ge d$ 已足够。否则在第一点选一个消去前 $a$ 个单独向量的线性泛函。可把它选成至少有 $d-a$ 个非零坐标，因为零化子维数至少为 $d-a$，在一组独立的坐标上能任意指定值。收缩以后左边是秩至少 $d-a$ 的对角矩阵，右边至多是 $b+c$ 个秩一矩阵之和。于是 $a+b+c\ge d$，另一方向由定义显然。}{Suppose there are $a,b,c$ slices of the three kinds. If $a\ge d$ we are done. Otherwise choose a functional at the first site killing the $a$ singled-out vectors. Its annihilator space has dimension at least $d-a$, so we can prescribe ones in $d-a$ independent coordinate positions. Contracting leaves a diagonal matrix of rank at least $d-a$ on one side and at most $b+c$ rank-one terms on the other. Thus $a+b+c\ge d$. The reverse bound is immediate.}
+\end{pf}
+
+\bi{在 $W^n$ 的任一非零项中，三个长度 $n$ 的零一串合计恰有 $n$ 个一，故至少一串的重量不超过 $n/3$。将该项分给第一个达到此条件的点，再按该点的串分组。每组是一个切片。因此}{In every nonzero entry of $W^n$ the three binary strings of length $n$ have exactly $n$ ones in total. At least one string has weight at most $n/3$. Assign the term to the first such site, then group terms by the string at that site. Each group is a slice. Hence}
+\[
+   Q(W^n)\le 3\sum_{j\le n/3}\binom nj
+      \le 3\cdot 2^{n/3}(1+1/2)^n .
+\]
+\bi{最后一步给每项乘上不小于一的 $2^{n/3-j}$。开方取极限，得到 $\widetilde Q(W)\le3/2^{2/3}<2$。三个平坦秩都是 $2$。}{For the last step multiply each term by $2^{n/3-j}\ge1$. Taking $n$th roots gives $\widetilde Q(W)\le3/2^{2/3}<2$. The three flattenings all give $2$.}
+
+\exercises{spectrum}
+\task{interpol}{\bi{证明任意域上都有 $\widetilde R_K(W)=2$。在有限域上怎样取得足够的插值点？}{Show that $\widetilde R_K(W)=2$ over any field. How do you obtain enough interpolation points over a finite field?}}{\bi{无限域上用 \eq{Winterp}。设 $|K|=q$，取 $d=\lceil\log_q(2n+2)\rceil$ 次扩域 $L$。在 $L$ 上插值，取 $K$ 线性映射 $\lambda:L\to K$ 使 $\lambda(1)=1$，逐坐标施行。把每个因子按 $L$ 的一组 $K$ 基展开，一个简单张量投影后至多给出 $d^3$ 项。故秩至多为 $d^3(2n+1)2^n$。下界仍由平坦秩给出。}{Use \eq{Winterp} over an infinite field. If $|K|=q$, interpolate in the extension $L$ of degree $d=\lceil\log_q(2n+2)\rceil$. Choose a $K$-linear map $\lambda:L\to K$ with $\lambda(1)=1$ and apply it entrywise. Expanding each factor in a $K$-basis of $L$ produces at most $d^3$ terms per simple tensor after projection. Thus the rank is at most $d^3(2n+1)2^n$. A flattening still gives the lower bound.}}
+\task{twotags}{\bi{比较三点张量 $D_{AB}(d)\oplus D_{BC}(d)$ 与 $D_{AC}(d)$ 的多线性秩。}{Compare the three flattening ranks of $D_{AB}(d)\oplus D_{BC}(d)$ and $D_{AC}(d)$.}}{\bi{依次以 $A,B,C$ 为行指标，前者为 $(d+1,2d,d+1)$，后者为 $(d,1,d)$。直和的每个分量在第三点都有一维因子。}{Isolating $A,B,C$ gives $(d+1,2d,d+1)$ and $(d,1,d)$, respectively. A summand's missing site also receives the tag.}}
+\task{squareW}{\bi{若 $X\lesssim Y$ 且 $Y\lesssim Z$，直接证明 $X\lesssim Z$。}{Prove directly that $X\lesssim Y$ and $Y\lesssim Z$ imply $X\lesssim Z$.}}{\bi{将第二批局部映射放入第一批使用的每个直和块，份数相乘，对数相加，仍为 $o(n)$。}{Insert the second set of maps in each block used by the first. Multiplicities multiply and their logarithms still sum to $o(n)$.}}
+\task{twoaxes}{\bi{在 \rref{indepaxiom} 中改取二阶张量 $M$，求 $\dim(V_A(M)\cap V_B(M))$。为什么不能省去 \rref{boundedadd} 的对角归一化？}{For a matrix $M$ compute $\dim(V_A(M)\cap V_B(M))$ as in \rref{indepaxiom}. Why is diagonal normalization needed in \rref{boundedadd}?}}{\bi{将 $M$ 化为 $I_r$ 补零行、零列。左乘、右乘所得空间的交恰是左上角的整个 $r$ 阶矩阵空间，维数 $r^2$。秩的平方单调、乘性，普通和满足 $C=4$，直和却有交叉项 $2r_1r_2$。}{Reduce $M$ to $I_r$ padded by zeros. The intersection of the spaces obtained by left and right multiplication is the full top-left $r$ by $r$ block, of dimension $r^2$. Squared rank is monotone and multiplicative, and satisfies the bound with $C=4$, but has a cross term $2r_1r_2$ on direct sums.}}

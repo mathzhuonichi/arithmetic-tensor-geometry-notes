@@ -1,0 +1,104 @@
+\backpart{answers}{习题解答}{Solutions to the exercises}
+\noindent{\small\color{slate}\bi{点击题号回到原题。}{Select a number to return to the problem.}}\par
+{\linespread{\bi{1.13}{1.025}}\selectfont\answers\par}
+
+\backpart{sources}{原文与进一步阅读}{Sources and further reading}
+\bi{本节按所用结果列出主要文献。正文中的文献链接指向相应的文章或页码。}{The following references are grouped by topic. Links in the text lead to the works cited, often to the relevant page.}
+
+\para{等差数列与张量的渐近理论}{Progressions and asymptotic tensor theory}\par
+\noindent F. A. Behrend. \href{https://doi.org/10.1073/pnas.32.12.331}{\textit{On sets of integers which contain no three terms in arithmetical progression}} (1946).
+\bi{同一球面上的数字向量给出无三项等差数列的大集合，见 \sectref{behrend}。}{Equal-length digit vectors give large progression-free sets, as in \sectref{behrend}.}
+\par\smallskip\noindent V. Strassen. \href{https://doi.org/10.1515/crll.1988.384.102}{\textit{The asymptotic spectrum of tensors}} (1988).
+\bi{谱上逐点比较刻画渐近限制。讲义在 \sectref{strassen} 由严格形式推出弱不等式形式。}{Pointwise spectral inequalities detect asymptotic restriction. Section \ref{sc:strassen} derives the weak version from strict comparison.}
+\par\smallskip\noindent M. Christandl, P. Vrana, J. Zuiddam. \href{https://arxiv.org/abs/1609.07476}{\textit{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}} (2019).
+\bi{图的各边放置独立指标，三角形给出矩阵乘法张量。见 \sectref{trianglepowers}。}{Independent edge labels on a triangle give the matrix multiplication tensor. See \sectref{trianglepowers}.}
+
+\para{几何与渐近谱}{Geometry and the asymptotic spectrum}\par
+\noindent OpenAI. \citeppr{eu}{1}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}}. 24 Nov 2026.
+\bi{定理 1.1 在任意系数域上给出相容的 Euclidean 谱系统。定理 4.1 构造交叉配对的整数分解。命题 5.2 估计复制一个共享指标后谱值的增量，定理 5.3 用平均宽度确定对角张量的谱值。平面情形见 \sectref{perimeter}。}{Theorem 1.1 constructs compatible Euclidean spectral systems over every field. Theorem 4.1 gives integral crossing decompositions. Proposition 5.2 bounds the increase in spectral value on copying a shared label. Theorem 5.3 evaluates diagonals by mean width. See \sectref{perimeter} for the plane.}
+
+\para{算术比较}{Arithmetic comparison}\par
+\noindent OpenAI. \citeppr{atg}{1}{\textit{Arithmetic tensor geometry}}. 9 Dec 2026.
+\bi{定理 2.1 给出平坦秩的下界。命题 3.1 叙述谱比较及扩域不变性。定理 5.8 在每一维给出模谱平坦空间。定理 6.1 与引理 7.1 分别给出固定端点的高精度比较和边界通量下界。由此得到双误差比较和相关性估计，见定理 8.1 与 8.3。第 16 节讨论跨嵌入逼近。附录 A、B 计算码张量及带权外幂的谱值。}{Theorem 2.1 bounds flattening rank from below. Proposition 3.1 gives spectral comparison and invariance under field extensions. Theorem 5.8 supplies modular flats in every dimension. Theorem 6.1 treats high precision at fixed terminals and Lemma 7.1 bounds boundary flux. These lead to the two-error and correlation bounds of Theorems 8.1 and 8.3. Section 16 treats transfer across embeddings. Appendices A and B evaluate codes and scored exterior powers.}
+
+\para{交叉配对}{Crossing pairs}\par
+\noindent Pengbin Feng. \citeppr{feng}{1}{\textit{Arithmetic tensor geometry and the cost of sharing information}}.\par\noindent arXiv:2612.21913v1, 14 Dec 2026.
+\bi{定理 14.3 还给出更强的结论。若宽度指数严格落在圆内，且 $b/q$ 有界，则最优相对误差趋于一。\chref{circle} 取了固定精度，并给出有限规模估计。}{Theorem 14.3 gives more. Strictly inside the arc, for bounded $b/q$, the best relative error tends to one. \chref{circle} fixes the precision and includes a finite-size bound.}
+
+\para{矩阵乘法与三点谱}{Matrix multiplication and three-site spectra}\par
+\noindent OpenAI. \citeppr{mm}{1}{\textit{The matrix multiplication exponent is nine fourths}}.
+\bi{本书在 \rref{mmobstruction} 使用其中关于三个点的谱点的结论，以说明向整个平面延拓所加的限制。}{In \rref{mmobstruction} the existence of a particular three-site spectral point illustrates the extra restriction imposed by extension to the whole plane.}
+\clearpage
+\para{有限处与无穷处的比较}{Finite and infinite places}\par
+\noindent OpenAI. \citeppr{ad}{1}{\textit{Adelic comparison for tensors and Hodge filtrations}}. 9 Dec 2026.
+\bi{定理 A.1 同时给出有限处和无穷处的局部上界及乘积不等式。本书 \sectref{allplaces} 只使用这部分。该文后续关于 Hodge 滤过的应用另有几何与高度假设。}{Theorem A.1 gives local upper bounds at finite and infinite places and a product inequality. We use this part in \sectref{allplaces}. The later applications to Hodge filtrations require additional geometric and height hypotheses.}
+
+\par\smallskip\noindent OpenAI. \citeppr{sim}{1}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}}. 14 Dec 2026.
+\bi{定理 1.3 为所有尺度给出同一组分布。引理 2.1 的位置凸性推出推论 2.2 的一阶损失界，见 \sectref{slope}。}{Theorem 1.3 supplies one family of laws for all scales. Convexity in positions in Lemma 2.1 leads to the first-order bound of Corollary 2.2, proved in \sectref{slope}.}
+\par\smallskip\noindent OpenAI. \citeppr{emp}{1}{\textit{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}}.
+\bi{\rref{empinput} 引用其中等差数列的高度估计。矩阵何时达到局部损失界，见 \sectref{paleyreturn}。}{The height estimate on progressions is stated in \rref{empinput}. For equality in the local bound for matrices see \sectref{paleyreturn}.}
+
+\par\smallskip\noindent OpenAI. \citeppr{ded}{30}{\textit{The extended Riemann hypothesis for Dedekind zeta functions}, Lemma 4.3}.
+\bi{\sectref{resfun} 中的局部泛函与剩余类的关系可与该引理对照。}{Compare this lemma with the relation between local functionals and residue classes in \sectref{resfun}.}
+
+\para{互反律与类域论}{Reciprocity and class field theory}\par
+\noindent A. V. Sutherland. \bi{MIT 课程 18.782、18.785 讲义。}{MIT lecture notes for 18.782 and 18.785.}
+\bi{\citeppr{hil}{2}{Hilbert 符号的局部公式与乘积公式}给出奇素数处、二进处和实处的计算。\citeppr{kw}{1}{局部与整体 Kronecker–Weber 定理}说明有限 Abel 扩张如何嵌入分圆域。\citeppr{mink}{7}{Minkowski 界}控制每个类中最小的理想范数。\citeppr{class}{10}{Artin 互反律}将射线类群的商与 Abel 扩张的 Galois 群对应。}{\citeppr{hil}{2}{Local formulas and the Hilbert product formula} treat odd, dyadic and real places. \citeppr{kw}{1}{Local and global Kronecker–Weber} embeds finite abelian extensions in cyclotomic fields. The \citeppr{mink}{7}{Minkowski bound} controls the least ideal norm in a class. \citeppr{class}{10}{Artin reciprocity} identifies ray class quotients with abelian Galois groups.}
+
+\par\smallskip\noindent F. Hess, M. Massierer. \citeppr{artin}{10}{\textit{Tame class field theory for global function fields}}.
+\bi{定理 4.4 给出支集不交情形的 Weil 互反律。射影直线上的带交点公式见 \sectref{tamesymbol}。}{Theorem 4.4 gives Weil reciprocity for disjoint supports. Section \ref{sc:tamesymbol} allows common points on the projective line.}
+
+\para{模曲线与复乘}{Modular curves and complex multiplication}\par
+\noindent A. V. Sutherland. \bi{MIT 课程 18.783 讲义。}{MIT lecture notes for 18.783.}
+\bi{由\citeppr{tor}{4}{复格子间的同态}得到椭圆曲线的解析表示。\citeppr{modcur}{8}{主同余子群}给出固定分支的商空间，\citeppr{wp}{10}{Weil 配对的等变性}确定分支上的 Galois 作用。\citeppr{cm}{3}{复乘点上的类群作用}给出环类域，极大整环的情形见\citeppr{cm}{7}{该讲义第 7 页}。}{\citeppr{tor}{4}{Homomorphisms of complex tori} describe elliptic curves analytically. \citeppr{modcur}{8}{Principal congruence subgroups} give the quotients for individual components. \citeppr{wp}{10}{Equivariance of the Weil pairing} identifies the action on components. The \citeppr{cm}{3}{class group action on CM points} gives ring class fields, with the maximal order treated on \citeppr{cm}{7}{page 7}.}
+
+\par\smallskip\noindent Dorian Ni. \citeppr{wei}{20}{\textit{Solutions to the Cassels–Fröhlich exercises}} (2018).
+
+\bi{第 20 至 21 页构造 $\Q(\sqrt{-23})$ 的 Hilbert 类域。\rref{cmunram} 以分解群和交错群的交验证未分歧性，\rref{cmartin} 由同源的微分确定理想作用的方向。}{Pages 20–21 construct the Hilbert class field of $\Q(\sqrt{-23})$. In \rref{cmunram} the intersection of a decomposition group with the alternating group controls ramification. In \rref{cmartin} the differential of an isogeny determines the direction of the ideal action.}
+
+
+\backpart{notation}{常用记号}{Notation}
+\newcommand{\nrow}[4]{$#1$&\bi{#2}{#3}&\hyperref[#4]{\pageref*{#4}}\\}
+\begingroup
+\linespread{\bi{1.12}{1.05}}\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.29}
+\noindent\begin{tabular}{@{}lP{10.3cm}r@{}}
+\toprule
+\tfmt{\bi{记号}{Symbol}}&\multicolumn{1}{l}{\tfmt{\bi{含义}{Meaning}}}&\tfmt{\bi{页}{Page}}\\\midrule
+\nrow{D_I(d)}{在 $I$ 上共享一个 $d$ 值指标}{A label of size $d$ shared by the sites in $I$}{st:shared}
+\nrow{X\le_K Y}{在 $K$ 上由 $Y$ 局部限制得到 $X$}{$X$ is a restriction of $Y$ over $K$}{st:restriction}
+\nrow{r_T(J)}{以 $J$ 为行指标的平坦秩}{Flattening rank with the indices in $J$ as rows}{sc:cut}
+\nrow{R(T),Q(T)}{张量秩与次秩}{Tensor rank and subrank}{st:rank}
+\nrow{\widetilde R,\widetilde Q}{渐近秩与渐近次秩}{Asymptotic rank and subrank}{st:asrank}
+\nrow{X\lesssim Y}{渐近限制}{Asymptotic restriction}{sc:strassen}
+\nrow{\varphi}{谱点，对直和可加，对张量积可乘}{Spectral point, additive on direct sums and multiplicative on tensor products}{st:phi}
+\nrow{H=a\log_2\varphi}{尺度为 $a$ 的谱泛函}{Spectral functional of scale $a$}{sc:space}
+\nrow{H(T;x)}{按 $x$ 放置时的谱值}{Spectral value at a placement $x$}{sc:space}
+\nrow{\delta(I)}{二元对角张量 $D_I(2)$ 的谱值}{Value of the binary diagonal $D_I(2)$}{sc:space}
+\nrow{\Pow(T;x)}{指定 Euclidean 空间中普通相容谱值的上确界}{Supremum over ordinary compatible systems on the specified Euclidean space}{st:power}
+\nrow{\D(I)}{归一化平均宽度，平面上为凸包半周长}{Normalized mean width, half the perimeter of the convex hull in the plane}{eq:higherwidth}
+\nrow{\hgt(t)}{二进有理数的高度}{Height of a dyadic rational}{st:dyadheight}
+\nrow{X\modle Y}{模渐近限制}{Modular asymptotic restriction}{st:mod}
+\nrow{t_\varphi}{固定端点的归一化因子}{Normalizing factor at fixed terminals}{eq:tf}
+\nrow{T_\partial}{边界张量}{Boundary tensor}{sc:twoportbox}
+\nrow{I_g}{方向 $g$ 对应的输入集}{Input set for direction $g$}{st:latticeorder}
+\nrow{F}{边界通量}{Boundary flux}{st:fluxdef}
+\nrow{w(Y)}{共享指标乘积的谱值}{Spectral value of a product of shared labels}{eq:target}
+\nrow{\fn L,\ \mx L}{Frobenius 范数与最大坐标绝对值}{Frobenius norm and maximum absolute entry}{st:errors}
+\nrow{L,G}{范数误差与整除误差}{Norm error and divisible error}{eq:Ysplit}
+\nrow{\alpha,\beta,\theta}{误差参数与余量 $1-\alpha-\beta$}{Error parameters and remainder $1-\alpha-\beta$}{eq:params}
+\nrow{\binh}{以二为底的熵}{Entropy in bits}{sc:entropy}
+\nrow{\chi}{由辅助点确定的几何上界}{Geometric bound obtained from an auxiliary site}{eq:chi}
+\nrow{L_p(\lambda)}{矩阵在 $p$ 处、尺度为 $\lambda$ 的损失}{Matrix loss at $p$ at scale $\lambda$}{st:matrixloss}
+\nrow{P_\lambda,\mathcal H}{局部泛函与几何泛函}{Local and geometric functionals}{st:local}
+\nrow{B(f)}{二元线性映射的三点指示张量}{Three-site indicator tensor of a binary linear map}{st:binmap}
+\nrow{\cmin(T)}{双误差分解的渐近下确界}{Asymptotic infimum over two-error decompositions}{st:minapprox}
+\nrow{U_m,E_m}{模 $m$ 的单位群与分圆域 $\Q(\zeta_m)$}{Units modulo $m$ and the field $\Q(\zeta_m)$}{st:cyclogalois}
+\nrow{e_N(P,Q)}{Weil 配对，采用平移商约定}{Weil pairing in the translation convention}{eq:weilquot}
+\nrow{d(\sigma,\tau)}{两个置换的秩距离}{Rank distance of two permutations}{sc:rankdist}
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+\backpart{index}{主题索引}{Subject index}
+\input{text/index}

@@ -1,0 +1,313 @@
+\ch{exterior}{外幂张量与加权基的极值}{Exterior powers and maximum-weight bases}
+
+\bi{设若干列向量张成 $K^r$。选取其中 $r$ 列，所得子式的值立即告诉我们它们能否构成基。现在给每列向量若干副本，放在指定的点上。若限定各点选取的列数，行列式就给出一个多重次数分量。两个点时，这一做法归结为补余子式的展开。三个点时，我们将重新遇见\chref{addition}的 $W$。}{Suppose a family of columns spans $K^r$. A minor of order $r$ tells us whether the corresponding columns form a basis. Now put several copies of each column at a prescribed site. Specifying how many to take at each site singles out one multidegree in a determinant. With two sites we get an expansion in complementary minors. With three we shall meet the tensor $W$ of \chref{addition} again.}
+
+\sct{binom}{行列式展开与二项式熵}{Determinant expansion and binary entropy}
+\bi{把 $e_1,\ldots,e_n$ 这列标准基写两遍。第一处从第一份选 $k$ 列，第二处从第二份选 $n-k$ 列。各自按原顺序排列，前后拼成一个行列式。行由 $S$ 编号，列由 $T$ 编号，得到矩阵}{Write the standard basis $e_1,\ldots,e_n$ twice. The first site chooses $k$ columns of the first copy, the second chooses $n-k$ columns of the second. Keep the orders within the two sets and concatenate them in a determinant. This gives a matrix with rows $S$ and columns $T$,}
+\[
+           B_k(S,T)=\det[e_i\ (i\in S)\,;\ e_j\ (j\in T)] .
+\]
+\bi{每一行只有一个非零元，恰在 $T=S^c$，其值为重排的符号。因此 $B_k$ 在每个域上的秩都是 $\binom nk$。设两点相距 $a>0$，两处的列分别赋权 $t_1,t_2$。考虑}{Each row has one nonzero entry, the sign of a shuffle, at $T=S^c$. Thus $B_k$ has rank $\binom nk$ over every field. Let the sites be a distance $a>0$ apart and assign the columns at the two sites weights $t_1,t_2$, respectively. Consider}
+\[
+              M_n=\max_{0\le k\le n}
+                 \left\{a\ln\binom nk+kt_1+(n-k)t_2\right\}.
+\]
+\bi{把括号内的量除以 $a$ 再取指数，所有项的和恰为 $(e^{t_1/a}+e^{t_2/a})^n$。和在最大项与其 $n+1$ 倍之间。由此得到}{Divide the expression in braces by $a$ and exponentiate. The terms sum to $(e^{t_1/a}+e^{t_2/a})^n$, between the largest term and $n+1$ times that term. We get}
+\begin{equation}\label{eq:logsum}
+      0\le n\,a\ln(e^{t_1/a}+e^{t_2/a})-M_n\le a\ln(n+1).
+\end{equation}
+\bi{这与\chref{adelic}的直和函数恰好同形。还有一个看似无关的写法。若实随机变量 $L$ 满足 $\Pr(L>u)=1/(1+e^u)$，称它服从标准 logistic 分布。对 $x_1=0,\ x_2=a$，}{This is precisely the direct sum function of \chref{adelic}. There is another, seemingly unrelated form. A random variable $L$ with $\Pr(L>u)=1/(1+e^u)$ has the standard logistic distribution. For $x_1=0,\ x_2=a$,}
+\begin{equation}\label{eq:logistic}
+ \begin{aligned}
+ \E\max(t_1,t_2+aL)
+     &=t_1+a\int_{(t_1-t_2)/a}^{\infty}\frac{du}{1+e^u}\\
+     &=a\ln(e^{t_1/a}+e^{t_2/a}).
+ \end{aligned}
+\end{equation}
+\bi{第一步是把正部写成尾概率积分。推广到一般维数时，保留下来的是这个取随机最大值的表达式。}{The first step integrates the tail of the positive part. It is this expected maximum that survives in higher dimensions.}
+
+\sct{colors}{多重次数与带权外幂公式}{Multidegrees and the scored exterior power formula}
+\bi{令 $v_1,\ldots,v_s$ 张成 $K^r$。给每列 $n$ 种颜色，颜色 $j$ 的副本为 $v_i\ten e_j\in K^r\ten K^n$。第 $i$ 处只说明自己选了哪些颜色 $S_i\subset[n]$。若总数恰为 $rn$，将所选列按 $(i,j)$ 的字典序送入行列式，否则系数取零。}{Let $v_1,\ldots,v_s$ span $K^r$. Give each column $n$ colors, with color $j$ represented by $v_i\ten e_j\in K^r\ten K^n$. Site $i$ reports just its chosen colors $S_i\subset[n]$. If exactly $rn$ columns have been selected, take their determinant in lexicographic order $(i,j)$. Otherwise set the coefficient to zero.}
+
+\begin{diagram}{三列为 $e_1,e_2,e_1+e_2$。左图按行读出所选集合，右图按颜色分块计算。}{The columns are $e_1,e_2,e_1+e_2$. Read the chosen sets by rows on the left and the color blocks on the right.}
+\foreach \i/\j in {1/1,2/1,1/2,3/2,2/3,3/3}{\fill[sea!20]({\j*.66-.3},{-\i*.66-.3})rectangle({\j*.66+.3},{-\i*.66+.3});}
+\foreach \i in {1,2,3}{
+ \node[above] at (.66*\i,-.27){$\i$};\node[left] at (.25,{-.66*\i}){$v_{\i}$};
+ \foreach \j in {1,2,3}{\draw[ink!30]({.66*\j-.3},{-.66*\i-.3})rectangle({.66*\j+.3},{-.66*\i+.3});}}
+\foreach \i/\j in {1/1,2/1,1/2,3/2,2/3,3/3}{\fill[sea](.66*\j,-.66*\i)circle(2pt);}
+\draw[->,thick,brick](2.74,-1.3)--node[above]{$\pm$}(4,-1.3);
+\foreach \i/\pair in {0/{1,2},1/{1,3},2/{2,3}}{
+ \draw[sea,fill=faint](4.35+1.88*\i,-1.91)rectangle(5.91+1.88*\i,-.69);
+ \node at (5.13+1.88*\i,-1.3){$\{\pair\}$};
+ \pgfmathtruncatemacro{\acolor}{\i+1}
+ \node[slate] at (5.13+1.88*\i,-.28){$\acolor$};}
+\end{diagram}
+
+\bi{按颜色把列重新分组，就得到 $n$ 个对角块。每个块恰好选中一组基时行列式才非零。系数是各块行列式之积，再乘这次重排的符号。特别地，数字 $k_i=|S_i|$ 只管第 $i$ 列一共入选了几次，不能决定系数的符号。}{Regrouping columns by color gives $n$ diagonal blocks. The determinant is nonzero precisely when each color selects a basis. Its value is the product of block determinants times the sign of this permutation. In particular $k_i=|S_i|$ records only how often column $i$ was chosen. It does not determine the sign.}
+
+\bi{固定各个 $k_i$ 得到张量 $T_n(\mathbf k)$。为说明外幂的名称，注意所有 $k_i$ 元子集恰给出 $\bigwedge^{k_i} K^n$ 的一组基。若位置为 $x_i$，权重为 $t_i$，在一个固定的普通 Euclidean 谱系统中置 $P_x=(\ln2)H(\cdot\,;x)$，令}{Fix the $k_i$ to get the degree sector $T_n(\mathbf k)$. The $k_i$-element subsets index a basis of $\bigwedge^{k_i} K^n$, explaining the exterior powers. For positions $x_i$ and scores $t_i$, fix an ordinary Euclidean spectral system, put $P_x=(\ln2)H(\cdot\,;x)$ and define}
+\[
+       M_n=\max_{\mathbf k:T_n(\mathbf k)\ne0}
+           \left(P_x(T_n(\mathbf k))+\sum_i t_i k_i\right).
+\]
+
+
+\thm{scored}{带权外幂的渐近公式}{Asymptotics of scored exterior powers}
+\bi{设 $x_i\in\R^d$，$t_i\in\R$，$\D_x=\D(\{x_1,\ldots,x_s\})$。存在随机向量 $Z\in\R^d$，其在每个单位方向上的投影均服从标准 logistic 分布。它的分布唯一，且旋转不变。对任意域和整个 $\R^d$ 上任一相容的普通谱系统，都有}{Let $x_i\in\R^d$ and $t_i\in\R$, and put $\D_x=\D(\{x_1,\ldots,x_s\})$. There is a random vector $Z\in\R^d$ whose projection on every unit direction is standard logistic. Its law is unique and invariant under rotations. Over any field, for every compatible ordinary spectral system on all of $\R^d$, we have}
+\begin{equation}\label{eq:scored}
+ \begin{aligned}
+ F&=\E\max_{B\ \bi{\text{为列基}}{\text{a column basis}}}
+                   \ \sum_{i\in B}(t_i+x_i\cdot Z),\\
+ 0&\le nF-M_n\le s\D_x\ln(n+1).
+ \end{aligned}
+\end{equation}
+\bi{各列用的是同一个 $Z$。若 $x_1=x_2$ 且 $t_1=t_2$，这两列无论如何抽样总是等权。下面的证明依照 \citeppr{atg}{97}{\textit{Arithmetic tensor geometry}, Theorem B.1}，从分块行列式出发解释为何会出现这个共同的随机向量。}{All columns use the same $Z$. When $x_1=x_2$ and $t_1=t_2$, for instance, the two columns tie in every sample. Following \citeppr{atg}{97}{\textit{Arithmetic tensor geometry}, Theorem B.1}, we shall derive this joint law from a decomposition of the determinant into blocks.}
+
+\sct{colorblocks}{颜色分块与有限阶误差}{Blocks of colors and the finite error}
+\lemma{blockerror}{有限阶估计}{Finite-length estimate}
+\bi{令 $\Phi=\sup_n M_n/n$。则 $\Phi$ 有限，且}{Put $\Phi=\sup_n M_n/n$. Then $\Phi$ is finite and}
+\begin{equation}\label{eq:blockerror}
+    \lim_{n\to\infty}\frac{M_n}{n}=\Phi,\qquad
+    0\le n\Phi-M_n\le s\D_x\ln(n+1).
+\end{equation}
+\begin{pf}
+\bi{把 $n+m$ 种颜色分为前后两块。若第 $i$ 处在两块中各取 $k_i,l_i$ 个颜色，这一条件在该点就可以检验。限制到满足条件的坐标，将列按块重排。第二块中来自 $j$ 的每一列都要越过第一块中来自 $i>j$ 的各列。于是限制的结果恰为}{Separate $n+m$ colors into two consecutive blocks. At site $i$ impose the two counts $k_i,l_i$. These are local projections. In putting the columns in block order, each column of the second block from $j$ crosses all first-block columns from $i>j$. The restriction is therefore}
+\[
+       (-1)^{\sum_{i>j} k_i l_j}\,T_n(\mathbf k)\ten T_m(\mathbf l),
+\]
+\bi{这里按颜色排列目标空间的基。两块各自取到最大值，便得 $M_{n+m}\ge M_n+M_m$。另一方面，$\binom n{k_i}\le2^n$。用 \eq{transport} 把各个指标移到 $x_1$，得到}{where we order the target basis by color. Maximizing separately in the two blocks gives $M_{n+m}\ge M_n+M_m$. For an upper bound use $\binom n{k_i}\le2^n$ and move every index to $x_1$ by \eq{transport}. This gives}
+\[
+      M_n \le n\left((\ln 2)\sum_i\nr{x_i-x_1}+r\max_i t_i\right).
+\]
+\bi{故由超可加性得到极限。}{Superadditivity now gives the limit.}
+
+\bi{反过来，把 $jn$ 种颜色分成 $j$ 个等长的块。固定总多重次数，再按各块的次数展开，至多出现 $(n+1)^{sj}$ 张次数表。每个非零项都是小块的张量积，经局部嵌入后再乘一个符号。各项的总权重相同。因此由 \eq{sum}，}{Conversely, split $jn$ colors into $j$ equal blocks. For fixed total multidegree, expansion by the degrees within each block gives at most $(n+1)^{sj}$ tables. Each nonzero summand is a tensor product of block sectors, up to local inclusions and a sign. The total weight is the same for every table. By \eq{sum},}
+\[
+     M_{jn}\le j M_n+sj\D_x\ln(n+1).
+\]
+\bi{除以 $j$，令 $j\to\infty$ 即得估计。}{Divide by $j$ and let $j\to\infty$.}
+\end{pf}
+
+\para{位置的齐次化}{Homogeneity in the positions}
+\bi{对 $T\ne0$，\eq{joint} 的凸性和 $P_0(T)=0$ 表明 $P_{\lambda x}(T)/\lambda$ 随 $\lambda>0$ 单调不减。\eq{transport} 给出一致上界，故在零和无穷处都可取极限。所得两个系统都对位置正齐次，且前者不大于 $P_x$，后者不小于它。}{For $T\ne0$, convexity \eq{joint} and $P_0(T)=0$ imply that $P_{\lambda x}(T)/\lambda$ is nondecreasing in $\lambda>0$. The transport bound \eq{transport} is uniform after division by the scale. The limits at zero and infinity are therefore finite. Both are positively homogeneous in the positions. They bound $P_x$ from below and above, respectively.}
+
+\bi{相容性和乘法公理直接取极限即可。在正宽度的点集上，$\exp(P_{\lambda x}/(\lambda\D_x))$ 是归一化谱点，其直和等式也可取极限。零宽度时非零张量的值为零。若能证明一切齐次系统的 $\Phi$ 都等于 \eq{scored} 的 $F$，逐个次数分量比较就得到一般情形。以下暂设系统齐次。}{Compatibility and the product law pass directly to both limits. On a set of positive width the normalized point $\exp(P_{\lambda x}/(\lambda\D_x))$ satisfies the direct sum law, which also passes to the limit. At zero width every nonzero tensor has value zero. Once we identify $\Phi$ with $F$ in \eq{scored} for all homogeneous systems, comparison on each sector will prove the general case. For now fix a homogeneous system.}
+
+\sct{spanrule}{列空间与次模性}{Column spans and submodularity}
+\bi{写 $b_i=(x_i,t_i)$，将列及其参数记为表 $A=((v_i,b_i))_{i=1}^s$，相应的极限记作 $\Phi(A)$。可以略去零列，因为它的次数只能为零。零维情形两端均为零。对固定的列向量，由 \eq{joint} 及 \eq{blockerror} 的上确界表示，$\Phi$ 关于所有 $b_i$ 联合凸且正齐次。}{Put $b_i=(x_i,t_i)$. Write $A=((v_i,b_i))_{i=1}^s$ for the list of columns and parameters, and $\Phi(A)$ for its limit. A zero column has degree zero and may be discarded. In rank zero both sides vanish. For fixed columns, \eq{joint} and the supremum in \eq{blockerror} show that $\Phi$ is convex and positively homogeneous in the entire list of $b_i$.}
+
+\bi{所有参数同时平移 $(y,h)$ 时，\rref{translated} 和总次数 $rn$ 给出增量 $rh$。提高某个权重，或添入新列，都不会使极限减小，后一情形可令新列次数为零。换基、给列乘非零标量、调换列的次序，在每个分量上只差一个非零常数。若两组列分别张成直和的两个分量，按分量重排列之后行列式分解为乘积，符号仅依赖次数，故极限相加。}{Translating all pairs by $(y,h)$ adds $rh$ by \rref{translated} and the degree constraint $rn$. Raising a weight or adjoining a column cannot lower the limit, since we may give a new column degree zero. Basis changes, nonzero column scalings and permutations change each sector only by a scalar. For lists spanning independent summands, group the columns by summand. The determinant factors, with a sign fixed by the degrees. Hence the limits add.}
+
+\lemma{spanadd}{同一参数处的列与公共列}{Columns at one parameter and shared columns}
+\bi{在参数 $b$ 处添入该处原有各列的线性组合，$\Phi$ 不变。对带标号的两张表 $A,B$，若公共列已经张成 $V=K^r$，则}{Adjoining at $b$ a linear combination of the columns already there leaves $\Phi$ unchanged. For labeled lists $A,B$ whose shared columns span $V=K^r$,}
+\begin{equation}\label{eq:spansub}
+       \Phi(A\cup B)+\Phi(A\cap B)\le\Phi(A)+\Phi(B).
+\end{equation}
+\begin{pf}
+\bi{把 $b$ 处各列排在一起，最后添上 $\sum_i a_i v_i$。在旧列的颜色空间的直和中，令新列的第 $j$ 个生成元映到 $\sum_i a_i e_{i,j}$。取这个线性映射的外幂，按原次序把旧列的外积与新列的像楔乘，再代入行列式。}{Group the columns at $b$ together and append $\sum_i a_i v_i$ to this group. Map generator $j$ of the new color space to $\sum_i a_i e_{i,j}$ in the direct sum of the old color spaces. Take the induced map on exterior powers. Wedge the old factors in order with the image of the new factor, and evaluate the determinant.}
+
+\bi{在子集基下，对系数张量所作的正是这个映射的转置，全部发生在同一位置，重排符号也已计入。按旧列各自的次数展开，新分量成为旧分量经限制所得的和。参数 $b$ 处的总次数不变，故权重不变。次数的分法只有多项式多个，由 \eq{sum}，除以 $n$ 后误差趋于零。反向不等式取新列次数为零即可。}{In the subset bases the coefficient tensor is acted on by the transpose of this map. The operation is local and includes the signs. Resolving the output by degrees in the old spaces expresses the new sector as a sum of restrictions of old sectors. The total degree at $b$ is unchanged, hence so is the weight. There are only polynomially many resolutions, so the error in \eq{sum} vanishes after division by $n$. Degree zero on the new column gives the reverse bound.}
+
+\bi{把 $A,B$ 分置在 $V\oplus V$ 的两个分量上，作基变换 $(a,b)\mapsto(a+b,b)$。在公共标号处，由刚证的结论可把 $(v,0),(v,v)$ 换回 $(v,0),(0,v)$。此时极限仍是 $\Phi(A)+\Phi(B)$。}{Put $A,B$ in the two summands of $V\oplus V$ and apply the shear $(a,b)\mapsto(a+b,b)$. At a shared label the span rule lets us replace $(v,0),(v,v)$ by $(v,0),(0,v)$. The value is still $\Phi(A)+\Phi(B)$.}
+
+\bi{若再将 $B$ 独有的列 $(v,v)$ 改为 $(v,0)$，就得到分置两处的并与交。取改动后的任一非零分量。第二个直和分量已由公共列占满 $rn$ 个位置。故把改动复原，行列式仍相同，因为展开时只要再取一次第二个分量就必为零。这就证明了 \eq{spansub}。}{Changing the columns $(v,v)$ exclusive to $B$ into $(v,0)$ would put the union in the first summand and the intersection in the second. In any nonzero sector of this modified list the common columns already fill all $rn$ places of the second summand. Undoing the change leaves the determinant unchanged, since any term using the second summand once more vanishes. This proves \eq{spansub}.}
+\end{pf}
+
+\sct{commons}{公共线段与支撑函数}{Common segments and support functions}
+\bi{把点 $b_i$ 换成 $\R^{d+1}$ 中的多胞体 $K_i$，意思是在 $K_i$ 的每个顶点都放置 $v_i$。由 \rref{spanadd}，再往任一顶点添一个副本不改变极限。把新增副本的位置看成变量，由凸性和单调性，放在多胞体内任一点也不改变极限。将所得值记作 $\Phi(K_1,\ldots,K_s)$。当只有一列且秩为一时，简记作 $\Phi_1(K)$。}{Replace the point $b_i$ by a polytope $K_i$ in $\R^{d+1}$. This means placing $v_i$ at every vertex of $K_i$. By \rref{spanadd}, a further copy at a vertex is redundant. Convexity in the position of this extra copy, together with monotonicity, makes it redundant anywhere in the polytope. Write $\Phi(K_1,\ldots,K_s)$ for the resulting value, and $\Phi_1(K)$ in rank one with a single column.}
+
+\bi{用 $K_i$ 和 $L_i$ 的顶点对给副本编号。只取每对的第一项或第二项，会有重复的列。取两项之和，凸包恰为 $K_i+L_i$。由凸性和齐次性，}{Index the copies by pairs of vertices of $K_i$ and $L_i$. Taking either entry alone introduces only duplicates. Taking sums gives a set whose convex hull is $K_i+L_i$. Thus convexity and homogeneity yield}
+\[
+          \Phi(K+L)\le\Phi(K)+\Phi(L).
+\]
+\bi{这里对每个下标分别作 Minkowski 加法。若相应的集合间 Hausdorff 距离均不超过 $\epsilon$，则每个集合包含在另一个集合加 $\epsilon[-1,1]^{d+1}$ 之内。由单调性和上式，两值之差的绝对值至多为 $\epsilon\Phi(C,\ldots,C)$，其中 $C=[-1,1]^{d+1}$。于是 $\Phi$ 连续延拓到非空紧凸集。}{Addition is Minkowski addition in each coordinate. If corresponding sets are within Hausdorff distance $\epsilon$, each is contained in the other plus $\epsilon[-1,1]^{d+1}$. Monotonicity and the inequality above bound the absolute change by $\epsilon\Phi(C,\ldots,C)$, with $C=[-1,1]^{d+1}$. Hence $\Phi$ extends continuously to nonempty compact convex sets.}
+
+\lemma{commonseg}{加一条公共线段}{Adding a common segment}
+\bi{若 $S$ 是线段，则}{For a segment $S$ we have}
+\begin{equation}\label{eq:commonseg}
+      \Phi(K_1+S,\ldots,K_s+S)=\Phi(K_1,\ldots,K_s)+r\Phi_1(S).
+\end{equation}
+\bi{若 $S$ 是有限条线段的 Minkowski 和或闭球，等式仍成立。}{This holds also when $S$ is a finite sum of segments or a closed ball.}
+\begin{pf}
+\bi{平移后可设 $S=[0,w]$。把所有列都放在 $S$ 上，在每一端只保留一组相同的基，便有 $\Phi(S,\ldots,S)=r\Phi_1(S)$。次可加性给出上界。}{Translate so that $S=[0,w]$. When all columns lie on $S$, retain the same basis at each end. This gives $\Phi(S,\ldots,S)=r\Phi_1(S)$, hence the upper bound by subadditivity.}
+
+\bi{先设各 $K_i$ 是多胞体。依次加入 $K+jw$，其中 $j=0,\ldots,m$。由 \eq{spansub}，第 $j$ 步的增量至多等于单独从第 $j-1$ 个平移出发加上第 $j$ 个所得的增量，因为前一个平移本身已经张成全空间。由平移公式，后一个差与 $j$ 无关。取凸包，求和，得}{First let the $K_i$ be polytopes. Insert $K+jw$ for $j=0,\ldots,m$ in succession. By \eq{spansub}, the increment at step $j$ is at most the increment from adjoining this translate to translate $j-1$ alone, since the latter already spans. Translation makes the comparison increment independent of $j$. Taking hulls and summing gives}
+\[
+ \Phi(K+S)-\Phi(K)\ge
+ \frac{\Phi(K+mS)-\Phi(K)}{m}
+      \ \longrightarrow\ \Phi(S,\ldots,S)=r\Phi_1(S).
+\]
+\bi{极限用到了齐次性和连续性。逼近得到紧凸集的结论，迭代便得到线段的有限和，秩一时也一样。至于单位球 $D$，其支撑函数 $h_D(u)=\nr u$ 是 $|u\cdot v|$ 关于单位向量 $v$ 的球面平均的常数倍。后者是线段 $[-v,v]$ 的支撑函数的平均，在单位球面上一致地用有限和逼近即可。}{The limit uses homogeneity and continuity. Approximation gives the result for compact convex sets, and iteration gives finite sums of segments, also in rank one. For the unit ball $D$, its support function $h_D(u)=\nr u$ is proportional to the spherical average of $|u\cdot v|$ over unit vectors $v$. These integrands are the support functions of $[-v,v]$. Approximate the average uniformly on the unit sphere by finite positive sums.}
+\end{pf}
+
+\sct{logisticlaw}{秩一情形的积分表示}{The integral representation in rank one}
+\bi{秩一时所有非零列经过伸缩都相同。若位置和权重可在 $K$ 中选取，问题就归结为 $\Phi_1(K)$。对单位向量 $v\in\R^d$，\eq{logsum} 已经算出}{In rank one rescaling identifies all nonzero columns. If the position and weight range over $K$, it remains to compute $\Phi_1(K)$. For a unit vector $v\in\R^d$, \eq{logsum} already gives}
+\begin{equation}\label{eq:logsig}
+        \Phi_1([(0,0),(v,-z)])=\ln(1+e^{-z}).
+\end{equation}
+\bi{线段的和都是中心对称的，因而不能用它们逼近任意三角形。要把 \eq{logsig} 推广到一般的 $K$，我们先固定一个 $K_0$，找一个对 $K_0$ 和所有线段都给出正确值的测度。}{Sums of segments are centrally symmetric, so they cannot approximate a nondegenerate triangle. To extend \eq{logsig} to general $K$, fix one body $K_0$. We shall look for a measure that gives the right value on $K_0$ and on every segment.}
+
+\lemma{scalarbody}{秩一公式}{Rank-one formula}
+\bi{记 $h_K(u)=\max_{b\in K} b\cdot u$。存在一个与 $K$ 无关的随机向量 $Z$ 满足 \rref{scored} 中的分布条件，且}{Write $h_K(u)=\max_{b\in K} b\cdot u$. There is a random vector $Z$, independent of the choice of $K$, with the law specified in \rref{scored}, such that}
+\begin{equation}\label{eq:scalarbody}
+      \Phi_1(K)=\E h_K(Z,1).
+\end{equation}
+\begin{pf}
+\bi{当 $d=0$ 时取最大的权重即可。设 $d>0$，令 $S_+$ 为 $\R^{d+1}$ 中最后坐标非负的闭单位半球。}{For $d=0$ simply take the largest weight. Suppose $d>0$ and let $S_+$ be the closed upper unit hemisphere in $\R^{d+1}$.}
+
+\prstep{支撑测度。}{A supporting measure.}
+\bi{若 $h_K\le h_L$ 在 $S_+$ 上成立，则 $K$ 包含在 $L$ 加上竖直向下的射线中，否则严格分离的法向量必有非负的最后坐标，与假设矛盾。所以 $\Phi_1(K)\le\Phi_1(L)$。事实上，在 $K$ 中取内接多胞体，将每个顶点沿竖直方向提高到 $L$ 中，权重只会增加。令多胞体趋近 $K$ 即可。}{If $h_K\le h_L$ on $S_+$ then $K$ lies in the sum of $L$ and the downward vertical ray. Indeed any strictly separating normal would have nonnegative last coordinate, a contradiction. Consequently $\Phi_1(K)\le\Phi_1(L)$. To see this, inscribe a polytope in $K$ and move each vertex vertically upward into $L$, increasing only the weight. Approximate $K$ from within.}
+
+\bi{在实函数空间 $C(S_+)$ 上定义}{On the real space $C(S_+)$ define}
+\[
+       J(f)=\inf\{\Phi_1(L): h_L\ge f\text{ \bi{在}{on} } S_+\}.
+\]
+\bi{由刚才的单调性，$J(h_K)=\Phi_1(K)$。Minkowski 次可加性和正齐次性说明 $J$ 是次线性的。设 $c=\mx f$，则 $cD$ 给出上界 $c\Phi_1(D)$。对任一可取的 $L$，有 $h_{L+cD}\ge0$，所以 $0\le\Phi_1(L)+c\Phi_1(D)$，这也给出下界。}{The monotonicity just proved gives $J(h_K)=\Phi_1(K)$. Minkowski subadditivity and positive homogeneity make $J$ sublinear. With $c=\mx f$, the ball $cD$ gives the upper bound $c\Phi_1(D)$. For any admissible $L$ we have $h_{L+cD}\ge0$, so $0\le\Phi_1(L)+c\Phi_1(D)$, giving the lower bound.}
+
+\bi{由 Hahn--Banach 定理，存在受 $J$ 控制、在 $h_{K_0}+h_D$ 处取等的线性泛函。因 $f\ge0$ 时 $J(-f)\le0$，它是正的。由 Riesz 表示定理，它是对某个有限正测度 $\mu$ 的积分。由 \eq{commonseg}，在 $h_{K_0},h_D$ 两处的非负差值之和为零，故两处都取等。}{Hahn--Banach gives a linear functional dominated by $J$ with equality at $h_{K_0}+h_D$. It is positive since $f\ge0$ implies $J(-f)\le0$. By the Riesz representation theorem it is integration against a finite positive measure $\mu$. By \eq{commonseg} the nonnegative discrepancies at $h_{K_0},h_D$ sum to zero, so both vanish.}
+
+\prstep{线段上的等式。}{Equality on segments.}
+\bi{在单位球面上考虑连续非负函数}{Consider the continuous nonnegative function on the unit sphere}
+\[
+       w\longmapsto\Phi_1([-w,w])-\int_{S_+}|w\cdot u|\,d\mu(u).
+\]
+\bi{由 \rref{commonseg} 证明末尾的球面平均及其有限和逼近，两项的平均分别是 $\Phi_1(D)$ 与 $\int h_D\,d\mu$ 的同一常数倍。因此平均差为零，这个函数恒为零。对相反的两个单点应用控制不等式，并注意 $\Phi_1(\{(x,t)\})=t$，就知在单点上也有等式。现在平移和伸缩便给出任意线段。}{By the spherical average and finite-sum approximation at the end of the proof of \rref{commonseg}, the two averages are the same multiple of $\Phi_1(D)$ and $\int h_D\,d\mu$ respectively. Their mean difference vanishes, hence so does the function. Domination on two opposite singletons gives equality on points, since $\Phi_1(\{(x,t)\})=t$. Translation and scaling now give every segment.}
+
+\prstep{由一维投影确定分布。}{Recovering the law from its projections.}
+\bi{写 $u=(\xi,\tau)$。由竖直方向的单点和 \eq{logsig} 得}{Write $u=(\xi,\tau)$. The vertical unit singleton and \eq{logsig} give}
+\[
+     \int\tau\,d\mu=1,\qquad
+     \int(v\cdot\xi-z\tau)_+\,d\mu=\ln(1+e^{-z}).
+\]
+\bi{令 $z\to+\infty$，取 $v=\pm e_i$。在赤道上被积函数与 $z$ 无关，所以 $\mu$ 在赤道上为零。将概率测度 $\tau\,d\mu$ 由映射 $\xi/\tau$ 推前，记所得分布的随机向量为 $Z$。则 $\E\nr Z\le\int\nr\xi\,d\mu$，且}{Let $z\to+\infty$ and take $v=\pm e_i$. On the equator the integrand is independent of $z$, so $\mu$ gives the equator mass zero. Push the probability measure $\tau\,d\mu$ forward by $\xi/\tau$, and let $Z$ have the resulting law. Then $\E\nr Z\le\int\nr\xi\,d\mu$ and}
+\[
+        \E(v\cdot Z-z)_+=\ln(1+e^{-z}).
+\]
+\bi{两边对 $z$ 取右导数，差商的绝对值不超过 $1$，得到 $\Pr(v\cdot Z>z)=(1+e^z)^{-1}$。各方向的投影确定了特征函数在每一点的值。因此分布唯一、旋转不变，也与 $K_0$ 无关。最后用支撑函数的齐次性得}{Differentiate from the right in $z$. The difference quotients are bounded in absolute value by $1$, so $\Pr(v\cdot Z>z)=(1+e^z)^{-1}$. These projections determine the characteristic function at every point. The law is therefore unique, rotationally invariant and independent of $K_0$. By homogeneity of the support function,}
+\[
+        \Phi_1(K_0)=\int h_{K_0}\,d\mu=\E h_{K_0}(Z,1).
+\]
+\end{pf}
+
+\para{一个显式分布}{An explicit realization}
+\bi{若要实际计算期望，可以取标准 Gaussian 向量 $G$ 和均值为一的指数随机变量 $Y_1,Y_2,\ldots$，令它们相互独立，置}{To evaluate the expectation, take a standard Gaussian vector $G$ and exponential variables $Y_1,Y_2,\ldots$ of mean one, all independent, and put}
+\[
+      Z=\left(2\sum_{j\ge1}Y_j/j^2\right)^{1/2}G.
+\]
+\bi{级数的期望有限，故几乎处处收敛。以所有 $Y_j$ 为条件，对每个单位向量 $v$ 用 Gaussian 特征函数，再去掉条件，以 Euler 乘积化简，得}{The sum has finite expectation and so converges almost surely. Condition on the $Y_j$, use the Gaussian characteristic function in a unit direction $v$ and then average. Euler's product gives}
+\[
+   \E e^{\ii u v\cdot Z}
+      =\prod_{j\ge1}(1+u^2/j^2)^{-1}=\frac{\pi u}{\sinh(\pi u)}.
+\]
+\bi{右端在零点按连续性取值。对 logistic 密度 $e^y/(1+e^y)^2$ 的 Fourier 积分作代换 $a=e^y$，得到 $\int_0^\infty a^{\ii u}(1+a)^{-2}\,da=\Gamma(1+\ii u)\Gamma(1-\ii u)$。由反射公式这正是上式。}{The quotient is interpreted by continuity at zero. In the Fourier integral of the logistic density $e^y/(1+e^y)^2$, substitute $a=e^y$. The result is $\int_0^\infty a^{\ii u}(1+a)^{-2}\,da=\Gamma(1+\ii u)\Gamma(1-\ii u)$, the same function by the reflection formula.}
+
+\sct{weightthreshold}{权重阈值与列秩}{Weight thresholds and column ranks}
+\bi{固定实权重 $w_i$。按权重递减的顺序取列，每遇到一列使秩增加就选入。对每个实数 $z$，所选权重不小于 $z$ 的列恰好张成所有权重不小于 $z$ 的列。因此这一组基在每个阈值以上取得的列数都尽可能多。把每一项写成最低权重加上从最低权重到本项的区间长度，得到}{Fix real weights $w_i$. Scan the columns in decreasing order of weight, keeping a column whenever it increases the rank. For every real $z$ the chosen columns of weight at least $z$ span all columns of weight at least $z$. Thus this basis has the largest possible count above every threshold. Write each weight as the minimum plus an interval length to get}
+\begin{equation}\label{eq:threshold}
+ \max_{B\ \bi{\text{为列基}}{\text{a basis}}}\sum_{i\in B}w_i
+   =r\min_i w_i+\int_{\min_i w_i}^{\max_i w_i}
+          \dim\Span\{v_i:w_i\ge z\}\,dz.
+\end{equation}
+\bi{现在要在 $\Phi$ 的增量中认出被积函数。困难在于，“集合 $S$ 的各列都超过阈值”取决于这些权重的最小值，而支撑函数的最小值通常不是支撑函数。每组基的列数都等于 $r$，所以可在所有权重上加一个相同的函数，最后再减去它的 $r$ 倍。}{We want to recognize this integrand in the increments of $\Phi$. Whether all columns of a set $S$ clear a threshold depends on their least weight, and a minimum of support functions need not be a support function. Since each basis has $r$ columns, we may add the same function to every weight and subtract $r$ times that function at the end.}
+
+\begin{pf}
+\bi{回到 \rref{scored}。}{We return to \rref{scored}.}
+\bi{令 $J=\{1,\ldots,s\}$，并在 $\R^{d+1}$ 中作线段之和}{Put $J=\{1,\ldots,s\}$, and form the sum of segments in $\R^{d+1}$ given by}
+\[
+       Q=\sum_{i<j}[b_i,b_j],\qquad
+       h_i(u)=h_Q(u)+b_i\cdot u,\qquad
+       \ell_S(u)=\min_{i\in S}h_i(u).
+\]
+\bi{空和解释为 $\{0\}$。对任意非空 $S\subseteq J$，$\ell_S$ 都是某个多胞体 $D_S$ 的支撑函数。为此将 $b_i\cdot u$ 在 $S$ 上由小到大排列为 $y_1,\ldots,y_l$。若 $l\ge2$，所有内部配对的较大者之和再加上最小值，恰是}{The empty sum means $\{0\}$. For each nonempty $S\subseteq J$, $\ell_S$ is the support function of a polytope $D_S$. Indeed, order the numbers $b_i\cdot u$ for indices in $S$ as $y_1,\ldots,y_l$, least first. If $l\ge2$, the sum of the pairwise maxima within this set, plus the minimum, is}
+\[
+        y_1+y_2+2y_3+\cdots+(l-1)y_l .
+\]
+\bi{权系数不减，故由重排不等式，该式是对所有排列取最大而得的分段线性凸函数。其余配对本身已给出支撑函数。单元素集合的情形显然。特别地，$S\subset T$ 时 $D_T\subseteq D_S$。}{The coefficients are nondecreasing. By rearrangement the expression is a maximum of finitely many linear functions, one for each permutation. Every other pair already contributes a support function. The singleton case is immediate. In particular, $S\subset T$ implies $D_T\subseteq D_S$.}
+
+\prstep{逐次加入子空间。}{Inserting subspaces.}
+\bi{记 $L_S=\Span\{v_i:i\in S\}$。在多胞体上放置一个子空间，指在各顶点放置它的任意一组基。\rref{spanadd} 保证结果与基的选择无关。先在 $D_J$ 上放置 $V$。再按包含关系从大到小处理每个非空真子集 $S$，在 $D_S$ 上放置 $L_S$。}{Write $L_S=\Span\{v_i:i\in S\}$. To put a subspace on a polytope is to put any basis of it at the vertices. The choice is immaterial by \rref{spanadd}. Start with $V$ on $D_J$. Then visit the nonempty proper subsets $S$ in reverse order of inclusion and put $L_S$ on $D_S$.}
+
+\bi{最后，单元素集合的步骤已将每个 $v_i$ 放在 $Q+b_i$ 上。反过来，只保留这些平移就可以恢复所有中间步骤，因为 $i\in S$ 蕴涵 $D_S\subseteq Q+b_i$。由 \eq{commonseg}，最终的值是}{At the end the singleton steps place each $v_i$ on $Q+b_i$. Conversely these translates alone recover all intermediate insertions, since $i\in S$ implies $D_S\subseteq Q+b_i$. By \eq{commonseg} the final value is}
+\[
+          \Phi(A)+r\Phi_1(Q).
+\]
+
+\prstep{增量的两面估计。}{Bounding an increment from both sides.}
+\bi{考察加入 $L_S$ 这一步。若先前放置的列减少，\eq{spansub} 表明这次的增量只会变大。若增加，则增量只会变小。两种比较都保留 $D_J$ 上的 $V$。}{Consider the insertion of $L_S$. Deleting earlier columns can only increase the increment by \eq{spansub}, and adding earlier columns can only decrease it. In both comparisons keep $V$ on $D_J$.}
+\begin{itemize}
+\item \bi{求上界时，在先前的多胞体中只保留严格包含 $S$ 的 $T$ 所对应的那些，并在这些多胞体上仅保留 $L_S$，但 $D_J$ 仍放置整个 $V$。}{For the upper bound retain only the polytopes indexed by strict supersets $T$ of $S$ and only $L_S$ on them, keeping all of $V$ on $D_J$.}
+\item \bi{求下界时，在先前的每个多胞体上都放置 $V$。}{For the lower bound put $V$ on every earlier polytope.}
+\end{itemize}
+\bi{必要时用 \rref{spanadd} 添入冗余列，即可得到上述包含关系。把 $L_S$ 的一组基扩充为 $V$ 的基，两种比较中都只有前 $\dim L_S$ 个基向量的可选范围扩大了。原来可选的凸包的支撑函数分别为}{Redundant columns supplied by \rref{spanadd} make these literal inclusions. Complete a basis of $L_S$ to one of $V$. In both comparisons only the first $\dim L_S$ basis vectors gain new positions. The old hulls available to these vectors have support functions}
+\[
+   g_1=\max_{T\supsetneq S}\ell_T,\qquad
+   g_2=\max_{T\ \text{\bi{已处理}{earlier}}}\ell_T .
+\]
+\bi{新凸包的支撑函数是 $\max(g_j,\ell_S)$。由各基向量的独立性和 \eq{scalarbody}，两个增量为}{The enlarged hull has support $\max(g_j,\ell_S)$. By additivity over independent basis lines and \eq{scalarbody}, the two increments are}
+\[
+          (\dim L_S)\E[(\ell_S-g_j)_+(Z,1)],\qquad j=1,2.
+\]
+\bi{它们逐点相等。事实上，若 $\ell_S>g_1$，对任何先处理而又不与 $S$ 构成包含关系的 $T$，有 $\min(\ell_S,\ell_T)=\ell_{S\cup T}\le g_1$，因而 $\ell_T\le g_1$，故 $g_2=g_1$。若 $\ell_S\le g_1$，两个正部都是零。}{The positive parts agree pointwise. When $\ell_S>g_1$, every earlier $T$ incomparable with $S$ satisfies $\min(\ell_S,\ell_T)=\ell_{S\cup T}\le g_1$. This forces $\ell_T\le g_1$, hence $g_2=g_1$. When $\ell_S\le g_1$, both positive parts vanish.}
+
+\prstep{对阈值积分。}{Integration over the thresholds.}
+\bi{固定法向量 $u$。满足 $\{i:h_i(u)\ge z\}=S$ 的阈值，恰好构成区间 $(g_1(u),\ell_S(u)]$，左端大于等于右端时区间为空。加上起始项 $r\ell_J(u)$，所有增量的被积函数之和就是 \eq{threshold} 的右端，其中 $w_i=h_i(u)$。令 $u=(Z,1)$ 再取期望。每组基都含有同一项 $rh_Q(u)$，由 \eq{scalarbody} 其期望为 $r\Phi_1(Q)$。从两边消去便得 $\Phi(A)=F$。}{Fix a normal $u$. The levels for which $\{i:h_i(u)\ge z\}=S$ form the interval $(g_1(u),\ell_S(u)]$, empty when the left endpoint is at least the right. Including the initial term $r\ell_J(u)$, the integrands of the increments sum to the right side of \eq{threshold} for $w_i=h_i(u)$. Set $u=(Z,1)$ and take expectations. Each basis sum contains the common term $rh_Q(u)$, of expectation $r\Phi_1(Q)$ by \eq{scalarbody}. Cancelling it gives $\Phi(A)=F$.}
+
+\bi{最后，用零和无穷两个尺度极限所得的齐次系统从两边夹住原系统的 $M_n/n$。两端都趋于 $F$，再用 \eq{blockerror} 即得 \eq{scored}。}{Finally the homogeneous systems obtained at zero and infinity bound the original $M_n/n$ on both sides. Both bounds converge to $F$. Apply \eq{blockerror} to obtain \eq{scored}.}
+\end{pf}
+
+\sct{treemax}{生成树的最大权重}{Maximum weight of a spanning tree}
+\bi{取一个至少有两个顶点的连通简单图。任意定向各边，在关联矩阵中删去一个顶点对应的行，记所得矩阵为 $M$。一个圈给出列的带符号的线性关系。反之，若所选的 $|V|-1$ 条边无圈，则构成生成树。在树上选一个异于删去顶点的叶子，沿该行展开行列式，只剩一项，系数为 $\pm1$。逐次去掉叶子便知树对应的子式总为 $\pm1$。}{Orient the edges of a connected simple graph on at least two vertices. Delete one vertex row from its incidence matrix to obtain $M$. A cycle gives a signed dependence among the columns. Conversely, $|V|-1$ edges with no cycle form a spanning tree. Choose a leaf other than the deleted vertex and expand along its row. A single term survives, with coefficient $\pm1$. Successive removal of leaves shows that the minor of a tree is always $\pm1$.}
+
+\bi{因此，对 $M$ 的列应用 \rref{scored}，在每个域上都有}{Applying \rref{scored} to the columns of $M$ therefore gives, over every field,}
+\[
+       \lim_{n\to\infty}M_n/n
+         =\E\max_{T\ \text{\bi{为生成树}{a spanning tree}}}
+                      \sum_{e\in T}(t_e+x_e\cdot Z).
+\]
+\exmp{triangletrees}{三角形的三棵生成树}{The three spanning trees of a triangle}
+\bi{把三条边分别放在直线的 $-1,0,1$ 处，令 $t_e=0$。三棵树的权重为 $-Z,0,Z$。各自取期望都得零，先取最大值再取期望则得}{Place the edges at $-1,0,1$ on the line with $t_e=0$. The tree weights are $-Z,0,Z$. Each has mean zero, whereas the expected maximum is}
+\[
+           \E|Z|=2\int_0^\infty\frac{du}{1+e^u}=2\ln 2.
+\]
+\bi{所有位置同乘 $a>0$，极限也乘 $a$，生成树的数目则不变。}{Scaling the positions by $a>0$ multiplies the limit by $a$ and leaves the number of trees unchanged.}
+
+\sct{returnw}{等边三角形上的等次数分量}{Balanced degrees on an equilateral triangle}
+\bi{取 $r=1$，三列全为 $1$，单位等边三角形上权重都取零。每种颜色恰选一个点。于是每个非零项给出 $[n]$ 的有序三分拆 $(S_1,S_2,S_3)$，允许空集。此时 \eq{scored} 可以完全算出。}{Take $r=1$ and three columns all equal to $1$, with zero scores on a unit equilateral triangle. Each color chooses exactly one site. A nonzero entry is an ordered partition $(S_1,S_2,S_3)$ of $[n]$, allowing empty parts. We can evaluate \eq{scored} completely.}
+
+\bi{记 $y_i=x_i\cdot Z$。由对称性 $\E\min y_i=-\E\max y_i$，而三个实数的两两距离之和恰为极差的两倍。又 $\E|L|=2\ln2$，故}{Write $y_i=x_i\cdot Z$. By symmetry $\E\min y_i=-\E\max y_i$, and the three pairwise distances of three real numbers sum to twice their range. Also $\E|L|=2\ln2$, giving}
+\begin{equation}\label{eq:maxtriangle}
+      F=\E\max_i y_i=\tfrac14\sum_{i<j}\E|y_i-y_j|
+                    =\tfrac32\ln2 .
+\end{equation}
+\bi{同一个计算适用于任意三角形，得到半周长乘 $\ln2$。这次它来自三个相关实随机变量的极差。}{For any triangle the same calculation gives half its perimeter times $\ln2$. This time it comes from the range of three correlated real random variables.}
+
+\prop{balanced}{等次数分量的极限谱值}{Balanced degrees}
+\bi{取在等距变换下不变的相容谱系统。其存在性见 \citeppr{eu}{2}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 1.1(3)}。在单位正三角形上，令 $B_m=T_{3m}(m,m,m)$。则}{Choose a compatible system invariant under isometries, as provided by \citeppr{eu}{2}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 1.1(3)}. On the unit equilateral triangle let $B_m=T_{3m}(m,m,m)$. Then}
+\[
+             \lim_{m\to\infty}\frac{P_x(B_m)}{3m}=\tfrac32\ln2 .
+\]
+\begin{pf}
+\bi{上界来自 $P_x(B_m)\le M_{3m}$。反方向把 $3m$ 种颜色分成三段，每段 $m$ 种。取一个实现 $M_m$ 的次数向量 $(a,b,c)$。在三段中，分别要求三个点的次数为}{The upper bound follows from $P_x(B_m)\le M_{3m}$. For the reverse bound split the $3m$ colors into three blocks of $m$. Choose counts $(a,b,c)$ attaining $M_m$. Require the three site counts in successive blocks to be}
+\[
+                (a,b,c),\qquad (b,c,a),\qquad (c,a,b).
+\]
+\bi{每点的总数是 $a+b+c=m$，故可在各点投影到满足这些要求的局部坐标。将列按段重排，跨段交换的符号仅由上述九个固定计数决定。除去一个整体符号，所得张量是三段的张量积。三个因子在平面旋转和列的重排下对应，列重排的符号同样固定，所以谱值相同。于是}{Each site receives $a+b+c=m$ colors in total. Project locally to the coordinates meeting these counts. Regrouping columns by block has a sign fixed by the nine counts alone. Up to this overall sign the output is the tensor product of three sectors. The factors correspond by planar rotation and permutation of columns, again with fixed signs, so their spectral values agree. Thus}
+\[
+             3M_m\le P_x(B_m)\le M_{3m}.
+\]
+\bi{由 \eq{scored}、\eq{maxtriangle} 夹逼即得。}{Now use \eq{scored} and \eq{maxtriangle}.}
+\end{pf}
+
+\para{特征二下的偶校验码证明}{A parity-code proof in characteristic two}
+\bi{在 $\F_2$ 上所有重排符号都消失。未按次数分解的张量恰为 $W^n$，每种颜色选定一个点放置 $1$。次数分解是至多 $(n+1)^3$ 项的普通和，每一项又是原张量的限制。由 \rref{wminimum} 中的偶校验码计算及 \eq{sum}，}{Over $\F_2$ all signs disappear. Before decomposing by degree the tensor is exactly $W^n$, with each color choosing a site for its $1$. There are at most $(n+1)^3$ summands, each a restriction of the original tensor. By the parity-code calculation in \rref{wminimum} and the ordinary-sum bound \eq{sum},}
+\[
+        M_n\le P_x(W^n)=\tfrac32 n\ln2
+              \le M_n+3\D_x\ln(n+1).
+\]
+\bi{这就直接给出了上述夹逼所需的估计。回看\chref{spectrum}，同一个 $W$ 又给出了秩和次秩不同的例子。这里计算的谱值还记录了三点的位置。}{This supplies the estimate needed for the preceding squeeze directly. In \chref{spectrum} the same $W$ illustrated the distinction between rank and subrank. The spectral value here also records where the three sites lie.}
+
+\exercises{exterior}
+\task{tie}{\bi{在 \eq{logsum} 中取 $t_1=t_2=0,\ a=1$，找出最大项，并给出中心二项式系数的两个界。}{In \eq{logsum} take $t_1=t_2=0,\ a=1$. Find a largest term and bound the central binomial coefficient on both sides.}}{\bi{相邻项比为 $(n-k)/(k+1)$，最大项可取 $k=\lfloor n/2\rfloor$。于是 $2^n/(n+1)\le\binom n{\lfloor n/2\rfloor}\le2^n$。}{The successive ratio is $(n-k)/(k+1)$, so take $k=\lfloor n/2\rfloor$. Then $2^n/(n+1)\le\binom n{\lfloor n/2\rfloor}\le2^n$.}}
+\task{greedy}{\bi{在 $K^2$ 中取 $e_1,e_2,e_1,e_1+e_2$。已知四个权重，应怎样求最大基权？}{Given weights on $e_1,e_2,e_1,e_1+e_2$ in $K^2$, how do we maximize basis weight?}}{\bi{唯一相关的二元组是第一、三列。先在两者中删去较轻的一列，再取余下的两个最大权重。}{Only columns one and three form a dependent pair. Discard the lighter of them and take the two highest remaining weights.}}
+\task{signs}{\bi{在三列均为 $1$、颜色数为三、各点选一种颜色的例子中，写出全部非零系数。}{For three columns all equal to $1$, three colors and one color at each site, give all nonzero coefficients.}}{\bi{颜色顺序 $123,231,312$ 的系数为 $1$，$132,213,321$ 的系数为 $-1$。在特征二中六者相等。}{Orders $123,231,312$ have coefficient $1$ and $132,213,321$ have coefficient $-1$. In characteristic two all six agree.}}
+

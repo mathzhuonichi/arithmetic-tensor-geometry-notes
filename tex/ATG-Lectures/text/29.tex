@@ -1,0 +1,399 @@
+\ch{adelic}{张量高度与 adelic 比较定理}{Tensor heights and adelic comparison}
+
+\bi{对矩阵，有限处用 Smith 标准形，无穷处用奇异值分解，两个计算都归结到对角矩阵。三阶张量通常没有这样的标准形，例如 \chref{addition} 的张量 $W$。若只规定对角张量上的取值和局部映射下的单调性，能否在每个地方得到一个泛函，使各处的值同时满足类似 \eq{balance} 的不等式？}{For a matrix, Smith form at the finite places and singular value decomposition at infinity reduce both calculations to diagonal matrices. A tensor of order three may have no diagonal form, as we saw for $W$ in \chref{addition}. If we specify the diagonal values and monotonicity under local maps, can we find functionals at all places whose values satisfy a common bound like \eq{balance}?}
+
+\sct{soft}{赋值与加权对角张量}{Valuations and weighted diagonals}
+\bi{在平面上固定点集 $S$，令 $w=\D(S)$。先假设 $w>0$。把 $r$ 个非零标量作直和，得到}{Fix planar sites $S$ with $w=\D(S)$, initially $w>0$. The direct sum of $r$ nonzero scalars is}
+\[
+              T(a)=\sum_{i=1}^r a_i\bt_{x\in S}e_i .
+\]
+\bi{对普通谱点而言，非零标量都取值一。换成自然对数后，上述张量的几何值为 $w\ln r$。若在素数 $p$ 处给标量赋值 $\lambda\ln|a_i|_p$，同一条直和法则就给出}{An ordinary spectral point takes the value one on every nonzero scalar. In natural logarithms the geometric value of this tensor is $w\ln r$. If at a prime $p$ we assign a scalar the value $\lambda\ln|a_i|_p$, the same rule for direct sums gives}
+\begin{equation}\label{eq:diaglocal}
+                   P_{p,\lambda}(T(a))=w\ln\sum_i|a_i|_p^{\lambda/w}.
+\end{equation}
+\bi{这正好将 \eq{localmatrix} 的单位距离换成了半周长。记}{This replaces the unit distance of \eq{localmatrix} by the half-perimeter. Write}
+\[
+       S_w(b_1,\ldots,b_r)=
+       \begin{cases}
+          w\ln\sum_i e^{b_i/w},&w>0,\\
+          \max_i b_i,&w=0 .
+       \end{cases}
+\]
+\bi{约定 $e^{-\infty}=0,\ \ln0=-\infty$。若 $b_*=\max b_i$ 有限，提出最大项即得 $b_*\le S_w\le b_*+w\ln r$。这也解释了 $w=0$ 时的定义。}{Use $e^{-\infty}=0,\ \ln0=-\infty$. For finite $b_*=\max b_i$, factor out the largest term to obtain $b_*\le S_w\le b_*+w\ln r$. This explains the definition at zero.}
+
+\defin{local}{带赋值的张量泛函}{Tensor functional with a valuation}
+\bi{设域 $k$ 带非 Archimedean 赋值 $v$。采用加性记号，$v(ab)=v(a)+v(b)$，$v(a+b)\ge\min(v(a),v(b))$，$v(0)=+\infty$。称 $v(a)\ge0$ 的元素在此处为整。对指标放在平面各点的张量，泛函 $\Pi$ 在非零张量上取实值，在零张量上取 $-\infty$，并满足下列三条公理。}{Let $k$ be a field with a nonarchimedean valuation $v$. We use additive notation, so $v(ab)=v(a)+v(b)$, $v(a+b)\ge\min(v(a),v(b))$ and $v(0)=+\infty$. Elements with $v(a)\ge0$ are called integral at this place. On tensors placed in the plane a functional $\Pi$ is real on nonzero tensors, takes the value $-\infty$ at zero and satisfies the following axioms.}
+\begin{enumerate}
+ \item $\Pi(T\ten U) =\Pi(T)+\Pi(U)$\bi{，}{, }$\Pi(a)=-v(a)$\bi{（标量）。}{ for scalars.}
+ \item \bi{在一个点施以矩阵条目局部整的映射，值不会增大。}{A map at one site with integral entries cannot increase the value.}
+ \item \bi{在 $S$ 上作直和，所得值为 $S_{\D(S)}$ 作用于各项的值。}{A direct sum on $S$ combines values by $S_{\D(S)}$.}
+\end{enumerate}
+\bi{若 $v$ 在非零标量上恒为零，并且位置放大 $t>0$ 时值也乘 $t$，称为\term{几何泛函}{geometric functional}，记作 $\mathcal H$。若 $v(a)=-\lambda\ln|a|_{\mathfrak p}$，称为尺度 $\lambda$ 的局部泛函。参见 \citeppr{sim}{2}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry} 定义 1.2}。}{For the trivial valuation, if scaling placements by $t>0$ scales values by $t$, call this a \term{}{geometric functional}, written $\mathcal H$. With $v(a)=-\lambda\ln|a|_{\mathfrak p}$ we have a local functional of scale $\lambda$. See \citeppr{sim}{2}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}, Definition 1.2}.}
+
+\bi{例如，在 $p$ 处把矩阵乘以 $p$ 是整映射，除以 $p$ 则未必是整映射。相反，删除全零行列与将它们添回都是整映射。因此 \eq{diaglocal} 与 Smith 标准形唯一确定了整数矩阵的局部值。}{At $p$ we can multiply a matrix by $p$ using an integral map, but division by $p$ need not be integral. Deleting zero rows and columns and putting them back are both integral operations. Hence \eq{diaglocal} and Smith form determine the local values of all integer matrices.}
+
+\exmp{distdiag}{移动加权对角张量的一个指标}{Moving one index of a weighted diagonal}
+\bi{取 $V=e_1^{\ten3}+8e_2^{\ten3}$。在三个点中先固定相距一的两点，将第三点从中点移到正三角形的顶点。三个矩阵化各自的 Smith 因子始终是 $1,8$。若三点的半周长为 $w$，则在二处，}{Take $V=e_1^{\ten3}+8e_2^{\ten3}$. Fix two sites a unit apart and move the third from their midpoint to the apex of an equilateral triangle. The Smith factors of each of the three flattenings remain $1,8$. With $w$ denoting the half-perimeter, the loss at two is}
+\begin{equation}\label{eq:diag8}
+         L_{2,w}(\lambda)=w\ln\frac{2}{1+2^{-3\lambda/w}} .
+\end{equation}
+\bi{在 $\lambda=1$ 时，两个值分别是 $\ln(16/9)$ 与 $\tfrac32\ln(8/5)$，而两条曲线在零点的斜率都是 $\tfrac32\ln2$。}{At $\lambda=1$ the two values are $\ln(16/9)$ and $\tfrac32\ln(8/5)$. Both curves have initial slope $\tfrac32\ln2$.}
+
+\lemma{entrylocal}{条目界与位置连续性}{Entry bounds and continuity in the positions}
+\bi{设 $T$ 有 $N$ 个条目，令 $b=\max_i\Pi(T_i)$。则}{For a tensor $T$ with $N$ entries put $b=\max_i\Pi(T_i)$. Then}
+\begin{equation}\label{eq:entrylocal}
+                 b\le\Pi(T)\le b+\D(S)\ln N .
+\end{equation}
+\bi{将一个 $q$ 维指标从 $x$ 移到 $y$，非零张量的值至多改变 $\nr{x-y}\ln q$。}{Moving an index of dimension $q$ from $x$ to $y$ changes the value of a nonzero tensor by at most $\nr{x-y}\ln q$.}
+\begin{pf}
+\bi{任取坐标的投影给出下界。反过来，把每个条目乘以相应的标准基张量，先作直和再逐点相加，得到上界。移点只须添一个二点对角张量，在原处配对收缩。收缩矩阵的各项为零或一，反向同理。}{Coordinate projection gives the lower bound. For the other direction multiply each entry by its standard basis tensor, form their direct sum and add at each site. To move an index, adjoin a two-site diagonal and contract at the original point. The contraction matrix has entries zero or one. Reverse the move for the opposite bound.}
+\end{pf}
+
+\thm{placeconvex}{位置的联合凸性}{Joint convexity in the positions}
+\bi{固定非零数组 $T$。对 \rref{local} 中的任一泛函，$\Pi(T;x)$ 关于整组位置 $x$ 联合凸，且在所有指标同时平移时不变。}{Fix a nonzero array $T$. For every functional in \rref{local}, $\Pi(T;x)$ is jointly convex in the list $x$ of positions and invariant under common translation.}
+\begin{pf}
+\bi{对 $T^n$ 的同名指标分组，把位置分别取为 $x$ 和 $y$。要在 $(1-t)x+ty$ 放置各组，给两个完整配置分别赋予概率 $1-t,t$。沿用 \rref{interpint} 证明中的整数映射，取精确的输入张量。这里只需核对该证明对 $\Pi$ 所用的三个估计。}{Group corresponding indices of $T^n$ at the placements $x$ and $y$. For the desired placement $(1-t)x+ty$, give the two complete configurations probabilities $1-t,t$. Use the integral maps in the proof of \rref{interpint} with exact inputs. We need only check the three estimates used there for $\Pi$.}
+
+\bi{第一，\eq{carentry} 两项的所有映射只含 $0,1,-1$，在任一赋值下都整。第二，端点相距 $d$ 时，$R$ 维辅助对角张量的值恰为 $d\ln R$。扣除这个值，\eq{colmean} 的逐块估计只多一个换底因子 $\ln2$。第三，合并 $m$ 个分支最多增加 $\D(S)\ln m$，因为直和到普通和的映射是整的。这里 $S$ 只含有限个固定的端点及插值点，与 $n$ 无关。}{First, the maps in both summands of \eq{carentry} have entries $0,1,-1$ and are integral for every valuation. Second, at distance $d$ an auxiliary diagonal of dimension $R$ has value exactly $d\ln R$. After subtracting this value, the block estimate \eq{colmean} changes only by a factor $\ln2$. Third, combining $m$ branches adds at most $\D(S)\ln m$ since the maps from a direct sum to a sum are integral. Here $S$ consists of fixed endpoints and interpolation points independent of $n$.}
+
+\bi{每个分支最后补齐相同的辅助因子，所以可以用张量积的可加性将它们消去。位数为 $O(n)$。如 \eq{interp}，先固定二分次数，再选块长，便对每个 $\eta>0$ 及充分大的 $n$ 得到}{Every branch is completed to the same auxiliary factors. Additivity on tensor products cancels them after summation. There are $O(n)$ bits. As in \eq{interp}, choose the number of bisections and then the block length. For every $\eta>0$ and all sufficiently large $n$ this gives}
+\[
+ n\Pi(T;(1-t)x+ty)
+       \le n(1-t)\Pi(T;x)+nt\Pi(T;y)+\eta n .
+\]
+\bi{除以 $n$ 再令 $\eta\downarrow0$。共同平移时 \eq{entrylocal} 的上界不变，故沿任何平移直线所得的凸函数有上界，因而为常数。另见 \citeppr{sim}{12}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}, Lemma 2.1}。}{Divide by $n$ and let $\eta\downarrow0$. The upper bound in \eq{entrylocal} is unchanged by a common translation, so the convex function on each translation line is bounded above and hence constant. See also \citeppr{sim}{12}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}, Lemma 2.1}.}
+\end{pf}
+
+\sct{weights}{数域的局部次数与乘积公式}{Local degrees and the product formula}
+\bi{数域 $K$ 是 $\Q$ 的有限扩张。每个非零素理想给一个有限处 $\mathfrak p$，它落在某一素数 $p$ 之上，绝对值归一化为 $|p|_{\mathfrak p}=p^{-1}$。每个实嵌入和每对共轭复嵌入各给一个无穷处，取通常的绝对值。若 $v$ 位于 $\Q$ 的 $v_0$ 之上，令}{A number field $K$ is a finite extension of $\Q$. Each nonzero prime ideal gives a finite place $\mathfrak p$ above a prime $p$, normalized by $|p|_{\mathfrak p}=p^{-1}$. Each real embedding and each conjugate pair of complex embeddings gives an infinite place with the usual absolute value. For $v$ above $v_0$ of $\Q$ put}
+\[
+        n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]},\qquad
+        \sum_{v\mid v_0}n_v=1 .
+\]
+\bi{下标表示按该绝对值完备化。第二式从 $K\ten_{\Q}\Q_{v_0}\simeq\prod_{v\mid v_0}K_v$ 数维数得到。具体地，取本原元，将其最小多项式在 $\Q_{v_0}$ 上分解，再用中国剩余定理。对 $x\in K^\times$，在这个分解上取乘 $x$ 的行列式，得}{Subscripts denote completion for the absolute value. Count dimensions in $K\ten_{\Q}\Q_{v_0}\simeq\prod_{v\mid v_0}K_v$ for the second identity. Concretely, factor the minimal polynomial of a primitive element over $\Q_{v_0}$ and use the Chinese remainder theorem. For $x\in K^\times$, take the determinant of multiplication by $x$ in this decomposition to get}
+\[
+       |N_{K/\Q}x|_{v_0}=\prod_{v\mid v_0}|x|_v^{[K_v:\Q_{v_0}]} .
+\]
+\bi{左边代入 \eq{prod}，便得到 $\sum_v n_v\ln|x|_v=0$。例如在 $\Q(\sqrt2)$ 的两个实嵌入处，权重各为 $1/2$。在 $\Q(i)$ 的一对共轭复嵌入处，只有一个无穷处，权重为一。}{Apply \eq{prod} to the norm to get $\sum_v n_v\ln|x|_v=0$. The two real embeddings of $\Q(\sqrt2)$ have weight $1/2$ each. The conjugate pair for $\Q(i)$ gives just one infinite place of weight one.}
+\bi{固定代数闭包 $\overline{\Q}$。对非零张量 $T$，取包含其系数的数域 $K$，记}{Fix an algebraic closure $\overline{\Q}$. For a nonzero tensor $T$ choose a number field $K$ containing its coefficients and put}
+\[
+      h_\infty(T)=\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+                                  \ln\fn{\sigma T}.
+\]
+\bi{每个嵌入在扩域后有相同数目的延拓，故这个平均与 $K$ 的选择无关。以下说全局整，是指所有系数都是代数整数。}{Each embedding has the same number of extensions to a larger field, so the average is independent of $K$. Global integrality below means that all entries are algebraic integers.}
+
+\sct{allplaces}{包含无穷处的 adelic 比较}{Adelic comparison at all places}
+\bi{对非零 $K$ 张量 $T$，在有限处令 $F_v(T)=\max_i |T_i|_v$，在无穷处令 $F_v(T)=\fn{\sigma_v T}$。定义}{For a nonzero tensor $T$ over $K$ put $F_v(T)=\max_i |T_i|_v$ at finite places and $F_v(T)=\fn{\sigma_v T}$ at infinity. Define}
+\begin{equation}\label{eq:height}
+             h(T)=\sum_v n_v\ln F_v(T).
+\end{equation}
+\bi{乘积公式说明 $h(aT)=h(T)$ 对 $a\ne0$ 成立。投影到任一非零坐标并用乘积公式，还得到 $h(T)\ge0$。若坐标均为代数整数，则 $h(T)\le h_\infty(T)$。先固定一个数域，保留它的所有地方。}{The product formula gives $h(aT)=h(T)$ for $a\ne0$. Applying it to a single nonzero coordinate also gives $h(T)\ge0$. For algebraic integer entries, $h(T)\le h_\infty(T)$. We start with all the places of a single number field.}
+
+\inputthm{allplaces}{含无穷处的 adelic 比较}{Adelic comparison including infinity}
+\bi{设 $K$ 为全虚数域。存在几何泛函 $\mathcal H$，并且对每个 $\lambda>0$，每个处都有局部泛函 $P_v$ 的分布。标量值为 $\lambda\ln|a|_v$，积的值相加，算子范数至多一的单点映射不增加值。直和的参数在有限处是 $\D(S)$，在无穷处是 $\D(S)+\lambda/2$。对每个非零 $K$ 张量有}{For a totally imaginary number field $K$ there is a geometric functional $\mathcal H$ and, for each $\lambda>0$, a distribution of local functionals $P_v$ at each place. Scalars have value $\lambda\ln|a|_v$, products add values and single-site maps of operator norm at most one cannot increase values. The direct sum parameter is $\D(S)$ at finite places and $\D(S)+\lambda/2$ at infinity. For every nonzero $K$-tensor,}
+\begin{equation}\label{eq:ad}
+ \begin{aligned}
+      P_v(T)&\le\mathcal H(T)+\lambda\ln F_v(T),\\
+      \sum_v n_v\big(\E P_v(T)-\mathcal H(T)\big)&\ge0 .
+ \end{aligned}
+\end{equation}
+\bi{见 \citeppr{ad}{6}{\textit{Adelic comparison for tensors and Hodge filtrations} 定理 A.1}。全虚意指没有实嵌入，必要时可添入 $\sqrt{-1}$。这里没有要求在各尺度下取同一样本。}{See \citeppr{ad}{6}{\textit{Adelic comparison for tensors and Hodge filtrations}, Theorem A.1}. Totally imaginary means having no real embeddings. We may adjoin $\sqrt{-1}$ if necessary. This statement does not require a common sample across scales.}
+
+\bi{在无穷处取 Euclidean 范数，在有限处取最大范数。前者使酉矩阵及其逆都具有算子范数一。由奇异值分解及直和法则，两个点相距一时，局部值正好是 \eq{infty}。有限处的矩阵算子范数则等于条目绝对值的最大值，所以范数不超过一恰好表示矩阵局部整。}{Use the Euclidean norm at infinity and the maximum norm at finite places. In the first case a unitary matrix and its inverse have operator norm one. Singular value decomposition and the direct sum rule then give precisely \eq{infty} at two sites a unit apart. In the second case the operator norm of a matrix is the maximum absolute value of an entry. It is at most one exactly for integral matrices.}
+
+\para{局部差额与整体高度}{Local gaps and global height}
+\bi{令 $g_v(T)=\mathcal H(T)+\lambda\ln F_v(T)-P_v(T)$。由 \eq{ad} 的两行分别得到}{Set $g_v(T)=\mathcal H(T)+\lambda\ln F_v(T)-P_v(T)$. The two lines of \eq{ad} give respectively}
+\begin{equation}\label{eq:gap}
+          g_v(T)\ge0,\qquad
+          \sum_v n_v\E g_v(T)\le\lambda h(T).
+\end{equation}
+\bi{因而 $h(T)$ 很小时，不能有太多处同时留下大余量。更精确地，给有限多个非零张量 $T_i$ 和容许余量 $b_i>0$，在同一处用同一泛函测试。若至少一项超标，$\sum_i g_v(T_i)/b_i$ 必大于一。取期望再求和，得到}{Thus a small $h(T)$ leaves little room for large gaps at many places. More precisely fix finitely many nonzero $T_i$ with allowances $b_i>0$ and test them with the same functional at a place. If any allowance is exceeded, $\sum_i g_v(T_i)/b_i$ exceeds one. Take expectations and sum to obtain}
+\[
+    \sum_v n_v\,\Pr\{\exists i:\ g_v(T_i)>b_i\}
+                  \le\lambda\sum_i h(T_i)/b_i .
+\]
+\bi{这里左边估计的是至少一个不等式失效的地方，按局部次数和概率加权。}{The left side measures the places where at least one test fails, weighted by local degree and probability.}
+
+\sct{sim}{同时 adelic 比较定理}{Simultaneous adelic comparison}
+\bi{有时须比较同一张量在不同尺度下的损失，或在一组张量中按局部条件挑选某个张量。这就要求在一个共同的概率空间里同时定义所有的局部值。先在尺度一作选择，再改变平面上的距离，即可达到这个目的。}{We may need to compare losses at different scales or select a tensor from a family according to local conditions. This requires a common probability space for all the local values. We first choose at scale one, then rescale distances in the plane.}
+
+\thm{adelic}{同时 adelic 比较}{Simultaneous adelic comparison}
+\bi{存在一个定义在 $\overline{\Q}$ 上平面放置张量的几何泛函 $\mathcal H$。对每个素数 $p$，存在一个关于 $(v,P_1)$ 的概率分布，其中 $v\mid p$ 是 $\overline{\Q}$ 的一个处，$P_1$ 是该处尺度一的局部泛函。$v$ 在任一数域上的限制以概率 $n_{\mathfrak p}$ 取值 $\mathfrak p\mid p$。对支集中的每一对，令}{There is a geometric functional $\mathcal H$ on planar tensors over $\overline{\Q}$. For each prime $p$ there is a probability law of pairs $(v,P_1)$, where $v\mid p$ is a place of $\overline{\Q}$ and $P_1$ is a scale-one local functional there. On any number field the restricted place takes the value $\mathfrak p\mid p$ with probability $n_{\mathfrak p}$. For each pair in the support put}
+\begin{equation}\label{eq:scaled}
+                P_\lambda(T;x)=\lambda P_1(T;x/\lambda).
+\end{equation}
+\bi{这些是随 $\lambda>0$ 连续变化的尺度 $\lambda$ 的局部泛函。对所有非零整张量和所有 $\lambda>0$ 同时有}{These are scale-$\lambda$ local functionals depending continuously on $\lambda>0$. Simultaneously for every nonzero integral tensor and every $\lambda>0$,}
+\begin{equation}\label{eq:sim}
+      P_\lambda(T)\le\mathcal H(T),\qquad
+      \sum_p\E_p\big[\mathcal H(T)-P_\lambda(T)\big]
+                          \le\lambda h_\infty(T).
+\end{equation}
+\bi{第一式逐个样本在支集上成立，第二式在每个素数处先取期望。见 \citeppr{sim}{3}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry} 定理 1.3}。}{The first inequality holds throughout the support. The second averages at each prime before summing. See \citeppr{sim}{3}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}, Theorem 1.3}.}
+
+\begin{pf}
+\prstep{固定一个数域。}{A single number field.}
+\bi{先在全虚数域 $K$ 上对尺度一应用 \rref{allplaces}，记几何泛函为 $\mathcal H_K$。整张量在有限处有 $F_v(T)\le1$，故 $P_v(T)\le\mathcal H_K(T)$。把 \eq{ad} 中有限处的项移到另一边，再用无穷处的上界，得}{Apply \rref{allplaces} at scale one to a totally imaginary number field $K$ and write $\mathcal H_K$ for the geometric functional. At a finite place an integral tensor has $F_v(T)\le1$ and hence $P_v(T)\le\mathcal H_K(T)$. Moving the finite terms to the other side of \eq{ad} and applying the infinite-place bounds gives}
+\[
+       \sum_{v\nmid\infty}n_v\big(\mathcal H_K(T)-\E P_v(T)\big)
+          \le\sum_{v\mid\infty}n_v\ln F_v(T)=h_\infty(T).
+\]
+\bi{在每个 $p$ 处，先以概率 $n_v$ 选 $v\mid p$，再按该处的分布取 $P_v$。将它限制到 $K$ 上，这就给出尺度一的分布。}{At each $p$ choose $v\mid p$ with probability $n_v$, then sample $P_v$ at this place. Its restriction to $K$ gives the desired law at scale one.}
+
+\prstep{相容的极限。}{Compatible limits.}
+\bi{取一列递增的全虚数域 $K_j$，其并集为 $\overline{\Q}$，例如从 $\Q(\ii)$ 开始逐个添入代数数。各层独立选取的泛函不见得相容。我们同时对几何泛函和局部分布取子列。}{Exhaust $\overline{\Q}$ by increasing totally imaginary fields $K_j$, for instance by adjoining the algebraic numbers one at a time starting with $\Q(\ii)$. Choices made separately at each level need not agree. We pass to a common subsequence of geometric functionals and local laws.}
+
+\bi{固定一层，在每个非零张量上 \eq{entrylocal} 给出紧区间，泛函的公理是这些区间乘积中的闭条件。由 \rref{entrylocal}，只看位置为有理坐标的取值就能区分不同的泛函。这些张量是可数的，故上述紧空间可嵌入可数个紧区间的乘积，从而可度量。对固定的 $p$，所在层只有有限个 $v\mid p$，故二元组 $(v,P_1)$ 的空间也紧而可度量。}{At a fixed level \eq{entrylocal} places each nonzero evaluation in a compact interval. The axioms define closed conditions in the product of the intervals. By \rref{entrylocal} the evaluations at rational positions separate points. There are only countably many such tensors, so the compact space embeds in a countable product of compact intervals and is metrizable. For fixed $p$ there are just finitely many places $v\mid p$ at this level. The pair space for $(v,P_1)$ is therefore compact metrizable as well.}
+
+\bi{对所有 $i$ 同时取子列，使 $\mathcal H_{K_j}|_{K_i}$ 收敛。极限在交集上相等，给出 $\mathcal H$。对局部分布，先把第 $j$ 层的样本限制到所有 $i\le j$ 的层，在其余层任取固定值，视为整个可数乘积上的分布。紧度量空间上的概率测度弱序列紧，故可再取子列，使每个素数的分布都弱收敛。}{Take a subsequence along which $\mathcal H_{K_j}|_{K_i}$ converges for every $i$. The limits agree on overlaps and give $\mathcal H$. For the local laws restrict each sample at level $j$ to every level $i\le j$ and fill the later levels with arbitrary fixed values. This defines a law on the entire countable product. Probability measures on a compact metric space are weakly sequentially compact. A further diagonal subsequence gives weak convergence for every prime.}
+
+\bi{任意两层的相容性是闭条件，从某项起概率为一，因而在极限测度的支集上恒成立。相容的二元组恰好给出 $\overline{\Q}$ 上的处及局部泛函。由局部次数的塔式公式，数域扩张中位于 $w$ 上方的各处权重之和等于 $n_w$，故边际分布如所述。}{Compatibility of two levels is a closed condition of probability one from some stage on, hence holds on the entire limiting support. A compatible family gives a place and a local functional on $\overline{\Q}$. The tower formula for local degrees shows that the weights over $w$ sum to $n_w$, giving the stated marginals.}
+
+\prstep{不等式与尺度。}{Inequalities and scales.}
+\bi{对任意固定的整张量 $T$ 及 $\eta>0$，闭条件 $P_1(T)\le\mathcal H(T)+\eta$ 在充分靠后的各层概率为一，故在极限支集上也处处成立。先固定支集中的一点，再令 $\eta\downarrow0$。这样便避开了对不可数多个概率一事件取交的问题。期望的估计先对有限个素数取极限，再由非负性扩大到全部素数。}{For fixed integral $T$ and $\eta>0$ the closed condition $P_1(T)\le\mathcal H(T)+\eta$ has probability one at all late stages. It holds throughout the limiting support. Fix a point of that support and let $\eta\downarrow0$. This avoids intersecting uncountably many events of probability one. Pass the expectation bound to the limit first for a finite set of primes, then use nonnegativity to include all primes.}
+
+\bi{最后在尺度一的结论中把位置 $x$ 换成 $x/\lambda$，两边乘以 $\lambda$。用 $\mathcal H$ 的一次齐次性和 $\lambda S_{w/\lambda}(a_i)=S_w(\lambda a_i)$，得到 \eq{scaled} 与 \eq{sim}。连续性来自 \rref{entrylocal}。}{Finally replace the placement $x$ by $x/\lambda$ in the scale-one inequalities and multiply by $\lambda$. Homogeneity of $\mathcal H$ and the identity $\lambda S_{w/\lambda}(a_i)=S_w(\lambda a_i)$ give \eq{scaled} and \eq{sim}. Continuity follows from \rref{entrylocal}.}
+\end{pf}
+
+\bi{在同一个样本上，两个张量 $T,U$ 的损失满足 $L_{T\ten U}=L_T+L_U$。也可以在同一个样本上比较两个尺度。若为每个张量或每个尺度单独挑选一个泛函，这两步都没有根据。}{In a common sample the losses of two tensors $T,U$ satisfy $L_{T\ten U}=L_T+L_U$. We can also compare two scales in the same sample. Separate choices of functionals for each tensor or scale would justify neither step.}
+
+\para{标量、矩阵与三点对角张量}{Scalars, matrices and three-site diagonals}
+\bi{对非零整标量，左端为 $\sum_{p,v\mid p}-\lambda n_v\ln|x|_v=\lambda h_\infty(x)$。对整数矩阵，Smith 形消去随机性，退回 \eq{balance} 的首尾不等式。对三个点上的 $T(1,p^a)$，令半周长为 $w>0$，只有素数 $p$ 处有损失，且}{For a nonzero integral scalar the sum is $-\lambda\sum_{p,v\mid p}n_v\ln|x|_v=\lambda h_\infty(x)$. For an integer matrix, Smith form removes randomness and gives the outer inequality of \eq{balance}. For $T(1,p^a)$ at three sites of half-perimeter $w>0$, only $p$ contributes and}
+\[
+             L_p(\lambda)=w\ln\frac{2}{1+p^{-a\lambda/w}} .
+\]
+\bi{在等边三角形和共线三点之间改变放置，曲线随 $w$ 变化，原点斜率却总是 $a\ln p/2$。}{As we move from an equilateral triangle to a collinear placement the curve changes with $w$, yet its initial slope is always $a\ln p/2$.}
+
+\sct{slope}{局部损失的凹性与一阶估计}{Concavity and first-order loss}
+\prop{slope}{一阶总损失}{Total first-order loss}
+\bi{对固定非零整张量，逐样本令 $L(\lambda)=\mathcal H(T)-P_\lambda(T)$。它单调不减且凹，并且}{For a fixed nonzero integral tensor set $L(\lambda)=\mathcal H(T)-P_\lambda(T)$ in each sample. It is nondecreasing and concave, and}
+\begin{equation}\label{eq:derivative}
+     D_T=\lim_{\lambda\downarrow0}\frac{L(\lambda)}{\lambda}
+        \quad\bi{\text{存在，且}}{\text{exists, with}}\quad
+                       \sum_p\E_p D_T\le h_\infty(T).
+\end{equation}
+\begin{pf}
+\bi{设 $\lambda=s\lambda_1+(1-s)\lambda_2$，$0<s<1$。关键是分母的变换}{Write $\lambda=s\lambda_1+(1-s)\lambda_2$ with $0<s<1$. The key is the change of denominator}
+\[
+ \frac{x}{\lambda}=\frac{s\lambda_1}{\lambda}\frac{x}{\lambda_1}
+       +\frac{(1-s)\lambda_2}{\lambda}\frac{x}{\lambda_2}.
+\]
+\bi{对 $P_1$ 用凸性再乘 $\lambda$，就有 $P_\lambda$ 对尺度凸，故 $L$ 凹。由 \eq{sim} 知 $L\ge0$，一条负斜率的割线会迫使它最终变负。所以 $L$ 不减。对 $0<u<v$，在 $\epsilon$ 和 $v$ 间用凹性估计 $L(u)$，再令 $\epsilon\downarrow0$，得 $L(u)\ge(u/v)L(v)$。故 $\lambda$ 下降时 $L(\lambda)/\lambda$ 上升，可能的极限允许为 $+\infty$。将 \eq{sim} 除以 $\lambda$，对期望与求和用单调收敛即得 \eq{derivative}。因而在每个素数处极限几乎处处有限。}{Apply convexity to $P_1$ and multiply by $\lambda$. Thus $P_\lambda$ is convex in scale and $L$ is concave. Since $L\ge0$ by \eq{sim}, a negative secant slope would eventually force it below zero. Thus $L$ is nondecreasing. For $0<u<v$ use concavity between $\epsilon$ and $v$ at $u$, then let $\epsilon\downarrow0$ to get $L(u)\ge(u/v)L(v)$. Therefore $L(\lambda)/\lambda$ increases as $\lambda$ decreases, initially allowing limit $+\infty$. Divide \eq{sim} by $\lambda$ and apply monotone convergence to the expectations and the sum. This proves \eq{derivative} and almost sure finiteness at each prime.}
+\end{pf}
+\bi{这是 \citeppr{sim}{14}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}, Corollary 2.2}。对矩阵，\eq{matrixslope} 说明每个被 $p$ 整除的 Smith 因子为斜率贡献至少 $(\ln p)/r$。结合 \eq{matrix}，得到}{This is \citeppr{sim}{14}{\textit{Simultaneous adelic comparison and arithmetic tensor geometry}, Corollary 2.2}. For matrices, \eq{matrixslope} shows that every Smith factor divisible by $p$ contributes at least $(\ln p)/r$ to the slope. Combining with \eq{matrix} gives}
+\begin{equation}\label{eq:rankloss}
+         \sum_p \big(r-\rk_{\F_p}(A\bmod p)\big)\ln p
+                \le r\ln\frac{\fn A}{\sqrt r}.
+\end{equation}
+\bi{第一章的加边 Paley 矩阵 $M$ 在 \eq{rankloss} 中取等号。}{The bordered Paley matrix $M$ from Chapter 1 attains equality in \eq{rankloss}.}
+
+
+\sct{simplelocal}{单重素因子与局部一阶项}{Simple primes and local first-order terms}
+\bi{在 \sectref{simpleprimes} 中，斜率记录的是所有 Smith 因子中一个素数的重数之和。为什么 \eq{empinput} 却单独出现了重数一？下面看产生这个分界的局部计算。}{In \sectref{simpleprimes} the initial slope records a prime’s total multiplicity in the Smith factors. Why does the height bound \eq{empinput} single out multiplicity one? A local calculation explains this distinction.}
+
+\bi{\citeppr{emp}{160}{\textit{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}, (15.3)} 在公差一的情形引入一个十二次方程的根 $z$。取 $\ii^2=-1$，有}{For common difference one, \citeppr{emp}{160}{\textit{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}, (15.3)} introduces a root $z$ of a degree-twelve equation. With $\ii^2=-1$,}
+\[
+        z^6-z^{-6}=2\ii N,\qquad z^6=\ii N+\eta,\qquad
+        \eta^2=1-N^2 .
+\]
+\bi{中心 $N$ 的素因子出现在 $z^{12}-1=2\ii Nz^6$ 中，相邻两数的素因子则出现在平方根中。若 $p>3$，则 $z$ 是局部单位，因为它和它的逆都满足首一整方程。因此六次幂的导数 $6z^5$ 是单位，取平方根的一步却可能出现分母。}{Primes dividing the center $N$ occur in $z^{12}-1=2\ii Nz^6$. Those dividing its neighbors enter the square root. At $p>3$ the element $z$ is a local unit since it and its inverse satisfy monic integral equations. Hence the derivative $6z^5$ is a unit. Taking the square root, however, can introduce a denominator.}
+
+\exmp{firstroot}{平方根方程的一阶变化}{A first-order variation of a square root}
+\bi{规定 $v_p(p)=1$，写 $\eta^2=p^r c$，其中 $r\ge1$，$v_p(c)=0$。为看清重数的作用，在 $\epsilon^2=0$ 的环中考察如下的多项式恒等式，$u$ 为局部整数。}{Normalize $v_p(p)=1$ and write $\eta^2=p^r c$ with $r\ge1$ and $v_p(c)=0$. To isolate the role of the multiplicity, work in a ring with $\epsilon^2=0$ and consider the following polynomial identity with $u$ integral,}
+\[
+     (\eta+\epsilon b)^2=(p+\epsilon)^r(c+\epsilon u),\qquad
+     2\eta b=rp^{r-1}c+p^r u .
+\]
+\bi{第二式由比较 $\epsilon$ 的系数得到。由于 $v_p(2\eta)=r/2$，有 $v_p(b)\ge r/2-1$。当 $r=1$ 时，右边是单位，$v_p(b)=-1/2$。当 $r\ge2$ 时，$b$ 为整。}{The second equality compares coefficients of $\epsilon$. Since $v_p(2\eta)=r/2$ we have $v_p(b)\ge r/2-1$. At $r=1$ the right side is a unit and $v_p(b)=-1/2$. For $r\ge2$ the coefficient $b$ is integral.}
+
+\bi{这里对多项式变量作形式扰动，不能把 $p\mapsto p+\epsilon$ 当成整数环的同态。原文 \citeppr{emp}{167}{式 (15.12)} 在一阶提升环中比较两个提升，所得赋值下界在 $p>3$ 时同为 $r/2-1$。这个下界为负的唯一可能是 $r=1$。原文只需下界。二处与三处还要分别处理导数中的因子。}{This is a formal variation of a polynomial variable. The substitution $p\mapsto p+\epsilon$ cannot be a ring map on the integers. In \citeppr{emp}{167}{equation (15.12) of the paper}, comparison of two lifts in a first-order thickening gives the same lower bound $r/2-1$ at $p>3$. The bound can be negative only for $r=1$. The paper needs just the lower bound. At two and three the factors in the derivatives require separate treatment.}
+
+\para{高度估计所用的比较}{The comparison used in the height estimate}
+\bi{在 \citeppr{emp}{25}{原文式 (5.1)} 中，\eq{sim} 先对整系数张量按素数求和。\citeppr{emp}{45}{定理 6.6} 把这种比较推广到带方向和频率区间的检验，使同一处的一套泛函可以同时处理多组检验。原文第 8 至 10 节利用局部的一阶数据构造线性形式，继而在第 14 节证明 \citeppr{emp}{16}{定理 3.5 的射影逼近不等式}，由此在第 15 节导出 \rref{empinput}。本节只证明了上述平方根计算。把局部估计合并成 \eq{empinput} 仍用到所引的高度定理。}{In \citeppr{emp}{25}{equation (5.1) of the paper}, the comparison \eq{sim} sums over primes for integral tensors. \citeppr{emp}{45}{Theorem 6.6} extends the comparison to tests with prescribed directions and frequency intervals, using a common system across many tests at a place. Sections 8--10 construct linear forms from first-order local data. Section 14 proves the \citeppr{emp}{16}{projective approximation inequality of Theorem 3.5} used in Section 15 to derive \rref{empinput}. The square-root calculation above explains the local threshold. Assembling the local bounds into \eq{empinput} still requires the cited height theorem.}
+
+\sct{numbercover}{分母理想与数域中的同时逼近}{Denominator ideals and simultaneous approximation}
+\bi{回到 \chref{trace} 的迹乘子。要在一个无穷处逼近一，在另一些地方逼近零，又要能控制分母，该用怎样的高度？\eq{height} 对标量倍不变，连一个非零标量的高度都恒为零。这里改用 \citeppr{atg}{78}{\textit{Arithmetic tensor geometry}, (16.4)} 中的大小函数，以下回到以二为底的对数。}{Return to the trace multiplier of \chref{trace}. We want to approximate one at an infinite place and zero at several others while controlling denominators. The height in \eq{height} is unchanged by scalar multiplication. It even vanishes on every nonzero scalar. For this problem use the size function of \citeppr{atg}{78}{\textit{Arithmetic tensor geometry}, (16.4)}, returning to logarithms to base two.}
+
+\bi{设 $r=[K:\Q]$，$A$ 是有限个数域元素组成的数组。记}{Let $r=[K:\Q]$ and let $A$ be a finite array of elements of the field. Write}
+\begin{equation}\label{eq:sizeA}
+   h_v(A)=\log\max(1,\max_{a\in A}|a|_v),\qquad
+   \operatorname{size}(A)=\max_{v\mid\infty}h_v(A)
+                           +\sum_{v\nmid\infty}n_v h_v(A).
+\end{equation}
+\bi{设 $\mathfrak d(A)=\{x\in\oh_K:xA\subseteq\oh_K\}$。若 $v$ 对应的素理想为 $\pl$，分歧指数和剩余次数分别为 $e_v,f_v$，则 $|a|_v=p^{-\ord_{\pl}(a)/e_v}$，$rn_v=e_vf_v$。于是}{Let $\mathfrak d(A)=\{x\in\oh_K:xA\subseteq\oh_K\}$. For a place $v$ with prime ideal $\pl$, ramification index and residue degree $e_v,f_v$, we have $|a|_v=p^{-\ord_{\pl}(a)/e_v}$ and $rn_v=e_vf_v$. It follows that}
+\[
+     \sum_{v\nmid\infty} n_v h_v(A)=\frac1r\log N\mathfrak d(A).
+\]
+\bi{例如 $A=(1/6,5/9)$ 在 $\Q$ 上的有限部分是 $\log18$。各坐标的共同分母只计一次。若以同一组参数代入若干次数至多为 $d$、系数绝对值之和至多为 $M\ge1$ 的整系数多项式，所得数组的大小至多为 $d\operatorname{size}(A)+\log M$。在有限处用强三角不等式，无穷处用通常的三角不等式即可。}{For example, the finite part for $A=(1/6,5/9)$ over $\Q$ is $\log18$. A common denominator is counted only once. Evaluating integral polynomials of degree at most $d$ and coefficient norm at most $M\ge1$ on this same tuple gives an array of size at most $d\operatorname{size}(A)+\log M$. Use the ultrametric inequality at the finite places and the usual triangle inequality at infinity.}
+
+\lemma{ballcover}{指定局部球的覆盖估计}{A covering bound for prescribed local balls}
+\bi{在每个 $K_v$ 中给定一个半径为 $2^{r_v}$ 的闭球。有限处的半径取在值群内，除有限多个外，球均为 $\oh_{K_v}$。若}{Prescribe a closed ball of radius $2^{r_v}$ in each $K_v$. At finite places take radii in the value group and let all but finitely many balls equal $\oh_{K_v}$. If}
+\begin{equation}\label{eq:ballcover}
+                \sum_v n_v r_v\ \ge\ \log\big(r\,|\operatorname{disc}K|^{1/r}\big),
+\end{equation}
+\bi{则存在同时落在所有球中的 $K$ 元素。}{there is an element of $K$ in all the balls.}
+\begin{pf}
+\bi{有限处的条件通分后，先用中国剩余定理，再除回公分母，得到一个分式理想 $\mathfrak b$ 的陪集。由于有限处的球半径给定了各个素理想的指数，}{Clear denominators in the finite conditions, apply the Chinese remainder theorem and divide back. The solutions form a coset of a fractional ideal $\mathfrak b$. The finite radii specify its prime ideal exponents, so}
+\[
+                      N\mathfrak b=2^{-r\sum_{v\nmid\infty} n_v r_v}.
+\]
+\bi{从无穷处的球心减去一个陪集代表。在 Minkowski 空间中，实嵌入用通常坐标，复嵌入每对取一个，将实部与虚部都乘以 $\sqrt2$。设 $D$ 的对角元为对应的 $2^{r_v}$，复处重复两次，令 $\Lambda=D^{-1}\iota(\mathfrak b)$，其中 $\iota$ 是上述嵌入。}{Subtract a coset representative from the archimedean centers. In Minkowski space use the real embeddings and one from each complex pair, multiplying both real and imaginary parts of a complex coordinate by $\sqrt2$. Let $D$ have diagonal entries $2^{r_v}$, repeated twice at a complex place, and put $\Lambda=D^{-1}\iota(\mathfrak b)$ where $\iota$ denotes this embedding.}
+
+\bi{设 $\mathfrak D_K$ 为数域的 different，即 $\mathfrak D_K^{-1}=\{x:\Tr(x\oh_K)\subseteq\Z\}$。由迹配对，$\iota(\mathfrak b)$ 的 Euclidean 对偶格是 $\iota(\mathfrak b^{-1}\mathfrak D_K^{-1})$ 在每个复坐标取共轭后的像。确实，对偶条件是 $\Tr(x\mathfrak b)\subseteq\Z$，等价于 $x\mathfrak b\subseteq\mathfrak D_K^{-1}$。缩放使对偶格左乘 $D$。}{Let $\mathfrak D_K$ be the different, so $\mathfrak D_K^{-1}=\{x:\Tr(x\oh_K)\subseteq\Z\}$. The Euclidean dual of $\iota(\mathfrak b)$ is $\iota(\mathfrak b^{-1}\mathfrak D_K^{-1})$ conjugated in each complex coordinate. Indeed, the trace condition $\Tr(x\mathfrak b)\subseteq\Z$ is equivalent to $x\mathfrak b\subseteq\mathfrak D_K^{-1}$. Scaling multiplies the dual lattice by $D$.}
+
+\bi{取 $0\ne x\in\mathfrak b^{-1}\mathfrak D_K^{-1}$。由主理想 $(x)$ 的包含关系，}{For $0\ne x\in\mathfrak b^{-1}\mathfrak D_K^{-1}$, inclusion of the principal ideal $(x)$ gives}
+\[
+        |N_{K/\Q}x|\ge (N\mathfrak b\,|\operatorname{disc}K|)^{-1}.
+\]
+\bi{这里用了 $N\mathfrak D_K=|\operatorname{disc}K|$，即整基的迹矩阵行列式的绝对值等于迹对偶格相对于整数环的指数。对缩放后的 $r$ 个绝对值的平方用算术几何平均不等式。对偶格最短非零向量的长度满足}{We used $N\mathfrak D_K=|\operatorname{disc}K|$, since the absolute determinant of the trace matrix on an integral basis is the index of the ring of integers in its trace dual. Apply the arithmetic-geometric mean inequality to the squares of the $r$ scaled absolute values. The shortest nonzero vector of the dual lattice has length}
+\[
+ \lambda_1(\Lambda^*)\ge\sqrt r\,
+       \frac{2^{\sum_{v\mid\infty}n_v r_v}}{(N\mathfrak b\,|\operatorname{disc}K|)^{1/r}}
+   =\sqrt r\,\frac{2^{\sum_v n_v r_v}}{|\operatorname{disc}K|^{1/r}}
+   \ge r^{3/2}.
+\]
+\bi{此处用 Banaszczyk 的转移不等式。$r$ 维满格的覆盖半径 $\mu$ 满足 $\mu(\Lambda)\lambda_1(\Lambda^*)\le r/2$，见 \citeppr{atg}{79}{\textit{Arithmetic tensor geometry}, Lemma 16.3 所引的式 (2.2)}。因此缩放后的球心到某个格点的距离至多为一。还原缩放与平移，各个实坐标和复坐标都满足原来的半径要求。}{We use Banaszczyk’s transference inequality. For a full lattice in dimension $r$ the covering radius $\mu$ satisfies $\mu(\Lambda)\lambda_1(\Lambda^*)\le r/2$, as quoted in \citeppr{atg}{79}{\textit{Arithmetic tensor geometry}, proof of Lemma 16.3, citing (2.2)}. A lattice point thus lies within distance one of the scaled center. Undoing the scaling and translation meets the radius bound in each real and complex coordinate.}
+\end{pf}
+
+\para{有理数上的特例}{The rational case}
+\bi{在 $\Q$ 上要求 $x\in 2^q m\Z$，无穷处要求 $|x-y|\le 2^a$，条件 \eq{ballcover} 就是 $a\ge q+\log m$。直接取最接近的倍数，还可将半径缩小一半。一般数域中的余量用来补偿格的形状。}{Over $\Q$ require $x\in 2^q m\Z$ and $|x-y|\le 2^a$ at infinity. Condition \eq{ballcover} reads $a\ge q+\log m$. Rounding to the nearest multiple even allows half that radius. In a number field the extra margin accounts for the shape of the lattice.}
+
+\sct{archtransfer}{Archimedean 转移定理}{Archimedean transfer}
+\bi{现在把 \rref{fixedtrace} 中的两个实嵌入换成一组随参数变化的地方。以下以 $J\to\infty$ 为极限，$\mathrm{poly}$ 表示关于 $J$ 的固定多项式上界。记 $J^{-\omega(1)}$ 为比 $J$ 的每个固定负幂都小的量。}{We can now replace the two real embeddings of \rref{fixedtrace} by a varying set of places. As $J\to\infty$, the symbol $\mathrm{poly}$ denotes a fixed polynomial bound in $J$. Write $J^{-\omega(1)}$ for a quantity smaller than every fixed inverse power of $J$.}
+
+\bi{设 $K$ 是次数为 $r$ 的数域，$X$ 为平面上非空的共享指标乘积，$S$ 是这些指标出现的地点之并。记 $D_X$ 为全部坐标数，$w=\Pow(X)$，$\Pow$ 取整个平面上的普通复谱系统。假设}{Let $K$ have degree $r$. Take $X$ to be a nonempty product of shared labels in the plane, on the union $S$ of their sites. Write $D_X$ for the number of entries, zeros included, and $w=\Pow(X)$ with $\Pow$ taken over ordinary complex systems on the whole plane. Assume}
+\begin{equation}\label{eq:archsetup}
+ \begin{aligned}
+   1\le\D(S)\le3,\qquad
+        \log D_X,\ \log r,\ \log|\operatorname{disc}K|^{1/r}&\le\mathrm{poly},\\
+   J^a=o(P)\ \text{\bi{对每个固定的}{for each fixed} }a>0,\qquad
+           P\le H\le2^{\mathrm{poly}},\qquad
+           1/\mathrm{poly}\le g&=o(1).
+ \end{aligned}
+\end{equation}
+\bi{允许域、张量、格式和地点随 $J$ 变化。所有证书都满足 \rref{polcert} 的一致界。令 $q=\lfloor P^{1/10}\rfloor$。}{The field, tensor, format and positions may vary with $J$. Impose the uniform bounds of \rref{polcert} on all certificates. Put $q=\lfloor P^{1/10}\rfloor$.}
+
+\thm{archtransfer}{无穷处的跨嵌入比较}{Transfer between archimedean places}
+\bi{在 \eq{archsetup} 下，不存在沿无界 $J$ 序列的同型 $K$ 张量 $T$ 同时满足以下条件。}{Under \eq{archsetup}, no sequence with unbounded $J$ admits tensors $T$ of the given format over $K$ satisfying all the following conditions.}
+\begin{enumerate}
+\item \bi{有 $\operatorname{size}(T)\le H$，每个嵌入 $\sigma$ 下的 $\sigma(T)$ 都有上界为 $w+1$ 的证书。}{We have $\operatorname{size}(T)\le H$ and a certificate of bound $w+1$ for $\sigma(T)$ at every embedding $\sigma$.}
+\item \bi{在指定嵌入 $\iota$ 下，$\fn{\iota(T)-X}\le2^{-P^{1/5}}$。}{At a distinguished embedding $\iota$ we have $\fn{\iota(T)-X}\le2^{-P^{1/5}}$.}
+\item \bi{在另一组无穷处，存在上界为 $w-g$ 的带证书近似 $V_\sigma$，满足 $\fn{\sigma(T)-V_\sigma}\le2^{-Q}$。这些地方不包括 $\iota$ 所在的地方，其权重之和为 $\rho>0$，并且}{At a set of infinite places excluding the place of $\iota$, there are approximations $V_\sigma$ with certificate bound $w-g$ and $\fn{\sigma(T)-V_\sigma}\le2^{-Q}$. The places have total weight $\rho>0$ and}
+\begin{equation}\label{eq:weightQ}
+                    Q\le 2^{\mathrm{poly}},\qquad \rho Q\ge H/g^4 .
+\end{equation}
+\end{enumerate}
+\bi{也可将第二条换成如下条件。存在 $P\le H_0\le H$ 及同型整数张量 $Y$，有上界为 $w+1$ 的证书，且}{The second condition can be replaced by the existence of $P\le H_0\le H$ and an integer tensor $Y$ of the same format with certificate bound $w+1$ satisfying}
+\begin{equation}\label{eq:congtarget}
+     Y\equiv X\pmod{2^q},\qquad
+     \fn Y\le2^{H_0},\qquad
+     \fn{\iota(T)-Y}\le2^{-H_0/g^4}.
+\end{equation}
+\bi{这是 \citeppr{atg}{79}{\textit{Arithmetic tensor geometry}, Theorem 16.4}。复处的两个嵌入互为共轭，证书的整系数保证另一嵌入可用共轭的参数。}{This is \citeppr{atg}{79}{\textit{Arithmetic tensor geometry}, Theorem 16.4}. At a complex place, integer coefficients in the certificate allow conjugate parameters for the second embedding.}
+
+
+\begin{pf}
+\bi{固定正整数 $B$，取 $t=\lceil J^B\rceil$，$k=\lfloor g^2t\rfloor$。在证明的最后才选定 $B$。记第三条涉及的地方为选定地方。由 \eq{weightQ} 及 $\rho\le1$ 得 $g^2Q\ge H/g^2$。}{Fix a positive integer $B$ and put $t=\lceil J^B\rceil$, $k=\lfloor g^2t\rfloor$. We choose $B$ only at the end. Call the places in the third condition selected. By \eq{weightQ} and $\rho\le1$ we have $g^2Q\ge H/g^2$.}
+
+\prstep{指定嵌入。}{The distinguished embedding.}
+\bi{直接逼近时令 $Y=X,\ U=T^t$。此时 $\fn{\iota(U)-Y^t}\le t(\fn X+1)^{t-1}2^{-P^{1/5}}=J^{-\omega(1)}$，因为 $\log\fn X$ 有多项式上界。若用 \eq{congtarget}，改令}{In the direct case put $Y=X,\ U=T^t$. Then $\fn{\iota(U)-Y^t}\le t(\fn X+1)^{t-1}2^{-P^{1/5}}=J^{-\omega(1)}$ since $\log\fn X$ is polynomially bounded. In the congruence case \eq{congtarget} use instead}
+\begin{equation}\label{eq:congpower}
+                 U=\sum_{j=0}^k[z^j]\big(T+z(Y-T)\big)^t .
+\end{equation}
+\bi{完整的和给出 $Y^t$。每个舍去的项至少有 $g^2t$ 个小因子，其他因子范数至多为 $2^{H_0+1}$，故}{The full sum would give $Y^t$. Each discarded term has more than $g^2t$ small factors and the others have norm at most $2^{H_0+1}$, giving}
+\[
+       \fn{\iota(U)-Y^t}
+             \le2^{t+t(H_0+1)-g^2tH_0/g^4}=J^{-\omega(1)} .
+\]
+\bi{两种情形都有 $\fn{\sigma(U)}\le2^{2tH}$。这是因为 $\fn{\sigma(T)}\le\sqrt{D_X}\,2^H$，$\fn Y\le2^H$，项数至多为 $2^t$，而 $\log D_X=o(H)$。又因 $Y$ 整，$\mathfrak d(T)^t\subseteq\mathfrak d(U)$，故 $U$ 的有限部分至多为 $tH$。}{In either case $\fn{\sigma(U)}\le2^{2tH}$. Indeed, $\fn{\sigma(T)}\le\sqrt{D_X}\,2^H$ and $\fn Y\le2^H$, there are at most $2^t$ terms and $\log D_X=o(H)$. Since $Y$ is integral, $\mathfrak d(T)^t\subseteq\mathfrak d(U)$, so the finite part of the size of $U$ is at most $tH$.}
+
+\prstep{谱上界较小的嵌入。}{Embeddings with a smaller spectral bound.}
+\bi{在每个选定嵌入写 $\sigma(T)=V_\sigma+E_\sigma$。保留第一轮中所有 $Y-\sigma(T)$ 因子不动，只将余下的 $\sigma(T)$ 展开，并保留至多含 $k$ 个 $E_\sigma$ 的项，记其和为 $Z_\sigma$。总项数至多为 $3^t$。舍去项中的其他因子范数至多为 $2^{2H}$，故}{At each selected embedding write $\sigma(T)=V_\sigma+E_\sigma$. Leave the $Y-\sigma(T)$ factors of the first expansion intact. Expand only the remaining $\sigma(T)$ factors and retain terms containing at most $k$ copies of $E_\sigma$. Denote their sum by $Z_\sigma$. There are at most $3^t$ terms before truncation. In an omitted term the other factors have norm at most $2^{2H}$. Thus}
+\begin{equation}\label{eq:selected}
+          \fn{\sigma(U)-Z_\sigma}\le2^{3tH-g^2tQ}.
+\end{equation}
+
+\bi{现在才把两个差 $Y-\sigma(T)$ 和 $E_\sigma=\sigma(T)-V_\sigma$ 分别写成两项。每个所得乘积至多有 $2k$ 个因子需要上界 $w+1$。其余因子的上界都是 $w-g$，故各证书上界之和至多为}{Now expand the differences $Y-\sigma(T)$ and $E_\sigma=\sigma(T)-V_\sigma$ into two terms each. In any resulting product at most $2k$ factors need the bound $w+1$. All other factors have bound $w-g$, so the sum of the certificate bounds is at most}
+\[
+                         t(w-g)+2k(1+g)\le t(w-g/2).
+\]
+\bi{每个嵌入的乘积项数至多为 $2^{2k}(\sum_{j=0}^k\binom tj)^2$。由二项熵界，其对数为 $O(tg^2\log(1/g))=o(tg)$，在 $k=0$ 时为零。}{Each embedding contributes at most $2^{2k}(\sum_{j=0}^k\binom tj)^2$ products. The binary entropy bound puts the logarithm at $O(tg^2\log(1/g))=o(tg)$, with logarithm zero when $k=0$.}
+
+\prstep{选择乘子。}{Choosing the multiplier.}
+\bi{在有限处要求 $\xi\in 2^q\mathfrak d(U)$。设指定处的局部次数为 $e_\iota\in\{1,2\}$，在该处要求 $\xi$ 接近 $1/e_\iota$。复处的两个嵌入在迹中都要计入，这就是分母二的来源。下表列出无穷处所用的球。}{At finite places require $\xi\in 2^q\mathfrak d(U)$. Write $e_\iota\in\{1,2\}$ for the local degree at the distinguished place and require $\xi$ there to be close to $1/e_\iota$. The factor of two for a complex place accounts for both conjugates in the trace. The infinite-place balls are as follows.}
+\begin{ctable}{lcc}
+\toprule
+\bi{地方}{Place}&\bi{球心}{Center}&$\log\bi{\text{半径}}{\text{ radius}}$\\
+\midrule
+\bi{指定处}{Distinguished}&$1/e_\iota$&$-4tH$\\
+\bi{选定处}{Selected}&$0$&$g^2tQ/3$\\
+\bi{其余无穷处}{Other infinite places}&$0$&$-4tH$\\
+\bottomrule
+\end{ctable}
+\bi{所有地方的对数半径加权和至少为}{The weighted sum of the logarithmic radii over all places is at least}
+\[
+         -q-tH-4tH+\rho g^2 tQ/3
+                     \ge -q-5tH+tH/(3g^2).
+\]
+\bi{因 $g\to0$，$q=o(H)$ 且 $H$ 超过 $J$ 的每个固定幂，故这超过 \eq{ballcover} 的右边。由 \rref{ballcover} 可选出这样的 $\xi$。}{Since $g\to0$, $q=o(H)$ and $H$ dominates every fixed power of $J$, this exceeds the right side of \eq{ballcover}. Apply \rref{ballcover} to obtain $\xi$.}
+
+\prstep{逐项求迹。}{The entrywise trace.}
+\bi{有限处条件使 $\Tr_{K/\Q}(\xi U)$ 被 $2^q$ 整除。在指定处，乘子的误差至多增加 $2\cdot 2^{-2tH}$，而 $Y^t$ 是实张量，所以贡献为 $Y^t$ 加上范数为 $J^{-\omega(1)}$ 的误差。其余未选定处每个嵌入的贡献至多为 $2^{-2tH}$。由 \eq{selected}，每个选定嵌入以 $\sigma(\xi) Z_\sigma$ 代替实际贡献时的误差至多为 $2^{3tH-2g^2tQ/3}$。这些界乘以 $r$ 仍为 $J^{-\omega(1)}$。}{The finite conditions make $\Tr_{K/\Q}(\xi U)$ divisible by $2^q$. At the distinguished place the multiplier adds an error of at most $2\cdot 2^{-2tH}$. Since $Y^t$ is real, the contribution is $Y^t$ up to an error of norm $J^{-\omega(1)}$. Each remaining unselected embedding contributes at most $2^{-2tH}$ in norm. By \eq{selected}, replacing a selected contribution by $\sigma(\xi) Z_\sigma$ introduces an error of at most $2^{3tH-2g^2tQ/3}$. Even after multiplication by $r$ these last bounds are $J^{-\omega(1)}$.}
+\bi{故}{Consequently}
+\begin{equation}\label{eq:traceU}
+ \begin{aligned}
+       X^t&= Z+G+L,\qquad \fn L=J^{-\omega(1)},\\
+       G&=\Tr_{K/\Q}(\xi U)-(Y^t-X^t)\ \in 2^q\Z^{D_X^t},\\
+       Z&=-\sum_{\sigma\ \text{\bi{选定}{selected}}}\sigma(\xi) Z_\sigma .
+ \end{aligned}
+\end{equation}
+\bi{其中 $Y^t-X^t$ 的整除性来自 \eq{congtarget} 或 $Y=X$。把 $Z$ 展开为 $m$ 个带系数的乘积，已知 $\log m\le\log r+o(tg)$。}{The divisibility of $Y^t-X^t$ follows from \eq{congtarget} or $Y=X$. Writing $Z$ as a sum of $m$ scalar multiples of products, we have $\log m\le\log r+o(tg)$.}
+
+\prstep{复参数的舍入。}{Rounding complex parameters.}
+\bi{取 \eq{traceU} 的实部。把 $Z$ 的每一项与其共轭各取一半，至多有 $2m$ 项。将各减半后的标量也当作参数，所得张量坐标就是整系数多项式。次数 $d$ 与系数绝对值之和的对数上界 $h$ 都是 $J,t$ 的多项式量，因为乘积只把各因子的次数和对数界相加，求和再增加 $\log(2m)$。所有原参数的 $\log^+$ 至多为 $M=(1+t)^{O(1)}2^{\mathrm{poly}}$，其中包括选定处乘子。}{Take real parts in \eq{traceU}. Pair each summand of $Z$ with its conjugate, halving both. There are at most $2m$ terms. Regard each halved scalar as a parameter so the entry polynomials still have integer coefficients. The degree $d$ and the logarithmic coefficient bound $h$ are polynomial in $J,t$. Products add the degree and logarithmic bounds, and summation adds $\log(2m)$ to the latter. All assigned parameters, including the multipliers at selected places, have $\log^+$ bounded by $M=(1+t)^{O(1)}2^{\mathrm{poly}}$.}
+
+\bi{选充分大的固定整数 $C$，取 $s=\lceil2^{J^C}\rceil$，使 $s$ 超过 $d(M+1)+h$ 任意固定多项式倍。这里 $C$ 可与 $B$ 无关，因为对每个固定的 $B$，$t$ 都只是 $J$ 的幂。将实部与虚部都舍入到 $s$ 个二进小数位，共轭参数成对舍入。按 \rref{dyadicround} 的逐因子估计，总误差至多为}{Choose a fixed integer $C$ so large that $s=\lceil2^{J^C}\rceil$ dominates $d(M+1)+h$ by every polynomial factor. We can choose $C$ independently of $B$ since for every fixed $B$, $t$ is only a power of $J$. Round both real and imaginary parts to $s$ binary fractional places, respecting conjugate pairs. The telescoping estimate of \rref{dyadicround} bounds the total error by}
+\[
+            D_X^{t/2}2^{h+1-s}d\,2^{d(M+1)}=J^{-\omega(1)} .
+\]
+
+\bi{将底数二换成同一个变量，得 Laurent 多项式 $W(z)$，幂次在 $[-ds,ds]$ 内。每个数位是 Gaussian 整数，按系数取共轭又不改变总和，故每个系数张量都是实整数张量。由数位个数，}{Replacing the radix two by one common variable gives a Laurent polynomial $W(z)$ with exponents in $[-ds,ds]$. Its digits are Gaussian integers and the sum is fixed by coefficientwise conjugation. Its coefficients are therefore integer tensors. Counting digits gives}
+\[
+                \max_j\fn{[z^j]W(z)}\le D_X^{t/2}2^h(4s+4)^d .
+\]
+\bi{右端的对数是 $J,t$ 的多项式量。取 $b=\lceil P^{1/20}\rceil$，删去 $j<-b$ 的项再代入二，得到 $Z_0$。删去项的总范数至多为上界乘 $2^{-b}$，仍为 $J^{-\omega(1)}$。因而}{The logarithm of this bound is polynomial in $J,t$. Take $b=\lceil P^{1/20}\rceil$ and discard exponents $j<-b$ before evaluating at two to obtain $Z_0$. The discarded norm is bounded by the preceding estimate times $2^{-b}$, still $J^{-\omega(1)}$. We have proved}
+\[
+    X^t=Z_0+G+L_0,\qquad 2^bZ_0\ \text{\bi{整}{integral}},
+                    \qquad \fn{L_0}=J^{-\omega(1)}.
+\]
+
+\prstep{比较上、下界。}{The two bounds.}
+\bi{因 $b/q$ 与相对范数误差都比 $J$ 的任意固定负幂小，\eq{main} 给出 $\Pow(Z_0)\ge tw-O(1)$。事实上，误差张量按坐标展开至多有 $D_X^t$ 项，每项为纯张量，故两个超额均至多为 $3t\log D_X$，乘上 $\alpha,\beta$ 后都趋于零。}{Both $b/q$ and the relative norm error are smaller than every fixed inverse power of $J$. Therefore \eq{main} gives $\Pow(Z_0)\ge tw-O(1)$. Indeed each error tensor has an expansion into at most $D_X^t$ simple coordinate tensors. Both excesses are bounded by $3t\log D_X$ and tend to zero after multiplication by $\alpha,\beta$, respectively.}
+
+\bi{另一方面，$2ds+1$ 个完整求值足以恢复 $Z_0$。每个求值是至多 $2m$ 项之和，每一项仍有上界 $t(w-g/2)$，因为对证书的复赋值可任意改变。由 \eq{truncate} 和 \eq{sum}，}{On the other hand $2ds+1$ full evaluations recover $Z_0$. Each evaluation is a sum of at most $2m$ terms, each still bounded by $t(w-g/2)$ because the certificates allow arbitrary complex assignments. By \eq{truncate} and \eq{sum},}
+\[
+ \begin{aligned}
+      \Pow(Z_0)&\le t(w-g/2)+3\log(2m)+3\log(2ds+1)\\
+                &\le tw-tg/2+o(tg)+\mathrm{poly}+O(\log t).
+ \end{aligned}
+\]
+\bi{最后一行的多项式与 $B$ 无关，因为 $\log s=O(J^C)$，$\log d=O(\log J+\log t)$。现取 $B$ 充分大，使 $tg$ 的增长快于该多项式。所得上界与下界矛盾。}{The polynomial on the last line is independent of $B$, since $\log s=O(J^C)$ and $\log d=O(\log J+\log t)$. Now take $B$ large enough for $tg$ to grow faster than this polynomial. The upper and lower bounds contradict each other.}
+\end{pf}
+
+\para{回到实二次域}{The real quadratic example revisited}
+\bi{在 \rref{fixedtrace} 中，$r=2$，判别式为八，$\log D_X=15$，$\D(S)=3/2$。取 $P=H=2^{5J}$ 及 $g=1/J$。指定处的精度为 $P^{1/5}=2^J$ 位，另一处的权重 $\rho=1/2$，所以 $\rho Q=J^4H=H/g^4$。当 $J\ge6$ 时有 $u<w-g$。}{In \rref{fixedtrace}, $r=2$, the discriminant is eight, $\log D_X=15$ and $\D(S)=3/2$. Take $P=H=2^{5J}$ and $g=1/J$. The distinguished accuracy is $P^{1/5}=2^J$ bits. The other place has weight $\rho=1/2$, so $\rho Q=J^4H=H/g^4$. For $J\ge6$ we have $u<w-g$.}
+
+\bi{若 $T$ 的两个像都能写成 $32$ 个纯张量之和，且这些向量的坐标绝对值至多为 $2^H$，则以坐标作参数，得上界为 $w$ 的证书。此时 \rref{archtransfer} 直接适用。\rref{fixedtrace} 省去了对 $T$ 的证书要求，因为其证明能在另一处一次替换整个幂。}{If both images of $T$ are sums of $32$ simple tensors with vector entries bounded in absolute value by $2^H$, treating the vector entries as parameters gives certificates of bound $w$. Then \rref{archtransfer} applies directly. The proof of \rref{fixedtrace} avoids the certificate hypothesis on $T$ by replacing the entire power at the other embedding.}
+
+\cor{onecuttransfer}{单个二分上的转移}{Transfer on one cut}
+\bi{若始终将 \rref{archtransfer} 中的 $\Pow$ 与证书中的上界改为某个固定二分的对数平坦秩，并令 $w$ 为 $X$ 在该二分的对数平坦秩，同一结论成立。}{The conclusion of \rref{archtransfer} remains valid if throughout we replace $\Pow$ and the certificate bounds by logarithmic flattening rank on a specified cut and take $w$ to be this logarithmic rank for $X$.}
+\begin{pf}
+\bi{沿同一二分，平坦秩对张量积相乘，对普通和次可加，复共轭不改变秩。上界证明中 $\D(S)$ 换成一即可。下界用 \rref{errorcut}，其相对误差与 $b/q$ 都趋于零，故平坦秩至少为 $(1-o(1))2^{tw}$。取对数即得矛盾。见 \citeppr{atg}{81}{\textit{Arithmetic tensor geometry}, Theorem 16.5}。}{On a common cut, flattening rank is multiplicative under tensor products, subadditive under ordinary sums and unchanged by conjugation. Replace $\D(S)$ by one in the upper bound. In \rref{errorcut} the relative error and $b/q$ tend to zero, giving flattening rank at least $(1-o(1))2^{tw}$. Take logarithms for the contradiction. See \citeppr{atg}{81}{\textit{Arithmetic tensor geometry}, Theorem 16.5}.}
+\end{pf}
+\bi{对 \rref{threecert} 中的 $U_{32}$，没有一个二分能给出所需的严格差距。正三角形的谱值差却适用于所有三个矩阵同时变化的情形。}{For $U_{32}$ in \rref{threecert} no cut gives the strict gap needed here. The gap on the equilateral triangle persists while all three matrices vary.}
+\exercises{adelic}
+\task{qscale}{\bi{从 \eq{scaled} 核对直和规则在尺度变换下保持不变。}{Check from \eq{scaled} that the direct sum rule survives the scale change.}}{\bi{缩小后的宽度为 $w/\lambda$，而 $\lambda S_{w/\lambda}(b_i)=S_w(\lambda b_i)$。当 $w=0$ 用最大值即可。}{The new width is $w/\lambda$ and $\lambda S_{w/\lambda}(b_i)=S_w(\lambda b_i)$. At $w=0$ use the maximum.}}
+\task{onepoint}{\bi{证明有限处单点张量的值必为 $\lambda\ln\max_i |a_i|_v$。}{Prove that the value of a one-site vector at a finite place is $\lambda\ln\max_i|a_i|_v$.}}{\bi{投影到最大坐标 $a_j$ 给下界。若非零，向量 $(a_i/a_j)_i$ 局部整，可把标量 $a_j$ 送回原向量，得上界。}{Project onto a largest entry $a_j$ for the lower bound. If nonzero, the integral column $(a_i/a_j)_i$ sends $a_j$ back to the vector, giving the upper bound.}}
+\task{tracepaley}{\bi{验证 \eq{rankloss} 在 $M\ten M$ 上是否仍取等号。}{Does \eq{rankloss} remain an equality for $M\ten M$?}}{\bi{不。设 $n=p+1$。模 $p$ 秩为 $n^2/4$，左端为 $(3n^2/4)\ln p$，右端为 $n^2\ln p$。来自两个 $p$ 因子的乘积具有深度二，而秩损失只数一次。}{No. With $n=p+1$ the rank modulo $p$ is $n^2/4$. The sides are $(3n^2/4)\ln p$ and $n^2\ln p$. A product of two $p$ factors has depth two, counted only once by rank loss.}}
+
+\task{denideal}{\bi{在数域 $K$ 中证明 $\mathfrak d(A)^d\subseteq\mathfrak d(\Phi(A))$，其中 $\Phi$ 的坐标为次数至多 $d$ 的整系数多项式。}{Over a number field $K$ prove $\mathfrak d(A)^d\subseteq\mathfrak d(\Phi(A))$ if the entries of $\Phi$ are integral polynomials of degree at most $d$.}}{\bi{对次数 $j\le d$ 的单项式，前 $j$ 个理想因子逐个消去分母，余下因子仍整。对理想的生成元求和后得到包含关系。}{For a monomial of degree $j\le d$, the first $j$ ideal factors clear its denominators one by one and the rest are integral. Add over generators of the ideal.}}
+\task{conjtrace}{\bi{若指定处为复处，在挑选乘子时误将球心设为一，\eq{traceU} 会出现什么变化？为何不能直接除以二？}{What changes in \eq{traceU} if the ball at a distinguished complex place is centered at one? Why can we not divide by two without changing the argument?}}{\bi{两个嵌入的主项变为 $2Y^t$，除以二会使所保证的整除指数从 $q$ 降为 $q-1$。原先用球心 $1/2$ 可直接保留 $q$。若预先多要求一位整除精度，也可相应调整。}{The leading term is $2Y^t$. Division by two changes the guaranteed divisibility exponent from $q$ to $q-1$. Centering at $1/2$ keeps $q$. One could also ask in advance for an extra bit of divisibility.}}

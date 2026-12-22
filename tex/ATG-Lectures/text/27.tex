@@ -1,0 +1,219 @@
+\ch{trace}{实二次域的迹与跨嵌入比较}{Traces and transfer over a real quadratic field}
+
+\bi{在 $K=\Q(\sqrt2)$ 中，单位 $3+2\sqrt2$ 与其共轭 $3-2\sqrt2$ 的乘积为一。前者大于五，后者小于五分之一。把同一个代数整数在两处取值，取幂以后可以相差任意大。}{The unit $3+2\sqrt2$ in $K=\Q(\sqrt2)$ has conjugate $3-2\sqrt2$ and their product is one. The first exceeds five and the second is less than a fifth. Taking powers makes the values of one algebraic integer at the two embeddings arbitrarily far apart.}
+
+\bi{若分母可以任取，两处甚至可以同时逼近任意指定的 $u,v\in\R$。解出}{With unrestricted denominators we can even approximate any prescribed pair $u,v\in\R$. Solve}
+\[
+            a+b\sqrt2=u,\qquad a-b\sqrt2=v,\qquad
+            a=\tfrac12(u+v),\quad b=\frac{u-v}{2\sqrt2},
+\]
+\bi{再用有理数逼近 $a,b$ 即可。逐项如此做，两个实张量也可分别逼近。现在改用代数整数。我们想知道同一个张量在一个嵌入下能否很接近对角张量，在另一个嵌入下又很接近一个谱上界严格较小的张量。}{then approximate $a,b$ by rationals. Doing this entry by entry works for any pair of real tensors. Suppose instead we require algebraic integer entries. Can one tensor be very close to a diagonal at one embedding and very close to a tensor with a strictly smaller spectral bound at the other?}
+
+\sct{multiplier}{二次单位与迹的整除性}{Quadratic units and trace divisibility}
+\bi{置 $\mathcal O=\Z[\sqrt2]$。对 $x=a+b\sqrt2$ 记 $x_\pm=a\pm b\sqrt2$。迹和范数是}{Put $\mathcal O=\Z[\sqrt2]$ and write $x_\pm=a\pm b\sqrt2$ for $x=a+b\sqrt2$. Trace and norm are}
+\[
+         \Tr x=x_++x_-=2a,\qquad N(x)=x_+x_-=a^2-2b^2 .
+\]
+\bi{若 $T$ 的各项属于 $\mathcal O$，取 $\xi\in2^q\mathcal O$，就能逐项得到}{For a tensor $T$ over $\mathcal O$, choose $\xi\in2^q\mathcal O$. Entry by entry,}
+\begin{equation}\label{eq:tr}
+           G=\Tr(\xi T)=\xi_+T_++\xi_-T_-\in2^q\Z^{\mathcal I}.
+\end{equation}
+\bi{$\mathcal I$ 是坐标集。为保留 $T_+$ 的近似精度，须将 $\xi_+$ 取得接近一。\rref{traceorigin} 中的 $\xi=-16+12\sqrt2\in4\mathcal O$ 在两处的值约为 $0.97056,-32.97056$，而 $\xi(1+\sqrt2)=8-4\sqrt2$ 的迹是 $16$。只要 $q\ge1$ 就有 $\xi\ne1$，从而}{Here $\mathcal I$ is the index set. To preserve an approximation at $T_+$ we want $\xi_+$ close to one. The multiplier $\xi=-16+12\sqrt2\in4\mathcal O$ of \rref{traceorigin} has values about $0.97056,-32.97056$, and $\xi(1+\sqrt2)=8-4\sqrt2$ has trace $16$. For $q\ge1$ we have $\xi\ne1$ and hence}
+\[
+                      |1-\xi_+||1-\xi_-|=|N(1-\xi)|\ge1 .
+\]
+\bi{所以还要估计另一个共轭有多大。}{We must therefore control the growth of the other conjugate.}
+
+\prop{multiplier}{满足整除条件的迹乘子}{A trace multiplier with prescribed divisibility}
+\bi{对正整数 $q,M$，存在 $\xi\in2^q\mathcal O$ 满足}{For positive integers $q,M$ there exists $\xi\in2^q\mathcal O$ with}
+\[
+                |1-\xi_+|\le2^{-M},\qquad |\xi_-|<2^{4(q+M)+1}.
+\]
+\begin{pf}
+\bi{令 $\lambda=1+\sqrt2$，则 $\lambda^{-1}=\sqrt2-1\in\mathcal O$。置 $l=q+M$，取最接近 $\lambda^l/2^q$ 的整数 $a$，令 $\xi=2^q a\lambda^{-l}$。正嵌入下步长 $2^q\lambda^{-l}<2^{-M}$。负嵌入下 $|\xi_-|=2^q a\lambda^l\le 2\lambda^{2l}<2^{4l+1}$。}{Take $\lambda=1+\sqrt2$, so $\lambda^{-1}=\sqrt2-1\in\mathcal O$. Put $l=q+M$, choose the nearest integer $a$ to $\lambda^l/2^q$, and set $\xi=2^q a\lambda^{-l}$. The step at the positive embedding is $2^q\lambda^{-l}<2^{-M}$. At the other embedding $|\xi_-|=2^q a\lambda^l\le 2\lambda^{2l}<2^{4l+1}$.}
+\end{pf}
+
+\sct{truncation}{二进舍入与 Laurent 多项式插值}{Dyadic rounding and Laurent interpolation}
+\bi{若 $T_-$ 接近 $V$，\eq{tr} 提示我们在 \eq{Ysplit} 中取 $Z=-\xi_-V$。这个张量未必有二进分母。直接舍入每个坐标会怎样？}{If $T_-$ is close to $V$, then \eq{tr} suggests taking $Z=-\xi_-V$ in \eq{Ysplit}. Its entries need not be dyadic. What happens if we round them separately?}
+
+\exmp{halfgrid}{半整数格上的舍入}{Rounding to half-integers}
+\bi{考虑外积 $(1,3/8)\topm(1,3/8)$。}{Start with $(1,3/8)\topm(1,3/8)$.}
+\[
+ \begin{pmatrix}1&3/8\\3/8&9/64\end{pmatrix}
+ \quad\xrightarrow{\ \bi{\text{舍入到半整数}}{\text{round to half-integers}}\ }\quad
+ \begin{pmatrix}1&1/2\\1/2&0\end{pmatrix}.
+\]
+\bi{左边秩一，右边行列式为 $-1/4$。若先把参数 $3/8$ 舍入成 $1/2$ 再作乘积，右下角就是 $1/4$，分母又太大。把二进展开中的底数换成变量，便可用插值来估计截断的影响。}{On the left the rank is one, while on the right the determinant is $-1/4$. If we round the parameter $3/8$ to $1/2$ before multiplying, the bottom right entry becomes $1/4$ and its denominator is too large. Replacing the radix in each binary expansion by a variable lets us use interpolation to estimate the effect of truncation.}
+
+\prop{laurent}{向量值 Laurent 多项式的截断}{Laurent truncation}
+\bi{设 $W(z)=\sum_{j=-a}^b W_j z^j$，$a,b\ge0$，所有非零实数 $z$ 上 $\Pow(W(z))\le u$。对任意实标量 $c_j$，}{Suppose $W(z)=\sum_{j=-a}^b W_j z^j$, $a,b\ge0$, with $\Pow(W(z))\le u$ for all nonzero real $z$. For any real scalars $c_j$,}
+\begin{equation}\label{eq:truncate}
+        \Pow\Big(\sum_j c_jW_j\Big)\le u+\D(S)\log(a+b+1).
+\end{equation}
+\begin{pf}
+\bi{将 $z^aW(z)$ 在 $a+b+1$ 个互异非零点插值，所有坐标共用同一逆 Vandermonde 矩阵。所求张量是这些求值的线性组合，用 \eq{sum} 即得。}{Interpolate $z^aW(z)$ at $a+b+1$ distinct nonzero points. The same inverse Vandermonde matrix works for every entry. Our tensor is a linear combination of those evaluations, so \eq{sum} applies.}
+\end{pf}
+
+\bi{譬如令 $W(z)=(1,z^{-1})\topm(1,z^{-1})$，舍去 $z^{-2}$ 项再代入 $z=2$，得到}{For instance put $W(z)=(1,z^{-1})\topm(1,z^{-1})$. Dropping the $z^{-2}$ term and setting $z=2$ gives}
+\[
+         \begin{pmatrix}1&1/2\\1/2&0\end{pmatrix}
+          =\tfrac74 W(1)-W(1/2)+\tfrac14 W(1/3).
+\]
+\bi{写 $y=z^{-1}$，右边的三个系数正是从二次多项式 $a+by+cy^2$ 在 $1,2,3$ 的值中提取 $a+b/2$ 的权重。三个完整的求值矩阵仍是秩一矩阵。}{In the variable $y=z^{-1}$ the three weights recover $a+b/2$ from the values of $a+by+cy^2$ at $1,2,3$. Each full evaluation still has rank one.}
+
+
+\lemma{dyadicround}{多项式参数的统一舍入}{Uniform rounding of polynomial parameters}
+\bi{设实张量 $A=\Phi(t)$ 有 $N$ 个坐标，每个坐标都是整系数多项式，总次数至多为 $d\ge1$，系数的绝对值之和至多为 $C$。假设对所有实参数 $t'$ 都有 $\Pow(\Phi(t'))\le u$，而给定参数满足 $\mx t\le2^H$，$H$ 为非负整数。给定正整数 $s,b$，存在张量 $Z$ 使}{Suppose the $N$ entries of a real tensor $A=\Phi(t)$ are integral polynomials of total degree at most $d\ge1$ and coefficient $\ell^1$ norm at most $C$. Assume $\Pow(\Phi(t'))\le u$ for all real parameters $t'$ and $\mx t\le2^H$ at the given assignment, with $H$ a nonnegative integer. For positive integers $s,b$ there exists a tensor $Z$ such that}
+\begin{equation}\label{eq:roundbound}
+ \begin{aligned}
+    2^bZ&\ \text{\bi{逐项为整数}{is integral entrywise}},\\
+    \fn{A-Z}&\le\sqrt N\, C\big(d\,2^{(d-1)(H+1)-s}+(s+H+2)^d 2^{-b}\big),\\
+    \Pow(Z)&\le u+\D(S)\log\big(d(s+H+1)+1\big).
+ \end{aligned}
+\end{equation}
+\begin{pf}
+\bi{将每个参数舍入到小数点后 $s$ 个二进位。对一个单项式依次替换各因子，一次的差至多为 $2^{-s}$ 乘以其余因子的绝对值之积，每个因子的绝对值至多为 $2^{H+1}$。按整系数求和，再乘坐标数的平方根，便得到第一项误差。}{Round each parameter to $s$ fractional binary places. Replace the factors in a monomial one at a time. Each difference is at most $2^{-s}$ times the product of the remaining absolute values, each bounded by $2^{H+1}$. Sum with the integral coefficients and multiply by the square root of the entry count for the first error term.}
+
+\bi{将每个舍入值写成带整体符号的有限二进展开，把所有底数二同时换成同一个 $z$，得到}{Give each rounded parameter a finite binary expansion with an overall sign. Replace every radix two by the same variable $z$. This gives}
+\[
+ W(z)=\sum_{j=-ds}^{d(H+1)}W_jz^j,\quad W_j\ \text{\bi{为整数张量}{integral}},
+      \qquad Z=\sum_{j\ge-b}2^j W_j.
+\]
+\bi{一个参数至多有 $s+H+2$ 位。每个单项式展开后至多有 $(s+H+2)^d$ 项，被删去的每项在 $z=2$ 时的绝对值都小于 $2^{-b}$，这里不计多项式的系数。乘回系数并求和即得第二项误差。}{Each parameter uses at most $s+H+2$ digits. Each monomial expands into at most $(s+H+2)^d$ terms. Before multiplication by the polynomial coefficient each discarded term at $z=2$ has magnitude below $2^{-b}$. Restoring the coefficients and summing proves the second error estimate.}
+
+\bi{$W(z)$ 在每个非零实数上的值都是 $\Phi$ 的一次完整求值。因此应用 \rref{laurent} 就得到谱上界。参数个数无需另行估计，系数的绝对值之和已经控制了每个坐标的误差。}{For every nonzero real argument $W(z)$ is a full evaluation of $\Phi$. Apply \rref{laurent} for the spectral bound. The number of parameters never enters separately, since the coefficient norm already controls the accumulated error in each entry.}
+\end{pf}
+
+\sct{twoplaces}{两个实嵌入下的三点张量}{Three-site tensors at two real embeddings}
+\bi{回到单位正三角形 $ABC$，置}{On the unit equilateral triangle $ABC$ return to}
+\[
+  X=D_{ABC}(32),\qquad U=U_{32},\qquad
+  w=\Pow(X)=\tfrac{15}2,\qquad u=\log31+\tfrac32\log3 .
+\]
+\bi{由 \rref{little}，$X,U$ 的三个平坦秩都是 $32$，而 $U$ 的谱值至多为 $u$。由 $31^2\cdot27<32^3$ 知 $\delta=w-u>0.1683$。令 $X_m=X^m$。}{By \rref{little} all three flattening ranks of both $X,U$ are $32$, while the spectral value of $U$ is bounded by $u$. Since $31^2\cdot27<32^3$ we have $\delta=w-u>0.1683$. Write $X_m=X^m$.}
+
+\thm{twoplaces}{两个共轭张量的近似}{Approximating two conjugate tensors}
+\bi{当 $m$ 充分大时，不存在与 $X_m$ 同型的 $\mathcal O$ 张量 $T$ 及三个 $32^m$ 阶实矩阵 $A,B,C$，使矩阵各项绝对值至多为 $2^{m^3}$ 并同时满足}{For all sufficiently large $m$ there is no choice of a tensor $T$ over $\mathcal O$ of the same format as $X_m$ and three real matrices $A,B,C$ of order $32^m$ with entries bounded by $2^{m^3}$ in absolute value for which}
+\begin{equation}\label{eq:opposite}
+ \begin{aligned}
+       \fn{T_+-X_m}&\le \fn{X_m}/128,\\
+       \fn{T_--V}&\le 2^{-5m^2},\qquad V=(A\ten B\ten C)U^m .
+ \end{aligned}
+\end{equation}
+\bi{第一式是相对误差，第二式是绝对误差。矩阵的元素可以远大于第二个误差限的倒数。}{The first bound is relative and the second absolute. The matrix entries can be far larger than the reciprocal of the second tolerance.}
+
+\begin{pf}
+\bi{反设对无穷多个 $m$ 可同时满足。取 $q=m^2,\ M=m$，由 \rref{multiplier} 选 $\xi$。置 $G=\Tr(\xi T)$，$Z_*=-\xi_-V$，由 \eq{tr} 得}{Suppose both inequalities hold for arbitrarily large $m$. Take $q=m^2,\ M=m$ and choose $\xi$ by \rref{multiplier}. With $G=\Tr(\xi T)$ and $Z_*=-\xi_-V$, equation \eq{tr} gives}
+\[
+ X_m-G-Z_*=(X_m-T_+)+(1-\xi_+)T_+-\xi_-(T_--V).
+\]
+\bi{第二项范数至多为 $2^{-m}(1+1/128)\fn{X_m}$，第三项范数至多为 $2^{4(m^2+m)+1-5m^2}=o(1)$。因此相对误差至多为 $1/128+o(1)$。}{The last two terms have norms at most $2^{-m}(1+1/128)\fn{X_m}$ and $2^{4(m^2+m)+1-5m^2}=o(1)$. The relative error is thus at most $1/128+o(1)$.}
+
+\bi{把 $-\xi_-$ 和三个矩阵的各项视为参数。$U$ 有 $93$ 个非零坐标，值均为一，故 $Z_*$ 每个坐标都是至多 $93^m$ 个四次单项式之和。任意改变参数，所得张量仍是 $U^m$ 的局部像乘一个标量，谱值至多为 $mu$。取 $H=m^3,\ s=8H,\ b=20m$。充分大时 $4(m^2+m)+1<H$，故 \rref{dyadicround} 给出 $2^bZ$ 为整数张量，且}{Treat $-\xi_-$ and the matrix entries as parameters. The tensor $U$ has $93$ nonzero entries, all ones, so each entry of $Z_*$ is a sum of at most $93^m$ quartic monomials. At every assignment the output remains a scalar times a local image of $U^m$ and has spectral value at most $mu$. Take $H=m^3,\ s=8H,\ b=20m$. Eventually $4(m^2+m)+1<H$, so \rref{dyadicround} gives an integral $2^bZ$ with}
+\begin{equation}\label{eq:tracefirst}
+ \begin{aligned}
+ \fn{Z-Z_*}
+ &\le 2^{7.5m}93^m\big(4\cdot 2^{3(H+1)-s}+(s+H+2)^4\,2^{-20m}\big)=o(1),\\
+ \Pow(Z)&\le mu+\tfrac32\log(4(s+H+1)+1)=mu+O(\log m).
+ \end{aligned}
+\end{equation}
+\bi{第一行中 $7.5+\log93<20$。令 $L=X_m-G-Z$。则 $\fn L/\fn{X_m}\le 1/64$ 对充分大的 $m$ 成立，$\beta=20/(20+m)\to0$。由 \eq{chi} 中取重心得 $K_L,K_G<1.161m$，而 $\alpha+\beta<0.1$。}{In the first line $7.5+\log93<20$. Set $L=X_m-G-Z$. Then $\fn L/\fn{X_m}\le 1/64$ for all sufficiently large $m$ and $\beta=20/(20+m)\to0$. Using the centroid in \eq{chi} gives $K_L,K_G<1.161m$, while $\alpha+\beta<0.1$.}
+\bi{于是由 \eq{main} 与三项熵的上界，}{Thus \eq{main} and the entropy bound give}
+\[
+      0.9(0.1683m-O(\log m))
+          \le0.1161m+\tfrac32\log3 ,
+\]
+\bi{两边的一次项系数相矛盾。}{which is impossible by comparison of the linear coefficients.}
+\end{pf}
+
+
+\cor{certtransfer}{有界次数的参数族}{Families of bounded degree}
+\bi{在 \rref{twoplaces} 中，用 $V=V_m(t)$ 代替三个矩阵的作用。若各坐标是次数至多为 $d$、系数绝对值之和至多为 $C^m$ 的整系数多项式，$d,C$ 为固定正整数，且每组实参数 $z$ 都满足 $\Pow(V_m(z))\le mu$，则 \eq{opposite} 的两个误差界与 $\mx t\le 2^{m^3}$ 仍不能同时成立。}{In \rref{twoplaces} replace the action of three matrices by $V=V_m(t)$. Let the entries be integral polynomials of degree at most $d$ and coefficient $\ell^1$ norm at most $C^m$ for fixed positive integers $d,C$. Suppose $\Pow(V_m(z))\le mu$ for every real assignment $z$. Then the two error bounds in \eq{opposite} remain incompatible with $\mx t\le 2^{m^3}$.}
+\begin{pf}
+\bi{添上乘子参数后，取 $D=d+1,\ H=m^3,\ s=2DH$，$b=\lceil cm\rceil$，其中 $c>7.5+\log C$。由 \eq{roundbound}，两个误差之和至多为}{Including the multiplier as one more parameter, take $D=d+1,\ H=m^3,\ s=2DH$ and $b=\lceil cm\rceil$ with $c>7.5+\log C$. By \eq{roundbound} the two errors sum to at most}
+\[
+  2^{7.5m}C^m\big(D\,2^{(D-1)(H+1)-s}+(s+H+2)^D2^{-b}\big)=o(1).
+\]
+\bi{仍有 $\beta\to0$，插值只增加 $O(\log m)$，余下论证相同。}{Again $\beta\to0$ and interpolation adds only $O(\log m)$. The rest of the argument is unchanged.}
+\end{pf}
+
+\sct{polcert}{多项式证书与固定格式的近似}{Polynomial certificates and fixed formats}
+\bi{\rref{twoplaces} 允许格式随 $m$ 增大。若原张量只有 $32^3$ 个坐标，可以在求迹之前先取张量幂，积累足够大的谱值差。参数多项式的次数随之增大。}{The format in \rref{twoplaces} grows with $m$. If we start with just $32^3$ entries, we can build up a large spectral gap by taking powers before the trace. The degrees of the parameter polynomials then grow too.}
+
+\defin{polcert}{多项式证书}{Polynomial certificate}
+\bi{张量 $V$ 的一个上界为 $u$ 的多项式证书，由整系数多项式张量 $\Phi$ 和一组赋值 $z$ 组成，要求 $V=\Phi(z)$ 且}{A polynomial certificate of bound $u$ for $V$ consists of a tensor $\Phi$ of integral polynomials and an assignment $z$ such that $V=\Phi(z)$ and}
+\[
+          \Pow(\Phi(z'))\le u\qquad
+                 \text{\bi{对每一组复赋值 }{for every complex assignment }}z'.
+\]
+\bi{这里 $\Pow$ 取普通复谱系统的上确界，实张量可用 \rref{realcomplex}。对于以 $J$ 为指标的序列，要求每个坐标的总次数和 $\log(1+\nr{\Phi_i}_1)$ 都有统一的关于 $J$ 的多项式上界，$\nr{\Phi_i}_1$ 指系数绝对值之和。给定赋值还须满足 $\log^+|z_i|\le2^{\mathrm{poly}(J)}$，其中 $\log^+ x=\max(0,\log x)$，在零点取零。赋值大小的条件只对原来的 $z$ 提出。见 \citeppr{atg}{76}{\textit{Arithmetic tensor geometry}, Definition 16.1}。}{Here $\Pow$ is the supremum over ordinary complex systems. For real tensors use \rref{realcomplex}. In a sequence indexed by $J$ the total degrees and $\log(1+\nr{\Phi_i}_1)$ must be bounded by a fixed polynomial in $J$, where $\nr{\Phi_i}_1$ is the sum of absolute coefficients. Require also $\log^+|z_i|\le2^{\mathrm{poly}(J)}$ for the given assignment, with $\log^+ x=\max(0,\log x)$ and value zero at the origin. The size constraint applies only to the original $z$. See \citeppr{atg}{76}{\textit{Arithmetic tensor geometry}, Definition 16.1}.}
+
+\exmp{threecert}{三个切片之和}{A sum of three slices}
+\bi{设 $V$ 为三项之和，第一项的坐标是}{Let $V$ be a sum of three terms, the first having entries}
+\[
+                    a_i\sum_{\nu=1}^{31} b_{\nu j}c_{\nu k}.
+\]
+\bi{另两项对三个位置循环置换，并另取独立参数。每个坐标至多有 $93$ 个三次单项式，故系数条件以 $\log94$ 为界。对所有复赋值，每项都是一个向量与秩至多为 $31$ 的矩阵的张量积。由 \eq{sum} 得 $\Pow(V)\le u$。取三个向量均为 $e_0$，三个矩阵都在指标 $1,\ldots,31$ 上为单位阵，其余条目为零，就得到 $U_{32}$，三个平坦秩均为 $32$。}{Cyclically permute the sites for the other two terms and choose fresh parameters. Each entry contains at most $93$ cubic monomials, so the logarithmic coefficient bound is $\log94$. At every complex assignment each term is a vector tensored with a matrix of rank at most $31$. By \eq{sum}, $\Pow(V)\le u$. Taking all three vectors equal to $e_0$ and the three matrices equal to the identity on indices $1,\ldots,31$ and zero elsewhere gives $U_{32}$, of flattening rank $32$ on every cut.}
+
+\thm{fixedtrace}{固定格式的跨嵌入估计}{Transfer with fixed format}
+\bi{给定正整数 $J$，令 $H=2^{5J},\ Q=2J^4H$。设 $T$ 是 $32\times32\times32$ 的 $\mathcal O$ 张量，在两个实嵌入下各坐标绝对值都不超过 $2^H$。设 $V$ 如 \rref{threecert}，实参数绝对值也至多为 $2^H$。当 $J$ 充分大时，以下两个不等式不能同时成立，}{Given a positive integer $J$ put $H=2^{5J},\ Q=2J^4H$. Let $T$ be a tensor of format $32\times32\times32$ over $\mathcal O$, with entries of absolute value at most $2^H$ at both embeddings. Let $V$ be as in \rref{threecert} with real parameters bounded in absolute value by $2^H$. For all sufficiently large $J$ the following inequalities are incompatible,}
+\begin{equation}\label{eq:fixedtrace}
+              \fn{T_+-X}\le 2^{-2^J},\qquad
+              \fn{T_--V}\le 2^{-Q}.
+\end{equation}
+\begin{pf}
+\bi{反设沿某一无界的 $J$ 序列有这样的近似。取 $t=J^2$。由 $\fn X=\sqrt{32}$ 知 $\fn{T_+}<7$。依次替换因子，得}{Suppose these approximations exist along an unbounded sequence of $J$. Take $t=J^2$. Since $\fn X=\sqrt{32}$ we have $\fn{T_+}<7$. Replacing the factors in turn gives}
+\[
+              \fn{T_+^t-X^t}\le t7^{t-1}2^{-2^J}=o(1).
+\]
+\bi{取 $q=\lfloor2^{J/2}\rfloor,\ M=4t,\ N_0=q+4t$。用 \rref{multiplier} 的乘子逐项取迹，}{Set $q=\lfloor2^{J/2}\rfloor,\ M=4t,\ N_0=q+4t$. Take the trace entrywise using the multiplier in \rref{multiplier},}
+\[
+ G=\Tr(\xi T^t)=\xi_+T_+^t+\xi_-T_-^t\in 2^q\Z^{32^{3t}}.
+\]
+\bi{正嵌入中乘子偏离一造成的误差范数至多为 $2^{-4t}7^t=o(1)$。在另一嵌入，由坐标界和 \eq{fixedtrace} 知 $\fn{T_-},\fn V\le2^{H+9}$。因此}{At the positive embedding the multiplier’s deviation from one adds at most $2^{-4t}7^t=o(1)$ to the error norm. At the other embedding the entry bound and \eq{fixedtrace} give $\fn{T_-},\fn V\le2^{H+9}$. Thus}
+\[
+     \fn{\xi_-(T_-^t-V^t)}
+                 \le 2^{4N_0+1}t\,2^{(t-1)(H+9)-Q}=o(1).
+\]
+\bi{确实，$Q=2J^4H$ 的增长快于 $tH$ 和 $4N_0$。故可将整个 $T_-^t$ 替换为 $V^t$，无须给 $T_-$ 本身找证书。于是}{Indeed, $Q=2J^4H$ grows faster than both $tH$ and $4N_0$. We may replace the entire $T_-^t$ by $V^t$, eliminating the need for a certificate for $T_-$ itself. Thus}
+\[
+             X^t=Z_*+G+L_*,\qquad
+             Z_*=-\xi_-V^t,\qquad \fn{L_*}=o(1).
+\]
+
+\bi{令 $d=3t+1$，$s=2^{8J}$，$b=\lceil2^{J/4}\rceil$。对充分大的 $J$ 有 $4N_0+1<H$。在 \rref{dyadicround} 中，给 $Z_*$ 添上参数 $-\xi_-$，每坐标的系数绝对值之和至多为 $93^t$。两项误差依次受控于}{Put $d=3t+1$, $s=2^{8J}$ and $b=\lceil2^{J/4}\rceil$. For large $J$ we have $4N_0+1<H$. Apply \rref{dyadicround} to $Z_*$ with $-\xi_-$ as an additional parameter. The coefficient norm per entry is at most $93^t$. The two errors are bounded respectively by}
+\[
+ \begin{aligned}
+  &32^{3t/2}93^t d\,2^{(d-1)(H+1)-s}=o(1),\\
+  &32^{3t/2}93^t(2s+1)^d\,2^{-b}=2^{-b+O(J^3)}=o(1).
+ \end{aligned}
+\]
+\bi{所有代入仍有谱上界 $tu$。因 $s\ge H+1$，由 \eq{roundbound} 得}{Every evaluation still has spectral bound $tu$. Since $s\ge H+1$, equation \eq{roundbound} gives}
+\[
+      X^t=Z+G+L,\quad \fn L=o(1),\quad 2^b Z\ \text{\bi{整}{integral}},\qquad
+      \frac{\Pow(Z)}t\le u+\frac{3\log(2ds+1)}{2t}.
+\]
+\bi{插值项为 $O((J+\log t)/t)=o(1)$。另一方面 $\alpha=\log(1+3\fn L/\fn{X^t})\to0$，$\beta=b/(b+q)\to0$。由 \eq{chi} 可粗略取 $K_L,K_G\le 15t$，故 \eq{main} 给出}{The interpolation term is $O((J+\log t)/t)=o(1)$. On the other hand $\alpha=\log(1+3\fn L/\fn{X^t})\to0$ and $\beta=b/(b+q)\to0$. Even the coarse estimate $K_L,K_G\le 15t$ from \eq{chi} suffices in \eq{main}, giving}
+\[
+  (1-\alpha-\beta)\left(w-\frac{\Pow(Z)}t\right)
+       \le15(\alpha+\beta)+\frac{3\log3}{2t}.
+\]
+\bi{因此 $\Pow(Z)/t$ 的下极限至少为 $w$，上极限至多为 $u<w$，矛盾。}{The lower limit of $\Pow(Z)/t$ is therefore at least $w$ and its upper limit at most $u<w$, a contradiction.}
+\end{pf}
+
+
+\para{参数的选择}{Choice of parameters}
+\bi{取 $t=J^6$ 会使 \eq{fixedtrace} 中第二处的直接替换失效。只含一次 $T_--V$ 的项虽有 $Q$ 位的精度，其余 $t-1$ 个因子却能使误差放大约 $2^{tH}$ 倍。另一方面，若每份的谱值差只有 $g=1/J$，而证书的复杂度又随 $J$ 增长，可能需要比 $J^2$ 更高的幂次才能使 $tg$ 超过插值项。}{Taking $t=J^6$ would spoil the direct substitution at the second place in \eq{fixedtrace}. A term containing a single copy of $T_--V$ gains $Q$ bits of accuracy, yet its $t-1$ other factors can amplify the error by a factor of order $2^{tH}$. On the other hand, if the spectral gap per copy were only $g=1/J$ and certificate complexity grew with $J$, a power larger than $J^2$ might be needed to make $tg$ exceed the interpolation term.}
+
+\bi{办法是只舍去含有许多小因子的项。若保留至多 $k=\lfloor g^2t\rfloor$ 次误差，舍去的项至少有 $g^2tQ$ 位的精度。保留项中的误差再写回 $T_--V$，这时须同时掌握两个张量的证书。若两次展开合计有 $2k$ 个例外因子，每个上界从 $w-g$ 提到 $w+1$，总增量相对于 $tg$ 至多为}{Discard only terms containing many small factors. Retaining at most $k=\lfloor g^2t\rfloor$ error factors leaves at least $g^2tQ$ bits of accuracy in every discarded term. Writing each retained error as $T_--V$ now requires certificates for both tensors. If two such expansions leave $2k$ exceptional factors with bounds raised from $w-g$ to $w+1$, the total increase relative to $tg$ is at most}
+\[
+               \frac{2k(1+g)}{tg}\le2g(1+g).
+\]
+\bi{选择这些位置的对数重数也只有 $O(tg^2\log(1/g))=o(tg)$。在一般数域中须按各个地方的局部次数加权。引入这些权重以后，\sectref{archtransfer} 将给出一般的 Archimedean 转移定理。}{The logarithm of the number of position choices is only $O(tg^2\log(1/g))=o(tg)$. In a number field we must weight the places by their local degrees. Once these weights are available, \sectref{archtransfer} gives the general Archimedean transfer theorem.}
+
+\exercises{trace}
+\task{fieldnorm}{\bi{若 $x\in\mathcal O$ 且 $|x_+|,|x_-|<1$，证明 $x=0$。若去掉一个条件呢？}{Show that $x\in\mathcal O$ with $|x_+|,|x_-|<1$ is zero. What if one condition is dropped?}}{\bi{整数 $N(x)$ 的绝对值小于一，只能为零。若只限一处，用 $3-2\sqrt2$ 或其共轭即可。}{The integer $N(x)$ has absolute value below one and is zero. With one bound use $3-2\sqrt2$ or its conjugate.}}
+\task{param}{\bi{保持其他参数不变，把 $b$ 换成 $\lceil cm\rceil$。上面的绝对截断误差估计在哪个范围仍趋于零？}{With other parameters fixed replace $b$ by $\lceil cm\rceil$. For which $c$ does the absolute truncation bound still tend to zero?}}{\bi{上界的对数为 $(7.5+\log93-c)m+O(\log m)$，其中对数项包含增长的多项式因子。故需 $c>7.5+\log93$。}{Its logarithm is $(7.5+\log93-c)m+O(\log m)$ with a growing polynomial prefactor. Thus $c>7.5+\log93$ is required for this bound.}}
+\task{grid}{\bi{若不截断，直接用 $W(2)$，上述比较在哪一步失效？}{Where does the comparison fail if we use $W(2)$ with no truncation?}}{\bi{可保证的分母指数为 $4s=32m^3$，代入后 $\beta\to1$。无法保证 $\theta$ 为正并远离零。}{The guaranteed denominator exponent is $4s=32m^3$, giving $\beta\to1$. There is no positive lower bound for $\theta$.}}
+\task{multlower}{\bi{对 \rref{multiplier} 的 $\xi$ 证明 $|\xi_-|\ge2^M-1$。再利用 $N(\xi)$ 的整除性求一个含 $q$ 的下界。}{For $\xi$ in \rref{multiplier} prove $|\xi_-|\ge2^M-1$. Use divisibility of $N(\xi)$ to give another lower bound involving $q$.}}{\bi{$N(1-\xi)$ 是非零整数，故 $|1-\xi_-|\ge2^M$，由三角不等式得到第一式。又 $N(\xi)$ 是 $2^{2q}$ 的非零整数倍，且 $|\xi_+|\le1+2^{-M}$，故 $|\xi_-|\ge2^{2q}/(1+2^{-M})$。}{Since $N(1-\xi)$ is a nonzero integer, $|1-\xi_-|\ge2^M$. Apply the triangle inequality. Also $N(\xi)$ is a nonzero integral multiple of $2^{2q}$ and $|\xi_+|\le1+2^{-M}$, so $|\xi_-|\ge2^{2q}/(1+2^{-M})$.}}
+\task{tracepower}{\bi{在 \rref{fixedtrace} 中保持 $H,Q,q,b,s$ 不变，改用 $t=\lceil J^\nu\rceil$，$\nu>0$。求直接替换的误差上界和每份的插值项都趋于零的范围。}{Keep $H,Q,q,b,s$ in \rref{fixedtrace} and take $t=\lceil J^\nu\rceil$ for $\nu>0$. When do both the direct substitution bound and the interpolation term per copy tend to zero?}}{\bi{插值项量级是 $J/t$，故需 $\nu>1$。另一嵌入处误差上界的对数为 $-2J^4H+(t-1)(H+9)+4N_0+O(\log t)$，在 $\nu=4$ 时仍剩下负的 $J^4H$ 主项，超过四则该界失效。其余估计适用于任意固定多项式幂，故为 $1<\nu\le4$。}{Interpolation contributes order $J/t$ and requires $\nu>1$. The logarithm of the other error bound is $-2J^4H+(t-1)(H+9)+4N_0+O(\log t)$. At $\nu=4$ it still has a negative leading term of magnitude $J^4H$. Above four the bound fails. The remaining estimates allow any fixed polynomial power. The range is $1<\nu\le4$.}}

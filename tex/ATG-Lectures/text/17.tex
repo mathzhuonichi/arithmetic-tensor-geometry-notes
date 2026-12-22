@@ -1,0 +1,292 @@
+\ch{interpolation}{共享指标的复制与端口插值}{Copying shared labels and interpolating ports}
+
+\bi{设线段的两端已知同一指标，要把它再写到中点。若从某一端沿线段传递，谱上界须加上半段的长度乘以指标的位数。可是加入中点并不改变凸包，\eq{readinc} 给出的增量恰好为零。我们能否在保留高精度的条件下，仍然利用两端都知道这一指标的事实？}{Suppose a label is known at both ends of a segment and we wish to copy it to the midpoint. Sending it from one end would add half the length times the number of bits to our bound. Yet the midpoint leaves the convex hull unchanged, so the increment in \eq{readinc} is zero. Can we use both readings of the label and still preserve high precision?}
+
+\sct{auxdiag}{辅助对角张量与谱上界}{Auxiliary diagonals and spectral bounds}
+\bi{把 \rref{readable} 写成坐标形式。若 $T$ 的支集为 $\Omega$，在点集 $A$ 上可读的指标就是一个函数 $i:\Omega\to\{0,\ldots,d-1\}$，使每个 $x\in A$ 都有只看当地坐标的函数 $i_x$ 满足}{Write \rref{readable} in coordinates. If $T$ has support $\Omega$, a label readable on $A$ is a function $i:\Omega\to\{0,\ldots,d-1\}$ such that each $x\in A$ has a function $i_x$ of the local coordinate alone, with}
+\[
+                         i_x(q_x)=i(q)\qquad(q\in\Omega).
+\]
+\bi{对支集投影以外的坐标，规定 $i_x$ 取零。指标不必取遍所有值，也不必与其他指标独立。把它复制到 $y$，所得张量为}{Set $i_x$ equal to zero outside the projection of the support. The label need not be surjective or independent of the other labels. Its copy at $y$ gives the tensor}
+\[
+ T^+(q,g)=
+ \begin{cases}T(q)[\,g=i(q)\,],&q\in\Omega,\\
+ 0,&q\notin\Omega.\end{cases}
+\]
+\bi{若 $y\in A$，只需作局部基映射。若 $A=\{x\}$，加一个 $D_{\{x,y\}}(d)$，在 $x$ 处检验它的指标等于 $i_x(q_x)$，便得上界增量 $\nr{x-y}\log d$。}{For $y\in A$ use a local basis map. For $A=\{x\}$ adjoin $D_{\{x,y\}}(d)$ and check at $x$ that its label equals $i_x(q_x)$. This adds $\nr{x-y}\log d$ to the bound.}
+
+\defin{adjusted}{辅助对角张量与调整后的上界}{Auxiliary diagonals and the adjusted bound}
+\bi{固定一个含有全部操作地点的有限端点集 $S$。采用 \rref{terminalbound} 的端点谱上界。若所构造的近似张量有上界 $c$，而相应的目标是 $U\ten V$，其中 $V$ 是独立的对角张量乘积，则把 $V$ 称为辅助因子或催化剂，记调整后的上界为}{Fix a finite terminal set $S$ containing every site used, and use the bound of \rref{terminalbound}. Suppose the constructed approximation has bound $c$ and its ideal target is $U\ten V$, where $V$ is an independent product of diagonals. We call $V$ an auxiliary factor or catalyst. The adjusted bound is}
+\begin{equation}\label{eq:adj}
+                              c-w(V).
+\end{equation}
+\bi{这里的独立是张量积意义下的独立。若原指标 $i$ 和辅助指标 $v$ 都是二元的，则对每个 $i$ 应当都容许 $v=0,1$，且系数相同。只有 $(0,0),(1,1)$ 两种配置时，$v$ 虽能取遍两值，却不能从张量中提出一个独立因子。}{Independence here means an actual tensor product. With binary labels $i$ and $v$, each $i$ must allow both $v=0,1$ with the same coefficient. If only $(0,0),(1,1)$ occur, $v$ takes both values but cannot be factored off.}
+
+\bi{这个记法的依据是，最后将 \rref{terminalhp} 应用于整个乘积时，得到 $c\ge w(U)+w(V)-o(N)$，这时才能两边减去 $w(V)$。在单个谱点上，$\log\varphi(V)$ 可能远小于 $t_\varphi w(V)$，不能预先作这样的扣除。若构造中出现张量之和，独立性也只须在求和后的目标上成立。}{The justification comes at the end. Applying \rref{terminalhp} to the whole product gives $c\ge w(U)+w(V)-o(N)$, from which we may subtract $w(V)$. At a single spectral point $\log\varphi(V)$ may be much smaller than $t_\varphi w(V)$, so an earlier subtraction would be unjustified. In a construction by summation, independence need hold only for the final target.}
+
+\sct{sumzero}{局部整数函数的零检验}{Zero tests for sums of local integers}
+\lemma{vandermonde}{Vandermonde 插值}{Vandermonde interpolation}
+\bi{若 $t=\sum_{x\in P}t_x$ 是各点局部整数函数之和，在全部基指标上有 $|t|\le B$，$B$ 为非负整数，则在 $\R$ 或 $\C$ 上只用一个 $D_P(2B+1)$ 和局部线性映射，即可使每个系数乘以 $[t=0]$。}{Let $t=\sum_{x\in P}t_x$ be a sum of local integer-valued functions with $|t|\le B$ on every basis tuple, where $B$ is a nonnegative integer. Over $\R$ or $\C$, a single $D_P(2B+1)$ and local linear maps suffice to multiply each entry by $[t=0]$.}
+\begin{pf}
+\bi{选 $2B+1$ 个互异正实数 $z_\ell$，解线性方程组}{Choose $2B+1$ distinct positive real numbers $z_\ell$ and solve}
+\[
+             \sum_{\ell=0}^{2B}a_\ell z_\ell^t=[\,t=0\,],
+             \qquad -B\le t\le B.
+\]
+\bi{将第 $\ell$ 列乘以 $z_\ell^B$ 就是 Vandermonde 矩阵。若各行相关，便有次数不超过 $2B$ 的非零多项式有 $2B+1$ 个零点。故解存在。以 $\ell$ 为共享指标，在每点乘 $z_\ell^{t_x}$，另在一点乘 $a_\ell$，再对 $\ell$ 求和。}{Multiplication of column $\ell$ by $z_\ell^B$ gives a Vandermonde matrix. A row dependence would give a nonzero polynomial of degree at most $2B$ with $2B+1$ roots. Thus the system has a solution. Share $\ell$, multiply by $z_\ell^{t_x}$ at each site, insert $a_\ell$ at one site, and sum over $\ell$.}
+\end{pf}
+\bi{插值系数本身未必是整数。但整个操作在给定基下是一个只有零和一的对角矩阵。这一点在支集之外也成立。}{The interpolation coefficients need not be integers. The resulting operation in the given basis is a diagonal matrix of zeros and ones, even off the support.}
+
+\bi{先看 $A=\{x_1,x_2\}$。在两处分别添指标 $v_1,v_2$，在 $y$ 添 $g$。要使 $g=i$ 并留下一个独立的共享指标 $v_1=v_2$。先施加}{Take $A=\{x_1,x_2\}$. Introduce $v_1,v_2$ at the respective sites and $g$ at $y$. We want $g=i$ and an independent shared label $v_1=v_2$. First impose}
+\[
+                                 g=i+v_2-v_1 .
+\]
+\bi{这还允许 $(i,v_1,v_2,g)=(0,0,1,1)$。若再要求 $(g-i)^2=0$ 就够了。直接展开，交叉项 $gi$ 跨了两个地点。利用刚才的等式，可写成}{This still permits $(i,v_1,v_2,g)=(0,0,1,1)$. It would suffice to impose $(g-i)^2=0$ as well. The cross term $gi$ involves two sites, but our first equation gives}
+\[
+      (g-i)^2=\underbrace{g^2}_{y}
+             +\underbrace{(-i^2+2iv_1)}_{x_1}
+             +\underbrace{(-2iv_2)}_{x_2}.
+\]
+\bi{同一 $i$ 在两处都可读，故右端每项都是局部函数。把指标分块后，只需逐块施加线性条件，再作一次平方和的零检验。这里在整数中求和，即使各指标原先取值于 $\Z/5\Z$，也不能改为在该环中相加，因为 $1^2+2^2\equiv0\pmod5$。}{The same $i$ is readable at both sites, so each summand on the right is local. After dividing a label into blocks one need only impose the linear equation on each block and test the sum of squares once. This last sum is over the integers. Even for labels originally in $\Z/5\Z$ we cannot sum in that ring, since $1^2+2^2\equiv0\pmod5$.}
+
+\sct{copyblocks}{分块复制}{Copying in blocks}
+\lemma{consistentblock}{多点校验的一致性}{Consistency of the checks}
+\bi{设 $A=\{x_1,\ldots,x_s\}$，$s\ge2$。用 $b$ 标记块。假设每点读到相同的 $i_b$。令}{Let $A=\{x_1,\ldots,x_s\}$ with $s\ge2$ and index the blocks by $b$. Suppose that all sites read the same $i_b$. Define}
+\[
+         u_b=\sum_{j=2}^s v_{jb}-(s-1)v_{1b}.
+\]
+\bi{逐块施加 $g_b=i_b+u_b$，再施加}{Impose $g_b=i_b+u_b$ in each block and the two equations}
+\begin{equation}\label{eq:twotests}
+ \sum_b(g_b^2-i_b^2-2i_bu_b)=0,\qquad
+ \sum_b\left(\sum_{j=2}^s v_{jb}^2-(s-1)v_{1b}^2\right)=0 .
+\end{equation}
+\bi{这等价于逐块有 $g_b=i_b$ 和 $v_{1b}=\cdots=v_{sb}$。每块的共同辅助值可任意选取。}{These conditions are equivalent to $g_b=i_b$ and $v_{1b}=\cdots=v_{sb}$ in each block. The common auxiliary value in each block is arbitrary.}
+\begin{pf}
+\bi{第一式为 $\sum_b(g_b-i_b)^2=0$，故每块都有 $g_b=i_b$ 和 $u_b=0$。仅凭后者，还可能有 $(v_1,v_2,v_3)=(1,0,2)$。但此时}{The first equation reads $\sum_b(g_b-i_b)^2=0$, hence $g_b=i_b$ and $u_b=0$ for each block. The latter condition alone would still allow $(v_1,v_2,v_3)=(1,0,2)$. Now}
+\[
+ \sum_{j=2}^s(v_{jb}-v_{1b})^2
+     =\sum_{j=2}^s v_{jb}^2-(s-1)v_{1b}^2-2v_{1b}u_b.
+\]
+\bi{最后一项为零，第二式迫使每个平方为零。逆向直接代入即可。}{The last term vanishes, so the second equation forces every square to vanish. The converse follows by substitution.}
+\end{pf}
+
+\bi{在近似张量的支集上，读数 $i_{jb}$ 可能因地点而异。规定线性条件用 $i_{1b}$，第一项检验每块用}{On the support of the approximation the readings $i_{jb}$ may differ. Use $i_{1b}$ in the linear equation. In the first test use}
+\[
+       g_b^2-i_{1b}^2+2(s-1)i_{1b}v_{1b}
+                    -2\sum_{j=2}^s i_{jb}v_{jb}.
+\]
+\bi{各项都是局部的。这就把复制操作延至整个空间，而且无需给不一致的读数指定共同值。}{All terms are local. This extends the operation to the whole space without having to assign a common value to inconsistent readings.}
+
+\prop{intcopy}{保持高精度的复制}{Copying with high precision}
+\bi{设端点集固定，目标张量有一个在 $A$ 上可读的 $r=O(N)$ 位指标。给定 $\epsilon>0$，当 $N$ 充分大时，将它复制到 $y$ 所需的调整后上界增量至多为}{Fix the terminals. Suppose the target tensor has a label of $r=O(N)$ bits readable on $A$. For fixed $\epsilon>0$ and sufficiently large $N$ the adjusted bound for copying to $y$ increases by at most}
+\begin{equation}\label{eq:copybound}
+            r\bigl(\D(A\cup\{y\})-\D(A)\bigr)+\epsilon N .
+\end{equation}
+\bi{所得独立辅助因子共有 $O_\epsilon(N)$ 位。对近似张量作同一操作，所得误差相对于复制后的目标与辅助因子的乘积，仍满足 \rref{hpconditions} 中原来的条件。}{The independent auxiliary factors have $O_\epsilon(N)$ bits in all. The same operation on an approximation preserves its hypothesis in \rref{hpconditions}, with the copied target times the auxiliary factors as the new reference tensor.}
+\begin{pf}
+\bi{只须考虑 $s\ge2$ 和 $y\notin A$。固定块长 $h$，置 $m=2^h$。把原指标编码成 $q=\lceil r/h\rceil$ 块，每块 $h$ 位，末尾补零。输出时投影掉未使用的编码。所有辅助指标则各自取遍 $m$ 个值。}{Assume $s\ge2$ and $y\notin A$. Fix a block length $h$ and put $m=2^h$. Encode the label in $q=\lceil r/h\rceil$ blocks of $h$ bits, padding with zeros. Project out unused strings at the output. The auxiliary labels, in contrast, each range over all $m$ values.}
+
+\bi{即使各点读数不一致，也有 $|g_b-i_{1b}-u_b|\le s(m-1)$。由 \rref{vandermonde}，每块只须在 $A\cup\{y\}$ 上共享至多}{Even for inconsistent readings $|g_b-i_{1b}-u_b|\le s(m-1)$. By \rref{vandermonde} the linear test for one block needs a label on $A\cup\{y\}$ of at most}
+\[
+                   \log(2s(m-1)+1)\le h+\log(2s+1)
+\]
+\bi{位。两个总方程的值在绝对值上都不超过 $C_{h,s}q$，共需 $O_{h,s}(\log(N+2))$ 位。由 \rref{consistentblock}，每块留下独立的 $D_A(m)$，共 $qh$ 位。}{bits. Both global sums are bounded in magnitude by $C_{h,s}q$. Their two tests therefore use $O_{h,s}(\log(N+2))$ bits. By \rref{consistentblock} we are left with an independent $D_A(m)$ per block, or $qh$ bits in all.}
+
+\bi{记 $\D_+=\D(A\cup\{y\})$，$\D_0=\D(A)$。由 \rref{terminalcalc} 和 \eq{adj}，调整后上界的增量至多为}{Write $\D_+=\D(A\cup\{y\})$ and $\D_0=\D(A)$. By \rref{terminalcalc} and \eq{adj} the increase in the adjusted bound is at most}
+\[
+ \begin{aligned}
+   &q\big((h+\log(2s+1))\D_+-h\D_0\big)+O_{h,s}(\log(N+2))\\
+   &\quad\le r(\D_+-\D_0)+O_s(r/h+1)+O(h)+O_{h,s}(\log(N+2)).
+ \end{aligned}
+\]
+\bi{这里用到 $0\le qh-r<h$。由 $r=O(N)$，先选充分大的固定 $h$，再令 $N$ 增大，即得 \eq{copybound}。}{We used $0\le qh-r<h$. Since $r=O(N)$ we can first choose a sufficiently large fixed $h$ and then take $N$ large to obtain \eq{copybound}.}
+
+\bi{每个零检验已化为整数矩阵。保留原指标时，新指标的配置数至多为 $m^{(s+1)q}=2^{O_{h,s}(N)}$。即使最后把这些配置求和，最大绝对行和仍满足 \rref{boundedint} 的假设。}{Each zero test acts by an integer matrix. With the original labels retained there are at most $m^{(s+1)q}=2^{O_{h,s}(N)}$ configurations of new labels. Even summing over these at the end leaves the absolute row sums within the hypothesis of \rref{boundedint}.}
+\end{pf}
+\bi{依次复制到固定个数的地点 $y_1,\ldots,y_\ell$，令 $A_j=A_{j-1}\cup\{y_j\}$，$A_0=A$。将 $\epsilon$ 平分给各步，宽度差相加后只剩 $r(\D(A_\ell)-\D(A))$。对线段中点，这个量为零。我们得到了任意小的线性余项，所用的辅助因子最后仍须保留。}{For a fixed sequence of sites $y_1,\ldots,y_\ell$ put $A_j=A_{j-1}\cup\{y_j\}$ and $A_0=A$. Divide $\epsilon$ equally among the steps. The width differences telescope to $r(\D(A_\ell)-\D(A))$, zero for a midpoint on a segment. We obtain an arbitrarily small linear remainder, with the auxiliary factors still present at the end.}
+
+\source{\citeppr{atg}{23}{\textit{Arithmetic tensor geometry}, \S7.1}.}
+\sct{extmove}{外代数的反对易关系}{Anticommutation in the exterior algebra}
+\bi{另一个问题中，给定同一张量的两种实现，某个端口分别位于 $a,b$。希望把它移到 $z=(1-t)a+tb$，并按相同比例对两种上界插值。随机选一个端点，虽能得到上界的加权平均，端口仍留在原处。以下构造把恒等映射分成许多项，每一项都把输出放在 $z$，却可以各自选择起点。}{We now have two realizations of one tensor, with a certain port at $a$ in the first and at $b$ in the second. We want the port at $z=(1-t)a+tb$ and the bound interpolated in the same proportion. A random endpoint gives the right average bound but leaves the port at an endpoint. Instead we shall split the identity map into summands, each with output at $z$ and its own choice of starting point.}
+
+\bi{令 $V=F^p$，取有序基 $e_1,\ldots,e_p$ 及对偶基 $e_j^*$。在外代数上定义外乘与内乘}{Let $V=F^p$ have ordered basis $e_1,\ldots,e_p$ and dual basis $e_j^*$. Define exterior multiplication and contraction by}
+\[
+                    L_i u=e_i\wedge u,\qquad D_j u=\iota_{e_j^*}u.
+\]
+\bi{本节 $D_j$ 总表示降次算子。设 $U=\{u_1<\cdots<u_d\}$，记 $e_U=e_{u_1}\wedge\cdots\wedge e_{u_d}$，$e_\varnothing=1$，$n_i(U)=\#\{u\in U:u<i\}$。则}{In this section $D_j$ always lowers degree. For $U=\{u_1<\cdots<u_d\}$ write $e_U=e_{u_1}\wedge\cdots\wedge e_{u_d}$, $e_\varnothing=1$ and $n_i(U)=\#\{u\in U:u<i\}$. Then}
+\[
+ \begin{aligned}
+ L_i e_U&=\begin{cases}(-1)^{n_i(U)}e_{U\cup\{i\}},&i\notin U,\\0,&i\in U,\end{cases}\\
+ D_j e_U&=\begin{cases}(-1)^{n_j(U)}e_{U\setminus\{j\}},&j\in U,\\0,&j\notin U.\end{cases}
+ \end{aligned}
+\]
+\bi{例如 $L_2e_{13}=-e_{123}$，$D_3e_{123}=e_{12}$，$D_2e_{13}=0$，而 $D_1e_1=e_\varnothing$ 是非零的零次向量。}{For example $L_2e_{13}=-e_{123}$, $D_3e_{123}=e_{12}$, $D_2e_{13}=0$, and $D_1e_1=e_\varnothing$ is a nonzero vector of degree zero.}
+
+\lemma{car}{外乘与内乘}{Exterior multiplication and contraction}
+\bi{在每个齐次分量上，}{On every homogeneous component,}
+\begin{equation}\label{eq:car}
+                  D_jL_i+L_iD_j=[i=j]\id .
+\end{equation}
+\begin{pf}
+\bi{若 $i=j$，当 $i\notin U$ 时只有第一项非零，当 $i\in U$ 时只有第二项非零。插入与删除的符号相同，乘积为一。}{If $i=j$, only the first term survives for $i\notin U$ and only the second for $i\in U$. The insertion and deletion signs coincide and their product is one.}
+
+\bi{若 $i\ne j$，两项同时非零的条件是 $i\notin U,j\in U$，否则两项都为零。非零时得到同一基向量，符号的指数分别为}{If $i\ne j$, both terms survive for $i\notin U,j\in U$ and both vanish otherwise. When nonzero they give the same basis vector with sign exponents}
+\[
+          n_i(U)+n_j(U)+[i<j],\qquad n_j(U)+n_i(U)-[j<i].
+\]
+\bi{两指数相差一。}{These differ by one.}
+\end{pf}
+\bi{例如 $D_3L_2e_{13}=-e_{12}$，$L_2D_3e_{13}=e_{12}$。省略符号就会得到 $2e_{12}$。}{For instance $D_3L_2e_{13}=-e_{12}$ and $L_2D_3e_{13}=e_{12}$. Omitting the signs would give $2e_{12}$.}
+
+\bi{设 $R_d=\dim\bigwedge^d V=\binom pd$，$1\le d<p$。把 \eq{car} 写成矩阵系数，}{Let $R_d=\dim\bigwedge^d V=\binom pd$ with $1\le d<p$. In matrix entries \eq{car} reads}
+\begin{equation}\label{eq:carentry}
+        [i=j][U=V']=(D_jL_i)_{V',U}+(L_iD_j)_{V',U}.
+\end{equation}
+\bi{左端令新指标 $i$ 等于原指标 $j$，又在 $a,b$ 两端产生一个独立的 $R_d$ 值辅助指标。右端两项分别经过相邻次数的外幂。}{On the left the new label $i$ equals the original $j$, and the two sites $a,b$ share an independent auxiliary label of size $R_d$. The two terms on the right factor through exterior powers of adjacent degrees.}
+\begin{diagram}{恒等式 \eq{car} 的两项。两项相加，在原来两端得到同一个独立的共享指标。}{The two summands in \eq{car}. Their sum returns an independent diagonal at the original sites.}
+\foreach \shift/\la/\lb/\wh in {0/L_i/D_j/{d+1},5.5/D_j/L_i/{d-1}}{
+\begin{scope}[shift={(\shift,0)}]
+\draw[ink,thick] (0,0)--(1.04,0) (3.34,0)--(4.38,0);
+\draw[sea,very thick] (1.38,0)--(2.99,0) node[midway,above]{$R_{\wh}$};
+\draw[fill=faint,draw=ink] (.82,-.3) rectangle (1.57,.3);
+\draw[fill=faint,draw=ink] (2.81,-.3) rectangle (3.56,.3);
+\node at(1.195,0){$\la$}; \node at(3.185,0){$\lb$};
+\node[above] at(.32,.03){$R_d$};\node[above] at(4.06,.03){$R_d$};
+\end{scope}}
+\node[ink] at (4.94,0){$+$};
+\end{diagram}
+
+\bi{若 $j$ 在 $b$，$i$ 要放在 $a$，第一项可写成下式第一行。若起点在 $a$、终点在 $b$，第二项可写成第二行。}{For $j$ at $b$ and $i$ required at $a$, use the first expansion below. For the reverse move, from $a$ to $b$, use the second.}
+\begin{equation}\label{eq:through}
+ \begin{aligned}
+  (D_jL_i)_{V',U}&=\sum_{|W|=d+1}(L_i)_{W,U}(D_j)_{V',W},\\
+  (L_iD_j)_{V',U}&=\sum_{|W|=d-1}(D_j)_{W,U}(L_i)_{V',W}.
+ \end{aligned}
+\end{equation}
+\bi{两行右端的两个矩阵元都可分别在 $a,b$ 局部计算。中间指标 $W$ 分别由维数 $R_{d+1},R_{d-1}$ 的二点对角张量提供。暂以 $\nr{a-b}$ 为长度单位。将最后要得到的 $\log R_d$ 扣除后，两行上界的增量分别为}{On either line the two matrix entries are local at $a,b$, respectively. The intermediate label $W$ is supplied by a two-site diagonal of size $R_{d+1},R_{d-1}$, respectively. For now measure length in units of $\nr{a-b}$. After allowing for the $\log R_d$ to be recovered at the end, the increments are}
+\[
+              \log\frac{R_{d+1}}{R_d},\qquad
+              \log\frac{R_{d-1}}{R_d}.
+\]
+\bi{若起点和终点相同，可让两个算子都在该点作用，另用一个 $R_d$ 维二点对角张量把辅助指标送到另一端，增量就是零。}{When the endpoints agree use both operators at that site and supply the auxiliary label at the other end by a diagonal of size $R_d$. The increment is zero.}
+
+\exmp{fourwedge}{四维空间的外幂}{Exterior powers in dimension four}
+\bi{取 $p=4$，各次维数依次为 $1,4,6,4,1$。在 $d=1$ 处两个比为 $6/4,1/4$，在 $d=2$ 处都为 $4/6$，两个对数都是负数。这两个数对应不同的求和项和不同的起点。只有两项相加才产生独立的辅助因子。例如 $i=j\in U$ 时第一项就为零。}{The five homogeneous pieces for $p=4$ have dimensions $1,4,6,4,1$. At $d=1$ the ratios are $6/4,1/4$. At $d=2$ both equal $4/6$ and both logarithms are negative. These numbers refer to different summands with different starting points. Only their sum gives the independent auxiliary factor. For instance the first summand vanishes when $i=j\in U$.}
+
+\lemma{degreeratio}{外幂次数的选择}{Choosing the exterior degree}
+\bi{取 $p=2^h$，$h\ge2$ 为整数。对 $c\in[-h,h]$ 可选 $1\le d<p$ 使}{Let $p=2^h$ with $h\ge2$ integral. For any $c\in[-h,h]$ there exists $1\le d<p$ such that}
+\[
+             \log(R_{d+1}/R_d)\le c+1,\qquad
+             \log(R_{d-1}/R_d)\le -c+1 .
+\]
+\begin{pf}
+\bi{设 $0\le c\le h$，取 $d=\lceil p/(1+2^c)\rceil$。于是}{For $0\le c\le h$ choose $d=\lceil p/(1+2^c)\rceil$. Then}
+\[
+          \frac{R_{d+1}}{R_d}=\frac{p-d}{d+1}\le2^c,\qquad
+          \frac{R_{d-1}}{R_d}=\frac{d}{p-d+1}.
+\]
+\bi{若 $d\ge2$，则 $p-d+1>2^c(d-1)$，故第二比小于等于 $2^{1-c}$。若 $d=1$，它等于 $1/p\le2^{-c}$。当 $c<0$ 时对 $-c$ 作此选择，再取互补次数 $p-d$。}{For $d\ge2$ we have $p-d+1>2^c(d-1)$, so the second ratio is at most $2^{1-c}$. For $d=1$ it equals $1/p\le2^{-c}$. When $c<0$ use this choice for $-c$ and take the complementary degree $p-d$.}
+\end{pf}
+
+\sct{bisect}{恒等映射的逐次分解}{Successive decompositions of the identity}
+\bi{把一个 $h$ 位指标的恒等映射写成若干项之和，每一项称为一个分支。给一个分支标记区间 $[l,r]$，表示它有下列三种实现方式。每一步取整所增加的误差另计。}{Write the identity on an $h$-bit label as a sum and refer to a summand as a branch. An interval $[l,r]$ assigned to a branch records the following three bounds. We count rounding errors separately.}
+\begin{ctable}{ccc}
+\toprule
+\bi{起点}{Start}&\bi{终点}{Finish}&\bi{调整后增量的上界}{Upper bound on the adjusted increment}\\\midrule
+$b$&$a$&$r$\\
+$a$&$b$&$-l$\\
+\bi{任一端点}{Either}&\bi{原处}{Same}&$0$\\\bottomrule
+\end{ctable}
+\bi{起初区间为 $[-h,h]$，因为任一方向的传递都可借助一个 $2^h$ 维二点对角张量。}{Initially the interval is $[-h,h]$. A two-site diagonal of size $2^h$ permits transfer in either direction.}
+
+\lemma{splitbranch}{区间的细分}{Splitting an interval}
+\bi{给定 $l\le c\le r$，增添一对辅助端口，可将 $[l,r]$ 的分支分成对应于 $[l,c]$ 和 $[c,r]$ 的两项。每次细分，各上界的误差至多增加一。}{Given $l\le c\le r$, adding one pair of auxiliary ports splits the branch for $[l,r]$ into two with intervals $[l,c]$ and $[c,r]$. The error in each bound increases by at most one.}
+\begin{pf}
+\bi{将原分支的输出与 \eq{carentry} 的 $j$ 收缩，按 \rref{degreeratio} 选取 $d$。第一项从 $b$ 出发时，可把原输出留在 $b$，再经 $d+1$ 次外幂传到 $a$，上界为 $c+1$。反向时，沿用原分支的上界 $-l$ 到达 $b$，在当地完成两个算子，新增量为零。同地起止也如此。这给出 $[l,c]$。}{Contract the parent output with $j$ in \eq{carentry} and choose $d$ by \rref{degreeratio}. For the first term starting at $b$ keep the parent output at $b$ and transfer it through degree $d+1$ to $a$ with bound $c+1$. In reverse use the old bound $-l$ to reach $b$, then perform both operations there with zero increment. The same local operation works for stationary labels. We obtain $[l,c]$.}
+
+\bi{第二项则经 $d-1$ 次外幂将从 $a$ 至 $b$ 的上界改进到 $-c+1$，其余两种沿用原上界，得到 $[c,r]$。两项之和由 \eq{carentry} 恢复原分支，同时添上一个独立的对角因子。}{In the second term use degree $d-1$ to improve the bound from $a$ to $b$ to $-c+1$, retaining the other bounds. This gives $[c,r]$. By \eq{carentry} the two terms sum to the original branch times an independent diagonal.}
+\end{pf}
+\bi{例如 $h=8$，连续平分两次得到}{For $h=8$ two bisections give}
+\[
+            [-8,-4],\qquad [-4,0],\qquad [0,4],\qquad[4,8].
+\]
+\bi{每项都须保留。平分 $s$ 次后区间长为 $2^{1-s}h$，累积误差至多为 $s$。}{Every term must be retained. After $s$ bisections the intervals have length $2^{1-s}h$ and the accumulated error is at most $s$.}
+
+\sct{interior}{内点配置与联合插值}{Interior positions and joint interpolation}
+\bi{取 $z=(1-t)a+tb$。对每个末端区间 $[l,r]$，令 $c=r$，最后再用一次 \eq{car}。这次两项的输出都在 $z$。}{Put $z=(1-t)a+tb$. In each final interval $[l,r]$ set $c=r$ and apply \eq{car} one last time. Both terms now have output at $z$.}
+
+\bi{第一项先把原输出放到 $b$。以 $R_d$ 维指标连接 $a,z$，在 $z$ 外乘，再以 $R_{d+1}$ 维指标连接 $z,b$。第二项先把原输出放到 $a$，在 $a$ 内乘，使用的两段维数分别为 $R_{d-1},R_d$。}{For the first term take the parent output to $b$. Connect $a,z$ by a label of size $R_d$, multiply exteriorly at $z$ and connect $z,b$ by a label of size $R_{d+1}$. For the second take the parent output to $a$ and contract at $a$. The two sizes are now $R_{d-1},R_d$.}
+
+\begin{diagram}{两项都在 $z$ 输出 $i$，原指标 $j$ 由两侧分别送入。}{Both terms output $i$ at $z$. The original label $j$ enters from opposite sides.}
+\foreach \y/\m/\n in {0/d/{d+1},-1.5/{d-1}/d}{
+\draw[sea,very thick] (0,\y)--(3.2,\y) node[above,midway]{$R_{\m}$}--(8,\y) node[above,midway]{$R_{\n}$};
+\foreach \x/\lbl in {0/a,3.2/z,8/b}{\fill[ink] (\x,\y) circle(2pt) node[below=1pt]{$\lbl$};}
+\draw[->,brick,thick] (3.2,\y)--(3.2,\y+.67)node[right]{$i$};
+\node[anchor=east] at (-.2,\y){$U$};\node[anchor=west] at (8.2,\y){$V'$};}
+\draw[->,ink,thick] (8,.66) node[right]{$j$}--(8,.06);
+\draw[->,ink,thick] (0,-.84) node[left]{$j$}--(0,-1.44);
+\end{diagram}
+
+\bi{扣除整段上的辅助因子，第一项新增}{Subtract the auxiliary diagonal on the whole segment. The first increment is}
+\[
+ \begin{aligned}
+     t\log R_d+(1-t)\log R_{d+1}-\log R_d
+           &=(1-t)\log(R_{d+1}/R_d)\\
+           &\le(1-t)r+1.
+ \end{aligned}
+\]
+\bi{第二项新增 $t\log(R_{d-1}/R_d)\le-tr+1$。加上原分支的传递上界，暂略 $s+1$ 的取整误差，得到}{The second adds $t\log(R_{d-1}/R_d)\le-tr+1$. Including the parent transfers and setting aside the rounding error $s+1$ gives}
+\[
+ \begin{array}{c|cc}
+       &D_jL_i&L_iD_j\\ \hline
+    a&-l+(1-t)r&-tr\\
+    b&(1-t)r&r-tr
+ \end{array}
+\]
+\bi{第一行的两项均不超过 $-tr+(r-l)$，第二行均为 $(1-t)r$。以概率 $1-t,t$ 选择起点 $a,b$，则每列的期望至多为}{Both entries in the first row are at most $-tr+(r-l)$ and both in the second equal $(1-t)r$. With probabilities $1-t,t$ on starts $a,b$, each column has expectation at most}
+\begin{equation}\label{eq:colmean}
+   (1-t)\big(-tr+(r-l)\big)+t(1-t)r=(1-t)(r-l)\le2^{1-s}h.
+\end{equation}
+\bi{例如 $t=1/2$，区间 $[4,8]$ 给出两行上界 $0,4$，均值为二。区间 $[7,8]$ 则给出 $-3,4$，均值只有 $1/2$。}{For $t=1/2$ the interval $[4,8]$ gives row bounds $0,4$ with average two. For $[7,8]$ they are $-3,4$ with average just $1/2$.}
+
+\thm{interpint}{多端口的联合插值}{Joint interpolation of ports}
+\bi{有固定个数的端口，总位数 $O(N)$。端口 $j$ 可位于给定的 $a_j,b_j$ 之一。取整套配置 $e$ 的固定概率分布 $\mu$，令 $t_j=\Pr_\mu(e_j=b_j)$。对 $\mu$ 支集上的每个配置，设有同一目标张量的近似实现，端点谱上界为 $c(e)$。则对每个 $\epsilon>0$，当 $N$ 充分大时，可以将各端口放在}{Consider a fixed number of ports with $O(N)$ bits in all. Port $j$ may lie at either of $a_j,b_j$. Fix a distribution $\mu$ on whole configurations $e$ and let $t_j=\Pr_\mu(e_j=b_j)$. At every configuration in the support of $\mu$ suppose we have an approximate realization of the same target, with terminal bound $c(e)$. Given $\epsilon>0$, for sufficiently large $N$ we can place the ports at}
+\[
+               z_j=(1-t_j)a_j+t_j b_j
+\]
+\bi{并使调整后的端点谱上界至多为}{with adjusted terminal bound at most}
+\begin{equation}\label{eq:interp}
+                      \sum_e\mu(e)c(e)+\epsilon N.
+\end{equation}
+\bi{独立辅助对角因子共有 $O_\epsilon(N)$ 位。各配置的误差可以不同。若都满足 \rref{hpconditions} 中同一类条件，第二类中采用同一 $D$，则结论中的近似仍满足该条件。}{The independent auxiliary diagonals have $O_\epsilon(N)$ bits in all. The errors may differ across configurations. If all satisfy the same precision hypothesis in \rref{hpconditions}, with common $D$ in the second case, the resulting approximation retains that hypothesis.}
+\begin{pf}
+\bi{略去位置不动的端口。每个指标分成若干 $h$ 位块，末块补零，最后投影回原有的基。共 $q=O(N/h+1)$ 块。对每块作 $s$ 次二等分和最后一次内点分解。}{Omit stationary ports. Divide each label into $h$-bit blocks, padding with zeros and projecting back onto the original basis at the end. This gives $q=O(N/h+1)$ blocks. On each block use $s$ bisections followed by the interior split.}
+
+\prstep{统一辅助空间。}{A common auxiliary space.}
+\bi{每块有一棵有限的分解树。对每个内部节点都预留一对相应的辅助端口。沿某条分支计算时，凡不在其上的节点，直接添上相应的二点对角张量，原样保留。其上界等于 \eq{adj} 中为它预留的项。因此所有分支的输出空间相同。从叶到根逐层相加，由 \eq{carentry} 每次都恢复原分支及一个独立对角因子。对各块取积后，所有乘积分支之和恰是目标张量与全部辅助因子的乘积。}{Each block has a finite tree of splittings. Reserve two auxiliary ports for every internal node. For nodes off the chosen branch simply supply the corresponding diagonal unchanged. Its bound equals its allowance in \eq{adj}. Every branch now has the same output space. Adding from the leaves up, each use of \eq{carentry} restores a parent and an independent diagonal. Taking products over blocks, the sum of all product branches is exactly the target times the full set of auxiliary factors.}
+
+\prstep{选择整套配置。}{Choosing a whole configuration.}
+\bi{固定一个乘积分支，记它从 $e$ 出发的调整后增量上界为 $u(e)$，其中每块已乘回相应的长度 $\nr{a_j-b_j}$。选取使 $c(e)+u(e)$ 最小的一整套配置，则}{For a fixed product branch let $u(e)$ bound its adjusted increment starting from $e$, restoring the length $\nr{a_j-b_j}$ for each block. Choose a whole configuration minimizing $c(e)+u(e)$. Then}
+\[
+         \min_{e\in\supp\mu}(c(e)+u(e))
+             \le\sum_e\mu(e)c(e)+\E_\mu u(e).
+\]
+\bi{每块的增量只依赖相应端口的起点，逐块用 \eq{colmean} 再相加即可。各端口无需独立。每个分支都作用于同一个目标张量，故各自选择不同的配置无碍求和恒等式。即使 $t_j$ 无理，也没有把概率乘进张量的系数。}{Each block increment depends only on the starting point of its port. Apply \eq{colmean} and add by linearity of expectation. No independence is required. Branches may choose different configurations because the underlying ideal tensor is the same. Even for irrational $t_j$ no probability enters any tensor coefficient.}
+
+\prstep{分支数与误差。}{Counting branches and controlling errors.}
+\bi{每块至多有 $2^{s+1}$ 个末端分支，乘积分支至多有 $2^{(s+1)q}$ 个。由 \rref{terminalcalc}，在固定的端点集上求和，增加的上界至多为 $\D(S)(s+1)q$。结合 \eq{colmean}、取整和补零，总增量为}{Each block has at most $2^{s+1}$ leaves, giving at most $2^{(s+1)q}$ product branches. Summation over the fixed terminal set increases the bound by at most $\D(S)(s+1)q$ by \rref{terminalcalc}. Including \eq{colmean}, rounding and padding, the excess is}
+\[
+                     O\big((N/h+1)(2^{-s}h+s+1)\big).
+\]
+\bi{先取 $s$ 充分大，再取 $h$ 使 $(s+1)/h$ 充分小，最后增大 $N$，即得 \eq{interp}。每块的辅助维数只依赖 $s,h$，共有 $O_{s,h}(N)$ 位。}{First take $s$ large, then $h$ large enough to make $(s+1)/h$ small, and finally increase $N$. This proves \eq{interp}. Each block uses auxiliary dimensions depending only on $s,h$, for a total of $O_{s,h}(N)$ bits.}
+
+\bi{每个乘积分支只使用一次所选张量。逐块用固定大小的整数矩阵，取张量积再对分支求和，所得最大绝对行和至多为 $2^{O_{s,h}(N)}$。把各配置的误差列成一个直和向量，精度率取最小值，分母指数取最大值，应用 \rref{boundedint} 即可。}{Each product branch uses the chosen tensor once. Tensor products of the fixed integral maps on the blocks, followed by summation over branches, have absolute row sums at most $2^{O_{s,h}(N)}$. Stack the errors for all configurations in a direct sum, use the smallest precision rate and largest denominator exponent, and apply \rref{boundedint}.}
+\end{pf}
+\bi{这里若直接平均两个张量，偶数系数除以二就可能变成奇数。若将两个近似张量相乘，绝对值无界的整除误差又可能乘上范数误差。上述构造中只对上界取平均，对张量本身只作整数线性运算。参见 \citeppr{atg}{24}{\textit{Arithmetic tensor geometry}, \S7.1}。}{Averaging tensors directly could turn an even coefficient into an odd one. Multiplying two approximations could pair an unbounded divisible error with a norm error. The construction averages only the bounds and acts on tensors by integral linear operations. See \citeppr{atg}{24}{\textit{Arithmetic tensor geometry}, \S7.1}.}
+
+\exercises{interpolation}
+\task{droptests}{\bi{在 \eq{twotests} 中分别删去一个方程，构造反例。若 $s=2$，第二式是否必要？}{Drop each equation of \eq{twotests} in turn and give counterexamples. Is the second needed for $s=2$?}}{\bi{删第一式，取 $s=2$，两块的 $(i,v_1,v_2,g)$ 为 $(0,0,1,1),(1,1,0,0)$，平方差相消。删第二式，取 $s=3$，$(v_1,v_2,v_3)=(1,0,2)$，$g=i$。当 $s=2$ 时由 $u=0$ 已得 $v_1=v_2$。}{Drop the first and take $s=2$ with $(i,v_1,v_2,g)$ equal to $(0,0,1,1),(1,1,0,0)$ on two blocks. The square differences cancel. Drop the second and take $s=3$, $(v_1,v_2,v_3)=(1,0,2)$ and $g=i$. For $s=2$, $u=0$ already gives $v_1=v_2$.}}
+\task{onestep}{\bi{所有块内指标均小于 $m$。证明把 \eq{twotests} 中第一式乘以 $2m$ 后与第二式相加，所得一个方程就够了。}{For digits below $m$ show that multiplying the first equation in \eq{twotests} by $2m$ and adding the second gives a single sufficient test.}}{\bi{令 $w_j=v_j-v_1$，每块的和为 $2mu^2+2v_1u+\sum_{j=2}^sw_j^2$。因 $|u|\le u^2$，前两项之和至少为 $2u^2$，故所有平方都为零。}{Put $w_j=v_j-v_1$. The block contributes $2mu^2+2v_1u+\sum_{j=2}^sw_j^2$. Since $|u|\le u^2$, the first two terms sum to at least $2u^2$. All squares must vanish.}}
+\task{wedgeid}{\bi{对 $u=e_1\wedge e_3$，计算 $(D_1L_2+L_2D_1)u$ 和 $(D_2L_2+L_2D_2)u$ 的各项。}{For $u=e_1\wedge e_3$ compute the individual terms of $(D_1L_2+L_2D_1)u$ and $(D_2L_2+L_2D_2)u$.}}{\bi{前两项为 $-e_2\wedge e_3$ 和 $e_2\wedge e_3$，后两项为 $u$ 和零。}{The first two terms are $-e_2\wedge e_3$ and $e_2\wedge e_3$. The last two are $u$ and zero.}}
+\task{bothends}{\bi{两个端口只能同时位于 $a$ 或同时位于 $b$，两种配置等概率。从两处出发的上界，第一端口为 $0,10$，第二端口为 $10,0$。求逐端口最小值之和、整套配置的最小值与期望。}{Two ports must both lie at $a$ or both at $b$, with equal probabilities. Their bounds at the two starts are $0,10$ for the first and $10,0$ for the second. Compare separate minima, the joint minimum and the expectation.}}{\bi{分别选取的最小值之和为零，但这要求两种互斥的配置。联合最小值与期望都是十。}{Separate minima sum to zero but require incompatible configurations. The joint minimum and expectation both equal ten.}}
+\task{signwedge}{\bi{对 $p=2^h,h\ge2$，取 $d=p/2$，求两个维数比。说明 \eq{car} 不可只取第一项，也不可把第二项变号。}{For $p=2^h,h\ge2$ take $d=p/2$ and find both ratios. Explain why neither dropping nor negating the second term of \eq{car} works.}}{\bi{两比均为 $p/(p+2)$。若 $i=j\in U$，则 $D_iL_ie_U=0$。若 $i=2,j=3,U=\{1,3\}$，两项为 $-e_{12},e_{12}$，相减得 $-2e_{12}$。}{Both ratios equal $p/(p+2)$. If $i=j\in U$ then $D_iL_ie_U=0$. With $i=2,j=3,U=\{1,3\}$ the terms are $-e_{12},e_{12}$, and subtraction gives $-2e_{12}$.}}

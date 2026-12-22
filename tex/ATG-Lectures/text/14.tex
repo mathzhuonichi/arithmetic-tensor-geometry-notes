@@ -1,0 +1,155 @@
+\ch{elimination}{格点网络中的有向消元}{Directed elimination in lattice networks}
+
+\bi{两点之间的一条路径，给定一端便能求出另一端。三元校验有两项输入、一项输出，几条路径可以汇合，也会分岔。最简单的情形只有一个中心。}{Along a path between two sites, a value at one end determines the other. A ternary check takes two inputs to one output. Paths can now meet and branch. Consider first a single center.}
+
+\sct{sixports}{三元校验的输入集}{Input sets for ternary checks}
+\exmp{onecentre}{六个边界端口}{Six boundary ports}
+\bi{在 $a,b,c$ 三处放置 $D_3$ 的三个端口，各接到一个 $C_3$ 上。取 $Q=\Z/5\Z$。三个内部指标相等，记为 $z$。消去 $z$，得}{Attach the ports of $D_3$ at sites $a,b,c$ to three separate copies of $C_3$. Work over $Q=\Z/5\Z$. Write $z$ for the common interior label. Eliminating it gives}
+\[
+ T_\partial(u_1,u_2,v_1,v_2,w_1,w_2)
+      =[\,u_1+u_2=v_1+v_2=w_1+w_2\,].
+\]
+\bi{给定共同的和及每对中的第一项，第二项和内部指标便都定了。因此支集有 $5^4$ 项，输入集应有四个端口。四个端口在三处分布，无非是 $(2,1,1)$ 或 $(2,2,0)$ 及其排列。}{The common sum and the first member of each pair determine the three remaining entries and the interior label. The support has size $5^4$, so an input set must have four ports. Their distribution over the three sites is either $(2,1,1)$ or $(2,2,0)$, up to order.}
+
+\bi{前一种总是输入集。例如 $(u_1,u_2,v_1,w_1)=(3,4,0,1)$ 给出 $(v_2,w_2,z)=(2,1,3)$。后一种若取前两对为 $(3,4,0,0)$，则无解，改成 $(3,4,0,2)$ 就有五解。故输入集共有 $3\cdot 2^2=12$ 个。}{The first pattern always works. For instance, $(u_1,u_2,v_1,w_1)=(3,4,0,1)$ gives $(v_2,w_2,z)=(2,1,3)$. With the second pattern the first two pairs $(3,4,0,0)$ give no solution and $(3,4,0,2)$ give five. There are precisely $3\cdot 2^2=12$ input sets.}
+
+\bi{任取两个端口，其指标都能独立指定。若同处一地，二者决定共同的和。若分属两地，和还可任取。因此全部二坐标投影都是满射，六个指标却远非独立。特别地，把六个端口分成若干组，在每组内令各指标相等，无法得到这个支集。只要有一组含两个端口，相应的二坐标投影就不再满。至于允许在同一地点把两个指标合起来换基，见 \xref{pairchange}。}{Every projection onto two coordinates is surjective. At the same site two values fix the sum, and at distinct sites they leave it arbitrary. Yet the six labels are far from independent. No partition into groups of equal labels describes the support. Any nonsingleton group would already restrict a two-coordinate projection. A joint change of basis at each site alters the picture considerably (\xref{pairchange}).}
+
+\sct{latticegeneral}{中心与校验节点}{Centers and checks}
+\construction{boxgeneral}{多点格点网络}{A lattice network on several sites}
+\bi{设 $S$ 为 Euclidean 空间的有限子集，$r=|S|$。以 $e_x$ 表示 $\Z^S$ 中对应于 $x$ 的标准基向量。取非空有限集 $B\subset\Z^S$ 为中心集。定义位置映射}{Let $S$ be a finite set in Euclidean space and put $r=|S|$. Write $e_x$ for the standard basis vector of $\Z^S$ indexed by $x$. Take a finite nonempty set $B\subset\Z^S$ of centers. The position map is}
+\[
+      \pi(o)=\sum_{x\in S}o_x x,\qquad
+      \pi(o+e_x)=\pi(o)+x.
+\]
+\bi{例如 $a=(3,0), b=(0,4), c=(0,0)$ 时，$\pi(i,j,k)=(3i,4j)$ 与 $k$ 无关。标号中仍须保留 $k$，否则无法分辨沿 $e_c$ 方向的相邻关系。}{For $a=(3,0), b=(0,4), c=(0,0)$ the position $\pi(i,j,k)=(3i,4j)$ is independent of $k$. We keep $k$ in the label to record adjacency in the $e_c$ direction.}
+
+\bi{每个中心都放一份平移后的张量}{At each center place a translate of}
+\[
+ Y=\bt_\nu D_{I_\nu}(d_\nu),\qquad
+ I_\nu\subset S,\quad |I_\nu|=k_\nu\ge2,\quad
+ Q_\nu=\Z/d_\nu\Z,\quad d_\nu\ge2.
+\]
+\bi{每个因子有自己的共享指标，即使两个因子的地点和维数都相同也是如此。例如取 $I_1=\{a,b,c\}, I_2=\{b,c\}$，则 $b,c$ 各有两个端口。可以取 $d_1=d_2=5$，两指标分别为二和四。这里的指标本来就彼此独立，无须模数互素。}{Each factor has its own shared label, even for repeated site sets and dimensions. With $I_1=\{a,b,c\}, I_2=\{b,c\}$ there are two ports at each of $b,c$. We may take $d_1=d_2=5$ with labels two and four. The labels are independent to begin with, so no coprimality condition is needed.}
+
+\bi{第 $\nu$ 个因子的 $x$ 端口在 $\pi(o+e_x)$。令}{The port of type $x$ of factor $\nu$ lies at $\pi(o+e_x)$. Put}
+\begin{equation}\label{eq:Alattice}
+       A_\nu=\bigcup_{x\in I_\nu}(B+e_x),\qquad b_\nu=|A_\nu|-|B|.
+\end{equation}
+\bi{在每个 $y\in A_\nu$ 的位置 $\pi(y)$ 放一个校验 $\sum_{x\in I_\nu}j_x=0$，在 $Q_\nu$ 中计算。若 $y-e_x\in B$，便把校验的 $x$ 端口与该中心上同一因子的 $x$ 端口配对。其余端口留在边界，组成集合}{For every $y\in A_\nu$ place a check at $\pi(y)$ with equation $\sum_{x\in I_\nu}j_x=0$ in $Q_\nu$. When $y-e_x\in B$, pair the $x$ port of the check with the $x$ port of the corresponding factor at this center. The unpaired ports form the boundary}
+\[
+ J=\{(\nu,y,x):y\in A_\nu,\ x\in I_\nu,\ y-e_x\notin B\}.
+\]
+\bi{固定 $\nu,x$，共有 $|A_\nu|$ 个校验端口，其中恰有 $|B|$ 个已配对。因此同一因子的每种类型在边界上都出现 $b_\nu$ 次。}{Of the $|A_\nu|$ check ports for fixed $\nu,x$, exactly $|B|$ are paired. Every type of a given factor thus occurs $b_\nu$ times on the boundary.}
+
+\sct{cubeexample}{立方体上的消元}{Elimination on a cube}
+\exmp{eightcentre}{八个中心与十九个校验}{Eight centers and nineteen checks}
+\bi{取 $S=I_1=\{a,b,c\}$，$d_1=5$，$B=\{1,2\}^3$。简记 $(i,j,k)$ 为 $ijk$。中心 $122$ 接到 $222,132,123$ 三个校验。反过来，校验 $222$ 接到 $122,212,221$ 三个中心。这三个中心的坐标和相同，故仍可按坐标和分开计算。}{Take $S=I_1=\{a,b,c\}$, $d_1=5$ and $B=\{1,2\}^3$. Write $ijk$ for $(i,j,k)$. Center $122$ meets checks $222,132,123$. Conversely, check $222$ meets centers $122,212,221$. These centers have the same coordinate sum, so the calculation still splits into sections of constant sum.}
+
+\bi{立方体内除 $111$ 外都是校验节点，立方体外的校验节点恰有一个坐标为三。因此 $|A_1|=7+3\cdot 2^2=19$，$b_1=11$，$|J|=33$。共有八个中心变量和三十三个边界变量。十九个方程若独立，就有二十二个自由变量。具体可以选哪二十二个？}{All points of the cube except $111$ occur as checks. An exterior check has exactly one coordinate equal to three. Thus $|A_1|=7+3\cdot 2^2=19$, $b_1=11$ and $|J|=33$. We have eight center variables and thirty-three boundary variables subject to nineteen equations. Independence would leave twenty-two free variables. Which twenty-two can we use?}
+
+\bi{指定全部 $b,c$ 型边界指标。每个校验以这两类为输入，解出 $a$ 型指标。中心则从 $a$ 端口读入 $x_o$，抄到其余两个端口。校验 $o+e_a$ 所需的另外两项若来自中心，这些中心只可能是}{Prescribe all boundary labels of types $b,c$. Each check uses these two types to solve for its $a$ label. A center reads $x_o$ at its $a$ port and copies the value to both other ports. The other two arguments at check $o+e_a$, when supplied by centers, can come only from}
+\[
+                   o+e_a-e_b,\qquad o+e_a-e_c .
+\]
+\bi{两者的第一坐标都比 $o$ 的第一坐标大一。因此先算第一坐标为二的四个中心。令全部 $b$ 型边界输入为一，全部 $c$ 型边界输入为二。下表中写成数字的是边界输入，末列为前两项之和的相反数。}{Each has first coordinate one greater than that of $o$. We begin with the four centers of first coordinate two. Set the boundary inputs of type $b$ equal to one and those of type $c$ equal to two. Numerals in the input columns below denote boundary values. The last entry in each row is the negative sum of the two inputs.}
+\begin{ctable}{ccccc@{\qquad}cccc}
+\toprule
+$o$&$o+e_a$&$b$&$c$&$x_o$&$y$&$b$&$c$&$a_\partial$\\\midrule
+$211$&$311$&$1$&$2$&$2$&$112$&$1$&$x_{111}$&$2$\\
+$212$&$312$&$1$&$2$&$2$&$113$&$1$&$x_{112}$&$2$\\
+$221$&$321$&$1$&$2$&$2$&$121$&$x_{111}$&$2$&$1$\\
+$222$&$322$&$1$&$2$&$2$&$122$&$x_{112}$&$x_{121}$&$2$\\
+$111$&$211$&$1$&$2$&$2$&$123$&$1$&$x_{122}$&$3$\\
+$112$&$212$&$1$&$x_{211}$&$2$&$131$&$x_{121}$&$2$&$2$\\
+$121$&$221$&$x_{211}$&$2$&$1$&$132$&$x_{122}$&$2$&$2$\\
+$122$&$222$&$x_{212}$&$x_{221}$&$1$&$213$&$1$&$x_{212}$&$2$\\
+&&&&&$223$&$1$&$x_{222}$&$2$\\
+&&&&&$231$&$x_{221}$&$2$&$1$\\
+&&&&&$232$&$x_{222}$&$2$&$1$\\\bottomrule
+\end{ctable}
+\bi{先读左半表，再读右半表。左边求出八个中心变量，右边在其余十一处算出边界输出。图中单取经过校验 $222$ 的几步。}{Read down the left half first to find the eight center variables, then down the right half for the eleven boundary outputs. Here are the steps involving check $222$.}
+\begin{diagram}{方框表示中心，圆圈表示校验。校验 $222$ 的两个输入来自不同的中心。}{Boxes represent centers and circles represent checks. The inputs at $222$ come from distinct centers.}
+\tikzset{ct/.style={rectangle,draw=ink,fill=faint,minimum width=1.05cm,inner sep=5pt},ck/.style={circle,draw=sea,inner sep=2.8pt},edge/.style={thick,->,sea}}
+\foreach \n/\k/\v in {212/312/.72,221/321/-.72}{
+\node[ck] (s\n) at (0,\v) {$\k$};
+\node[ct] (o\n) at (2,\v) {$\n$};
+\draw[edge] (s\n)--node[above] {$2$}(o\n);
+\draw[edge] (-1.15,\v+.35) --node[above] {$1$}(s\n);
+\draw[edge] (-1.15,\v-.35) --node[below] {$2$}(s\n);}
+\node[ck] (q) at (4,0) {$222$};
+\node[ct] (v) at (6,0) {$122$};
+\draw[edge] (o212)--node[above] {$2$}(q);
+\draw[edge] (o221)--node[below] {$2$}(q);
+\draw[edge,brick] (q)--node[above] {$1$}(v);
+\foreach \n/\y/\z in {132/.72/2,123/-.72/3}{
+\node[ck] (e\n) at (8,\y) {$\n$};
+\draw[edge,brick] (v)--node[above] {$1$}(e\n);
+\draw[edge] (e\n)--node[above] {$\z$}(9.55,\y);}
+\draw[edge] (7.1,1.27)--node[above] {$2$}(e132);
+\draw[edge] (7.1,-1.27)--node[below] {$1$}(e123);
+\end{diagram}
+
+\bi{两半表各用去十二个和十个边界输入。每个中心变量又出现两次，恰好填满 $22+2\cdot8=2\cdot19$ 个输入位置。若只把校验 $123$ 的输出改为二，左表依然给出 $x_{122}=1$，右表的方程便不成立。}{The two halves use twelve and ten boundary inputs respectively. Each center variable occurs twice more, accounting for all $22+2\cdot8=2\cdot19$ input positions. Alter just the output at $123$ to two. The left half still forces $x_{122}=1$, and the corresponding equation on the right fails.}
+
+\bi{若改为指定 $a,c$ 型边界指标，便按第二坐标递减的顺序求解。例如校验 $132,231$ 依次给出 $x_{122}=1,x_{221}=2$，校验 $222$ 遂给出 $x_{212}=2$，由 $312$ 即得原来的 $b$ 型输入一。交换任意两类的地位都可照办。因而只给定一类边界指标时，任取第二类的十一项，第三类就唯一确定。每个这样的纤维恰有 $5^{11}$ 个元素。}{Prescribe the boundary values at $a,c$ instead and proceed in decreasing order of the second coordinate. Checks $132,231$ give $x_{122}=1,x_{221}=2$, so $222$ forces $x_{212}=2$ and $312$ recovers the original $b$ input one. We can interchange any two types this way. With just one type prescribed we can still choose eleven values of a second type, after which the third type is forced. Each fiber has size $5^{11}$.}
+
+\sct{acyclic}{有向无环图上的收缩}{Contraction on a directed acyclic graph}
+\bi{记中心为 $O_o$，校验为 $C_y$。刚才的立方体有一个无向环，按第一坐标消元时，环上各边的方向为}{Denote centers by $O_o$ and checks by $C_y$. The cube contains an undirected cycle. Elimination by first coordinate orients its edges as follows.}
+\[
+ \begin{array}{ccccc}
+ &C_{221}&\longrightarrow&O_{121}&\\
+ \nearrow&&&&\searrow\\[-1pt]
+ O_{211}&&&&C_{122}\\[-1pt]
+ \searrow&&&&\nearrow\\
+ &C_{212}&\longrightarrow&O_{112}&
+ \end{array}
+\]
+\bi{从 $O_{211}$ 分出的两路在 $C_{122}$ 汇合，因而无法循箭头绕行一周。}{The two paths from $O_{211}$ meet at $C_{122}$. One cannot follow the arrows all the way around.}
+\lemma{acycle}{有向消元}{Directed elimination}
+\bi{有限张量网络的每条内边已定向，边界端口已分为输入与输出。假设每个节点的输入端口构成该节点的输入集，局部非零系数为 $\pm1$。若无有向环，则全部边界输入构成边界张量的输入集，边界张量的非零系数仍为 $\pm1$。}{Orient the internal edges of a finite tensor network and designate each boundary port as input or output. At every vertex assume that the incoming ports form an input set and that nonzero coefficients are $\pm1$. If there is no directed cycle, the incoming boundary ports form an input set of the boundary tensor, whose nonzero coefficients are again $\pm1$.}
+\begin{pf}
+\bi{若每个节点都有前驱，不断溯源必有节点重复。故可依次删去当前没有前驱的节点，得到拓扑次序。固定边界输入，依次考察各节点。轮到某一节点时，输入已齐，局部双射性给出唯一一组输出。若有第二组解，在最早出现分歧的节点，同样的输入就会给出两组输出。}{If every vertex had a predecessor, tracing predecessors would eventually repeat a vertex. Successively removing vertices with no remaining predecessor thus gives a topological order. Fix the boundary inputs and visit the vertices in this order. All inputs at a vertex are known on arrival, so local bijectivity determines its outputs. Two solutions would first differ at a vertex with identical inputs.}
+
+\bi{现在固定全部边界指标。若指定的输出有一项与递推所得不同，收缩中每一项都为零。若相符，恰有一项非零，其值为 $\pm1$。}{Now fix all boundary labels. If one prescribed output disagrees with the recursion, every summand in the contraction vanishes. Otherwise exactly one summand survives, with value $\pm1$.}
+\end{pf}
+\bi{有限性不可少。无穷多个方程 $x_i=-x_{i+1}$，$i\ge1$，并无有向环，但任取 $x_1$ 后交替取负就得到一组解。}{Finiteness matters. The equations $x_i=-x_{i+1}$, $i\ge1$, have no directed cycle, yet every choice of $x_1$ gives a solution by alternating signs.}
+
+\sct{commonheight}{共同的高度函数}{A common height function}
+\bi{若把各个对角因子拆开，可以给每个因子任选一种输入类型，分别消元。稍后我们要在一些中心用误差张量替换 $Y$。它可能同时依赖所有端口，因而同一中心的全部输入须在计算输出之前备齐。}{As long as the diagonal factors are kept separate, each can use its own input type. Later we shall replace $Y$ at some centers by an error tensor. This tensor may couple every port, so we need all the inputs to a center before evaluating any of its outputs.}
+
+\bi{例如 $I_1=\{a,b,c\}$、$I_2=\{a,b\}$。若第一因子从 $a$ 输入，第二因子从 $b$ 输入，则 $121$ 要等 $211$，而 $211$ 又要等 $121$。给所有地点规定同一个次序，每个因子都取所含地点中最大的一个作输入，就不会有这种冲突。}{For example let $I_1=\{a,b,c\}$ and $I_2=\{a,b\}$. If the first factor takes its input at $a$ and the second at $b$, then $121$ must wait for $211$ and $211$ must wait for $121$. Order all sites once and for all and choose the greatest site of each factor as its input. This avoids the conflict.}
+
+\thm{latticeorder}{投影方向与边界输入集}{Directions and boundary input sets}
+\bi{在 \rref{boxgeneral} 中取单位向量 $g$，使 $g\cdot x$ 在每个 $I_\nu$ 上有唯一最大点 $x_\nu$。令}{In \rref{boxgeneral} choose a unit vector $g$ such that $g\cdot x$ has a unique maximizer $x_\nu$ on each $I_\nu$. Put}
+\begin{equation}\label{eq:Ig}
+ I_g=\{(\nu,y,x)\in J:x\ne x_\nu\},\qquad h(o)=g\cdot\pi(o).
+\end{equation}
+\bi{按 $h$ 递减的顺序可同时求出各中心的全部指标。边界张量的系数为零或一，$I_g$ 为输入集。特别地，}{In decreasing order of $h$ we can solve for all factors at each center together. The boundary tensor has entries zero and one, and $I_g$ is an input set. In particular}
+\begin{equation}\label{eq:suppBd}
+              |\supp T_\partial|=\prod_\nu d_\nu^{(k_\nu-1)b_\nu}.
+\end{equation}
+\begin{pf}
+\bi{对第 $\nu$ 个因子，中心从 $x_\nu$ 端口接收输入，校验则以此端口为输出。中心 $o$ 须先求解校验 $y=o+e_{x_\nu}$。若这个校验的另一项从中心 $o'$ 取得，则}{On factor $\nu$ the center takes input at $x_\nu$ and the check outputs there. To evaluate center $o$ we first solve the check at $y=o+e_{x_\nu}$. If a further entry of that check comes from center $o'$, then}
+\[
+        o'=o+e_{x_\nu}-e_x,\qquad
+        h(o')-h(o)=g\cdot(x_\nu-x)>0.
+\]
+\bi{这个严格不等式对所有因子同时成立。等高的中心可以任意排序。把每个中心所需的校验排在它紧前面，余下向边界输出的校验放在最后，便得到拓扑次序。由 \rref{acycle} 得双射性。每个因子有 $k_\nu-1$ 种输入类型，每种各有 $b_\nu$ 个端口，故得 \eq{suppBd}。}{This strict inequality holds for all factors at once. Break ties among centers arbitrarily. Insert the checks needed at each center immediately before it, leaving the checks with boundary outputs to the end. This is a topological order, so \rref{acycle} gives the bijection. Each factor has $k_\nu-1$ input types with $b_\nu$ ports apiece, proving \eq{suppBd}.}
+\end{pf}
+\bi{在平面上，两个地点的投影只在两个方向相等。除去所有这样的方向，单位圆分成若干开弧。每条弧内，$x_\nu$ 和 $I_g$ 不变。在高维中，例外方向是有限个过原点的超平面与单位球面的交，积分时均可略去。若在例外方向仍须消元，取单射 $s:S\to\Z$，分别按字典序比较}{In the plane two distinct sites have equal projections in just two directions. Deleting all ties splits the unit circle into open arcs on each of which $x_\nu$ and $I_g$ are constant. In higher dimensions the ties lie on finitely many great spheres, negligible in integrals. To eliminate in a tied direction choose an injection $s:S\to\Z$ and use lexicographic order on the pairs}
+\[
+     \bigl(g\cdot x,s(x)\bigr),\qquad
+     \biggl(h(o),\sum_{x\in S}o_xs(x)\biggr).
+\]
+\cor{signorder}{带符号的基置换}{Signed permutations of the bases}
+\bi{在每个局部端口上分别作带符号的基置换后，边界系数属于 $\{0,1,-1\}$，每个 $I_g$ 仍是输入集。}{After independent signed basis permutations at all local ports, the boundary coefficients belong to $\{0,1,-1\}$ and every $I_g$ remains an input set.}
+\begin{pf}
+\bi{若一条内边两端按 $\rho,\tau$ 读出公共指标，第一端给出原指标 $v$，第二端读到的便是 $\tau(\rho^{-1}(v))$。沿反向则用逆置换。符号不改变支集，故同一消元次序和 \rref{acycle} 仍然适用。}{Suppose the ends of an internal edge read the common index through $\rho,\tau$. An original label $v$ at the first end passes to $\tau(\rho^{-1}(v))$ at the second. Reversing direction uses the inverse permutation. Signs leave the support unchanged, so the same elimination order and \rref{acycle} still apply.}
+\end{pf}
+\bi{置换可以改变支集，但不改变它的大小。若只求范数估计，还可把符号换成任意模为一的复数。保留符号有一个算术上的好处，整数系数收缩后仍为整数。}{The support itself may change, but its size is fixed. For norm estimates we could allow arbitrary complex phases. Signs have the arithmetic advantage of preserving integral coefficients under contraction.}
+
+\exercises{elimination}
+\task{pairchange}{\bi{在 \rref{onecentre} 中，每地把两个指标合起来作一次置换，将边界张量化成一个三元对角张量与三个全一向量的张量积。}{In \rref{onecentre} permute the pair of labels jointly at each site to obtain a ternary diagonal times three all-ones vectors.}}{\bi{取 $(p,q)\mapsto(p+q,p)$，逆为 $(s,p)\mapsto(p,s-p)$。三处的第一坐标相等，第二坐标独立。}{Use $(p,q)\mapsto(p+q,p)$ with inverse $(s,p)\mapsto(p,s-p)$. The first coordinates agree at the three sites and the second coordinates are free.}}
+\task{oddcheck}{\bi{在 $\Z/5\Z$ 上，给定 $u_i$，求环上方程 $x_i+x_{i+1}=-u_i$，$x_{n+1}=x_1$ 的解数。先算 $n=2,3$。}{Over $\Z/5\Z$, for prescribed $u_i$ count solutions of $x_i+x_{i+1}=-u_i$ with $x_{n+1}=x_1$. Start with $n=2,3$.}}{\bi{两个方程在 $u_1=u_2$ 时有五解，否则无解。三个方程给 $x_1=3(-u_1+u_2-u_3)$。一般迭代得 $(1-(-1)^n)x_1=\sum_{i=1}^n(-1)^{n-i+1}u_i$。奇数环总有唯一解，偶数环在右端为零时有五解，否则无解。}{Two equations have five solutions for $u_1=u_2$ and none otherwise. Three give $x_1=3(-u_1+u_2-u_3)$. In general iteration gives $(1-(-1)^n)x_1=\sum_{i=1}^n(-1)^{n-i+1}u_i$. An odd cycle has one solution. An even cycle has five or none according as the right side vanishes or not.}}
+\task{mergeindex}{\bi{对维数二的二点对角张量，在第一端口令 $e_i\mapsto e_0$。哪些单端口集合仍是输入集？}{On the first port of a two-site diagonal of size two set $e_i\mapsto e_0$. Which singleton input sets survive?}}{\bi{得 $e_0\ten(e_0+e_1)$。只有向第二坐标的投影是双射，向第一坐标的投影既非单射也非满射。}{The result is $e_0\ten(e_0+e_1)$. Only the second projection is bijective. The first is neither injective nor surjective.}}

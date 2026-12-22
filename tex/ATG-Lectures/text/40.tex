@@ -1,0 +1,251 @@
+\ch{kw}{Kronecker–Weber 定理}{The Kronecker–Weber theorem}
+
+\bi{由 $(\zeta_8+\zeta_8^{-1})^2=2$ 及 $(1+2\zeta_5+2\zeta_5^{-1})^2=5$ 得}{The identities $(\zeta_8+\zeta_8^{-1})^2=2$ and $(1+2\zeta_5+2\zeta_5^{-1})^2=5$ give}
+\[
+             \Q(\sqrt2,\sqrt5)\subseteq\Q(\zeta_{40}).
+\]
+\bi{若把 $\sqrt5$ 换成 $\sqrt[3]2$，同样的包含关系对任何模数都不成立。分圆域的 Galois 群交换，每个中间域在 $\Q$ 上都正规，而 $\Q(\sqrt[3]2)$ 缺少 $X^3-2$ 的两个非实根。交换性是这里唯一的限制。}{Replace $\sqrt5$ by $\sqrt[3]2$. No choice of modulus will work. Every subfield of a cyclotomic field is normal over $\Q$ since the Galois group is abelian, whereas $\Q(\sqrt[3]2)$ lacks the two nonreal roots of $X^3-2$. Commutativity of the Galois group turns out to be the only restriction.}
+
+\sct{kwlocal}{分圆嵌入与局部次数}{Cyclotomic embeddings and local degrees}
+\thm{globalKW}{Kronecker–Weber 定理}{Kronecker–Weber}
+\bi{任一有限 Abel 扩张 $K/\Q$ 都包含在某个分圆域 $\Q(\zeta_m)$ 中。}{Every finite abelian extension $K/\Q$ lies in a cyclotomic field $\Q(\zeta_m)$.}
+
+\bi{证明中的难处在于怎样选 $m$。在 $\Q_p$ 上，先给定 Galois 群指数的一个倍数，求扩张次数的最大值。达到最大值的域再同这类扩张取合成，次数就不能增加了。回到 $\Q$ 上，究竟要保留哪些单位根，则取决于各素数处的惯性群。}{How does one find $m$? Over $\Q_p$ we can ask a more precise question. Prescribe a bound on the exponent of the Galois group, in the sense of divisibility, and ask how large the degree can be. Once we find a field of maximum degree, taking its compositum with any other field in the class cannot enlarge it. Back over $\Q$, inertia will tell us which roots of unity to keep.}
+
+
+\bi{固定 $\overline{\Q}_p$。以下用到完备离散赋值域的一个基本定理。赋值唯一延拓到有限扩张，扩域仍完备，值群仍离散。见 Sutherland，\citeppr{localfield}{1}{第 10 讲，定理 10.1 及推论 10.5}。}{Fix $\overline{\Q}_p$. We use the following basic theorem on complete discretely valued fields. The valuation extends uniquely to any finite extension, which is again complete with discrete value group. See Sutherland, \citeppr{localfield}{1}{Lecture 10, Theorem 10.1 and Corollary 10.5}.}
+
+\bi{设 $L/K$ 为局部域的有限扩张，其中 $K$ 是 $\Q_p$ 的有限扩张。把两域上的赋值分别规范为取遍 $\Z$。写 $\oh_L$ 为赋值环，$\pi$ 为素元，即 $v_L(\pi)=1$，$k_L=\oh_L/(\pi)$。若 $\varpi$ 为 $K$ 的素元，则}{Let $L/K$ be a finite extension of local fields over $\Q_p$. Normalize both valuations to have value group $\Z$. Write $\oh_L$ for the valuation ring, $\pi$ for a uniformizer, so $v_L(\pi)=1$, and put $k_L=\oh_L/(\pi)$. For a uniformizer $\varpi$ of $K$ we have}
+\[
+       \varpi=u\pi^e,\qquad u\in\oh_L^\times,\qquad f=[k_L:k_K].
+\]
+\bi{分歧指数 $e$ 与剩余次数 $f$ 在塔中分别相乘。若 $e=1$，称扩张未分歧。若 $f=1$，称扩张完全分歧。}{Both the ramification index $e$ and the residue degree $f$ multiply in towers. The extension is unramified if $e=1$ and totally ramified if $f=1$.}
+
+\lemma{kwbasis}{局部扩张的整基}{An integral basis for a local extension}
+\bi{取 $b_1,\ldots,b_f\in\oh_L$，使约化后成为 $k_L/k_K$ 的一组基。则}{Lift a basis of $k_L/k_K$ to elements $b_1,\ldots,b_f\in\oh_L$. Then}
+\begin{equation}\label{eq:kwbasis}
+  \oh_L=\bigoplus_{i=1}^f\bigoplus_{j=0}^{e-1}\oh_K b_i\pi^j,\qquad
+                   [L:K]=ef.
+\end{equation}
+
+\begin{pf}
+\bi{任取 $x\in\oh_L$，先模 $\pi$ 用 $b_i$ 展开，再将差除以 $\pi$。重复 $e$ 次就得到 $x$ 模 $\varpi$ 的展开式。再除以 $\varpi$ 展开余项，逐次得到的系数在 $\oh_K$ 中收敛。}{Expand $x\in\oh_L$ modulo $\pi$ in the $b_i$, subtract and divide by $\pi$. After $e$ steps this gives an expansion of $x$ modulo $\varpi$. Apply the same procedure to the error divided by $\varpi$. The coefficients converge in $\oh_K$.}
+
+\bi{对固定的 $j$，非零线性组合 $\sum_i c_i b_i$ 的赋值等于 $e\min_i v_K(c_i)$。除去公因子后，这是剩余类线性无关的直接推论。因此乘上 $\pi^j$ 后，不同组的最低赋值模 $e$ 互异，不能相消。同一论证也说明任何有限组线性无关的剩余类提升后仍线性无关，故 $f$ 有限。}{For fixed $j$ the valuation of a nonzero sum $\sum_i c_i b_i$ is $e\min_i v_K(c_i)$, by reduction after removing the common power of the uniformizer. Multiplication by $\pi^j$ gives distinct valuations modulo $e$ for distinct groups of terms, precluding cancellation. The same independence argument with any finite set of independent residue classes shows that $f$ is finite.}
+\end{pf}
+
+\bi{特别地，完全分歧扩张由任一素元生成。反过来，设首一 $n$ 次多项式满足 Eisenstein 条件，即除首项外所有系数均被 $\varpi$ 整除，常数项的赋值恰为一。以 $v(\varpi)=1$ 计，一个根 $\alpha$ 必有正赋值，否则首项独有最小赋值。于是常数项只能与 $\alpha^n$ 同为最低项，故 $v(\alpha)=1/n$。从而 $n\le e\le[K(\alpha):K]\le n$。这同时证明了不可约性、完全分歧及 $\alpha$ 是素元。}{In particular, any uniformizer generates a totally ramified extension. Conversely, let a monic polynomial of degree $n$ be Eisenstein, with all lower coefficients divisible by $\varpi$ and constant term of valuation one. Normalize by $v(\varpi)=1$. A root $\alpha$ must have positive valuation, for otherwise the leading term alone would have least valuation. The only term that can tie the constant term for the minimum is now $\alpha^n$. Thus $v(\alpha)=1/n$ and $n\le e\le[K(\alpha):K]\le n$. This proves irreducibility and total ramification and shows that $\alpha$ is a uniformizer.}
+
+\prop{kwunram}{未分歧扩张与剩余域}{Unramified extensions and residue fields}
+\bi{对每个 $d\ge1$，$\Q_p$ 有唯一的 $d$ 次未分歧扩张}{For each $d\ge1$ the unique unramified extension of $\Q_p$ of degree $d$ is}
+\begin{equation}\label{eq:kwunram}
+                 R_d=\Q_p(\zeta_{p^d-1}).
+\end{equation}
+\bi{它的 Galois 群由剩余域 Frobenius 的提升生成。有限扩张 $L/\Q_p$ 中的最大未分歧子域是 $R_f$。若 $L/\Q_p$ 为 Galois 扩张，则有正合列}{Its Galois group is generated by the lift of residue field Frobenius. The maximal unramified subfield of a finite extension $L/\Q_p$ is $R_f$. If $L/\Q_p$ is Galois, there is an exact sequence}
+\begin{equation}\label{eq:kwinertia}
+  1\longrightarrow I\longrightarrow\Gal(L/\Q_p)
+     \longrightarrow\Gal(k_L/\F_p)\longrightarrow1,\qquad |I|=e .
+\end{equation}
+
+\begin{pf}
+\bi{先将 $\F_p$ 上一个 $d$ 次首一不可约多项式首一地提升到 $\Z_p$，添入一个根。所得扩张的次数至多为 $d$，剩余次数至少为 $d$，故两者均为 $d$。在剩余域中每个非零元素都是 $X^{p^d-1}-1$ 的单根。单根可唯一提升，因为只要 $P(x)\equiv0\bmod\pi^j$ 且 $P'(x)$ 是单位，}{Lift a monic irreducible polynomial of degree $d$ over $\F_p$ to a monic polynomial over $\Z_p$ and adjoin a root. The degree is at most $d$ and the residue degree at least $d$, so both equal $d$. Every nonzero residue is a simple root of $X^{p^d-1}-1$. A simple root lifts uniquely. Indeed, if $P(x)\equiv0\bmod\pi^j$ and $P'(x)$ is a unit, the congruence}
+\[
+ P(x+c\pi^j)\equiv P(x)+c\pi^jP'(x)\pmod{\pi^{j+1}}
+\]
+\bi{就唯一确定了下一位 $c\bmod\pi$。由完备性取极限即可。}{determines the next digit $c\bmod\pi$ uniquely. Completeness supplies the limit.}
+
+\bi{于是任意剩余次数为 $d$ 的扩张都含有这些单位根。它们生成的域的剩余次数至少为 $d$，所以恰好是刚构造的未分歧扩张。它是分裂域，且自同构由剩余域上的作用决定。比较阶数就得到两个 Galois 群的同构。由有限域的子域定理，$R_d\subseteq R_f$ 当且仅当 $d\mid f$，故得最大性。}{Thus every extension of residue degree $d$ contains these roots of unity. Their field has residue degree at least $d$, so it coincides with the unramified extension just constructed. It is a splitting field, and reduction detects every automorphism. Comparing orders identifies its Galois group with that of its residue field. By the subfield theorem for finite fields, $R_d\subseteq R_f$ precisely when $d\mid f$. This proves maximality.}
+
+\bi{最后限制到 $R_f$ 即得 \eq{kwinertia}。惯性群 $I$ 的固定域是 $R_f$。在 Galois 中间域上，惯性群的像仍为惯性群，因为像的阶是上下两层相应分歧指数之商。}{Now restrict to $R_f$ to obtain \eq{kwinertia}. The fixed field of inertia $I$ is $R_f$. In any Galois subextension the image of inertia is the entire inertia group, since its order is the quotient of the appropriate ramification indices.}
+\end{pf}
+
+\sct{kwmax}{给定指数的最大 Abel 扩张}{Maximal abelian extensions of given exponent}
+
+\bi{与 $p$ 互素的 $b$ 次单位根都在某个 $R_d$ 中，只须取 $b\mid p^d-1$。另一端的情形是}{Roots of unity of order $b$ prime to $p$ lie in $R_d$ whenever $b\mid p^d-1$. At the opposite extreme we have}
+\[
+       T_j=\Q_p(\zeta_{p^j}),\qquad T_0=\Q_p .
+\]
+\lemma{kwcyclic}{完全分歧的分圆扩张}{Totally ramified cyclotomic extensions}
+\bi{$T_j$ 完全分歧，Galois 群是 $U_{p^j}$。若 $p$ 为奇素数，$T_{r+1}$ 有唯一的 $p^r$ 次子域 $V_r$，它是循环扩张。若 $p=2$，则 $\Gal(T_{r+2}/\Q_2)\simeq C_2\times C_{2^r}$，其中 $C_n$ 表示 $n$ 阶循环群。}{The field $T_j$ is totally ramified with Galois group $U_{p^j}$. For odd $p$ the unique subfield of $T_{r+1}$ of degree $p^r$, denoted by $V_r$, is cyclic. For $p=2$ we have $\Gal(T_{r+2}/\Q_2)\simeq C_2\times C_{2^r}$, where $C_n$ denotes the cyclic group of order $n$.}
+
+\begin{pf}
+\bi{对 $j\ge1$，$\Phi_{p^j}(1+X)$ 的常数项为 $p$。令 $Y=X^{p^{j-1}}$，模 $p$ 后有}{For $j\ge1$ the constant term of $\Phi_{p^j}(1+X)$ is $p$. Put $Y=X^{p^{j-1}}$. Modulo $p$,}
+\[
+ Y\Phi_{p^j}(1+X)=Y\sum_{h=0}^{p-1}(1+Y)^h=(1+Y)^p-1=Y^p.
+\]
+\bi{故多项式满足 Eisenstein 条件。根 $\zeta_{p^j}-1$ 是素元，次数为 $\varphi(p^j)$。由对单位根的作用即得群的同构。}{This is the Eisenstein criterion. The root $\zeta_{p^j}-1$ is a uniformizer and the degree is $\varphi(p^j)$, so the action on roots of unity gives the claimed isomorphism.}
+
+\bi{奇素数时，$v_p((1+p)^{p^i}-1)=i+1$。事实上，将 $1+cp^{i+1}$（$p\nmid c$）取 $p$ 次幂，除常数项外只有一次项的赋值为 $i+2$，其余更高。故 $1+p$ 生成模 $p^{r+1}$ 的主单位群，取阶与 $p$ 互素部分的固定域即得 $V_r$。在二处，$v_2(5^{2^i}-1)=i+2$，因为每次平方所添的因子 $5^{2^i}+1$ 恰含一个因子二。于是 $5$ 生成模四余一的单位，再添 $-1$ 即得全部单位，两群交平凡。}{For odd primes, $v_p((1+p)^{p^i}-1)=i+1$. Indeed, in the expansion of the $p$-th power of $1+cp^{i+1}$ with $p\nmid c$, the linear term has valuation $i+2$ and all higher terms have larger valuation. Thus $1+p$ generates the principal units modulo $p^{r+1}$. The prime-to-$p$ part of the group has fixed field $V_r$. At two, $v_2(5^{2^i}-1)=i+2$ since each squaring introduces a factor $5^{2^i}+1$ of valuation one. Hence $5$ generates the units congruent to one modulo four, and $-1$ generates a complement.}
+\end{pf}
+
+\prop{kwdegree}{局部 Abel 扩张的次数上界}{Sharp degree bounds for local abelian extensions}
+\bi{给定素数 $\ell$ 与 $r\ge1$。考虑所有满足 $g^{\ell^r}=1$ 的有限 Abel 群所对应的 $\Q_p$ 上的 Galois 扩张。置 $s=\min(r,v_\ell(p-1))$，以 $W_s$ 表示 $T_1$ 中唯一的 $\ell^s$ 次子域。下表给出最大的扩张 $B$。}{Fix a prime $\ell$ and $r\ge1$. Consider finite abelian extensions of $\Q_p$ whose Galois groups satisfy $g^{\ell^r}=1$ for every element. Put $s=\min(r,v_\ell(p-1))$ and let $W_s$ be the unique subfield of $T_1$ of degree $\ell^s$. The largest extension $B$ in each case is as follows.}
+\begin{ctable}{cccc}
+\toprule
+\bi{条件}{Case}&$[B:\Q_p]$&$B$&$\Gal(B/\Q_p)$\\\midrule
+$\ell\ne p$&$\ell^{r+s}$&$R_{\ell^r}W_s$&$C_{\ell^r}\times C_{\ell^s}$\\
+$\ell=p>2$&$p^{2r}$&$R_{p^r}V_r$&$C_{p^r}\times C_{p^r}$\\
+$\ell=p=2$&$2^{2r+1}$&$R_{2^r}T_{r+2}$&$C_{2^r}\times C_2\times C_{2^r}$\\
+\bottomrule
+\end{ctable}
+\bi{表中各域的构造已由前两条结果给出。未分歧扩张与完全分歧扩张的交只能是基域，故这两类 Galois 扩张合成后群为直积。只需证明第二列的次数上界。事实上，对任一同类扩张 $A$，限制给出单射}{The last two results construct all three fields. An unramified and a totally ramified extension meet only in the ground field, so the Galois groups multiply as indicated. It suffices to prove the upper bounds in the second column. Indeed, given any extension $A$ in the class, restriction embeds}
+\[
+   \Gal(AB/\Q_p)\hookrightarrow\Gal(A/\Q_p)\times\Gal(B/\Q_p).
+\]
+\bi{于是 $AB$ 也在此类中，次数上界迫使 $AB=B$。}{Thus $AB$ belongs to the same class and the degree bound forces $AB=B$.}
+
+\prstep{第一行的证明。}{Proof of the first row.}
+\bi{设 $G=\Gal(L/\Q_p)$ 满足第一行条件。循环群 $G/I$ 的阶至多为 $\ell^r$。取 $L$ 的素元 $\pi$，定义}{Suppose $G=\Gal(L/\Q_p)$ satisfies the hypotheses of the first row. The cyclic quotient $G/I$ has order at most $\ell^r$. For a uniformizer $\pi$ of $L$ put}
+\[
+          \theta:I\to k_L^\times,\qquad
+          \theta(\sigma)=\overline{\sigma(\pi)/\pi}.
+\]
+\bi{惯性群固定单位的剩余类，所以将 $\pi$ 换成 $u\pi$ 不改变 $\theta$。同理，展开 $\sigma\tau(\pi)/\pi$ 即见 $\theta$ 是同态。若 $\sigma\in\ker\theta$ 固定 $\pi$，它便固定 $R_f(\pi)=L$。否则可写成}{Inertia fixes the residue of each unit, so replacing $\pi$ by $u\pi$ leaves $\theta$ unchanged. For the same reason, factoring $\sigma\tau(\pi)/\pi$ shows that $\theta$ is a homomorphism. If $\sigma\in\ker\theta$ fixes $\pi$, it fixes $R_f(\pi)=L$. Otherwise write}
+\[
+     \sigma(\pi)\equiv\pi+c\pi^j\bmod\pi^{j+1},\qquad
+     c\in\oh_L^\times,\quad j\ge2 .
+\]
+\bi{迭代 $d$ 次，$c$ 换成 $dc$。取 $d=\ord(\sigma)$ 便有 $p\mid d$，矛盾。故 $\theta$ 单射。取剩余域 Frobenius 的提升 $g$，用 $g^{-1}\pi$ 作素元，得}{Iterating $d$ times replaces $c$ by $dc$. Taking $d=\ord(\sigma)$ would give $p\mid d$, a contradiction. Thus $\theta$ is injective. Lift Frobenius to $g$ and use $g^{-1}\pi$ as uniformizer. Then}
+\[
+      \theta(\sigma)=\theta(g\sigma g^{-1})=\theta(\sigma)^p,
+\]
+\bi{第一步用了交换性。故 $I$ 嵌入 $\F_p^\times$，其阶整除 $\gcd(p-1,\ell^r)=\ell^s$。这就证明了第一行。例如 $p=7,\ell=2,r=3$ 时，最大次数为 $8\cdot2=16$。}{where the first equality uses commutativity. Thus $I$ embeds in $\F_p^\times$ and its order divides $\gcd(p-1,\ell^r)=\ell^s$. This proves the first row. For example, with $p=7,\ell=2,r=3$ the largest degree is $8\cdot2=16$.}
+\proofend
+
+\sct{kwodd}{Kummer 根式与主单位群}{Kummer radicals and principal units}
+
+\bi{在剩余特征为 $p$ 时，若 $p$ 整除群阶，上述迭代就不再导出矛盾。将有限 Abel $p$ 群写成 $d$ 个非平凡循环群的直积。取商得到 $C_p^d$。如果能证明 $d\le2$，那么指数整除 $p^r$ 就意味着群阶至多为 $p^{2r}$。}{In residue characteristic $p$ the iteration gives no contradiction once $p$ divides the group order. A finite abelian $p$-group with $d$ nontrivial cyclic factors has a quotient $C_p^d$. If we can prove $d\le2$, a bound of $p^r$ on the exponent will give the desired order bound $p^{2r}$.}
+
+\lemma{kwkummer}{独立的根式类}{Independent radical classes}
+\bi{设 $F$ 含有本原 $p$ 次单位根，$\Gal(M/F)=C_p^d$。则可取 $y_i\in M^\times$ 使 $a_i=y_i^p\in F$，且 $[a_i]$ 在 $\F_p$ 向量空间 $F^\times/F^{\times p}$ 中线性无关。}{Suppose $F$ contains a primitive $p$-th root of unity and $\Gal(M/F)=C_p^d$. There are elements $y_i\in M^\times$ with $a_i=y_i^p\in F$ such that the classes $[a_i]$ are independent in the $\F_p$-vector space $F^\times/F^{\times p}$.}
+\begin{pf}
+\bi{取各直因子的生成元 $h_i$。在其余生成元的共同固定域上，$h_i$ 非平凡且可对角化，因为 $X^p-1$ 分裂且无重根。取非平凡特征值对应的特征向量，必要时取其适当次幂，得}{Choose generators $h_i$ of the factors. On the fixed field of the other generators, $h_i$ acts nontrivially and is diagonalizable since $X^p-1$ splits with simple roots. Raise an eigenvector with nontrivial eigenvalue to a suitable power to obtain}
+\[
+       h_i(y_i)=\zeta_p y_i,\qquad h_j(y_i)=y_i\quad(j\ne i).
+\]
+\bi{于是 $y_i^p$ 被全群固定。若 $\prod a_i^{b_i}=z^p$，$z\in F^\times$，则 $\prod y_i^{b_i}/z$ 是 $F$ 中的单位根。逐个施行 $h_i$ 得 $p\mid b_i$。}{Now $y_i^p$ is fixed by the whole group. If $\prod a_i^{b_i}=z^p$ with $z\in F^\times$, then $\prod y_i^{b_i}/z$ is a root of unity in $F$. Applying $h_i$ gives $p\mid b_i$ for each index.}
+\end{pf}
+
+\bi{设 $p$ 为奇素数，$\Gal(E/\Q_p)=C_p^d$。令 $F=\Q_p(\zeta_p)$，$M=EF$。因次数互素，合成域的群为直积。记 $\D=\Gal(F/\Q_p)$，使它逐点固定 $E$，并由 $\tau(\zeta_p)=\zeta_p^{\chi(\tau)}$ 定义 $\chi:\D\overset\sim\to\F_p^\times$。上一引理用于 $M/F$ 时，根式类都在下列子空间中}{ Take $p$ odd and $\Gal(E/\Q_p)=C_p^d$. Put $F=\Q_p(\zeta_p)$ and $M=EF$. Coprime degrees give a direct product. Let $\D=\Gal(F/\Q_p)$ act trivially on $E$ and define $\chi:\D\overset\sim\to\F_p^\times$ by $\tau(\zeta_p)=\zeta_p^{\chi(\tau)}$. The radical classes supplied by the lemma for $M/F$ all lie in}
+\begin{equation}\label{eq:kww}
+       W=\{[a]\in F^\times/F^{\times p}:
+              [\tau(a)]=[a]^{\chi(\tau)}\quad(\tau\in\D)\}.
+\end{equation}
+\bi{事实上，取 $c$ 代表 $\chi(\tau)$。由 $\tau h_i=h_i\tau$，$\tau y_i$ 与 $y_i^c$ 对每个生成元的特征值都相同，故二者之比在 $F$ 中。取 $p$ 次幂即得 \eq{kww}。}{Indeed, choose an integer $c$ representing $\chi(\tau)$. Since $\tau h_i=h_i\tau$, the elements $\tau y_i$ and $y_i^c$ have the same eigenvalue for every generator. Their ratio lies in $F$. Taking $p$-th powers gives \eq{kww}.}
+
+\lemma{kwunits}{主单位的幂映射}{Powers of principal units}
+\bi{令 $\pi=\zeta_p-1$，$J_j=1+\pi^j\oh_F$。则 $J_1^p=J_{p+1}$。}{For $\pi=\zeta_p-1$ and $J_j=1+\pi^j\oh_F$ we have $J_1^p=J_{p+1}$.}
+\begin{pf}
+\bi{模 $\pi^2$ 有 $\zeta_p^k\equiv1+k\pi$，故 $J_1=\mu_pJ_2$。当 $j\ge2$ 时，$v_F(p)=p-1$ 给出}{Since $\zeta_p^k\equiv1+k\pi$ modulo $\pi^2$, we have $J_1=\mu_pJ_2$. For $j\ge2$ the equality $v_F(p)=p-1$ gives}
+\[
+          (1+b\pi^j)^p\equiv1+pb\pi^j\pmod{\pi^{j+p}}.
+\]
+\bi{被略去的项赋值至少为 $\min(p-1+2j,pj)\ge j+p$。每个商 $J_j/J_{j+1}$ 由系数 $\bar b$ 识别为 $\F_p$ 的加法群。因此取 $p$ 次幂给出同构}{The omitted terms have valuation at least $\min(p-1+2j,pj)\ge j+p$. The coefficient $\bar b$ identifies each quotient $J_j/J_{j+1}$ with the additive group of $\F_p$. Raising to the $p$-th power therefore induces isomorphisms}
+\[
+ J_j/J_{j+1}\longrightarrow J_{j+p-1}/J_{j+p},
+      \qquad \bar b\longmapsto\overline{p/\pi^{p-1}}\,\bar b .
+\]
+\bi{给定 $z\in J_{p+1}$，从 $j=2$ 起，逐次选取 $b_j$，使 $z$ 除以 $(1+b_j\pi^j)^p$ 等因子后的余项每次深入一层。乘积 $\prod_{j\ge2}(1+b_j\pi^j)$ 收敛于 $J_2$，其 $p$ 次幂即 $z$。在 $j=1$ 时末项不能略去，第一步分出 $\mu_p$ 正是为此。}{Given $z\in J_{p+1}$, start at $j=2$ and choose $b_j$ successively so that dividing $z$ by the factors $(1+b_j\pi^j)^p$ moves the remainder one step deeper each time. The product $\prod_{j\ge2}(1+b_j\pi^j)$ converges in $J_2$ to a $p$-th root of $z$. At $j=1$ the last binomial term cannot be dropped, which explains the preliminary removal of $\mu_p$.}
+\end{pf}
+
+\prstep{第二行的证明。}{Proof of the second row.}
+\bi{对 $[a]\in W$，取 $c=\chi(\tau)\ne1$。于是 $(1-c)v_F(a)\equiv0\bmod p$。除以一个 $p$ 次幂可使 $a$ 为单位。剩余域上 $x^p=x$，再除以一个单位的 $p$ 次幂可使 $a\in J_1$。若 $y^p\in J_1$，则 $y\in J_1$，故可将 $W$ 看成 $J_1/J_{p+1}$ 的子空间。}{For $[a]\in W$ choose $c=\chi(\tau)\ne1$. Then $(1-c)v_F(a)\equiv0\bmod p$. Dividing by a $p$-th power makes $a$ a unit. Since $x^p=x$ in the residue field, division by a $p$-th power of a unit brings us to $a\in J_1$. As $y^p\in J_1$ implies $y\in J_1$, we may view $W$ as a subspace of $J_1/J_{p+1}$.}
+
+\bi{由 $\tau(\pi)\equiv c\pi\bmod\pi^2$，$\tau$ 在第 $j$ 层 $J_j/J_{j+1}$ 上的作用是乘 $c^j$。若某个非零类的第一项出现在这层，\eq{kww} 迫使 $c^j=c$ 对每个 $c\in\F_p^\times$ 成立。故在 $1\le j\le p$ 中只有 $j=1,p$ 两种可能。投影 $W\to J_1/J_2$ 的像至多一维，核包含于 $J_p/J_{p+1}$，也至多一维。于是 $d\le\dim W\le2$，第二行得证。}{By $\tau(\pi)\equiv c\pi\bmod\pi^2$ the action of $\tau$ on layer $j$, namely $J_j/J_{j+1}$, is multiplication by $c^j$. If a nonzero class first appears there, \eq{kww} requires $c^j=c$ for every $c\in\F_p^\times$. In the range $1\le j\le p$ only $j=1,p$ are possible. The projection $W\to J_1/J_2$ has image of dimension at most one and kernel contained in $J_p/J_{p+1}$, also of dimension one. Thus $d\le\dim W\le2$, as required.}
+\proofend
+
+\sct{kwtwo}{二进平方类与循环四次扩张}{Dyadic square classes and cyclic quartics}
+\bi{由 \rref{localsquare}，$\Q_2^\times/\Q_2^{\times2}$ 有八个元素。赋值的奇偶占一维，奇单位模八的类占两维。由 \rref{kwkummer}，群至多有三个非平凡循环因子。这只给出 $2^{3r}$ 的上界。还须指出有一个因子的阶不能超过二。}{By \rref{localsquare}, $\Q_2^\times/\Q_2^{\times2}$ has eight elements. The parity of the valuation contributes one dimension and odd units modulo eight contribute two. By \rref{kwkummer} there are at most three nontrivial cyclic factors. This gives only $2^{3r}$. We need a restriction on the order of one factor.}
+
+\lemma{kwquartic}{循环四次扩张的范数条件}{A norm obstruction to a cyclic quartic}
+\bi{没有 $\Q_2$ 的循环四次扩张包含 $F=\Q_2(\ii)$。}{No cyclic quartic extension of $\Q_2$ contains $F=\Q_2(\ii)$.}
+\begin{pf}
+\bi{若有这样的扩张，取 Galois 群生成元 $\sigma$。于是 $\sigma^2$ 的固定域是 $F$。取 $z$ 使 $y=z-\sigma^2z\ne0$。因 $\sigma^2 y=-y$，有}{Suppose otherwise, and let $\sigma$ generate the Galois group. The fixed field of $\sigma^2$ is $F$. Choose $z$ with $y=z-\sigma^2z\ne0$. Since $\sigma^2 y=-y$,}
+\[
+           b=\sigma(y)/y\in F,\qquad b\sigma(b)=-1 .
+\]
+\bi{写 $b=x+\ii t$，便有 $x^2+t^2=-1$。将 $(x,t,1)$ 同乘二的适当次幂，使三项都是二进整数，且至少一项为单位。三个平方的和模四为零，迫使三项全为偶数，矛盾。}{Writing $b=x+\ii t$ gives $x^2+t^2=-1$. Scale $(x,t,1)$ by a power of two to obtain integral coordinates, at least one a unit. The sum of three squares can vanish modulo four only if all three coordinates are even.}
+\end{pf}
+
+\prstep{第三行的证明。}{Proof of the third row.}
+\bi{将待考察的域 $A$ 换成 $A'=A(\ii)$，指数仍整除 $2^r$。限制给出满射 $\psi:\Gal(A'/\Q_2)\to C_2$。若所有非平凡循环因子的阶都被四整除，只要把各生成元的像 $0,1$ 看成模四的数，便得到一个提升到 $C_4$ 的满射。其核的固定域违反 \rref{kwquartic}。故必有一个二阶因子，其余至多两个因子的阶各不超过 $2^r$。于是}{Replace $A$ by $A'=A(\ii)$. The exponent still divides $2^r$. Restriction gives a surjection $\psi:\Gal(A'/\Q_2)\to C_2$. If every nontrivial cyclic factor had order divisible by four, reading the images $0,1$ of its generators modulo four would lift this map to a surjection onto $C_4$. The fixed field of the kernel would contradict \rref{kwquartic}. Thus one factor has order two and at most two others have order at most $2^r$. Hence}
+\[
+              [A:\Q_2]\le[A':\Q_2]\le 2^{2r+1}.
+\]
+\bi{例如 $r=2$ 时，$R_4\Q_2(\zeta_{16})$ 的次数为 $32$，恰好达到上界。至此 \rref{kwdegree} 的证明完成。}{For $r=2$ the field $R_4\Q_2(\zeta_{16})$ attains the bound $32$. This finishes the proof of \rref{kwdegree}.}
+\proofend
+
+\thm{localKW}{局部 Kronecker–Weber 定理}{Local Kronecker–Weber theorem}
+\bi{每个有限 Abel 扩张 $A/\Q_p$ 都包含于某个 $R_dT_a$，因而包含于某个 $\Q_p(\zeta_b)$。}{Every finite abelian extension $A/\Q_p$ lies in some $R_dT_a$, hence in some $\Q_p(\zeta_b)$.}
+\begin{pf}
+\bi{将群投影到各个素数的主分量。各投影的核交平凡，相应固定域的合成是 $A$。每一项均适用 \rref{kwdegree}。取各项未分歧次数的最小公倍数为 $d$，取所用 $p$ 幂次单位根的最大指数为 $a$ 即可。}{Project the group onto its primary factors. The kernels have trivial intersection, so their fixed fields generate $A$. Apply \rref{kwdegree} to each. Take $d$ to be the least common multiple of the unramified degrees and $a$ the largest exponent of $p$ in the orders of the roots of unity used.}
+\end{pf}
+\source{\bi{关于局部单位群和另一种证明，参见 Snowden，\citeppr{kwunits}{2}{第 2 节}，以及 Sutherland，\citeppr{kw}{1}{定理 19.2}。}{For the local units and a different proof see Snowden, \citeppr{kwunits}{2}{§2}, and Sutherland, \citeppr{kw}{1}{Theorem 19.2}.}}
+
+\sct{kwmink}{判别式与有限处的分歧}{Discriminants and finite ramification}
+\bi{每个局部域 $\Q_p$ 都有任意次数的未分歧扩张。若要求一个数域在所有有限处都未分歧，答案却只有 $\Q$。这一点使我们在整体证明中可以舍去每个 $R_d$。}{Every local field $\Q_p$ admits unramified extensions of all degrees. The only number field unramified at every finite prime is $\Q$. This fact will allow us to discard the fields $R_d$ in the global proof.}
+
+\lemma{kwdisc}{判别式的素因子}{Prime divisors of the discriminant}
+\bi{数域 $K$ 中分歧的素数恰为整基的迹行列式 $D_K$ 的素因子。}{The primes ramified in a number field $K$ are precisely the prime divisors of the trace determinant $D_K$ of an integral basis.}
+\begin{pf}
+\bi{迹配对模 $p$ 后就是 $\oh_K/p\oh_K$ 上的迹配对，因为乘法矩阵可以逐项约化。若 $p$ 未分歧，由中国剩余定理所得各因子是有限可分域扩张，迹配对非退化。若有重因子，环中有非零幂零元 $x$。对任意 $y$，乘 $xy$ 是幂零映射，迹为零，故配对退化。}{Reduction modulo $p$ gives the trace pairing of $\oh_K/p\oh_K$, since multiplication matrices reduce entry by entry. At an unramified prime $p$, the Chinese remainder theorem gives a product of finite separable fields, with nondegenerate trace pairing. A repeated factor gives a nonzero nilpotent $x$. For every $y$, multiplication by $xy$ is nilpotent and has trace zero, so the pairing degenerates.}
+\end{pf}
+
+\thm{kwminkowski}{Minkowski 判别式界}{Minkowski's discriminant bound}
+\bi{设 $K$ 的次数为 $n=u+2v$，其中 $u$ 是实嵌入数，$v$ 是复嵌入的共轭对数。则}{Let $K$ have degree $n=u+2v$, with $u$ real embeddings and $v$ pairs of complex conjugate embeddings. Then}
+\begin{equation}\label{eq:kwmink}
+                 \sqrt{|D_K|}\ \ge\ \left(\frac{\pi}{4}\right)^v\frac{n^n}{n!}.
+\end{equation}
+\bi{特别地，$n>1$ 时至少有一个有限素数分歧。}{In particular, some finite prime ramifies if $n>1$.}
+
+\begin{pf}
+\bi{在 $\R^u\times\C^v$ 中，$\oh_K$ 的像是余体积 $2^{-v}\sqrt{|D_K|}$ 的格。事实上，整基的嵌入矩阵的行列式平方就是 $D_K$，每对共轭行改取实部和虚部使绝对值减半。考虑对称凸体}{In $\R^u\times\C^v$ the lattice obtained from $\oh_K$ has covolume $2^{-v}\sqrt{|D_K|}$. Indeed, the determinant of the matrix of embeddings of an integral basis squares to $D_K$, and replacing each conjugate pair of rows by real and imaginary parts halves its absolute value. Consider the symmetric convex body}
+\[
+ B_t=\left\{(x,z):\sum |x_i|+2\sum |z_j|\le t\right\},
+   \qquad \vol B_t=2^u(\pi/2)^v\,t^n/n! .
+\]
+\bi{对实坐标取绝对值，对复坐标用极坐标 $r=2|z|$，体积元分别贡献 $2\,\dd x$ 与 $(\pi/2)r\,\dd r$。余下的积分是单纯形上各 $r$ 之积的积分，每个 $r$ 可看成两个非负坐标之和，故得 $n$ 维单纯形体积 $t^n/n!$。}{Take absolute values on the real axes and use polar coordinates $r=2|z|$ on each complex plane. The measures become $2\,\dd x$ and $(\pi/2)r\,\dd r$. Each factor $r$ in the remaining simplex integral accounts for splitting $r$ as a sum of two nonnegative coordinates. This gives the volume $t^n/n!$ of an $n$-dimensional simplex.}
+
+\bi{若 $\vol B_t$ 大于格余体积的 $2^n$ 倍，把 $\frac12 B_t$ 按格平移到一个基本平行多面体内，必有两点重合。原来两点之差是 $B_t$ 中的非零格点，对应一个非零代数整数 $\alpha$。由算术几何平均不等式，}{If $\vol B_t$ exceeds $2^n$ times the covolume, translate the pieces of $\frac12 B_t$ into a fundamental parallelepiped. Two distinct points must coincide there. Their difference gives a nonzero lattice point of $B_t$, corresponding to a nonzero algebraic integer $\alpha$. Arithmetic and geometric means give}
+\[
+                  1\le |N_{K/\Q}\alpha|\le(t/n)^n .
+\]
+\bi{因此 $t<n$ 时体积不能超过上述界，令 $t\uparrow n$ 得 \eq{kwmink}。又 $n^n/n!\ge2^{n-1}$，因为相邻两项之比为 $(1+1/n)^n\ge2$。配合 $v\le n/2$，右端在 $n\ge2$ 时严格大于一。应用 \rref{kwdisc} 即可。}{Thus for $t<n$ the volume cannot exceed the stated threshold. Let $t\uparrow n$ to obtain \eq{kwmink}. Also $n^n/n!\ge2^{n-1}$, since the ratio of consecutive terms is $(1+1/n)^n\ge2$. With $v\le n/2$ this makes the right side strictly greater than one for $n\ge2$. Now apply \rref{kwdisc}.}
+\end{pf}
+\source{\bi{参见 Sutherland，\citeppr{disc}{6}{定理 12.19}与 \citeppr{mink}{9}{推论 14.27}。}{See Sutherland, \citeppr{disc}{6}{Theorem 12.19} and \citeppr{mink}{9}{Corollary 14.27}.}}
+
+\sct{kronecker}{惯性群与整体分圆嵌入}{Inertia and the global cyclotomic embedding}
+
+\lemma{kwinert}{惯性群的生成性}{Generation by inertia}
+\bi{若 $L/\Q$ 为有限 Abel 扩张，则每个素数 $p$ 上方的惯性群 $I_p$ 与上方素理想的选取无关，且}{For a finite abelian extension $L/\Q$, the inertia group $I_p$ at $p$ is independent of the prime above it, and}
+\[
+        \Gal(L/\Q)=\langle I_p:p\text{ \bi{为素数}{prime}}\rangle,
+        \qquad [L:\Q]\le\prod_p|I_p| .
+\]
+\begin{pf}
+\bi{同一素数上方的惯性群彼此共轭，故相同。惯性群限制到 Galois 子扩张时仍满射到惯性群，可由 \rref{decompprimes} 及分歧指数的乘法性看出。因此各 $I_p$ 生成的群的固定域在所有有限处均未分歧，由 \rref{kwminkowski} 只能是 $\Q$。由于各群交换，相乘给出从直积到全群的满射。}{Inertia groups over the same prime are conjugate, hence equal. Restriction maps inertia onto inertia in Galois subextensions by \rref{decompprimes} and multiplicativity of ramification indices. The fixed field of the subgroup generated by all $I_p$ is therefore unramified at every finite prime and must be $\Q$ by \rref{kwminkowski}. Since the groups commute, multiplication maps their product onto the full group.}
+\end{pf}
+
+\bi{完备化时，Galois 群换成分解群，惯性群不变。事实上，保持给定素理想的自同构保持赋值，唯一延拓到完备化。反过来，由正规性，每个局部自同构都将原数域映到自身，且保持该素理想。局部扩张也是正规可分的，因为它仍是原分裂多项式的分裂域。固定相容的嵌入后，合成域的完备化就是完备化的合成，因后者是同时包含两个数域的最小完备子域。}{On completion the Galois group becomes the decomposition group and inertia stays the same. An automorphism preserving the chosen prime preserves the valuation and extends uniquely to the completion. Conversely, normality ensures that every local automorphism preserves the original field, and it fixes the chosen prime. The local field extension is again Galois since it is a splitting field of the same separable polynomial. With compatible embeddings, completion commutes with composita, since the compositum of the completions is the smallest complete subfield containing both fields.}
+
+\prstep{\rref{globalKW} 的证明。}{Proof of \rref{globalKW}.}
+\bi{记 $S$ 为 $K$ 中分歧的有限素数集。由 \rref{kwdisc}，$S$ 有限。对每个 $p\in S$ 取一处完备化。其 Galois 群交换，故由 \rref{localKW} 可取}{Let $S$ be the set of finite primes ramified in $K$. By \rref{kwdisc}, $S$ is finite. At each $p\in S$ choose a completion. Its Galois group is abelian, so by \rref{localKW} we can arrange that}
+\[
+ K_v\subseteq R_{d_p}T_{a_p},\qquad
+ m=\prod_{p\in S}p^{a_p},\qquad L=K\Q(\zeta_m).
+\]
+\bi{对 $p\notin S$，两个未分歧扩张的合成仍未分歧。对 $p\in S$，把 $R_{d_p}$ 及阶与 $p$ 互素的 $m$ 次单位根一并放进 $R_D$。于是 $L$ 的相应完备化包含在 $R_DT_{a_p}$ 中。后者的分歧指数恰为 $\varphi(p^{a_p})$，因为它包含 $T_{a_p}$，剩余次数又至少为 $D$。应用 \rref{kwinert}，}{At $p\notin S$ the compositum of the two unramified extensions is unramified. At $p\in S$ choose $R_D$ containing both $R_{d_p}$ and the roots of unity of order dividing $m$ and prime to $p$. The completion of $L$ then lies in $R_DT_{a_p}$. This field has ramification index exactly $\varphi(p^{a_p})$ since it contains $T_{a_p}$ and has residue degree at least $D$. By \rref{kwinert},}
+\[
+       \varphi(m)\le [L:\Q]\le\prod_{p\in S}|I_p|
+                \le\prod_{p\in S}\varphi(p^{a_p})=\varphi(m).
+\]
+\bi{故 $L=\Q(\zeta_m)$，即 $K\subseteq\Q(\zeta_m)$。}{Thus $L=\Q(\zeta_m)$ and $K\subseteq\Q(\zeta_m)$.}
+\proofend
+
+\bi{从群的角度看，限制到 $\Q(\zeta_m)$ 在每个 $I_p$ 上单射，且像只落在 $U_{p^{a_p}}$ 这一因子中。后一性质来自与 $p$ 互素的单位根有互异的约化。各因子彼此独立，所以限制在整个群上也单射。至于最小的模数，须再用 \rref{conductorq}。例如 $\Q(\sqrt5)$ 的非平凡自同构在 $E_5$ 中的提升有四阶，分圆域本身的群指数可以增大。}{In group terms, restriction to $\Q(\zeta_m)$ is injective on each $I_p$ and its image there lies in the single factor $U_{p^{a_p}}$. The latter assertion follows because roots of order prime to $p$ have distinct reductions. Independence of the factors makes restriction injective on the whole group. To identify the least modulus use \rref{conductorq}. The exponent can increase on passage to the cyclotomic field. For example, the nontrivial automorphism of $\Q(\sqrt5)$ lifts to elements of order four in $E_5$.}
+
+\exercises{kw}
+\task{maxpp}{\bi{对奇素数 $p$，求 $\Q_p$ 上所有指数整除 $p$ 的有限 Abel 扩张的合成域。其中有多少个 $p$ 次子域？}{For an odd prime $p$ find the compositum of all finite abelian extensions of $\Q_p$ of exponent dividing $p$. How many subfields of degree $p$ does it have?}}{\bi{由 \rref{kwdegree} 得 $R_pV_1$，其 $e=f=p$。群 $C_p^2$ 中共有 $(p^2-1)/(p-1)=p+1$ 条直线，每条对应一个 $p$ 次子域，只有 $R_p$ 未分歧。}{By \rref{kwdegree} the field is $R_pV_1$ with $e=f=p$. The group $C_p^2$ has $(p^2-1)/(p-1)=p+1$ lines, each giving a degree $p$ subfield. Only $R_p$ is unramified.}}
+\task{maxdyadic}{\bi{求 $\Q_2$ 的所有二次扩张的合成域及其中的未分歧二次子域。}{Find the compositum of all quadratic extensions of $\Q_2$ and its unramified quadratic subfield.}}{\bi{$-1,5$ 生成模八的奇单位，$2$ 控制赋值奇偶。配方即得合成域 $\Q_2(\ii,\sqrt2,\sqrt5)$。因 $(1+\sqrt5)/2$ 满足的 $X^2-X-1$ 模二不可约，$\Q_2(\sqrt5)$ 就是 $R_2$。}{The elements $-1,5$ generate the odd units modulo eight and $2$ accounts for valuation parity. Completing the square gives $\Q_2(\ii,\sqrt2,\sqrt5)$. The element $(1+\sqrt5)/2$ satisfies $X^2-X-1$, irreducible modulo two, so $\Q_2(\sqrt5)$ is $R_2$.}}
+\task{isolateinertia}{\bi{为何仅知映射在各个生成子群上单射还不够？举一个二阶群的例子。}{Why is injectivity on each generating subgroup insufficient? Give an example using groups of order two.}}{\bi{$C_2\times C_2\to C_2$ 的加法映射在每一因子上单射，但核为对角线。上面的证明用到不同 $I_p$ 落在不同直积因子内。}{Addition $C_2\times C_2\to C_2$ is injective on each factor but kills the diagonal. In the proof the images of different $I_p$ lie in different factors.}}
+

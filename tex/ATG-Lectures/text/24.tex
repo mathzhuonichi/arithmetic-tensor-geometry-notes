@@ -1,0 +1,267 @@
+\ch{crossing}{交叉配对分解的最优秩指数}{Optimal rank exponents for crossing pairings}
+
+\bi{在圆周上依次标出 $i,j,k,l$。用弦连接取值相同的指标，等式 $i=k,\ j=l$ 对应的两条弦在圆内相交。另两种配对都没有交点。要把第一种配对写成后两种的线性组合，需要多少项？}{Mark four points $i,j,k,l$ in order around a circle. Draw a chord between indices that are required to agree. The two chords for $i=k,\ j=l$ intersect, whereas the other two pairings have disjoint chords. How many terms do we need to express the crossing in terms of the two other pairings?}
+
+\sct{crossing}{交叉张量的两种配对分解}{Two pairings of the crossing tensor}
+\bi{设 $Y_{ijkl}=\I_{i=k}\I_{j=l}$，各指标取 $1,\ldots,d$。先看 $d=2$。记 $I$ 为单位矩阵，则}{Write $Y_{ijkl}=\I_{i=k}\I_{j=l}$, with indices in $1,\ldots,d$. For $d=2$ the problem has a particularly simple solution. Denote the identity matrix by $I$. Then}
+\[
+  E=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+             Y_{ijkl}=E_{ij}E_{kl}+I_{il}I_{jk}.
+\]
+\bi{这是因为 $I_{ik}I_{jl}-I_{il}I_{jk}$ 是 $I$ 的二阶子式，行、列的次序决定了符号。将这个恒等式逐位相乘，所得各项往往在不同的位上选用不同的配对。这一点在下面的问题中颇为要紧。}{Indeed, $I_{ik}I_{jl}-I_{il}I_{jk}$ is a second order minor of $I$ with the indicated row and column orders. Multiplying copies of the identity, one for each bit of an index, produces terms that use different pairings on different bits. The distinction matters in the following problem.}
+
+\bi{现在令 $d=2^n$，寻找实张量 $Z=U+V$，其中}{Now let $d=2^n$ and look for real tensors $Z=U+V$ with}
+\begin{equation}\label{eq:parts}
+ U_{ijkl}=\sum_{a=1}^r A_a(i,j)B_a(k,l),\qquad
+ V_{ijkl}=\sum_{b=1}^s C_b(i,l)D_b(j,k).
+\end{equation}
+\bi{$r,s\ge1$ 分别是 $U,V$ 沿 $ij\mid kl$ 和 $il\mid jk$ 的平坦秩上界。允许某一项为零。对和 $Z$ 规定如下的近似条件。}{The integers $r,s\ge1$ bound the flattening ranks of $U,V$ across $ij\mid kl$ and $il\mid jk$, respectively. Either summand may vanish. We impose the following approximation conditions on the sum $Z$.}
+\begin{equation}\label{eq:tol}
+    Y=Z+L+G,\qquad 2Z,\ G/4\ \bi{\text{整}}{\text{integral}},\qquad
+    \fn L\le d/16.
+\end{equation}
+\bi{$Y$ 恰有 $d^2$ 个一，故相对误差至多 $1/16$。若对所有充分大的 $n$ 都能做到 $\log r\le\rho n+o(n)$，$\log s\le\sigma n+o(n)$，称非负实数对 $(\rho,\sigma)$ 可行。}{There are $d^2$ ones in $Y$, so the relative error is at most $1/16$. Call a nonnegative pair $(\rho,\sigma)$ feasible if for every sufficiently large $n$ we can arrange $\log r\le\rho n+o(n)$ and $\log s\le\sigma n+o(n)$.}
+
+\thm{arc}{两种配对的指数区域}{Exponent region for the two pairings}
+\bi{可行的充要条件为}{Feasibility is equivalent to}
+\begin{equation}\label{eq:arc}
+                   \boxed{\rho^2+\sigma^2\ge4.}
+\end{equation}
+\bi{两个指数相同时，最小值为 $\sqrt2$。这是 \citeppr{feng}{97}{Pengbin Feng 的定理 14.3} 在固定精度下的一个特例。下面将从矩形的对角线导出下界，再用外代数在整数上构造达到下界的分解。}{In particular, the smallest common exponent is $\sqrt2$. This fixed-precision case of \citeppr{feng}{97}{Pengbin Feng’s Theorem 14.3} brings together two constructions. The diagonals of a rectangle give the lower bound. An exterior algebra supplies integral decompositions that attain it.}
+
+\begin{diagram}{左图的点代表秩的增长指数。右图转动一条直径，长方形的两条对角线始终长二。}{The left-hand coordinates are rank exponents. On the right both diagonals stay of length two as a diameter turns.}
+\begin{scope}[scale=1.31]
+ \fill[faint](0,2) arc(90:0:2)--(2.42,0)--(2.42,2.42)--(0,2.42)--cycle;
+ \draw[->,ink](0,0)--(2.62,0)node[right]{$\rho$};
+ \draw[->,ink](0,0)--(0,2.6)node[above]{$\sigma$};
+ \draw[thick,sea](2,0) arc(0:90:2);
+ \draw[slate,dashed](0,0)--(1.414,1.414);
+ \draw[brick,thick](.85,1.978)--(1.978,.85);
+ \fill[brick](1.414,1.414)circle(1.6pt);
+ \node[anchor=south west] at (1.39,1.46) {$\sqrt2,\sqrt2$};
+ \node[below] at (2,0) {$2$};\node[left] at (0,2){$2$};
+ \node at (.63,.45){\bi{不可行}{\small infeasible}};
+\end{scope}
+\begin{scope}[shift={(8.24,1.68)},scale=1.63]
+ \draw[slate!60] (0,0) circle (1);
+ \draw[ink] (34:1)--(214:1) (146:1)--(-34:1);
+ \draw[sea,very thick] (34:1) rectangle (214:1);
+ \draw[->,brick] (0,0)--(.829,0)node[midway,below]{$c$};
+ \draw[->,brick] (.829,0)--(34:1)node[midway,right]{$t$};
+ \foreach \a/\n/\pos in {34/i/above right,146/l/above left,214/k/below left,326/j/below right}{
+ \fill[ink](\a:1)circle(1.2pt)node[\pos]{$\n$};}
+\end{scope}
+\end{diagram}
+
+\sct{rectangle}{矩形嵌入与统一谱下界}{Rectangular placements and a uniform lower bound}
+\bi{把 $i,j,k,l$ 依次放在 $(c,t),(c,-t),(-c,-t),(-c,t)$，其中 $c,t>0,\ c^2+t^2=1$。每个 $d$ 值指标跨越一条直径。因此}{Place $i,j,k,l$ at $(c,t),(c,-t),(-c,-t),(-c,t)$ respectively, with $c,t>0$ and $c^2+t^2=1$. Each $d$-valued label spans a diameter. Hence}
+\[
+     w(Y)=4n,\quad \D(S)=2(c+t)\le2\sqrt2,\quad \chi=0.
+\]
+\bi{两条对角线在原点相交，所以 \rref{commonhub} 适用。在 \eq{params} 中取 $b=1,\ q=2,\ \varepsilon\le1/16$，得 $\theta\ge\theta_0=2/3-\log(19/16)>0$。三项的熵至多为 $\log3$，故}{The diagonals meet at the origin, so \rref{commonhub} applies. With $b=1,\ q=2,\ \varepsilon\le1/16$ in \eq{params} we have $\theta\ge\theta_0=2/3-\log(19/16)>0$. The entropy of three terms is at most $\log3$. Consequently}
+\begin{equation}\label{eq:circlelow}
+       \Pow(Z)\ge4n-\D(S)\frac{\log3}{\theta_0}.
+\end{equation}
+\bi{这个下界与矩形的长宽比无关。估计 $U,V$ 时却恰好要利用长宽比。}{This lower bound is independent of the aspect ratio. Our upper bounds on $U,V$ will depend on it.}
+
+
+\sct{hubs}{辅助点优化与指数区域的必要条件}{Auxiliary points and the necessary bound}
+\bi{在 $(h,0),(-h,0)$ 放两个辅助点，$h>0$。右点与 $i,j$ 各连一条 $d$ 维线，左点与 $k,l$ 同样连接，两点之间连一条 $r$ 维线。在右点用系数为 $A_a(i,j)$ 的线性泛函收缩，左点用 $B_a(k,l)$。中间的指标 $a$ 被求和，输出恰为 $U$。}{Put two auxiliary sites at $(h,0),(-h,0)$ for $h>0$. Connect the right one to $i,j$ by wires of dimension $d$, the left one to $k,l$ likewise, and the two sites by a wire of dimension $r$. Contract at the right with the functional of coefficients $A_a(i,j)$, at the left with $B_a(k,l)$. Summing the middle index $a$ leaves exactly $U$.}
+
+\begin{diagram}{先分别收缩辅助点，再在相同的四个端点上相加。虚线承载分解指标。}{First contract the auxiliary sites, then add at the same four terminals. Dashed wires carry the decomposition indices.}
+\foreach \q in {0,1}{
+\begin{scope}[shift={(\q*6,0)}]
+\draw[ink!35](-2,-1.2) rectangle (2,1.2);
+\ifnum\q=0
+ \foreach \v in {-1,1}{
+  \draw[sea,very thick] (\v*2,-1.2)--(\v*.74,0)--(\v*2,1.2);
+  \fill[brick] (\v*.74,0) circle(2pt);}
+ \draw[brick,thick,dashed](-.74,0)--node[above]{$r$}(.74,0);
+ \node[below] at (0,-1.2){$U\quad ij\mid kl$};
+\else
+ \foreach \v in {-1,1}{
+  \draw[sea,very thick] (-2,\v*1.2)--(0,\v*.64)--(2,\v*1.2);
+  \fill[brick](0,\v*.64)circle(2pt);}
+ \draw[brick,thick,dashed](0,-.64)--node[right]{$s$}(0,.64);
+ \node[below] at (0,-1.2){$V\quad il\mid jk$};
+\fi
+\foreach \a/\b/\v/\pos in {2/1.2/i/right,2/-1.2/j/right,-2/-1.2/k/left,-2/1.2/l/left}
+ \fill[ink](\a,\b)circle(1.75pt) node[\pos]{$\v$};
+\end{scope}}
+\end{diagram}
+
+\bi{对 $V$ 把辅助点改在 $(0,\pm h)$。分别计算线长，记 $A=\log r,\ B=\log s$，得到}{Move the auxiliary sites to $(0,\pm h)$ for $V$. Computing wire lengths and writing $A=\log r,\ B=\log s$ gives}
+\begin{equation}\label{eq:hubs}
+\begin{aligned}
+  \Pow(U)&\le4n\sqrt{1-2ch+h^2}+2hA,\\
+  \Pow(V)&\le4n\sqrt{1-2th+h^2}+2hB .
+\end{aligned}
+\end{equation}
+\bi{右边两个函数在 $h=0$ 处都取值 $4n$，导数分别为 $2(A-2nc)$ 和 $2(B-2nt)$。若两个导数都小于 $-an$，其中 $a>0$ 与 $n$ 无关，取充分小的固定 $h$ 就会与 \eq{circlelow} 矛盾。下面保留余项，求出有限 $n$ 的估计。}{At $h=0$ both right sides equal $4n$. Their derivatives are $2(A-2nc)$ and $2(B-2nt)$. If both derivatives were below $-an$ for some $a>0$ independent of $n$, a sufficiently small fixed $h$ would contradict \eq{circlelow} for large $n$. Keeping the remainder gives a bound for each $n$.}
+
+\para{有限维秩下界}{Finite rank bound}
+\bi{用 $\sqrt{1+x}\le1+x/2$，再用 $\Pow(Z)\le\max(\Pow(U),\Pow(V))+\D(S)$。结合 \eq{circlelow}，令 $C=2\sqrt2(1+\log3/\theta_0)<14$，有}{Apply $\sqrt{1+x}\le1+x/2$ and $\Pow(Z)\le\max(\Pow(U),\Pow(V))+\D(S)$. Combine with \eq{circlelow} and put $C=2\sqrt2(1+\log3/\theta_0)<14$. Then}
+\[
+       \max\{A-2nc,B-2nt\}\ge -nh-\frac{C}{2h}.
+\]
+\bi{取 $h=\sqrt{C/(2n)}$，记 $u=\sqrt{2Cn}$。对每个第一象限正单位向量 $(c,t)$，都有 $A+u\ge 2nc$ 或 $B+u\ge2nt$。令 $(c,t)$ 与 $(A+u,B+u)$ 同向，便得 $\nr{(A+u,B+u)}\ge2n$。三角不等式给出}{Choose $h=\sqrt{C/(2n)}$ and put $u=\sqrt{2Cn}$. For every positive unit vector $(c,t)$ we have $A+u\ge 2nc$ or $B+u\ge2nt$. Take $(c,t)$ in the direction of $(A+u,B+u)$ to get $\nr{(A+u,B+u)}\ge2n$. The triangle inequality gives}
+\begin{equation}\label{eq:finite}
+        \sqrt{(\log r)^2+(\log s)^2}\ \ge\ 2n-2\sqrt{Cn}.
+\end{equation}
+\bi{除以 $n$ 取极限，即得 \eq{arc} 的必要性。两个平坦秩属于不同的矩阵化。收缩辅助点之后，$U,V$ 的指标都在原来的四个点上，因而同一个谱泛函可同时用于这两个张量及其和。}{Dividing by $n$ and passing to the limit proves necessity in \eq{arc}. The two ranks refer to different flattenings. Once the auxiliary sites have been contracted, $U,V$ live on the original four sites, so a single spectral functional can be applied to both tensors and their sum.}
+
+\sct{modes}{外代数中的生成函数}{Generating functions in the exterior algebra}
+\bi{在端点 $(2,0)$ 取 $U=Y,V=0$，另一端交换两者。为得到圆弧的其余部分，回忆 \eq{car} 的两个乘积。若把外乘与内乘写成矩阵，两个乘积中间求和的指标就给出两种配对。现在要使一个中间空间变小，同时容许另一个变大。我们采用 \citeppr{eu}{16}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}，定理 4.1} 的构造。}{For the endpoint $(2,0)$ take $U=Y,V=0$ and interchange the two summands at the other endpoint. To reach the rest of the arc, consider the two products in \eq{car}. Writing exterior multiplication and contraction as matrices, we obtain the two pairings by summing over the middle index in each product. We want to shrink one intermediate space while allowing the other to grow. The construction is from \citeppr{eu}{16}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 4.1}.}
+
+\bi{取以 $e_0,e_1,\ldots$ 为生成元的整数外代数。将按递增次序写成的基向量 $e_I$ 称为一个状态，$I$ 是非负整数的有限子集，包括空集。给状态赋予能量}{Work in the exterior algebra over $\Z$ on generators $e_0,e_1,\ldots$. A basis vector $e_I$ in increasing order will be called a state. Here $I$ ranges over all finite subsets of the nonnegative integers, including the empty set. Give a state the energy}
+\[
+                h(I)=\sum_{i\in I}(i+\tfrac12),\qquad
+                D(H)=\#\{I:h(I)\le H\}.
+\]
+\bi{令 $c_i$ 表示在左边乘 $e_i$，$a_i$ 表示带符号地删去 $e_i$。由 \rref{car}，}{Let $c_i$ be left multiplication by $e_i$ and let $a_i$ be signed deletion of $e_i$. By \rref{car},}
+\[
+            a_i c_j+c_j a_i=\I_{i=j}\id,\quad
+            c_ic_j+c_jc_i=a_ia_j+a_ja_i=0.
+\]
+\para{一个生成元的情形}{One generator at a time}
+\bi{把这些等式同时写进一个生成函数，令}{Collect the relations in a generating function}
+\[
+ \psi(z)=\sum_{i\ge0}(c_i z^i+a_i z^{-i-1}),\qquad
+ \delta(z,w)=\sum_{s\in\Z}z^{-s-1}w^s.
+\]
+\bi{将两种次序的乘积相加，只剩下相同指标的内、外乘所给的标量项，故}{In the sum of products in the two orders only the scalar terms from equal indices survive. Thus}
+\begin{equation}\label{eq:onefield}
+             \psi(z)\psi(w)+\psi(w)\psi(z)=\delta(z,w)\id.
+\end{equation}
+\bi{取 $z^{-s-1}w^s$ 的系数，右边总是恒等映射。左边先作用的算子在第一项中使能量改变 $s+\tfrac12$，在第二项中使能量改变 $-s-\tfrac12$。这正是所需的调节手段。还须把恒等映射前的标量 $1$ 换成一个大矩阵。}{The coefficient of $z^{-s-1}w^s$ on the right is always the identity. The operator acting first on the left shifts energy by $s+\tfrac12$ in the first term and by $-s-\tfrac12$ in the second. This gives us the desired control. The remaining task is to replace the scalar $1$ multiplying the identity by a large matrix.}
+
+\para{多个生成元}{Several generators}
+\bi{对整数 $b$ 规定 $\partial_z^{(i)}z^b=\binom bi z^{b-i}$，即取 $(z+v)^b$ 中 $v^i$ 的系数。这样定义的除幂导数在 $b<0$ 时也有整数系数。令}{For an integer $b$ put $\partial_z^{(i)}z^b=\binom bi z^{b-i}$, the coefficient of $v^i$ in $(z+v)^b$. These divided derivatives have integral coefficients even for $b<0$. Put}
+\[
+          \psi_i(z)=\partial_z^{(i)}\psi(z),\qquad
+          F_I(z)=\,{:}\!\!\prod_{i\in I}^{\nearrow}\psi_i(z){:}\, .
+\]
+\bi{冒号表示正规序。先按指标递增展开，再把所有 $c$ 移到 $a$ 左边，每次交换只乘以 $-1$，不取标量项。于是对调两个因子使正规积变号。算子 $[z^b]F_I(z)$ 使能量改变 $b+h(I)$，因为单个 $\psi_i$ 中指数为 $d$ 的项使能量改变 $d+i+\tfrac12$。}{The colons denote normal ordering. Expand in increasing order of the indices and move all $c$’s to the left of all $a$’s, multiplying by $-1$ at each interchange and omitting scalar contractions. Interchanging two fields therefore negates their normal product. The operator $[z^b]F_I(z)$ shifts energy by $b+h(I)$, since in $\psi_i$ a term of exponent $d$ has energy shift $d+i+\tfrac12$.}
+
+\lemma{fieldpair}{正规积的配对恒等式}{Pairing of normal products}
+\bi{若 $|I|=|J|=m>0$，令 $L=h(I)+h(J)-1$。则}{Suppose $|I|=|J|=m>0$ and put $L=h(I)+h(J)-1$. Then}
+\begin{equation}\label{eq:fieldpair}
+ (z-w)^L\big(F_I(z)F_J(w)-(-1)^{m^2}F_J(w)F_I(z)\big)
+    =C_{IJ}\delta(z,w)\id,
+\end{equation}
+\bi{其中}{where}
+\begin{equation}\label{eq:fieldC}
+ C_{IJ}=(-1)^{\binom m2+\sum_{i\in I}i}
+           \det\left[\binom{i+j}{i}\right]_{i\in I,\,j\in J}.
+\end{equation}
+
+\begin{pf}
+\bi{先看 $F_I(z)F_J(w)$。为将两个正规积合成一个，令第一组的内乘依次越过第二组的外乘。每次用 $a_r c_t=-c_t a_r+\I_{r=t}\id$。选取标量项就配成一对，余下的算子继续交换。因此每一项对应于从 $I$ 到 $J$ 的一个部分匹配。}{Start with $F_I(z)F_J(w)$. To combine the two normal products we move deletions in the first block past creations in the second, using $a_r c_t=-c_t a_r+\I_{r=t}\id$. Choosing the scalar term pairs off two operators. The others continue to move. The resulting sum is indexed by partial matchings from $I$ to $J$.}
+
+\bi{若 $i=j=0$，一对的标量为 $\sum_{r\ge0}z^{-r-1}w^r$。以 $w/z$ 的幂展开，这正是 $1/(z-w)$。一般地，匹配 $(i,j)$ 的标量是下式按同一方向的展开，}{For $i=j=0$ a pair contributes $\sum_{r\ge0}z^{-r-1}w^r$, the expansion of $1/(z-w)$ in powers of $w/z$. A pair $(i,j)$ thus contributes the corresponding expansion of}
+\[
+ K_{ij}(z,w)=\partial_z^{(i)}\partial_w^{(j)}\frac1{z-w}
+             =\frac{(-1)^i\binom{i+j}{i}}{(z-w)^{i+j+1}}.
+\]
+\bi{未配对因子按原次序取正规积。匹配的符号就是把各对提到前面的置换的符号，每一对中 $i$ 在 $j$ 之前。事实上，使两算子相邻所作的每次交换都带来一个负号，而把一整对移过别的算子不改变符号。}{Take the normal product of the unmatched factors in their original order. The sign of a matching is the sign of the permutation that brings all pairs to the front with $i$ preceding $j$ in each pair. Each interchange needed to bring two partners together introduces a minus sign, and moving a pair as a unit preserves the sign.}
+
+\bi{反过来计算 $F_J(w)F_I(z)$，把未配对因子仍排成上面的次序。交换两整组给出 $(-1)^{m^2}$。每对的方向都反了，置换多出一个负号，恰与 $K_{ji}(w,z)=-K_{ij}(z,w)$ 抵消。故乘过 $(-1)^{m^2}$ 后，两次计算的差别只在于第二次按 $z/w$ 展开。}{Reverse the product to get $F_J(w)F_I(z)$, putting the unmatched fields in the same final order as before. Swapping the blocks contributes $(-1)^{m^2}$. Each pair is now reversed, introducing an extra minus sign canceled by $K_{ji}(w,z)=-K_{ij}(z,w)$. After multiplication by $(-1)^{m^2}$, the only difference is that the second calculation expands in $z/w$.}
+
+\bi{完全匹配的总极点阶数为 $\sum(i+j+1)=L+1$。匹配若不完全，两组中各少用至少一个因子，极点阶数至多为 $L$。乘上 $(z-w)^L$ 后，后一情形的两个展开都等于同一个多项式，故相减为零。}{In a perfect matching the pole has order $\sum(i+j+1)=L+1$. Any other matching misses at least one factor in each block, so the pole has order at most $L$. Multiplication by $(z-w)^L$ makes the two expansions of its scalar part the same polynomial, and they cancel.}
+
+\bi{完全匹配时，先将两列指标间隔排开，需作 $\binom m2$ 次交换。再排列第二列就是行列式展开中的置换。各行的 $(-1)^i$ 给出 \eq{fieldC} 中余下的符号。最后，两种展开之差为}{For a perfect matching, interleaving the lists takes $\binom m2$ interchanges. Permuting the partners in the second list now gives the determinant expansion. The factors $(-1)^i$ from the rows account for the remaining signs in \eq{fieldC}. Finally the two expansions differ by}
+\[
+         \sum_{r\ge0}z^{-r-1}w^r
+           -\Big(-\sum_{r\ge0}w^{-r-1}z^r\Big)=\delta(z,w).
+\]
+
+\prstep{形式级数的意义。}{Finiteness of the coefficients.}
+\bi{上述计算可以先只用下标不超过 $N$ 的生成元。固定输入、输出和单项式 $z^bw^{b'}$。通常乘积中，两种次序各自决定了中间能量，故可能的中间状态只有有限个。正规积的内乘下标来自输入，外乘下标来自输出。因此任一给定矩阵元在 $N$ 充分大时就是固定的 Laurent 多项式。}{One can begin by keeping only generators with indices at most $N$. Fix the input, the output and a monomial $z^bw^{b'}$. In an ordinary product each order fixes the intermediate energy, allowing only finitely many intermediate states. In a normal product deletion indices must occur in the input and creation indices in the output. Each of its matrix entries therefore stabilizes as a Laurent polynomial for large $N$.}
+
+\bi{匹配展开中去掉未配对因子的一个单项式后，$w$ 的剩余幂次也固定。每个收缩项中来自外乘的幂次 $r-j$ 必非负，故所有收缩下标都有界。另一次序改看 $z$ 即可。这样两种展开逐项稳定，可以去掉截断，再乘固定多项式 $(z-w)^L$。}{In a matching, fix a monomial of the unmatched normal product. The remaining power of $w$ is now prescribed. Each contracted creation contributes a nonnegative exponent $r-j$ when its coefficient is nonzero. This bounds every contracted index. For the opposite order use $z$. Both expansions thus stabilize coefficientwise, and we may remove the cutoff and multiply by the fixed polynomial $(z-w)^L$.}
+\end{pf}
+
+\sct{shifted}{中间能量与整数分解}{Intermediate energies and integral decompositions}
+\prop{energyfactor}{有能量界的交叉分解}{Crossing with energy bounds}
+\bi{给定 $E,H\ge1$ 及整数 $p$。两条交叉线的维数分别取 $D(H)-1$ 和 $D(E)$，则有 \eq{parts} 形式的精确整数分解，且}{Let $E,H\ge1$ and let $p$ be an integer. For crossing wires of dimensions $D(H)-1$ and $D(E)$ there is an exact integral decomposition of the form \eq{parts} with}
+\begin{equation}\label{eq:energyfactor}
+       r\le P(H)D(E+H+p),\qquad s\le P(H)D(E+H-p),
+\end{equation}
+\bi{这里 $P$ 是与 $E,H,p$ 无关的固定多项式，零项可用空和表示。}{for a fixed polynomial $P$ independent of $E,H,p$. Here the zero tensor may be expressed as an empty sum.}
+
+\begin{pf}
+\bi{把四个指标 $(i,j,k,l)$ 依次记为 $(I,\alpha,J,\beta)$，$I,J$ 为能量不超过 $H$ 的非空状态，$\alpha,\beta$ 为能量不超过 $E$ 的任意状态。在 \eq{fieldpair} 中固定 $m,h=h(I),h'=h(J)$，取矩阵元 $(\alpha,\beta)$ 及 $z^{-p-1}w^p$ 的系数。右边为 $C_{IJ}\I_{\alpha=\beta}$。}{Write the four indices $(i,j,k,l)$ as $(I,\alpha,J,\beta)$. Take $I,J$ nonempty with energies at most $H$, and $\alpha,\beta$ arbitrary with energies at most $E$. Fix $m,h=h(I),h'=h(J)$ in \eq{fieldpair}. Extract the matrix entry $(\alpha,\beta)$ and the coefficient of $z^{-p-1}w^p$. On the right we have $C_{IJ}\I_{\alpha=\beta}$.}
+
+\bi{左边取乘子的一项 $(-1)^a\binom La z^{L-a}w^a$。记录从输入 $\beta$ 出发先作用的算子，便得到表中的能量界。}{Select the term $(-1)^a\binom La z^{L-a}w^a$ of the multiplier on the left. Starting at the input $\beta$, the first operator to act gives the following bounds.}
+\begin{ctable}{ccc}
+\toprule
+\bi{先作用的算子}{First operator}&\bi{能量增量}{Energy shift}&\bi{中间能量上界}{Energy bound}\\
+\midrule
+$[w^{p-a}]F_J$&$p-a+h'$&$E+H+p$\\
+$[z^{-p-1-L+a}]F_I$&$-p-h'+a$&$E+H-p$\\
+\bottomrule
+\end{ctable}
+\bi{第二行用了 $a\le L=h+h'-1$。设中间状态为 $\gamma$。第一行的矩阵乘积有因子}{The second line uses $a\le L=h+h'-1$. For an intermediate state $\gamma$ the matrix product in the first row has factors}
+\[
+ \big([z^{-p-1-L+a}]F_I\big)_{\alpha\gamma}
+ \quad\text{\bi{和}{and}}\quad
+ \big([w^{p-a}]F_J\big)_{\gamma\beta}.
+\]
+\bi{这就分离了 $(I,\alpha)\mid(J,\beta)$。第二行分离 $(I,\beta)\mid(J,\alpha)$。符号和二项式系数并入任一因子。每一组取值 $(m,h,h')$ 所得的矩阵在其余行列补零。因 $m\le2H$，能量为半整数，$0\le a\le 2H$，求和指标 $(m,h,h',a)$ 的种数是 $O((1+H)^4)$。两边再分别乘以中间状态的数目，即得 \eq{energyfactor} 中的界。}{This separates $(I,\alpha)\mid(J,\beta)$. The second row separates $(I,\beta)\mid(J,\alpha)$. Absorb the sign and binomial coefficient in either factor. Extend each block $(m,h,h')$ by zeros. Since $m\le2H$, the energies are half-integral and $0\le a\le 2H$, there are $O((1+H)^4)$ choices for $(m,h,h',a)$. Multiplying in each case by the number of intermediate states gives the bounds in \eq{energyfactor}.}
+
+\prstep{从配对矩阵到单位矩阵。}{From the pairing to the identity.}
+\bi{还须消去 $C$，约定 $|I|\ne|J|$ 时 $C_{IJ}=0$。令 $B_{ir}=\binom ir$，下标取到本题出现的最大生成元编号。由 Vandermonde 恒等式，}{It remains to remove $C$, with the convention $C_{IJ}=0$ for $|I|\ne|J|$. Let $B_{ir}=\binom ir$, taking indices up to the largest generator index in use. Vandermonde’s identity gives}
+\[
+                      (BB\topm)_{ij}=\binom{i+j}{i}.
+\]
+\bi{固定 $m$，将 $\det B_{I,R}$ 按能量不超过 $H$ 的 $m$ 元子集排列成矩阵 $B^{[m]}$。下三角性表明，子式若非零，$R$ 的递增序列必逐项不超过 $I$ 的递增序列。因此 $h(R)\le h(I)$，Cauchy--Binet 展开中没有非零项因能量截断而遗漏。除去行的符号，$C$ 的这一块就是 $B^{[m]}(B^{[m]})\topm$。}{Fix $m$. Form the matrix $B^{[m]}$ of minors $\det B_{I,R}$ on $m$-element subsets of energy at most $H$. Lower triangularity implies that a nonzero minor requires the increasing list of $R$ to be bounded term by term by that of $I$. Thus $h(R)\le h(I)$, so the energy cutoff drops no nonzero term of the Cauchy--Binet expansion. Up to row signs this block of $C$ is $B^{[m]}(B^{[m]})\topm$.}
+\bi{按字典序排列，$B^{[m]}$ 是对角线全为一的下三角矩阵。因此 $C^{-1}$ 为整数矩阵。把它作用在 $I$ 指标上，不改变任一分解的项数，就得到 $\I_{I=J}\I_{\alpha=\beta}$。}{In lexicographic order $B^{[m]}$ is unit lower triangular. Hence $C^{-1}$ is integral. Applying it at the $I$ index gives $\I_{I=J}\I_{\alpha=\beta}$ without increasing either number of terms.}
+\end{pf}
+
+\sct{states}{状态计数与圆弧的可达性}{Counting states and attaining the arc}
+\lemma{countstates}{能量有界的状态数}{Number of states of bounded energy}
+\bi{当 $H\to\infty$ 时，}{As $H\to\infty$,}
+\begin{equation}\label{eq:countstates}
+ \log D(H)\sim c\sqrt H,\qquad
+ c=\frac{2\sqrt A}{\ln2},\qquad A=\int_0^\infty\ln(1+e^{-x})\,\dd x .
+\end{equation}
+\begin{pf}
+\bi{记 $u_i=i+\tfrac12$。每个下标可取可舍，故对 $\lambda>0$ 有}{Write $u_i=i+\tfrac12$. Each index is either present or absent, so for $\lambda>0$ we have}
+\[
+ Z(\lambda)=\sum_I e^{-\lambda h(I)}
+          =\prod_{i\ge0}(1+e^{-\lambda u_i}),\qquad
+ \ln Z(\lambda)\sim A/\lambda\quad(\lambda\downarrow0).
+\]
+\bi{最后一步是中点 Riemann 和。由 $D(H)\le e^{\lambda H}Z(\lambda)$，取 $\lambda=\sqrt{A/H}$，即得 $\ln D(H)\le(2\sqrt A+o(1))\sqrt H$。}{The last estimate is a midpoint Riemann sum. Applying $D(H)\le e^{\lambda H}Z(\lambda)$ with $\lambda=\sqrt{A/H}$ gives $\ln D(H)\le(2\sqrt A+o(1))\sqrt H$.}
+
+\bi{按概率 $e^{-\lambda h(I)}/Z(\lambda)$ 选一个状态。各下标独立地以概率 $(e^{\lambda u_i}+1)^{-1}$ 入选。于是}{Choose a state with probability $e^{-\lambda h(I)}/Z(\lambda)$. The events that individual indices are present are independent, with probabilities $(e^{\lambda u_i}+1)^{-1}$. Hence}
+\[
+ \E h\sim \frac1{\lambda^2}\int_0^\infty\frac{x\,\dd x}{e^x+1}
+            =\frac A{\lambda^2},\qquad
+ \operatorname{Var} h\le\sum_i u_i^2 e^{-\lambda u_i}=O(\lambda^{-3}).
+\]
+\bi{积分等式由分部积分得到，各 Riemann 和的尾部均指数衰减。固定 $0<\eta<1/2$，改取 $\lambda=\sqrt{A/((1-\eta)H)}$。平均能量是 $(1-\eta)H+o(H)$，标准差为 $O(H^{3/4})$。由 Chebyshev 不等式，能量落在 $[(1-2\eta)H,H]$ 中的概率为 $1-o(1)$。这个区间内每个状态的概率至多为 $e^{-\lambda(1-2\eta)H}/Z(\lambda)$，故}{Integrate by parts for the equality of the integrals. The tails of the Riemann sums decay exponentially. Fix $0<\eta<1/2$ and now choose $\lambda=\sqrt{A/((1-\eta)H)}$. The mean is $(1-\eta)H+o(H)$ and the standard deviation $O(H^{3/4})$. By Chebyshev’s inequality the energy lies in $[(1-2\eta)H,H]$ with probability $1-o(1)$. Each state there has probability at most $e^{-\lambda(1-2\eta)H}/Z(\lambda)$, so}
+\[
+           D(H)\ge(1-o(1))Z(\lambda)e^{\lambda(1-2\eta)H}.
+\]
+\bi{取自然对数，除以 $\sqrt H$，先令 $H\to\infty$，再令 $\eta\downarrow0$，得到下极限至少为 $2\sqrt A$。换回以二为底的对数即得结论。}{Taking natural logarithms, dividing by $\sqrt H$ and letting $H\to\infty$ and then $\eta\downarrow0$ gives a lower limit of at least $2\sqrt A$. Convert to base two.}
+\end{pf}
+
+\para{定理 \sref{arc} 的充分性}{Sufficiency in Theorem \sref{arc}}
+\bi{圆弧内部一点可写成 $(\sqrt{2+\delta},\sqrt{2-\delta})$，其中 $-2<\delta<2$。给定正整数 $m$，在 \rref{energyfactor} 中取}{An interior point of the arc has the form $(\sqrt{2+\delta},\sqrt{2-\delta})$ with $-2<\delta<2$. Given a positive integer $m$, use \rref{energyfactor} with}
+\[
+                    H=E=(m/c)^2,\qquad p=\lfloor\delta(m/c)^2\rfloor.
+\]
+\bi{由 \eq{countstates}，两个维数的对数均为 $m+o(m)$。中间能量上界分别为 $(2\pm\delta)(m/c)^2+O(1)$，而 $\log P(H)=o(m)$，故}{By \eq{countstates} both dimensions have logarithm $m+o(m)$. The intermediate energies are bounded by $(2\pm\delta)(m/c)^2+O(1)$, respectively, while $\log P(H)=o(m)$. Hence}
+\[
+       \log r\le m\sqrt{2+\delta}+o(m),\qquad
+       \log s\le m\sqrt{2-\delta}+o(m).
+\]
+\bi{取使两维数都至少为 $2^n$ 的最小 $m$。对每个固定的 $\eta>0$，充分大的 $n$ 都有 $m\le\lceil(1+\eta)n\rceil$。另一方面 $n\le m+o(m)$，故 $m/n\to1$。将每条线的两端截取相同的 $2^n$ 个坐标，不增加任一项的平坦秩。所得分解为整数精确分解，可取 $L=G=0$。两指数的上界任一增大仍然可行，至此证明了 \rref{arc}。\hfill\qedsymbol}{Take the least $m$ for which both dimensions are at least $2^n$. For every fixed $\eta>0$ and all sufficiently large $n$ we have $m\le\lceil(1+\eta)n\rceil$. Conversely $n\le m+o(m)$, so $m/n\to1$. Restrict the two ends of each wire to the same $2^n$ coordinates. Neither flattening rank increases. Our decomposition is exact and integral, so we can take $L=G=0$. Increasing either exponent preserves feasibility, completing the proof of \rref{arc}.\hfill\qedsymbol}
+
+\exercises{crossing}
+\task{oney}{\bi{若一列分解满足 $\log r\le n+o(n)$，证明 $\liminf_n(\log s)/n\ge\sqrt3$，并说明能否达到。}{If $\log r\le n+o(n)$, prove $\liminf_n(\log s)/n\ge\sqrt3$. Is equality attainable?}}{\bi{将 \eq{finite} 除以 $n$ 后平方，用第一项的上界即可。取 $\delta=-1$ 及上面的截短方法可达到。}{Divide \eq{finite} by $n$, square for large $n$ and use the upper bound on the first term. Take $\delta=-1$ and trim as above for equality.}}
+\task{n1024}{\bi{$n=1024$ 时能否同时有 $r,s\le 2^{1200}$？}{Can $r,s\le 2^{1200}$ for $n=1024$?}}{\bi{不能。$1200\sqrt2<2048-2\sqrt{14\cdot1024}$，与 \eq{finite} 矛盾。}{No. We have $1200\sqrt2<2048-2\sqrt{14\cdot1024}$, contradicting \eq{finite}.}}
+\task{vary}{\bi{把 \eq{tol} 中的误差条件换成固定的 $b,q,\varepsilon$，只要求 \eq{params} 的 $\theta>0$。指数区域改变吗？}{In \eq{tol} does the arc change for fixed $b,q,\varepsilon$ giving $\theta>0$ in \eq{params}?}}{\bi{不变。把 $\theta_0$ 换成这一下界只改变 $C$。上界构造依然是整数精确分解。}{No. Using this lower bound instead of $\theta_0$ changes only $C$. The construction is still exact and integral.}}
+\task{crossrange}{\bi{在 \eq{tol} 中将 $d/16$ 改成 $ed$，其中 $e\ge0$。上述下界证明适用于哪些 $e$？}{In \eq{tol} replace $d/16$ by $ed$ for $e\ge0$, leaving everything else fixed. For which $e$ does the lower bound argument work?}}{\bi{当且仅当 $2/3-\log(1+3e)>0$，即 $e<(2^{2/3}-1)/3$。这只给出了证明的适用范围。}{We need precisely $2/3-\log(1+3e)>0$, or $e<(2^{2/3}-1)/3$. This determines the range of the argument alone.}}
+\task{firstmode}{\bi{取 $H=3/2$，列出 \eq{fieldC} 中的矩阵及其整数逆矩阵。若只保留状态 $\{1\}$ 会怎样？}{With $H=3/2$, write down the matrix in \eq{fieldC} and its integral inverse. What happens if only the state $\{1\}$ is kept?}}{\bi{按 $\{0\},\{1\}$ 排列，两矩阵分别为 $\left(\begin{smallmatrix}1&1\\-1&-2\end{smallmatrix}\right)$ 和 $\left(\begin{smallmatrix}2&1\\-1&-1\end{smallmatrix}\right)$。后者的右下角并非 $(-2)^{-1}$。只保留第二个状态便失去幺模性。}{In the order $\{0\},\{1\}$ the two matrices are $\left(\begin{smallmatrix}1&1\\-1&-2\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}2&1\\-1&-1\end{smallmatrix}\right)$. The bottom right entry of the latter differs from $(-2)^{-1}$. Keeping only the second state destroys unimodularity.}}

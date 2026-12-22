@@ -1,0 +1,159 @@
+\ch{cyclo}{分圆域中的素数分解}{The splitting of primes in cyclotomic fields}
+
+\bi{设 $\zeta=\exp(2\pi\ii/5)$。用指数 $1,2,3,4$ 给四个本原五次单位根编号。平方与三次幂诱导的置换分别为}{Let $\zeta=\exp(2\pi\ii/5)$. Label the primitive fifth roots by their exponents $1,2,3,4$. Squaring and cubing give the respective permutations}
+\[
+                 (1\,2\,4\,3),\qquad (1\,3\,4\,2).
+\]
+\bi{这正是上一章四次覆盖中出现的两个四循环。然而这次我们要考察的是素数 $2,3$ 在一个数域中的分解。若换成 $11$，每个指数都不动。若换成 $19$，每个根都与它的逆交换。}{These are the two four-cycles of the quartic cover in the preceding chapter. Here they will describe the splitting of the primes $2,3$ in a number field. Replacing either prime by $11$ fixes every exponent. Using $19$ interchanges each root with its inverse.}
+
+\bi{先在复数域中把互为倒数的根配成对。记 $v=\zeta+\zeta^{-1}$，则 $v^2=\zeta^2+\zeta^{-2}+2=1-v$。所以在 $\Q(\sqrt5)$ 上有分解}{First pair inverse roots over the complex numbers. For $v=\zeta+\zeta^{-1}$ we have $v^2=\zeta^2+\zeta^{-2}+2=1-v$. Thus over $\Q(\sqrt5)$ we have the factorization}
+\begin{equation}\label{eq:phi5}
+    X^4+X^3+X^2+X+1=(X^2-vX+1)(X^2+(1+v)X+1).
+\end{equation}
+\bi{两个二次因子都不在 $\Q[X]$ 中。要排除其他分解，先对所有阶数的单位根作一个统一的计算。}{Neither quadratic belongs to $\Q[X]$. To rule out other factorizations, we treat roots of unity of every order at once.}
+
+\sct{cycloirr}{分圆多项式的不可约性}{Irreducibility of cyclotomic polynomials}
+\defin{cyclopoly}{分圆多项式}{Cyclotomic polynomials}
+\bi{令 $\zeta_m=\exp(2\pi\ii/m)$，$U_m=(\Z/m\Z)^\times$，$\varphi(m)=|U_m|$。取 $\Phi_1=X-1$，对 $m\ge2$ 定义}{Put $\zeta_m=\exp(2\pi\ii/m)$, $U_m=(\Z/m\Z)^\times$ and $\varphi(m)=|U_m|$. Take $\Phi_1=X-1$, and for $m\ge2$ define}
+\[
+            \Phi_m(X)=\prod_{a\in U_m}(X-\zeta_m^a).
+\]
+\bi{因 $\zeta_m^a$ 的阶为 $m/\gcd(a,m)$，按阶数将所有根分组得到}{Since $\zeta_m^a$ has order $m/\gcd(a,m)$, grouping the roots by order gives}
+\begin{equation}\label{eq:cycfactor}
+                     X^m-1=\prod_{d\mid m}\Phi_d(X).
+\end{equation}
+\bi{对 $m$ 归纳。若所有真因子对应的多项式都有整数系数，它们的积也首一。用它除 $X^m-1$，长除法每一步都在 $\Z[X]$ 中进行。由 \eq{cycfactor} 余式为零，商为 $\Phi_m$。所以所有分圆多项式都在 $\Z[X]$ 中。例如}{Induct on $m$. If all the polynomials for proper divisors have integer coefficients, so does their monic product. Divide $X^m-1$ by that product. Each step of long division takes place in $\Z[X]$. By \eq{cycfactor} the remainder vanishes and the quotient is $\Phi_m$. Thus every cyclotomic polynomial belongs to $\Z[X]$. For example,}
+\[
+        \Phi_6(X)=\frac{X^6-1}{(X-1)(X+1)(X^2+X+1)}=X^2-X+1.
+\]
+
+\lemma{gaussmonic}{首一多项式的 Gauss 引理}{Gauss's lemma for monic factors}
+\bi{若首一整系数多项式在 $\Q[X]$ 中分解为两个首一因子的乘积，则这两个因子都有整数系数。}{If a monic integral polynomial is a product of two monic polynomials in $\Q[X]$, both factors are integral.}
+\begin{pf}
+\bi{称系数互素的整系数多项式为本原多项式。两个本原多项式的乘积仍本原，因为对任何素数，两个因子约化后均非零，乘积在域上的多项式环中也非零。}{Call an integral polynomial primitive if its coefficients have greatest common divisor one. A product of primitive polynomials is primitive. Modulo any prime the two reductions are nonzero, so their product is nonzero in the polynomial ring over the residue field.}
+
+\bi{各因子先清分母再除去系数公因子，写成 $A/a,B/b$，其中 $A,B$ 本原，$a,b$ 为各自的正首项系数。若原多项式为 $F$，则 $AB=abF$。左端本原，右端的系数公因数为 $ab$，故 $a=b=1$。}{Clear denominators and remove the common divisors of coefficients to write the factors as $A/a,B/b$ with $A,B$ primitive and $a,b$ their respective positive leading coefficients. For the original polynomial $F$ we have $AB=abF$. The left side is primitive, whereas the content on the right is $ab$. Thus $a=b=1$.}
+\end{pf}
+
+\thm{cycirr}{分圆多项式的不可约性}{Irreducibility of the cyclotomic polynomial}
+\bi{每个 $\Phi_m$ 在 $\Q$ 上不可约。}{Every $\Phi_m$ is irreducible over $\Q$.}
+\begin{pf}
+\bi{取任一本原根 $\xi$，令 $f$ 为其首一极小多项式，写 $\Phi_m=fg$。由 \rref{gaussmonic}，两因子均为整系数。设 $\ell\nmid m$ 为素数。若 $\xi^\ell$ 不是 $f$ 的根，它仍是本原根，必为 $g$ 的根。于是}{Fix a primitive root $\xi$ with monic minimal polynomial $f$ and write $\Phi_m=fg$. Both factors are integral by \rref{gaussmonic}. Take a prime $\ell\nmid m$. If $\xi^\ell$ is not a root of $f$, it is still primitive and must be a root of $g$. Hence}
+\[
+    f(X)\mid g(X^\ell)\quad\text{\bi{在}{in} }\Z[X],\qquad
+      \bar f(X)\mid\bar g(X^\ell)=\bar g(X)^\ell
+                         \quad\text{\bi{在}{in} }\F_\ell[X].
+\]
+\bi{第一式先由极小多项式得到，再作首一除法。第二式用 Frobenius。因 $\bar f$ 首一且次数为正，取其任一不可约因子 $h$，便有 $h\mid\bar g$，从而 $h^2\mid\bar\Phi_m$。这与 $X^m-1$ 在模 $\ell$ 后和导数 $mX^{m-1}$ 互素矛盾。}{Minimality followed by monic division gives the first divisibility. Frobenius gives the second. Since $\bar f$ is monic of positive degree it has an irreducible factor $h$. Then $h\mid\bar g$, so $h^2\mid\bar\Phi_m$. But $X^m-1$ is coprime modulo $\ell$ to its derivative $mX^{m-1}$, a contradiction.}
+
+\bi{对 $f$ 的任一本原根都可以重复此论证。将正整数 $a$ 分解成素因子，只要 $\gcd(a,m)=1$，逐次取这些素数次幂，就知 $\xi^a$ 仍是 $f$ 的根。于是 $f$ 包含全部本原根。}{Repeat the argument with any primitive root of $f$. Factor the positive integer $a$ into primes. Whenever $\gcd(a,m)=1$, raising successively to powers given by these primes shows that $\xi^a$ is a root of $f$. Thus $f$ contains every primitive root.}
+\end{pf}
+
+\cor{cyclogalois}{分圆域的 Galois 群}{The cyclotomic Galois group}
+\bi{记 $E_m=\Q(\zeta_m)$。这个扩张的次数为 $\varphi(m)$，且}{Write $E_m=\Q(\zeta_m)$. The extension has degree $\varphi(m)$ and}
+\begin{equation}\label{eq:cyclogalois}
+         U_m\xrightarrow{\ \sim\ }\Gal(E_m/\Q),\qquad
+            a\longmapsto\sigma_a,\quad \sigma_a(\zeta_m)=\zeta_m^a.
+\end{equation}
+\begin{pf}
+\bi{由不可约性，$E_m\simeq\Q[X]/(\Phi_m)$。用任一本原根代入，所得映射保持商环的定义关系。又 $\sigma_a\sigma_b=\sigma_{ab}$，所以 $\sigma_a^{-1}=\sigma_{a^{-1}}$。反过来，自同构必将 $\zeta_m$ 送到其极小多项式的一个根。所有根都在 $E_m$ 中且彼此不同，故扩张为 Galois 扩张。}{Irreducibility gives $E_m\simeq\Q[X]/(\Phi_m)$. Substitution of any primitive root respects the defining relation. We have $\sigma_a\sigma_b=\sigma_{ab}$, so $\sigma_a^{-1}=\sigma_{a^{-1}}$. Conversely an automorphism must send $\zeta_m$ to a root of its minimal polynomial. All the roots lie in $E_m$ and are distinct, making the extension Galois.}
+\end{pf}
+
+\sct{cycinteger}{素数处的幂基与迹配对}{The power basis and the trace pairing at a prime}
+\bi{为了在素数 $\ell$ 处取余，须先控制分母。例如 $3/5$ 在模 $7$ 时给出 $2$，而 $3/7$ 无法约化，否则乘以零将等于三。记}{Reduction at a prime $\ell$ requires control of denominators. For example $3/5$ reduces modulo $7$ to $2$. Reducing $3/7$ would make zero times that class equal to three. Put}
+\[
+     \Z_{(\ell)}=\{a/b\in\Q:\ell\nmid b\},\qquad
+     A=\Z_{(\ell)}[\xi],\qquad \xi=\zeta_m,\quad d=\varphi(m).
+\]
+\bi{由首一除法，$A$ 在 $\Z_{(\ell)}$ 上有基 $1,\xi,\ldots,\xi^{d-1}$。若 $\ell\nmid m$，分解 $\bar\Phi_m=h_1\cdots h_s$ 中各不可约因子互异，故由中国剩余定理，}{Monic division gives $A$ the basis $1,\xi,\ldots,\xi^{d-1}$ over $\Z_{(\ell)}$. For $\ell\nmid m$ the irreducible factors in $\bar\Phi_m=h_1\cdots h_s$ are distinct. The Chinese remainder theorem gives}
+\[
+     A/\ell A\simeq\F_\ell[X]/(\bar\Phi_m)
+          \simeq\prod_{i=1}^s\F_\ell[X]/(h_i).
+\]
+\bi{这些有限域真的是数域中素理想的剩余域吗？还须验证在 $\ell$ 处，幂基已经足以表示所有代数整数。}{Are these really the residue fields of the prime ideals in our number field? We still need to know that at $\ell$ the power basis accounts for all algebraic integers.}
+
+\bi{回忆代数整数是首一整系数多项式的根。若 $x,y$ 分别满足次数为 $r,s$ 的首一方程，单项式 $x^iy^j$，$0\le i<r,\ 0\le j<s$，生成的整数模在乘以 $x,y$ 下都封闭，故在乘以 $x+y$ 或 $xy$ 下也封闭。将各生成元的像写成整系数线性组合。由 Cayley--Hamilton 定理，所得矩阵的特征多项式消去相应的乘法作用，施于 $1$ 即得整性方程。因此代数整数构成环。将最简分数代入首一方程，还知有理的代数整数必在 $\Z$ 中。}{Recall that an algebraic integer satisfies a monic integral equation. If $x,y$ satisfy such equations of degrees $r,s$, the monomials $x^iy^j$ for $0\le i<r,\ 0\le j<s$ generate an integral module stable under multiplication by $x,y$, hence also by $x+y$ and $xy$. Express the images of the generators as integral linear combinations. By Cayley--Hamilton the characteristic polynomial of the resulting matrix annihilates the induced multiplication on the module. Apply it to $1$ to obtain an equation of integrality. Thus algebraic integers form a ring. Substitution of a fraction in lowest terms shows that any rational algebraic integer lies in $\Z$.}
+
+\prop{cyclocal}{未分歧素数处的整结构}{A local integral basis}
+\bi{设 $\oh_m$ 为 $E_m$ 的整数环。若 $\ell\nmid m$，则}{Let $\oh_m$ be the ring of integers of $E_m$. If $\ell\nmid m$, then}
+\begin{equation}\label{eq:cyclocal}
+    \Z_{(\ell)}\oh_m=A,\qquad
+      \oh_m/\ell\oh_m\simeq A/\ell A\simeq\prod_i\F_\ell[X]/(h_i).
+\end{equation}
+\begin{pf}
+\bi{取 $v=\sum_{j=0}^{d-1}a_j\xi^j\in\oh_m$，其中 $a_j\in\Q$。对 $0\le i<d$，数 $\Tr_{E_m/\Q}(v\xi^i)$ 是各共轭元的和，既是代数整数，又在 Galois 群下不变，故为整数。展开 $v$ 得}{Write $v=\sum_{j=0}^{d-1}a_j\xi^j\in\oh_m$ with $a_j\in\Q$. For $0\le i<d$ the number $\Tr_{E_m/\Q}(v\xi^i)$ is the sum of the conjugates. It is integral and fixed by the Galois group, hence an ordinary integer. Expanding $v$ gives}
+\[
+    \Tr(v\xi^i)=\sum_j M_{ij}a_j,\qquad
+            M_{ij}=\Tr(\xi^{i+j})=\sum_{a\in U_m}(\xi^a)^{i+j}.
+\]
+\bi{这也是乘法映射的迹，如 \rref{normdet} 的证明，扩张标量后可以在各个根处取值。令 $V_{aj}=(\xi^a)^j$。则 $M=V\topm V$，这里只作转置，不取复共轭，故}{These are traces of multiplication maps, as evaluation at the roots after scalar extension shows just as in \rref{normdet}. Set $V_{aj}=(\xi^a)^j$. Then $M=V\topm V$ with transpose alone, without conjugation. Thus}
+\[
+     \det M=(\det V)^2=\prod_{a<b}(\xi^b-\xi^a)^2 .
+\]
+\bi{右端是各根的整系数对称多项式，可写成 $\Phi_m$ 的系数的整系数多项式。因而模 $\ell$ 后仍为约化多项式各根的差积的平方。各根互异，故 $\ell\nmid\det M$。由 Cramer 法则，所有 $a_j$ 都在 $\Z_{(\ell)}$ 中。反向包含由 $\xi$ 的整性得到。最后，局部化所取逆的整数模 $\ell$ 后本来就可逆，所以不改变模 $\ell$ 商环。}{The right side is a symmetric integral polynomial in the roots, hence an integral polynomial in the coefficients of $\Phi_m$. Its reduction modulo $\ell$ is the squared difference product for the reduced roots. These are distinct, so $\ell\nmid\det M$. By Cramer's rule every $a_j$ lies in $\Z_{(\ell)}$. The reverse inclusion follows from integrality of $\xi$. Finally, the integers inverted in this localization are already units modulo $\ell$, so the quotient modulo $\ell$ is unchanged.}
+\end{pf}
+
+\bi{由此可见，为计算 $\ell\nmid m$ 的分解，不必预先知道整个分圆域的整数环。}{Thus splitting at $\ell\nmid m$ can be computed without first determining the full ring of integers of the cyclotomic field.}
+
+\sct{cycprime}{Frobenius 与剩余次数}{Frobenius and the residue degree}
+\bi{在有理数域的有限 Galois 扩张中，取素数 $\ell$ 上方的一个素理想 $\mathfrak l$。它的稳定子称为分解群，其中在剩余域上作用平凡的子群称为惯性群。当素数未分歧时，诱导剩余域上 $\ell$ 次幂的唯一元素称为算术 Frobenius。换一个上方素理想，所得元素与原来共轭。在 Abel 扩张中两者相等。下一定理将直接找出这个元素。}{In a finite Galois extension of the rationals choose a prime ideal $\mathfrak l$ above $\ell$. Its stabilizer is the decomposition group. The subgroup acting trivially on the residue field is the inertia group. At an unramified prime the unique element inducing the $\ell$th power on the residue field is arithmetic Frobenius. Changing the prime ideal above it conjugates the element, which leaves it unchanged in an abelian extension. We now find this element directly.}
+
+\thm{cycord}{分圆域中素理想的分解}{Prime decomposition in a cyclotomic field}
+\bi{若 $\ell\nmid m$ 是素数，令 $r=\ord_{U_m}(\ell)$。则 $\ell$ 在 $E_m$ 中未分歧，并且}{For a prime $\ell\nmid m$ put $r=\ord_{U_m}(\ell)$. Then $\ell$ is unramified in $E_m$ and}
+\begin{equation}\label{eq:cycord}
+       \Frob_\ell(E_m/\Q)=\sigma_{\ell\bmod m},\qquad
+       \ell\oh_m=\mathfrak l_1\cdots\mathfrak l_{\varphi(m)/r},\quad
+       [\oh_m/\mathfrak l_i:\F_\ell]=r .
+\end{equation}
+\bi{相应地，$\bar\Phi_m$ 的各不可约因子次数都是 $r$。}{Each irreducible factor of $\bar\Phi_m$ therefore has degree $r$.}
+\begin{pf}
+\bi{由 \eq{cyclocal}，$\ell\oh_m$ 是到各个剩余域的映射之核的交。不同的核是互素极大理想，交就是积。这些理想互异，且商环为域的直积，故无重因子。}{By \eq{cyclocal}, $\ell\oh_m$ is the intersection of the kernels of the maps to the individual residue fields. These are pairwise comaximal maximal ideals, so their intersection is their product. They are distinct, and the quotient is a product of fields, with no repeated prime factors.}
+
+\bi{固定一个剩余域，以 $z$ 记 $\xi$ 的像。它的阶恰为 $m$。否则其阶是某个真因子 $d\mid m$，于是 $z$ 同时是 $X^d-1$ 与 $\bar\Phi_m$ 的根，与 \eq{cycfactor} 模 $\ell$ 后无重根矛盾。}{In a fixed residue field let $z$ be the image of $\xi$. It has order exactly $m$. Otherwise, for some proper divisor $d\mid m$ the element $z$ would be a root of both $X^d-1$ and $\bar\Phi_m$, contradicting separability of the reduction of \eq{cycfactor} modulo $\ell$.}
+
+\bi{对剩余域中的任一元素 $H(z)$，$H\in\F_\ell[X]$，有 $H(z)^\ell=H(z^\ell)$。由 \eq{cyclocal}，在代数整数上先施行 $\sigma_\ell$ 再取余，恰好得到这个映射。因而 $\sigma_\ell$ 保持取余映射的核，并在剩余域上诱导 Frobenius。若 $\sigma_a$ 也如此，则 $z^a=z^\ell$，所以 $a\equiv\ell\pmod m$。}{Every residue class $H(z)$ with $H\in\F_\ell[X]$ satisfies $H(z)^\ell=H(z^\ell)$. By \eq{cyclocal} we obtain this action by applying $\sigma_\ell$ to integers of the field before reduction. Thus $\sigma_\ell$ preserves the reduction kernel and induces Frobenius on the residue field. Any other $\sigma_a$ doing so satisfies $z^a=z^\ell$, forcing $a\equiv\ell\pmod m$.}
+
+\bi{最后，$z$ 的轨道长度等于使 $z^{\ell^r}=z$ 的最小正整数 $r$，即使 $\ell^r\equiv1\pmod m$ 的最小正整数。由 \rref{frobclosed}，每个不可约因子次数为 $r$。总次数为 $\varphi(m)$，故得素理想数目。}{Finally, the orbit length of $z$ is the least positive integer $r$ for which $z^{\ell^r}=z$, equivalently $\ell^r\equiv1\pmod m$. By \rref{frobclosed} every irreducible factor has degree $r$. The total degree $\varphi(m)$ gives the number of prime ideals.}
+\end{pf}
+
+\bi{若取几何 Frobenius，\eq{cycord} 中出现的是 $\sigma_{\ell^{-1}\bmod m}$。这不影响剩余次数，却可能改变具体的群元素。}{With geometric Frobenius the element in \eq{cycord} would be $\sigma_{\ell^{-1}\bmod m}$. This preserves the residue degree but may change the actual group element.}
+
+\exmp{cyclofive}{五次分圆域}{The fifth cyclotomic field}
+\bi{在 $U_5$ 上计算指数的置换，得到}{Computing the permutations of the exponents in $U_5$ gives}
+\[
+  \begin{array}{c|c|c|c}
+     \ell &\text{\bi{置换}{permutation}}&r&\text{\bi{因子次数}{factor degrees}}\\ \hline
+     2&(1\,2\,4\,3)&4&4\\
+     3&(1\,3\,4\,2)&4&4\\
+     11&\id&1&1,1,1,1\\
+     19&(1\,4)(2\,3)&2&2,2
+  \end{array}
+\]
+\bi{模 $11$ 时，$3$ 的连续幂为 $3,9,5,4,1$，前四项给出全部本原根。模 $19$ 时 $9^2\equiv5$，$v^2+v-1=0$ 的两个根为 $4,14$，\eq{phi5} 给出}{Modulo $11$ the powers of $3$ are $3,9,5,4,1$. The first four give the primitive roots. Modulo $19$ we have $9^2\equiv5$, so $v^2+v-1=0$ has roots $4,14$. Equation \eq{phi5} gives}
+\[
+           \bar\Phi_5(X)=(X^2-4X+1)(X^2-14X+1)\quad
+                  \text{\bi{在}{in} }\F_{19}[X].
+\]
+\bi{两因子都不可约。模 $5$ 时却有 $\bar\Phi_5=(X-1)^4$，各根的像重合，约化后无法区别原来的自同构。也不要从 $\ell\mid m$ 就断定分歧。例如 $\zeta_6=-\zeta_3^2$，故 $E_6=E_3$，而 $2$ 在 $E_3$ 中未分歧。}{Both factors are irreducible. Modulo $5$, however, $\bar\Phi_5=(X-1)^4$, so reduction identifies all the roots and no longer distinguishes the automorphisms. The condition $\ell\mid m$ alone does not force ramification either. For example $\zeta_6=-\zeta_3^2$ gives $E_6=E_3$, and $2$ is unramified in $E_3$.}
+
+\sct{cycquad}{Frobenius 在二次子域上的限制}{Restriction of Frobenius to a quadratic subfield}
+\bi{设 $m=p$ 为奇素数。由 \sectref{gausssum}，复二次 Gauss 和 $\tau=\sum_a\chi_p(a)\zeta_p^a$ 满足}{Let $m=p$ be an odd prime. By \sectref{gausssum} the complex quadratic Gauss sum $\tau=\sum_a\chi_p(a)\zeta_p^a$ satisfies}
+\[
+      \tau^2=p^\ast=(-1)^{(p-1)/2}p,\qquad
+                 \sigma_a(\tau)=\chi_p(a)\tau .
+\]
+\bi{第二式只须在求和中重排指数。因为 $v_p(p^\ast)=1$，$p^\ast$ 不是有理数的平方。故 $\Q(\tau)$ 的次数为二，而固定 $\tau$ 的子群恰由平方组成。因此分圆域中对应于平方子群的子域就是 $\Q(\sqrt{p^\ast})$。}{The second identity simply permutes exponents in the sum. Since $v_p(p^\ast)=1$, the number $p^\ast$ is not a rational square. Hence $\Q(\tau)$ has degree two and the stabilizer of $\tau$ consists exactly of the squares. The subfield corresponding to the square subgroup is therefore $\Q(\sqrt{p^\ast})$.}
+
+\bi{在奇素数 $\ell\ne p$ 处，$\tau$ 的约化非零。由 \eq{cycord}，将 $\sigma_\ell(\tau)$ 约化得到 $\tau^\ell$ 的像。除以 $\tau$ 的像，用 Euler 判别法，便有}{At an odd prime $\ell\ne p$ the reduction of $\tau$ is nonzero. By \eq{cycord} the reduction of $\sigma_\ell(\tau)$ agrees with that of $\tau^\ell$. Divide by the image of $\tau$ and use Euler's criterion to obtain}
+\[
+                \Leg{\ell}{p}=\Leg{p^\ast}{\ell}.
+\]
+\bi{这正是\chref{qr}的二次互反律。两个符号是同一 Frobenius 在二次子域上作用的两种计算。}{This is quadratic reciprocity from \chref{qr}. The two signs compute the action of the same Frobenius on the quadratic subfield.}
+
+\bi{回到 $m=5$，$\sigma_2\sigma_3=\sigma_1$，而 $\sigma_2^2=\sigma_4$。只知道两次的剩余次数都是四，不能判定乘积。要同时处理素数及其乘积，最方便的定义域是分式理想群。}{Return to $m=5$. We have $\sigma_2\sigma_3=\sigma_1$ but $\sigma_2^2=\sigma_4$. Knowing just the two residue degrees, both four, would not determine the product. To treat primes and their products together we pass to the group of fractional ideals.}
+
+\exercises{cyclo}
+\task{ordseven}{\bi{求 $\Phi_7$ 模 $2$ 的不可约因子。}{Factor $\Phi_7$ modulo $2$.}}{\bi{$2$ 模 $7$ 的阶为三，轨道是 $\{1,2,4\},\{3,6,5\}$。无根的两个首一三次式 $X^3+X+1$、$X^3+X^2+1$ 的乘积即为所求。}{The order of $2$ is three, with orbits $\{1,2,4\}$ and $\{3,6,5\}$. The two monic rootless cubics $X^3+X+1$ and $X^3+X^2+1$ multiply to $\Phi_7$.}}
+
+\task{phitwelve}{\bi{求 $\Phi_{12}$，并按 $\ell\bmod12$ 给出 $\ell\nmid12$ 时的分解型。举出两个不同的 Frobenius 元素，要求分解型相同而乘积非平凡。}{Find $\Phi_{12}$ and classify the splitting types for $\ell\nmid12$ by $\ell\bmod12$. Give distinct Frobenius elements with the same splitting type and nontrivial product.}}{\bi{$X^6+1=\Phi_4\Phi_{12}$ 给出 $\Phi_{12}=X^4-X^2+1$。在 $U_{12}$ 中 $5,7,11$ 的阶均为二，故恒等元给出四个一次因子，其他三类给出两个二次因子。取 $\ell=5,7$，有 $\sigma_5\sigma_7=\sigma_{11}$。}{From $X^6+1=\Phi_4\Phi_{12}$ obtain $\Phi_{12}=X^4-X^2+1$. In $U_{12}$ the classes $5,7,11$ all have order two. The identity gives four linear factors, and the other classes give two quadratic factors. Taking $\ell=5,7$ gives $\sigma_5\sigma_7=\sigma_{11}$.}}
+\task{invphi}{\bi{若 $m>2,\ell\nmid m$，证明 $\bar\Phi_m$ 每个不可约因子的根集在取逆下封闭，当且仅当 $-1\in\langle\ell\bmod m\rangle$。条件不成立时说明因子怎样配对。}{For $m>2,\ell\nmid m$ prove that inversion preserves the roots of each irreducible factor of $\bar\Phi_m$ if and only if $-1\in\langle\ell\bmod m\rangle$. Describe the pairing of factors otherwise.}}{\bi{本原根 $z$ 的轨道在取逆下封闭当且仅当 $z^{-1}=z^{\ell^j}$ 对某个 $j$ 成立，即 $\ell^j\equiv-1\pmod m$，与 $z$ 无关。若不成立，取逆与 Frobenius 可交换，便将每个轨道送到另一个不相交的轨道，且两次取逆还原。}{The orbit of a primitive root $z$ is closed under inversion exactly when $z^{-1}=z^{\ell^j}$ for some $j$, or $\ell^j\equiv-1\pmod m$, independently of $z$. Otherwise inversion commutes with Frobenius and sends each orbit to a disjoint orbit. Its square is the identity.}}

@@ -1,0 +1,152 @@
+\ch{addition}{群加法张量的秩与次秩}{Rank and subrank of group tensors}
+
+\bi{在模 $2$ 的加法表里，任意两个下标决定第三个。若只许在各处分别重排 $0,1$，显然不能把这张加法表变成对角张量，因为前者有四项，后者只有两项。若允许任意可逆的线性变换呢？记 $e_{ijk}=e_i\ten e_j\ten e_k$。所要比较的张量是}{In the addition table modulo $2$, any two indices determine the third. Relabeling $0,1$ independently in each factor cannot turn the table into a diagonal. It has four entries in its support, the diagonal only two. What if we allow arbitrary invertible linear maps? With $e_{ijk}=e_i\ten e_j\ten e_k$, the tensors to compare are}
+\[
+   T=e_{000}+e_{011}+e_{101}+e_{110},\qquad
+   D=e_{000}+e_{111}.
+\]
+\bi{无论以哪个下标为行指标，两张量的平坦秩均为二。这一现象在所有拉丁方中都会遇到。}{Isolate any one index. Both flattenings have rank two. The same phenomenon occurs for every Latin square.}
+
+\sct{latin}{拉丁方及其指示张量}{Latin squares and their indicator tensors}
+\defin{latin}{拉丁方}{Latin square}
+\bi{三个集合 $X,Y,Z$ 各有 $d$ 个元素。若固定任一变量后，$L:X\times Y\to Z$ 都是另一变量到 $Z$ 的双射，则称 $L$ 是 $d$ 阶拉丁方。其图的指示张量是}{Let $X,Y,Z$ be sets of size $d$. A \term{拉丁方}{Latin square} is a map $L:X\times Y\to Z$ that is bijective in either variable when the other is fixed. Its graph has indicator tensor}
+\[
+ T_L=\sum_{i,j} e_i\ten e_j\ten e_{L(i,j)}.
+\]
+\bi{把允许的三元组排成列，拉丁方条件就是说，任取两行，所有有序对恰好各出现一次。例如模 $3$ 的加法给出}{Arrange the admissible triples as columns. In any two rows each ordered pair must occur exactly once. Addition modulo $3$ gives}
+\[
+ \begin{pmatrix}0&0&0&1&1&1&2&2&2\\0&1&2&0&1&2&0&1&2\\0&1&2&1&2&0&2&0&1\end{pmatrix}.
+\]
+\bi{这也叫正交阵列表示，参见 \href{https://doi.org/10.1007/978-3-662-57265-8_36}{Aigner 与 Ziegler，第 36 章}。}{This is the orthogonal array description. See \href{https://doi.org/10.1007/978-3-662-57265-8_36}{Aigner and Ziegler, Chapter 36}.}
+
+\prop{latinrank}{拉丁方张量的平坦秩}{Flattenings of a Latin square}
+\bi{在任何域上，$T_L$ 的三个平坦秩都是 $d$。}{All three flattenings of $T_L$ have rank $d$ over any field.}
+\begin{pf}
+\bi{对于每种矩阵化，给定列号就唯一确定非零项所在的行，且每行恰有 $d$ 个非零项。各行的支集互不相交，因而线性无关。}{In any flattening the column index prescribes the row of its unique nonzero entry. Each row has $d$ nonzero entries. The rows are independent since their supports are disjoint.}
+\end{pf}
+\bi{群的乘法表都是拉丁方。在下一个例子里，允许改变基比只许置换基向量多出了多少自由，恰好可以用群的特征来说明。}{The multiplication table of any group is a Latin square. For cyclic groups, characters will tell us exactly when arbitrary changes of basis can accomplish what permutations cannot.}
+
+\sct{fourier}{循环群加法张量的 Fourier 对角化}{Fourier diagonalization of cyclic group tensors}
+\bi{令 $u=e_0+e_1,\ v=e_0-e_1$。展开立方，奇数个 $e_1$ 的项相消，于是}{Put $u=e_0+e_1$ and $v=e_0-e_1$. In the sum of the two tensor cubes the terms with an odd number of ones cancel, so}
+\[
+                         2T=u^{\ten3}+v^{\ten3}.
+\]
+\bi{只要 $2$ 在 $K$ 中可逆，$u,v$ 就是一组基，因子 $1/2$ 可吸收到任一个因子中。于是 $T$ 与 $D$ 等价。}{As long as $2$ is invertible in $K$, the vectors $u,v$ form a basis and we may absorb $1/2$ in any one factor. Thus $T$ is equivalent to $D$. How might one have found this basis?}
+
+\exmp{nonneg}{非负秩}{Nonnegative rank}
+\bi{若要求实分解中每个向量的坐标都非负，$T$ 的秩反而是四。每个非零简单张量的支集是直积，且不能伸到 $T$ 的四个非零项之外。若直积在某一方向含有两个元素，固定另两个坐标便得到一奇一偶两个三元组，矛盾。每项只覆盖一个位置。上面的二项分解恰好借用了奇数项的相消。}{Requiring each vector in a real decomposition to have nonnegative entries raises the rank of $T$ to four. A nonzero summand has Cartesian product support contained in the four occupied positions of $T$. If one factor contained two elements, fixing the other two coordinates would give triples of opposite parities. Each summand therefore covers just one position. The two-term decomposition above relies precisely on cancellation at the odd triples.}
+
+\prop{fourier}{循环群加法张量的对角化判据}{Diagonalizing a cyclic group tensor}
+\bi{设 $G=\Z/m\Z$，$T_G=\sum_{a,b\in G}e_a\ten e_b\ten e_{a+b}$。在域 $K$ 上，$T_G$ 与 $D_{ABC}(m)$ 局部等价，当且仅当 $X^m-1$ 在 $K$ 上有 $m$ 个不同的根。}{For the cyclic group $G=\Z/m\Z$, put $T_G=\sum_{a,b\in G}e_a\ten e_b\ten e_{a+b}$. Over $K$, $T_G$ is locally equivalent to $D_{ABC}(m)$ if and only if $X^m-1$ has $m$ distinct roots in $K$.}
+\begin{pf}
+\bi{为了找出对角化所需的基，先考察秩一切片。若张量可对角化，则在第一个因子上取适当的一组对偶基收缩，可以得到 $m$ 个线性无关的秩一矩阵。事实上，沿对角张量的第一指标取切片，所得正是矩阵单位 $E_{ii}$，后两个因子的可逆变换保持秩和线性无关性。}{If the tensor can be diagonalized, contracting the first factor against a suitable dual basis gives $m$ independent matrices of rank one. Indeed, the first slices of the diagonal tensor are the matrix units $E_{ii}$, and invertible maps in the remaining factors preserve rank and independence.}
+
+\bi{以 $f=(f(a))_{a\in G}$ 收缩 $T_G$，得到矩阵 $M_{bc}=f(c-b)$。设它的秩为一。每行都是首行的循环移位，因而都非零。如果 $f(0)=0$，各行既然成比例，第零列便全为零，与 $f\ne0$ 矛盾。归一化使 $f(0)=1$，再把第零行、第零列所在的二阶子式置零，便得}{Contraction of $T_G$ against $f=(f(a))_{a\in G}$ gives the matrix $M_{bc}=f(c-b)$. Suppose its rank is one. Its rows are translates of a nonzero row, hence all nonzero. If $f(0)=0$, proportionality of the rows makes the entire zeroth column vanish, forcing $f=0$. Normalize $f(0)=1$. Vanishing of the minors through the upper left entry gives}
+\[
+         f(c-b)=f(-b)f(c).
+\]
+\bi{所以 $f$ 恰是加法群 $G$ 的一个特征，$f(a)=z^a$，其中 $z^m=1$。得到 $m$ 个线性无关的秩一矩阵，至少需要 $m$ 个不同的根。}{Thus $f$ is a character, $f(a)=z^a$ with $z^m=1$. To obtain $m$ independent matrices we need at least $m$ distinct roots.}
+
+\bi{反过来，若有 $m$ 个不同的根，则 $m$ 在 $K$ 中可逆。这些根构成循环群，取生成元 $\zeta$，令 $u_s=\sum_a\zeta^{sa}e_a$。由等比级数的求和公式，}{Conversely, if all $m$ roots are distinct, then $m$ is invertible in $K$. Choose a generator $\zeta$ of the cyclic group of roots and put $u_s=\sum_a\zeta^{sa}e_a$. Summing a geometric progression gives}
+\[
+ \frac1m\sum_{s\in G}\zeta^{s(a+b-c)}=\mathbf1_{a+b=c},
+ \qquad T_G=\frac1m\sum_{s\in G}u_s\ten u_s\ten u_{-s}.
+\]
+\bi{同样对 $a$ 求和可得 $\sum_a\zeta^{sa}\zeta^{-ta}=m\mathbf1_{s=t}$。故 $(u_s)$ 是一组基，上式就是所求的对角化。}{The same summation gives $\sum_a\zeta^{sa}\zeta^{-ta}=m\mathbf1_{s=t}$. Hence the $u_s$ form a basis, and the displayed decomposition diagonalizes $T_G$.}
+\end{pf}
+
+\bi{例如在 $\C$ 上可取 $\zeta=e^{2\pi i/m}$，这正是离散 Fourier 变换。模 $6$ 的加法表也可先用中国剩余定理拆成模 $2$ 和模 $3$ 的两个加法表。反之，模 $4$ 的加法不能按二进位逐位相加，因为 $1+1=2$ 要进位。}{Over $\C$ we may take $\zeta=e^{2\pi i/m}$. This is precisely the discrete Fourier transform. For addition modulo $6$ the Chinese remainder theorem first splits the table into tables modulo $2$ and $3$. The binary expansion of a residue modulo $4$ does not have the same property. Adding $1$ and $1$ produces a carry.}
+
+\sct{pencil}{矩阵束的行列式与局部等价}{Pencil determinants and local equivalence}
+\bi{在特征 $2$ 下，$X^2-1=(X-1)^2$，上述判据表明 $T$ 与 $D$ 不等价。这个重根也可以在一个矩阵束中看出来。对任一 $2\times2\times2$ 张量 $A$，令}{In characteristic two, $X^2-1=(X-1)^2$, so the criterion rules out equivalence of $T$ and $D$. The repeated root is also visible in a matrix pencil. For a $2\times2\times2$ tensor $A$ put}
+\[
+      M_A(x,y)=x(A_{0jk})_{jk}+y(A_{1jk})_{jk}.
+\]
+\bi{在第二、三个因子上换基，相当于给矩阵左右各乘一个固定的可逆矩阵。第一个因子的换基则对 $(x,y)$ 作可逆的线性替换。故行列式在射影直线上的零点数及各点的重数均不变。现在}{Changes of basis in the second and third factors multiply the pencil on the left and right by fixed invertible matrices. A change in the first makes an invertible substitution in $(x,y)$. Thus the zeros of the determinant on the projective line are preserved up to projective transformation, with multiplicity. In our example}
+\[
+ M_T(x,y)=\begin{pmatrix}x&y\\y&x\end{pmatrix},
+ \qquad
+ M_D(x,y)=\begin{pmatrix}x&0\\0&y\end{pmatrix}.
+\]
+\bi{前者的行列式为 $x^2-y^2$，在特征 $2$ 下有唯一的二重零点 $[1:1]$。后者的行列式 $xy$ 有两个单零点。}{The first determinant is $x^2-y^2$, with a single double zero $[1:1]$ in characteristic two. The second determinant $xy$ has two simple zeros.}
+
+\begin{diagram}{行列式为零的方向。变换可以移动两条直线，却不能把两条不同的直线合成一条。}{Zero directions of the determinant. An invertible substitution cannot merge distinct lines.}
+\foreach \shift/\nm in {0/{xy},4.25/{x^2-y^2},8.5/{(x-y)^2}}{
+\begin{scope}[shift={(\shift,0)}]
+\draw[ink!20,step=.54] (-1.08,-1.08) grid (1.08,1.08);
+\ifdim\shift pt=0pt
+\draw[very thick,sea] (-1.16,0)--(1.16,0);\draw[very thick,brick] (0,-1.16)--(0,1.16);
+\else
+\draw[very thick,sea] (-1.08,-1.08)--(1.08,1.08);
+\ifdim\shift pt<5pt \draw[very thick,brick] (-1.08,1.08)--(1.08,-1.08);
+\else\draw[brick,thick,dashed] (-1.08,-1.08)--(1.08,1.08);\fi\fi
+\dotpt00\node at (0,-1.48) {$\nm$};
+\end{scope}}
+\end{diagram}
+
+\sct{rank}{张量秩、次秩与系数域}{Rank, subrank and the ground field}
+\defin{rank}{张量秩与次秩}{Rank and subrank}
+\bi{在至少两个点上，定义}{On at least two sites define}
+\[
+ R_K(T)=\min\{r:T\le_K D_S(r)\},\qquad
+ Q_K(T)=\max\{q:D_S(q)\le_K T\}.
+\]
+\bi{允许零张量有秩和次秩零。从对角张量出发，每个点任意指定第 $i$ 个基向量的像，就得到 $r$ 个简单张量的和。因此 $R$ 是所需的最少项数。反过来，$Q$ 量出能从 $T$ 提取多大的公共指标。每个非平凡二分都给出}{Both quantities are zero for the zero tensor. Choosing the images of the $i$th basis vectors at all sites of a diagonal produces a sum of $r$ simple tensors. Thus $R$ is the minimum number of such terms. In the other direction $Q$ measures the largest common label one can extract. Every nontrivial cut gives}
+\[
+                           Q_K(T)\le r_T(J)\le R_K(T).
+\]
+\bi{对于矩阵，两端相等。对于本章开头的两个张量，若一个限制使三个平坦秩都保持为 $2$，而各处都是二维的，则局部映射必全可逆。任何一处降秩，相应的平坦秩就会下降。因此特征 $2$ 下的 $T$ 不可能有秩或次秩恰为 $2$。}{For matrices there is equality throughout. In our two-dimensional example a restriction preserving all three ranks at two must be invertible at every site. A rank drop at a site would show up at its cut. Thus in characteristic two neither rank nor subrank of $T$ can equal two.}
+
+\exmp{W}{对偶数代数的乘法张量}{Multiplication in the dual numbers}
+\bi{在特征 $2$ 下，表 $T$ 也是代数 $K[g]/(g^2-1)$ 的乘法表，基为 $1,g$。令 $z=g-1$，则 $z^2=0$。用基 $1,z$ 写乘法表，三个非零乘积是 $1\cdot1=1,\ 1\cdot z=z,\ z\cdot1=z$。把两个输入的基取相应的对偶基，再将输出基的次序反过来，得到}{In characteristic two, $T$ is also the multiplication table of $K[g]/(g^2-1)$ in the basis $1,g$. Put $z=g-1$. Then $z^2=0$. In the basis $1,z$ the only nonzero products are $1\cdot1=1$, $1\cdot z=z$ and $z\cdot1=z$. Use the corresponding dual bases for the two inputs and reverse the output basis. The result is}
+\[
+                           W=e_{001}+e_{010}+e_{100}.
+\]
+\bi{所以 $R_K(T)=3,\ Q_K(T)=1$。这个 $W$ 在任意域上都有秩三。事实上它的切片行列式为 $-x^2$，而三个平坦秩均为二。}{This proves $R_K(T)=3,\ Q_K(T)=1$ in characteristic two. The tensor $W$ has rank three over every field. Its pencil determinant is $-x^2$, while all its flattenings have rank two.}
+
+\sct{five}{矩阵乘法张量的次秩与收缩上界}{Subrank of a matrix multiplication tensor}
+\bi{现在试从 \eq{triangle} 的张量中提取对角张量。记这个矩阵乘法张量为 $T_{2,3,5}$。三个平坦秩为 $6,10,15$，所以次秩至多为 $6$。要排除等号，还得在第一个因子上选一个合适的线性泛函。}{How large a diagonal can we extract from the matrix multiplication tensor $T_{2,3,5}$ of \eq{triangle}? The flattening ranks $6,10,15$ give an upper bound of $6$. To rule out equality we shall use a carefully chosen linear form on the first factor.}
+
+\prop{five}{三角形张量的次秩计算}{Subrank of the residue triangle}
+\bi{在每个域上，$Q(T_{2,3,5})=5$。}{Over every field, $Q(T_{2,3,5})=5$.}
+\begin{pf}
+\bi{先留下五项。给五个 $w$ 分别配五个互异的 $(u_w,v_w)$，例如}{First retain five terms. Assign distinct pairs $(u_w,v_w)$ to the five values of $w$, for example}
+\[
+ \begin{array}{c|ccccc}
+   w&0&1&2&3&4\\ \hline
+   u_w&0&0&0&1&1\\
+   v_w&0&1&2&0&1
+ \end{array}
+\]
+\bi{在 $B$ 处只留 $(u_w,w)$，在 $C$ 处只留 $(v_w,w)$。将它们及 $A$ 处的 $(u_w,v_w)$ 都重标为 $w$，其余基向量映为零，恰得 $D_{ABC}(5)$。}{Keep $(u_w,w)$ at $B$ and $(v_w,w)$ at $C$. Relabel these and the corresponding $(u_w,v_w)$ at $A$ by $w$, sending all other basis vectors to zero. This gives $D_{ABC}(5)$.}
+
+\bi{反设有三个局部映射 $F_A,F_B,F_C$ 得到 $D_{ABC}(6)$。由于 $A$ 处的秩不下降，$F_A$ 可逆。在输入的 $A$ 处用形式变量 $t$ 作收缩，令}{Suppose local maps $F_A,F_B,F_C$ produce $D_{ABC}(6)$. Since the rank at $A$ does not drop, $F_A$ is invertible. Contract the input at $A$ using an indeterminate $t$, setting}
+\[
+                       f_t(e_{(u,v)})=t^{3u+v}.
+\]
+\bi{余下的矩阵是五项之和}{What remains is the following sum of five matrices,}
+\[
+ \sum_{w=0}^4\left(\sum_{u=0}^1 t^{3u}e_{(u,w)}\right)
+                  \ten\left(\sum_{v=0}^2 t^v e_{(v,w)}\right).
+\]
+\bi{故再施 $F_B,F_C$ 后，在有理函数域 $K(t)$ 上的秩仍至多为五。若先作三个局部映射，再以 $f_tF_A^{-1}$ 收缩输出，结果应相同。可是后者是六阶对角矩阵，六个对角元是 $1,t,\ldots,t^5$ 的六个线性无关的组合。每个都是非零多项式，故秩为六，矛盾。}{Even after applying $F_B,F_C$ the rank over the rational function field $K(t)$ is at most five. We should get the same matrix by first applying all three maps and then contracting the output with $f_tF_A^{-1}$. But this yields a diagonal of order six. Its entries are six linearly independent combinations of $1,t,\ldots,t^5$. Each is a nonzero polynomial, so the rank is six, a contradiction.}
+\end{pf}
+\bi{取不定元 $t$ 而不取域中的数，是为了让证明在小的有限域上也成立。原域上的限制关系在 $K(t)$ 上仍然成立。至于次秩 $5$ 与平坦秩 $6$ 的差距在张量幂下有多大，见 \sectref{trianglepowers}。}{Taking an indeterminate rather than an element of $K$ makes the argument work even over a small finite field. A restriction over $K$ would survive extension to $K(t)$. We return to the gap between $5$ and $6$ for tensor powers in \sectref{trianglepowers}.}
+
+\sct{limit}{张量退化与边界秩}{Degeneration and border rank}
+\bi{回到实数域。对每个非零 $t$，下面的左边至多有秩二。}{Return to the real numbers. For nonzero $t$, the left side has rank at most two.}
+\begin{equation}\label{eq:Wt}
+ \frac{(e_0+t e_1)^{\ten3}-e_0^{\ten3}}{t}
+      =W+t(e_{011}+e_{101}+e_{110})+t^2e_{111}.
+\end{equation}
+\bi{令 $t\to0$，就逼近了秩三的 $W$。能被秩至多 $r$ 的张量任意逼近的最小 $r$ 叫作这里的\term{边界秩}{border rank}。矩阵化所得的二阶子式连续，故 $W$ 的边界秩恰为二。}{Letting $t\to0$ gives the rank-three tensor $W$. The smallest $r$ for which tensors of rank at most $r$ come arbitrarily close is the \term{}{border rank} in this topology. Continuity of the two by two minors of any flattening shows that the border rank of $W$ is exactly two.}
+
+\bi{在 \eq{Wt} 中取 $t=2^{-b}$，误差随 $b$ 增大而减小，分母却越变越大。若给分母规定一个上界，误差还能有多小？下一章先讨论矩阵的情形。把 $t$ 留作不定元，\eq{Wt} 又给出一个插值公式，见 \chref{spectrum}。}{In \eq{Wt} take $t=2^{-b}$. The error decreases with $b$ but the denominators grow. How small can the error be for prescribed denominators? We begin with matrices in the next chapter. Keeping $t$ as an indeterminate in \eq{Wt} gives the interpolation formula of \chref{spectrum}.}
+
+\exercises{addition}
+\task{char}{\bi{把命题 \sref{fourier} 推广到任意有限 Abel 群。}{Extend Proposition \sref{fourier} to every finite abelian group.}}{\bi{用有限 Abel 群的循环分解。直积的加法表是各表的张量积，局部换基也可逐个相乘。}{Use the decomposition into cyclic groups. The addition table of a product is a tensor product of tables, as are the changes of basis.}}
+\task{Wdistance}{\bi{算出 \eq{Wt} 右侧与 $W$ 之差的 Frobenius 范数，并解释为何左侧两项不能分别有界。}{Compute the Frobenius error in \eq{Wt}. Why are the two displayed rank-one terms not separately bounded?}}{\bi{误差的四个基向量正交，故范数为 $\sqrt{3t^2+t^4}$。两项的 $000$ 坐标分别为 $\pm1/t$。}{The four error vectors are orthogonal, giving $\sqrt{3t^2+t^4}$. The two terms have $000$ entries $\pm1/t$.}}
+\task{diagpencil}{\bi{在实数域上找两个 $2\times2\times2$ 张量，复化后局部等价，而在实数域上不等价。}{Find two real $2\times2\times2$ tensors that become locally equivalent over $\C$ but are inequivalent over $\R$.}}{\bi{取 $D$ 及切片为 $I_2$ 和 $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 的张量。后者的行列式为 $x^2+y^2$，无实零方向。在复数域上对第二个切片作相似对角化，所得两项的第一点向量为 $(1,\pm i)$，互相独立。}{Take $D$ and the tensor with slices $I_2$ and $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Its pencil determinant $x^2+y^2$ has no real zero direction. Over $\C$ diagonalize the second slice by similarity. The first-site vectors $(1,\pm i)$ are independent.}}
+\task{fourr}{\bi{计算保留原数 $X$ 时 \eq{CRT} 的四阶张量秩。删去 $X$ 后，同一证法还能给出什么界？}{Find the rank of the four-way tensor for \eq{CRT} with $X$ retained. What bounds survive if $X$ is dropped?}}{\bi{逐项展开给出上界 $30$，以 $X$ 为行指标，平坦秩给出下界 $30$。删去 $X$ 后，原上界仍成立，但最大的平坦秩只有 $15$。}{Expanding gives an upper bound of $30$, attained by the flattening at $X$. Dropping $X$ preserves the upper bound but the largest flattening rank is now only $15$.}}
+\task{realcyclic}{\bi{求三阶循环群加法张量在 $\R$ 上的秩。}{Find the real rank of the addition tensor of the cyclic group of order three.}}{\bi{秩若为三，由 \rref{latinrank}，三项分解必在各处给出基，这与 \rref{fourier} 矛盾。另一方面，$\R[t]/(t^3-1)\simeq\R\times\C$。算 $(a+bi)(c+di)$ 只需三个实乘积 $ac,bd,(a+b)(c+d)$，另一个实分量用一次乘法，故秩为四。}{Rank three would give a basis at each site by \rref{latinrank}, contradicting \rref{fourier}. Conversely $\R[t]/(t^3-1)\simeq\R\times\C$. The complex product $(a+bi)(c+di)$ needs only $ac,bd,(a+b)(c+d)$. The other component takes one real product. The rank is four.}}
+\task{pencilF}{\bi{在 $\F_2$ 上不用群代数，直接用矩阵切片给出 $T$ 的最短分解。}{Give a shortest decomposition of $T$ over $\F_2$ directly from the slices, without group algebras.}}{\bi{两个切片为 $I$ 和交换矩阵 $P$，而 $I=E_{00}+E_{11}$，$P=I+J$，$J$ 为全一矩阵。将 $E_{00},E_{11},J$ 分别与 $e_0+e_1,e_0+e_1,e_1$ 配对即可。矩阵束判据排除秩二。}{The slices are $I=E_{00}+E_{11}$ and the swap matrix $P=I+J$, with $J$ all ones. Pair $E_{00},E_{11},J$ with $e_0+e_1,e_0+e_1,e_1$, respectively. The pencil criterion rules out rank two.}}

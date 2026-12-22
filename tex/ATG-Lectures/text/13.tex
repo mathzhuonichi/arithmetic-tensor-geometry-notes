@@ -1,0 +1,155 @@
+\ch{lattice}{格点收缩与边界张量}{Lattice contractions and boundary tensors}
+
+\bi{取 $D=I_5$。它的 $n$ 次张量幂有 $5^n$ 个单位系数，故 $\fn{D^n}=5^{n/2}$。若只知 $\fn{E_n}/\fn{D^n}\le2^{-n}$，所得绝对误差界为 $(\sqrt5/2)^n$，反而随 $n$ 增大。将某一个坐标改动一，已经满足这个相对误差界。}{Take $D=I_5$. Its $n$-th tensor power has $5^n$ unit entries, so $\fn{D^n}=5^{n/2}$. A relative error estimate $\fn{E_n}/\fn{D^n}\le2^{-n}$ gives an absolute bound of $(\sqrt5/2)^n$, which grows with $n$. Even changing one entry by one meets the relative error bound.}
+
+\bi{设 $n=R^2$。本章将这 $R^2$ 份对角张量排列成正方形，作一组局部收缩，使支集大小从 $5^{R^2}$ 降至 $5^{2R-1}$，同时保持按相同比例缩放后的谱值。若相对误差仍有原先的指数界，这时绝对误差就会很小。收缩中含有求和，误差也参与求和，故还须独立证明它在收缩后的估计。这是 \chref{random} 的问题。}{Suppose $n=R^2$. We shall arrange the $R^2$ diagonals in a square and contract them locally. The support will shrink from $5^{R^2}$ entries to $5^{2R-1}$ with no change in spectral value at the same geometric scale. If the relative error retained its original exponential bound, the absolute error would now be small. A contraction sums the errors as well as the intended terms, so the error estimate requires a separate argument. We take it up in \chref{random}.}
+
+\sct{checks}{加法校验与边界系数}{Parity checks and boundary coefficients}
+\defin{port}{端口与校验张量}{Ports and check tensors}
+\bi{一个带有基指标的因子称为一个端口。取 $Q=\Z/d\Z$，$d\ge2$。在 $k$ 个端口上定义对角张量与加法校验张量}{A factor with its specified basis index will be called a \emph{port}. Let $Q=\Z/d\Z$, $d\ge2$. On $k$ ports define the diagonal and parity-check tensors}
+\[
+ \begin{aligned}
+ D_k(i_1,\ldots,i_k)&=[\,i_1=\cdots=i_k\,],\\
+ C_k(i_1,\ldots,i_k)&=[\,i_1+\cdots+i_k=0\text{ \bi{于}{in} } Q\,].
+ \end{aligned}
+\]
+\bi{方括号表示指示函数。这里下标 $k$ 表示端口数，维数 $d$ 由字母表 $Q$ 决定。加法校验在 $Q$ 中计算，张量系数另取在 $\R$ 或 $\C$ 中。例如用模五的指标求和，五个系数一的和仍是五。}{Brackets denote indicators. Here the subscript $k$ counts ports, while the dimension $d$ is specified by the alphabet $Q$. The check takes place in $Q$, whereas tensor coefficients lie in $\R$ or $\C$. For example, summing five unit coefficients still gives five when the labels are residues modulo five.}
+
+\bi{把 $C_3$ 的末端口与 $D_3$ 的首端口配对，以 $z$ 表示共同的求和指标。其余四个端口保留，得到}{Pair the last port of $C_3$ with the first of $D_3$, using $z$ for the common summation index. The four remaining ports give}
+\begin{equation}\label{eq:localcheck}
+      T(u,v,j,k)=\sum_{z\in Q} C_3(u,v,z)D_3(z,j,k)
+                 =[\,j=k=-u-v\,].
+\end{equation}
+\bi{可以先由校验方程解出 $z=-u-v$，也可以先令 $j=k$，再代入 $z=j$。模五时，$(2,2,1,1)$ 只有 $z=1$ 贡献一项，$(2,2,3,3)$ 则没有非零项。}{One may solve the check first for $z=-u-v$, or first impose $j=k$ and substitute $z=j$. Modulo five, $(2,2,1,1)$ receives a single contribution from $z=1$, whereas $(2,2,3,3)$ receives none.}
+
+\begin{diagram}{在模五校验中，给定任意两个端口，第三个端口的值唯一确定。}{In a check modulo five, values at any two ports determine the third.}
+\foreach \j in {0,1,2}{
+\begin{scope}[shift={({3.73*\j},0)}]
+ \draw[sea,thick] (-1.12,.78)--(0,0)--(-1.12,-.78);
+ \draw[brick,thick] (0,0)--(1.05,0)--(1.66,.68) (1.05,0)--(1.66,-.68);
+ \draw[fill=white,sea,thick] (0,0)circle(.255);\node[sea] at(0,0){$+$};
+ \draw[fill=white,brick,thick](.814,-.235)rectangle(1.285,.235);\node[brick] at (1.05,0){$=$};
+ \ifnum\j=0 \node[left]at(-1.04,.82){$2$};\node[left]at(-1.04,-.82){$2$};\node[above]at(.54,.05){$1$};
+ \else\ifnum\j=1 \node[left]at(-1.04,.82){$2$};\node[left]at(-1.04,-.82){$1$};\node[above]at(.54,.05){$2$};
+ \else\node[left]at(-1.04,.82){$1$};\node[left]at(-1.04,-.82){$2$};\node[above]at(.54,.05){$2$};\fi\fi
+\end{scope}}
+\end{diagram}
+\bi{一般地，已配对的两个端口组成一条内边，未配对的端口称为边界端口。对每条内边引入一个独立的求和指标，将所有局部张量的系数相乘，再对内边指标求和，即得边界张量 $T_\partial$。求和次序可以改变，配对关系则在给定网络时已固定。}{In general, each pair of matched ports forms an internal edge. The unmatched ones are boundary ports. Give each internal edge a separate summation index, multiply all local entries, and sum over these indices to form the boundary tensor $T_\partial$. The summation order may change, but the pairing belongs to the specification of the network.}
+
+\defin{inputset}{支集的输入集}{Input set of a support}
+\bi{设 $J$ 为端口集，第 $j$ 个端口的字母表为 $Q_j$。若坐标投影}{Let $J$ be the set of ports, with alphabet $Q_j$ at port $j$. A subset $I\subseteq J$ is an \emph{input set} if the coordinate projection}
+\[
+      p_I:\Omega=\supp T\longrightarrow\prod_{j\in I}Q_j,
+                        \qquad q\longmapsto(q_j)_{j\in I}
+\]
+\bi{是双射，则称 $I\subseteq J$ 是输入集。空积为单点集。}{is bijective. The empty product is a singleton.}
+
+\bi{满射性保证输入可以任意指定，单射性保证补全唯一。因此 $|\Omega|=\prod_{j\in I}|Q_j|$。若非零系数还都有绝对值一，这个数也等于 $\fn T^2$。系数条件不能由支集的性质推出。}{Surjectivity gives freedom to prescribe the inputs. Injectivity gives uniqueness of completion. Hence $|\Omega|=\prod_{j\in I}|Q_j|$. If all nonzero coefficients also have modulus one, this number equals $\fn T^2$. This last condition on the coefficients is independent of the support.}
+
+\bi{在 \eq{localcheck} 中，$\{u,v\}$ 和 $\{u,j\}$ 都是输入集。指定 $j,k$ 则可能无解，也可能有 $d$ 个解。输入集的补集未必仍是输入集。对于 $D_3$，支集到前两坐标的投影单而不满。对于 $C_3$，到第一坐标的投影满而不单。}{In \eq{localcheck} both $\{u,v\}$ and $\{u,j\}$ are input sets. Prescribing $j,k$ gives either no solution or $d$ solutions. The complement of an input set need not be an input set. The first two coordinates of the support of $D_3$ give an injective projection that is not onto. The first coordinate for $C_3$ gives a surjective projection that is not injective.}
+
+\lemma{checklatin}{三元校验与拉丁方}{Ternary checks and Latin squares}
+\bi{设 $\Omega$ 为 $z=f(u,v)$ 的图。任意两个坐标都是输入集，当且仅当 $f$ 的值表为拉丁方。}{Let $\Omega$ be the graph of $z=f(u,v)$. Every pair of coordinates is an input set precisely when the table of $f$ is a Latin square.}
+\begin{pf}
+\bi{投影到 $(u,v)$ 自动为双射。投影到 $(u,z)$ 是双射当且仅当每行都是置换。对 $(v,z)$ 同理考察每列即可。}{Projection onto $(u,v)$ is automatically bijective. Projection onto $(u,z)$ is bijective exactly when each row is a permutation. For $(v,z)$ use the columns.}
+\end{pf}
+\bi{在 $\Z/6\Z$ 上，方程 $u+v+2z=0$ 对 $u=v=0$ 有两个解 $z=0,3$，对 $u=1,v=0$ 却无解。一般地，线性校验能由其余坐标唯一解出任一指定坐标，恰当该坐标的系数为单位。如果几何位置只要求某些投影，就只需相应的可解性。例如 $z=u$ 可由 $(u,v)$ 或 $(v,z)$ 唯一补全。}{Over $\Z/6\Z$ the equation $u+v+2z=0$ has two solutions $z=0,3$ for $u=v=0$ and none for $u=1,v=0$. A linear check solves uniquely for a specified coordinate given the others exactly when its coefficient is a unit. Some placements require only certain projections. For example $z=u$ admits unique completion from $(u,v)$ or $(v,z)$.}
+
+\sct{twoportbox}{二点格子的局部收缩}{Local contraction on a two-site lattice}
+\bi{取不同的两点 $a,b\in\R^2$。一份对角张量平移 $p$ 后，两端位于 $p+a,p+b$。若要使下一份的 $a$ 端口与这一份的 $b$ 端口同地，下一次的平移量必须满足 $p'+a=p+b$。因此，相邻中心的位移是 $b-a$。用两个整数分别记录 $a,b$ 的系数，置}{Take distinct sites $a,b\in\R^2$. A copy of the diagonal translated by $p$ has endpoints $p+a,p+b$. For the $a$-port of the next copy to coincide with the $b$-port of this one, its translation must satisfy $p'+a=p+b$. Thus consecutive centers differ in position by $b-a$. Keep track of the coefficients of $a,b$ with two integers, writing}
+\[
+   e_a=(1,0),\qquad e_b=(0,1),\qquad \pi(i,j)=ia+jb .
+\]
+
+\construction{box2}{中心与校验节点}{Centers and check vertices}
+\bi{取有限非空集 $B\subset\Z^2$，令 $A=(B+e_a)\cup(B+e_b)$。在每个中心 $o\in B$ 放置一份 $D_2$，将其 $x$ 端口置于 $\pi(o+e_x)$，其中 $x=a,b$。在每个 $y\in A$ 处放置一个 $C_2$，两个端口均位于 $\pi(y)$。当 $y-e_x\in B$ 时，将校验的 $x$ 端口与该中心的同名端口配对，否则保留为边界端口。}{For a finite nonempty $B\subset\Z^2$ set $A=(B+e_a)\cup(B+e_b)$. At each center $o\in B$ place a copy of $D_2$ with its $x$-port at $\pi(o+e_x)$ for $x=a,b$. Assign to each $y\in A$ a copy of $C_2$ with both ports at $\pi(y)$. If $y-e_x\in B$, pair the $x$-port of the check with the corresponding port of that center. Otherwise it remains on the boundary.}
+
+\bi{中心和校验节点有时有相同的格点标号，仍是不同的节点。若 $\pi$ 有非平凡的核，不同的格点甚至有相同的几何位置。同地因子合并为张量积，仍保有各自的基指标。由于每个校验的所有端口同地，校验和收缩都能由局部线性映射实现。}{A center and a check may have identical lattice labels and are still different vertices. If $\pi$ has nontrivial kernel, even distinct lattice labels can have the same geometric position. Factors there are grouped by tensor product and retain their separate indices. Since the ports of each check are colocated, the checks and contractions can all be implemented by local linear maps.}
+
+\exmp{fourcentres}{四个中心与三条路径}{Four centers and three paths}
+\bi{取 $B=\{1,2\}^2$，以 $ij$ 简记格点 $(i,j)$，用 $x_{ij}$ 表示中心的共同指标。四个中心 $11,12,21,22$ 的相邻校验节点分别为 $(21,12),(22,13),(31,22),(32,23)$。只有校验节点 $22$ 出现两次。按节点列出参与各校验的两个指标，得到}{Take $B=\{1,2\}^2$, abbreviate lattice point $(i,j)$ by $ij$, and denote its center label by $x_{ij}$. The centers $11,12,21,22$ meet the respective pairs of checks $(21,12),(22,13),(31,22),(32,23)$. Only check $22$ occurs twice. Arranging the two symbols at each check gives}
+\begin{ctable}{c|ccccccc}
+\toprule
+\bi{校验节点}{Check} & $21$ & $12$ & $31$ & $22$ & $13$ & $32$ & $23$\\
+\midrule
+$a$ & $x_{11}$ & $u'$ & $x_{21}$ & $x_{12}$ & $v'$ & $x_{22}$ & $w'$\\
+$b$ & $u$ & $x_{11}$ & $v$ & $x_{21}$ & $x_{12}$ & $w$ & $x_{22}$\\
+\bottomrule
+\end{ctable}
+\bi{例如 $31-e_b=30\notin B$，故 $v$ 是位于 $\pi(3,1)$ 的边界端口。共有十四个校验端口，其中八个已配对，余下六个分居三条路径的两端。}{For example $31-e_b=30\notin B$, so $v$ is a boundary port at $\pi(3,1)$. Of the fourteen check ports, eight are paired and the other six lie at the ends of three paths.}
+\begin{diagram}{圆形表示校验节点，方形表示中心。路径按关联关系拉直，边上标出模五的一个解。}{Circles are checks and squares are centers. Paths are straightened to display incidence, with one solution modulo five on the edges.}
+\tikzset{checknode/.style={circle,draw=sea,thick,fill=white,inner sep=2pt,minimum size=6.4mm},centernode/.style={rectangle,draw=brick,thick,fill=white,inner sep=2pt,minimum size=6mm}}
+\foreach \h/\i/\j/\k/\a/\b/\c/\s in {1.34/21/11/12/1/4/1/u,-1.34/32/22/23/4/1/4/w}{
+ \draw[thick,slate](-4.6,\h)--(4.6,\h);
+ \node[checknode] at(-1.67,\h){$\i$};\node[centernode] at(0,\h){$\j$};\node[checknode]at(1.67,\h){$\k$};
+ \node[left]at(-4.63,\h){$\s$};\node[right]at(4.63,\h){$\s'$};
+ \foreach \x/\y in {-3.96/\a,-.835/\b,.835/\b,3.96/\c}{\node[above,ink]at(\x,\h){$\y$};}}
+\draw[thick,slate](-4.6,0)--(4.6,0);
+\node[left]at(-4.63,0){$v$};\node[right]at(4.63,0){$v'$};
+\foreach \x/\k in {-3.34/31,0/22,3.34/13}\node[checknode]at(\x,0){$\k$};
+\foreach \x/\k in {-1.67/21,1.67/12}\node[centernode]at(\x,0){$\k$};
+\foreach \x/\k in {-3.96/2,-2.5/3,-.835/3,.835/2,2.5/2,3.96/3}\node[above,ink] at(\x,0){$\k$};
+\end{diagram}
+
+\bi{沿中间路径依次按 $31,22,13$ 的校验消元，有 $x_{21}=-v$，$x_{12}=v$，$v'=-v$。另外两条路径都取负两次。模五时，给定 $(u,v,w)=(1,2,4)$，得到}{Eliminating along the middle path through checks $31,22,13$ gives $x_{21}=-v$, $x_{12}=v$ and $v'=-v$. Each of the other paths changes sign twice. Modulo five the choice $(u,v,w)=(1,2,4)$ gives}
+\[
+       (x_{11},x_{21},x_{12},x_{22})=(4,3,2,1),\qquad
+                           (u',v',w')=(1,3,4).
+\]
+\bi{若仅将 $v'$ 改为 $4$，前两个方程不变，最后一个方程便无解。}{Changing only $v'$ to $4$ leaves the first two equations untouched and makes the last one impossible.}
+
+\sct{pathcount}{内部解的唯一性与边界支集}{Uniqueness of internal solutions and boundary support}
+\bi{直接求和有 $d^8$ 项，每项是十一个局部系数的乘积。先用四个对角条件，就只剩 $d^4$ 项。再按连通分支分开求和，例如中间路径给出}{Direct contraction has $d^8$ terms, each a product of eleven local entries. Imposing the four diagonal constraints first leaves $d^4$ terms. The sum factors over connected components. For instance the middle path gives}
+\[
+ \sum_{s,t\in Q} C_2(s,v)C_2(t,s)C_2(v',t)
+           =\sum_{t\in Q} C_2(t,-v)C_2(v',t)=[v'=-v].
+\]
+\bi{故边界张量为}{Thus the boundary tensor is}
+\[
+                 T_\partial=[u'=u]\,[v'=-v]\,[w'=w].
+\]
+\bi{在每条路径任选一端就得到输入集，共有 $2^3$ 个。若同时取某条路径的两端，投影便不满，若某条路径一端也不取，投影便不单。}{Choosing one endpoint of each path gives $2^3$ input sets. Taking both ends of any path prevents surjectivity. Taking neither prevents injectivity.}
+
+\bi{这里要分清两种唯一性。固定全部边界指标，至多有一个内部解，故非零系数为一。固定一个输入集上的指标，恰有一种边界补全，故 $d^6$ 个边界坐标中有 $d^3$ 个非零。两者合在一起才得 $\fn{T_\partial}^2=d^3$。一般的收缩可能出现重数或相消，例如 $(1,1)$ 分别与 $(1,1)$、$(1,-1)$ 收缩，两次都有两个非零乘积，所得系数却分别为二和零。}{There are two uniqueness assertions here. Fixing the whole boundary gives at most one interior solution, so each nonzero coefficient is one. Prescribing an input set gives exactly one completion on the boundary, so $d^3$ of the $d^6$ entries are nonzero. Together these give $\fn{T_\partial}^2=d^3$. Contractions in general permit multiplicity or cancellation. Contract $(1,1)$ with $(1,1)$ and then with $(1,-1)$. Both sums have two nonzero products, yet the results are two and zero.}
+
+\thm{boxcount}{正方形区域的路径数}{Path count in a square}
+\bi{取 $B=\{1,\ldots,R\}^2$。网络共有 $2R-1$ 个连通分支，都是路径。经过 $m$ 个中心的路径在两端给出关系 $v'=(-1)^{m+1}v$。特别地，}{For $B=\{1,\ldots,R\}^2$ the network has $2R-1$ components, all paths. The endpoint relation on a path with $m$ centers is $v'=(-1)^{m+1}v$. In particular}
+\[
+ |A|=R^2+2R-1,\qquad|\supp T_\partial|=d^{2R-1},\qquad
+                 \fn{T_\partial}=d^{(2R-1)/2}.
+\]
+\begin{pf}
+\bi{两个中心若共用一个校验节点，必相差 $\pm(e_a-e_b)$，故坐标和不变。固定 $i+j=s$，则}{Two centers sharing a check differ by $\pm(e_a-e_b)$, so their coordinate sums agree. Fixing $i+j=s$ gives}
+\[
+                     \max(1,s-R)\le i\le\min(R,s-1).
+\]
+\bi{相邻整数对应的中心共用一个校验，按 $i$ 递减的顺序排成路径。两端各有一个只邻接一个中心的校验节点。于是经过 $m$ 个中心须作 $m+1$ 次校验，每次取负，任给一个端点便唯一确定整条路径。}{Consecutive integers give centers meeting at a check, forming a path in descending order of $i$. At either end is a check adjacent to just one center. A path of $m$ centers thus passes through $m+1$ checks, each changing sign. One endpoint determines the whole path.}
+
+\bi{坐标和从 $2$ 到 $2R$，路径长度按中心数计，依次为 $1,2,\ldots,R-1,R,R-1,\ldots,2,1$。总计 $R^2$ 个中心，每条路径多一个校验节点，同时给出一个自由指标。由内部解的唯一性即得结论。}{The sums run from $2$ to $2R$. The numbers of centers on the paths are $1,2,\ldots,R-1,R,R-1,\ldots,2,1$, totaling $R^2$. Each path contributes one extra check and one free label. Uniqueness of the interior solution proves the formulas.}
+\end{pf}
+\bi{例如 $R=3$ 时，五条路径的中心依次为 $(11)$、$(21,12)$、$(31,22,13)$、$(32,23)$、$(33)$。当 $R=20,d=5$ 时，收缩前的范数为 $5^{200}$，边界张量的范数只有 $5^{19.5}$。若仍有 $2^{-400}$ 的相对误差界，绝对误差就小于 $2^{-350}$。}{For $R=3$ the five center lists are $(11)$, $(21,12)$, $(31,22,13)$, $(32,23)$ and $(33)$. For $R=20,d=5$ the norm drops from $5^{200}$ to $5^{19.5}$. A relative bound of $2^{-400}$ would now give absolute error less than $2^{-350}$.}
+
+\sct{latticescale}{格点缩放下的谱值}{Spectral value after rescaling the lattice}
+\bi{将各位置除以 $R$。记 $L=\nr{a-b}$，则每一中心对应的两个端口相距 $L/R$。若一条路径从 $(i,j)$ 开始，沿第一坐标递减的方向经过 $m$ 个中心，则两个边界端口位于}{Divide the positions by $R$. Write $L=\nr{a-b}$. The two ports of each center are now at distance $L/R$. A path starting at $(i,j)$ and passing through $m$ centers in decreasing first coordinate has endpoints at}
+\[
+               \frac{\pi(i+1,j)}R,\qquad
+               \frac{\pi(i-m+1,j+m)}R.
+\]
+\bi{两点之差为 $m(a-b)/R$。因各段同向，端点距离正是路径上各段长度之和。}{The displacement is $m(a-b)/R$. Since all segments point in the same direction, the distance between endpoints equals the sum of the individual lengths.}
+
+\cor{scalevalue}{二点模型中的谱值守恒}{Conservation of spectral value for two sites}
+\bi{在这一缩放下，任意诱导给定距离的相容谱系统都满足 $H(T_\partial)=RL\log d$。}{With this scaling every compatible system inducing the prescribed distances satisfies $H(T_\partial)=RL\log d$.}
+\begin{pf}
+\bi{若端点关系带负号，在一端作置换 $q\mapsto-q$。各路径独立，故边界张量局部等价于二点对角张量的乘积。于是}{On each path with a minus sign permute $q\mapsto-q$ at one end. The paths are independent, so the boundary tensor is locally equivalent to a product of two-site diagonals. Thus}
+\[
+ H(T_\partial)=\sum_{\text{\bi{路径}{paths} }P}\frac{m_PL}R\log d
+                  =\frac{R^2 L}R\log d ,
+\]
+\bi{恰等于收缩前所有中心对应的谱值之和。}{exactly the sum over all centers before contraction.}
+\end{pf}
+\bi{三元校验会使数条路径在同一点相遇。下一章先研究这样的网络如何消元，然后用投影代替路径长度来记录边界数据。}{A ternary check brings several paths together at one vertex. We next study elimination in these networks. Projections will then replace path lengths in measuring the boundary.}
+
+\exercises{lattice}
+\task{colocate}{\bi{在 \rref{fourcentres} 中取 $a=(1,0),b=(0,0),d=5$，求校验节点 $21,22$ 的位置。若强制两个 $a$ 端口指标相等，支集怎样变化？}{In \rref{fourcentres} take $a=(1,0),b=(0,0),d=5$ and locate checks $21,22$. What happens to the support if their $a$-port labels are required to agree?}}{\bi{均在 $(2,0)$。两指标为 $x_{11}=-u$、$x_{12}=v$。新增方程 $v=-u$，支集由 $5^3$ 项减至 $5^2$ 项。同地本身不增加此约束。}{Both are at $(2,0)$. The labels are $x_{11}=-u$ and $x_{12}=v$. The additional equation $v=-u$ reduces the support from $5^3$ to $5^2$. Mere coincidence of sites imposes no such equation.}}
+\task{backtrack}{\bi{在数轴上分别在 $0,2$ 和 $2,1$ 放置维数五的二点对角张量，在 $2$ 处作加法校验。求边界支集大小和谱值。}{Place diagonals of size five on $0,2$ and $2,1$ on the line. Apply the additive check at $2$. Find the boundary support size and spectral value.}}{\bi{外端指标互为相反数，支集大小为五。谱值为 $\log5$，收缩前为 $3\log5$。两段的位移方向相反。}{The outer labels are negatives of one another. The support size is five and the value is $\log5$, down from $3\log5$ because the displacements have opposite directions.}}
+\task{boxrect}{\bi{求 $m\times n$ 矩形的路径数，讨论删去一个中心的影响，再给出一般 $B$ 的计数公式。}{Count paths for an $m\times n$ rectangle, describe the effect of deleting a center, and generalize to arbitrary $B$.}}{\bi{每个非空斜截面是整数区间，共 $m+n-1$ 条路径。删去内部点增加一路，删去非单点区间的端点不变，删去单点区间减少一路。一般只需数第一坐标最大的中心，答案为 $\#\{o\in B:o+e_a-e_b\notin B\}$。}{The nonempty diagonal sections are integer intervals, giving $m+n-1$ paths. An interior deletion adds one path, deleting an endpoint of a nonsingleton interval changes nothing, and deleting a singleton loses one. In general count the center of largest first coordinate in each path to get $\#\{o\in B:o+e_a-e_b\notin B\}$.}}

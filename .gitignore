@@ -18,3 +18,4 @@ node_modules/
 *.bcf
 *.run.xml
 /tex/build/
+/tex/ATG-Lectures/build/

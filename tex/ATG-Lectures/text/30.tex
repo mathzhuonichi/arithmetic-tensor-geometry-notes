@@ -1,0 +1,153 @@
+\ch{residue}{剩余域上的谱与整数提升}{Spectra over residue fields and integral lifts}
+
+\bi{回到 \chref{codes} 末尾的二元加法张量}{Return to the binary addition tensor at the end of \chref{codes},}
+\[
+                   T_2=e_{000}+e_{011}+e_{101}+e_{110}.
+\]
+\bi{取单位正三角形。给 $T_2$ 的每个坐标分别加上任意偶数，所得整数张量的复谱值上确界最小是多少？原张量给出上界 $3/2$。为证明这是最小值，需要先在剩余域上构造一个谱系统。}{Place it on a unit equilateral triangle. Add an arbitrary even integer to each entry of $T_2$. How small can the supremum of the complex spectral values of the resulting tensor be? The original tensor gives an upper bound of $3/2$. To prove minimality we shall construct a spectral system over the residue field.}
+
+\sct{singlecuts}{多线性秩的同时提升}{Preserving multilinear rank under lifting}
+\bi{由 \rref{minmodrank}，任一矩阵模 $p$ 的秩就是它的整数提升所能达到的最小秩。把这个结论分别用在三阶张量的三个矩阵化上，会得到三个提升。能否用同一个提升同时达到这三个下界？}{By \rref{minmodrank} the rank of a matrix modulo $p$ is the minimum rank among its integer lifts. Applying this result to the three flattenings of a tensor of order three produces three lifts. Can a single lift attain all three minima?}
+
+\prop{liftcuts}{各因子的最小支撑子空间}{Minimal supporting subspaces}
+\bi{$\F_p$ 上任意张量 $T$ 都有保持多线性秩的整数提升。特别地，对三阶张量，同一个提升可使所有平坦秩同时达到最小。}{Every tensor $T$ over $\F_p$ has an integer lift preserving multilinear rank. For three factors a single lift therefore minimizes all flattening ranks simultaneously.}
+\begin{pf}
+\bi{零张量取零提升。若 $0\ne T\in\bt_i V_i$，对第 $i$ 个因子取相应矩阵化的像}{Use the zero lift for a zero tensor. For $0\ne T\in\bt_i V_i$ let the image of the $i$th flattening be}
+\[
+ U_i=\im\left(\bt_{j\ne i}V_j^*\longrightarrow V_i\right),
+       \qquad r_i=\dim U_i .
+\]
+\bi{把 $U_i$ 的基补成 $V_i$ 的基。一旦第 $i$ 个下标超出前 $r_i$ 项，相应系数就为零，否则用其余因子的对偶基收缩会得到不在 $U_i$ 中的向量。因此有分解}{Extend a basis of $U_i$ to one of $V_i$. A coefficient with $i$th index beyond $r_i$ vanishes, since otherwise contraction with the dual basis vectors at the remaining sites would give a vector outside $U_i$. Consequently}
+\[
+            T=(\bt_i A_i)T_0,\qquad
+   A_i:\F_p^{r_i}\longrightarrow V_i,\qquad T_0\in\bt_i\F_p^{r_i}.
+\]
+\bi{在原坐标中分别提升 $A_i$ 和 $T_0$，再作乘积。第 $i$ 个平坦秩至多为 $r_i$，模 $p$ 的一个非零子式又保证秩至少为 $r_i$。三个因子的每个非平凡二分都有一侧是单点。}{In the original coordinates lift each $A_i$ and the core $T_0$ separately and then multiply. The $i$th flattening has rank at most $r_i$ and a nonzero minor modulo $p$ makes it at least $r_i$. With three factors every nontrivial cut has a singleton side.}
+\end{pf}
+
+\bi{可惜平坦秩未能决定谱值。\rref{little} 中的 $D_{ABC}(32)$ 与 $U_{32}$ 有相同的多线性秩。即使在每个二分上用子式比较，再积分得到}{The flattening ranks do not determine the spectral value. The tensors $D_{ABC}(32)$ and $U_{32}$ in \rref{little} have the same multilinear rank. Comparing minors across each cut and integrating does give}
+\[
+                  C_{\C}(Z)\ge C_{\F_p}(\bar Z),
+\]
+\bi{也不能由此得到 $\Pow_{\C}(Z)$ 的下界。由 \rref{wrongcut}，一般张量的切割积分可以严格大于每个谱系统给出的值。}{but this gives no lower bound for $\Pow_{\C}(Z)$ by itself. As \rref{wrongcut} shows, the cut integral of a general tensor can exceed the value in every spectral system.}
+
+\exmp{hadlift}{Fourier 换基中的分母}{Denominators in a Fourier change of basis}
+\bi{取 $F=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$。由 \sectref{fourier} 的计算，$F^{\ten3}T_2=4D_{ABC}(2)$，但对任意整数提升 $Z=T_2+2B$，}{Let $F=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$. By \sectref{fourier} we have $F^{\ten3}T_2=4D_{ABC}(2)$, but for an integer lift $Z=T_2+2B$,}
+\[
+             \tfrac14 F^{\ten3}Z=D_{ABC}(2)+\tfrac12 F^{\ten3}B.
+\]
+\bi{若 $B=e_0^{\ten3}$，最后一项的每个坐标都是 $1/2$。这个复数域上的可逆换基并不保持所需的同余。}{For $B=e_0^{\ten3}$ the last term has every entry equal to $1/2$. The invertible change of basis over the complex numbers does not preserve the required congruence.}
+
+\bi{还要分清指标群与系数域。对 $\Z/6\Z$ 上的加法关系，坐标 $(1,2,3)$ 的系数从一变为 $-7$，模二仍相等。若把第三个指标本身模二约化，就会把 $1,3,5$ 合成同一个指标，改变了张量格式。以下只约化系数。}{It is important to distinguish the group indexing the entries from the coefficient field. For addition in $\Z/6\Z$, changing the coefficient at $(1,2,3)$ from one to $-7$ preserves it modulo two. Reducing the third index itself modulo two would merge $1,3,5$ into a single symbol and change the format. Only the coefficients are reduced.}
+
+\sct{largescale}{局部泛函的大尺度极限}{The large-scale limit of a local functional}
+\exmp{pdiag}{一个非单位的对角元}{A nonunit diagonal entry}
+\bi{取相距一的两点，矩阵 $Z=\diag(1,p)$ 的局部值是 $P_\lambda(Z)=\ln(1+p^{-\lambda})$。当 $\lambda\to\infty$ 时，第二项趋于零。若把 $p$ 换成 $1+p$，则局部值恒为 $\ln2$。一般地，由 Smith 标准形，极限是模 $p$ 秩的自然对数，包括秩为零时的 $-\infty$。}{At two sites a unit apart the matrix $Z=\diag(1,p)$ has local value $P_\lambda(Z)=\ln(1+p^{-\lambda})$. As $\lambda\to\infty$ the second summand in the logarithm disappears. Replacing $p$ by $1+p$ gives the constant value $\ln2$. For any integer matrix, Smith form shows that the limit is the natural logarithm of its rank modulo $p$, with value $-\infty$ for rank zero.}
+
+\bi{固定素数 $p$，从 \rref{adelic} 的分布的支集中取 $(v,P_1)$，按 \eq{scaled} 取各个 $P_\lambda$。以下先用自然对数。将所有地点都移到原点，投影到绝对值最大的坐标 $c$，再用局部整向量 $Z/c$ 从该坐标恢复 $Z$，就有}{Fix a prime $p$ and take $(v,P_1)$ in the support of the law in \rref{adelic}. Use the family $P_\lambda$ from \eq{scaled}, in natural logarithms for now. With all sites at the origin, project onto a coordinate $c$ of largest absolute value and use the integral column $Z/c$ to recover $Z$. Thus}
+\[
+                        P_1(Z;0)=\ln\max_i |Z_i|_p.
+\]
+\bi{若 $\bar Z\ne0$，此值为零。对位置求单侧导数便会出现一个只依赖剩余类的量。另见 \citeppr{ded}{30}{\textit{The extended Riemann hypothesis for Dedekind zeta functions}, Lemma 4.3}。}{For $\bar Z\ne0$ this value is zero. The one-sided derivative in the positions will depend only on the residue class. See also \citeppr{ded}{30}{\textit{The extended Riemann hypothesis for Dedekind zeta functions}, Lemma 4.3}.}
+
+\prop{reslim}{大尺度极限与提升无关性}{Independence of the lift}
+\bi{设 $U$ 是 $\F_p$ 上的非零张量，$Z$ 是其任一整数提升。则}{For a nonzero tensor $U$ over $\F_p$ and any integral lift $Z$,}
+\begin{equation}\label{eq:Jp}
+ J(U;x)=\lim_{\lambda\to\infty} P_\lambda(Z;x)
+       =\lim_{a\downarrow0}a^{-1} P_1(Z;ax)
+\end{equation}
+\bi{存在，仅依赖于 $U$ 和位置 $x$，且 $0\le J(U;x)\le\mathcal H(Z;x)$。}{exists, depends only on $U$ and the positions $x$, and satisfies $0\le J(U;x)\le\mathcal H(Z;x)$.}
+\begin{pf}
+\bi{提取一个模 $p$ 非零的坐标给出下界零。由命题 \sref{slope}，$P_\lambda(Z)$ 单调不增，且由 \eq{sim} 不超过 $\mathcal H(Z)$，故极限存在。第二个表达式只需令 $a=1/\lambda$。}{Extracting a coordinate nonzero modulo $p$ gives a lower bound of zero. Proposition \sref{slope} makes $P_\lambda(Z)$ nonincreasing, and \eq{sim} bounds it above by $\mathcal H(Z)$. The second expression uses $a=1/\lambda$.}
+
+\bi{若 $Z'=Z+pV$ 是另一提升，且 $V\ne0$，则}{For another lift $Z'=Z+pV$ with $V\ne0$,}
+\[
+       P_\lambda(pV)=-\lambda\ln p+P_\lambda(V)
+                         \le -\lambda\ln p+\mathcal H(V).
+\]
+\bi{把普通和看成直和后各点合并两块的结果。合并矩阵的元素为零或一，是局部整的。若 $w=\D(S)>0$，利用 $P_\lambda(Z),P_\lambda(Z')\ge0$ 和 $\mathcal H(-V)=\mathcal H(V)$，双向估计得}{Ordinary addition follows a direct sum by merging the blocks locally using zero-one matrices. For $w=\D(S)>0$, apply this observation in both directions, using $P_\lambda(Z),P_\lambda(Z')\ge0$ and $\mathcal H(-V)=\mathcal H(V)$. This gives}
+\[
+ \left|P_\lambda(Z')-P_\lambda(Z)\right|
+       \le w\ln\left(1+\exp\frac{\mathcal H(V)-\lambda\ln p}{w}\right).
+\]
+\bi{右边趋于零。若 $w=0$，用最大值规则即可。}{The right side tends to zero. For $w=0$ the maximum rule suffices.}
+\end{pf}
+
+\bi{小尺度与大尺度给出不同的算术信息。原点的右导数累计全部 Smith 因子的赋值，大尺度极限只计其中的单位因子。}{Small and large scales record different arithmetic information. The derivative at zero sees the sum of the Smith valuations. The limit at infinity counts the unit factors.}
+
+\sct{resfun}{剩余域的几何泛函与扩域}{Geometric functionals over the residue field}
+\prop{respair}{同时适用于整数张量的剩余域比较}{Simultaneous comparison under reduction}
+\bi{在整个平面上，存在普通复谱系统 $H_*$ 及对每个素数 $p$ 的普通 $\F_p$ 谱系统 $J_p$，使一切整数张量 $Z$ 同时满足}{On the whole plane there is an ordinary complex system $H_*$ and, for each prime $p$, an ordinary system $J_p$ over $\F_p$ such that all integer tensors $Z$ simultaneously satisfy}
+\begin{equation}\label{eq:rescompare}
+        J_p(Z\bmod p)\le H_*(Z)\le\Pow_{\C}(Z).
+\end{equation}
+\begin{pf}
+
+\bi{置 $J(0)=-\infty$。乘积取两个提升的张量积，再令 $\lambda\to\infty$，得 $J(U\ten V)=J(U)+J(V)$。直和用各块的提升，零块取零提升。若 $w=\D(S)>0$，直和公式给出}{Put $J(0)=-\infty$. Lift a product by the tensor product of two lifts and let $\lambda\to\infty$ to obtain $J(U\ten V)=J(U)+J(V)$. For a direct sum lift each block, using zero for a zero block. At $w=\D(S)>0$ the rule for direct sums gives}
+\[
+                   J(U\oplus V)=w\ln\big(e^{J(U)/w}+e^{J(V)/w}\big).
+\]
+\bi{若 $w=0$ 用最大值。每个剩余域上的局部矩阵都可逐项提升为整数矩阵。作用后若非零，由 \rref{reslim}，所得值与提升的选择无关，故限制单调性也传到极限。作用后若为零，单调性自动成立。}{For $w=0$ use a maximum. Lift a local matrix over the residue field entrywise to an integral matrix. If its output modulo the prime is nonzero, \rref{reslim} makes its limiting value independent of the lift. Monotonicity therefore passes to the limit. For zero output it is automatic.}
+
+\bi{对非零标量，$J$ 取零。由 \eq{Jp} 的第二式换元得 $J(U;tx)=tJ(U;x)$。二点二元对角张量的值是距离乘以 $\ln2$。因此 $J_p=J/\ln2$ 是以比特计的普通平面谱系统。在每个 $S$ 上，若 $w>0$，相应谱点正是 $\exp(J/w)$。}{On nonzero scalars $J$ vanishes. A change of variable in the second expression of \eq{Jp} gives $J(U;tx)=tJ(U;x)$. The value on a binary two-site diagonal is distance times $\ln2$. Thus $J_p=J/\ln2$ is an ordinary plane system in bits. On each $S$ with $w>0$ the corresponding spectral point is $\exp(J/w)$.}
+
+\bi{同理，$\exp(\mathcal H/w)$ 在 $\overline{\Q}$ 上给出谱点。由 \rref{strict} 延拓至 $\C$，保持全部代数数张量的值。对正宽度子集 $I\subseteq S$，按 \rref{rescale} 将限制后的谱点取 $w/\D(I)$ 次幂，恢复相应的归一化。所有对角张量都有整数坐标，故尺度保持不变。}{Likewise $\exp(\mathcal H/w)$ is a spectral point over $\overline{\Q}$. Extend it to $\C$ by \rref{strict}, preserving all evaluations on algebraic tensors. On a positive-width subset $I\subseteq S$ raise the restricted point to the power $w/\D(I)$ as in \rref{rescale} to recover the normalization. All diagonals have integral entries, so the scales are preserved.}
+
+\bi{对每个非零复张量，有 $m$ 个坐标时其谱值处于 $[0,\D(S)\log m]$。公理、指定值和相容性都是闭条件。任意有限组条件可在点集之并上作一次扩域，再限制到各子集。因此由紧性得到整个平面上的相容延拓 $H_*$。因为 \rref{adelic} 中的 $\mathcal H$ 对所有素数相同，$H_*$ 也只须选一次。由 $J(\bar Z)\le P_1(Z)\le\mathcal H(Z)$，同除以 $\ln2$ 即得 \eq{rescompare}。}{For a nonzero complex tensor with $m$ entries the spectral value lies in $[0,\D(S)\log m]$. The axioms, prescribed values and compatibility are closed conditions. For finitely many of them one extension on the union followed by restriction to the subsets suffices. Compactness gives a compatible extension $H_*$ on the plane. Since $\mathcal H$ in \rref{adelic} is common to all primes, we choose $H_*$ only once. Divide $J(\bar Z)\le P_1(Z)\le\mathcal H(Z)$ by $\ln2$ to obtain \eq{rescompare}.}
+\end{pf}
+
+\sct{codelift}{群码指示张量的最优整数提升}{Optimal integral lifts of group codes}
+\thm{optimalcode}{同余类中谱上确界的最小值}{Minimizing the spectral supremum over a congruence class}
+\bi{设 $C$ 是有限 Abel 群的乘积中的子群或其陪集，坐标置于平面。将 \eq{gaussian} 的切割积分以比特为单位记作 $\mathcal I(C;x)$。对任意素数 $p$，}{For a subgroup or coset $C$ in a product of finite abelian groups with planar coordinates, write $\mathcal I(C;x)$ for the cut integral in \eq{gaussian}, in bits. For every prime $p$,}
+\[
+       \min_{Z\ \bi{\text{整}}{\text{integral}},\ Z\equiv T_C\bmod p}
+                \Pow_{\C}(Z;x)=\mathcal I(C;x).
+\]
+\begin{pf}
+\bi{在任何二分 $I\mid I^c$ 上，由 \eq{states}，}{On each cut $I\mid I^c$, equation \eq{states} gives}
+\[
+        r_C(I)=\frac{|\pi_I C|\,|\pi_{I^c} C|}{|C|}.
+\]
+\bi{矩阵化所得矩阵的每个非零块都是全一矩阵，故此式与系数域无关。平移陪集只引起基置换。在剩余域与复数域各用一次 \rref{gaussian}，结合 \eq{rescompare} 得}{Every nonzero block of the flattening is an all-ones matrix, so this formula is independent of the field. A coset translation merely permutes bases. Apply \rref{gaussian} over the residue field and over the complex numbers, and use \eq{rescompare} to obtain}
+\[
+ \mathcal I(C;x)=J_p(T_C\bmod p;x)\le\Pow_{\C}(Z;x),\qquad
+                    \Pow_{\C}(T_C;x)=\mathcal I(C;x).
+\]
+\bi{故原来的零一提升达到最小值。}{The original zero-one lift attains the minimum.}
+\end{pf}
+\bi{应用于 $T_2$，任一单点平坦秩都是二，故由 \rref{heron}，切割积分为 $w=\D(\{A,B,C\})$。本章开头的问题在单位正三角形上的答案是 $3/2$。对 \sectref{mds} 的正方形码 $C_0$，每个与其指示张量模三同余的整数张量都有 $\Pow_{\C}\ge2\sqrt2\log3$。这两个例子中，素数都整除指标群的阶。}{For $T_2$ every one-site flattening has rank two, so the cut integral is $w=\D(\{A,B,C\})$ by \rref{heron}. The answer to the opening question on a unit equilateral triangle is $3/2$. For the square code $C_0$ of \sectref{mds} every integral lift of its indicator modulo three has $\Pow_{\C}\ge2\sqrt2\log3$. In both examples the prime divides the order of the group of labels.}
+
+\sct{wminimum}{三项张量的最优提升}{An optimal lift of the three-term tensor}
+\prop{wminimum}{三项张量的平面谱值}{The planar value of the three-term tensor}
+\bi{令 $W=e_{100}+e_{010}+e_{001}$。对任意三个平面位置 $A,B,C$，}{Let $W=e_{100}+e_{010}+e_{001}$. For any three planar sites $A,B,C$,}
+\begin{equation}\label{eq:wmin}
+       \min_{Z\ \bi{\text{整}}{\text{integral}},\ Z\equiv W\bmod 2}\Pow_{\C}(Z)
+                    =\Pow_{\C}(W)=\D(\{A,B,C\}).
+\end{equation}
+\begin{pf}
+\bi{$W$ 的支集有三个元素，因 $3\nmid8$，它不是 $\F_2^3$ 的子群或陪集。在整数上取 $Le_0=e_0+e_1,\ Le_1=e_0$。$L^{\ten3}W$ 在 $ijk$ 的系数等于三个指标中零的个数。按一的个数从零到三排列，系数依次为 $3,2,1,0$，所以}{The support of $W$ has three elements and cannot be a subgroup or coset in $\F_2^3$ since $3\nmid8$. Over the integers put $Le_0=e_0+e_1,\ Le_1=e_0$. The entry of $L^{\ten3}W$ at $ijk$ counts the zeros among its three indices. In order of increasing number of ones the coefficients are $3,2,1,0$. Hence}
+\[
+               L^{\ten3}W\equiv T_2\pmod2 .
+\]
+\bi{在整数上，$000$ 处的系数是三。由于 $\det L=-1$，每个提升 $Z$ 经此可逆变换后都变成 $T_2$ 的一个提升，由 \rref{optimalcode} 得 $\Pow_{\C}(Z)\ge w$。}{Over the integers the entry at $000$ is three. Since $\det L=-1$ the invertible transformation sends each lift $Z$ to a lift of $T_2$. Thus $\Pow_{\C}(Z)\ge w$ by \rref{optimalcode}.}
+
+\bi{为证上界，回忆 \eq{Wt} 中的}{For the upper bound recall from \eq{Wt} the polynomial}
+\[
+                   V(s)=\frac{(e_0+s e_1)^{\ten3}-e_0^{\ten3}}s.
+\]
+\bi{展开得二次多项式，常数项是 $W$。在每个非零 $s$ 处它是两个纯张量的和，故每个普通平面谱系统都有 $H(V(s))\le w$。我们并未假设 $H$ 对系数连续。对 $V(s)^n$ 插值，取 $2n+1$ 个互异的非零数 $s_i$，由}{Its degree is two and constant coefficient $W$. For $s$ nonzero it is a sum of two simple tensors, giving $H(V(s))\le w$ in every ordinary plane system. No continuity of $H$ in the entries has been assumed. Interpolate $V(s)^n$ at $2n+1$ distinct nonzero points $s_i$. The identity}
+\[
+                   f(0)=\sum_i f(s_i)\prod_{j\ne i}\frac{-s_j}{s_i-s_j}
+\]
+\bi{可同时取出各坐标的常数项。于是由 \eq{sum} 得 $nH(W)\le nw+w\log(2n+1)$。除以 $n$，令 $n\to\infty$ 即得所需上界。}{extracts every constant coefficient at once. By \eq{sum}, $nH(W)\le nw+w\log(2n+1)$. Divide by $n$ and let $n\to\infty$ to obtain the upper bound.}
+\end{pf}
+
+\bi{在 \chref{spectrum} 中，$W$ 的渐近次秩严格小于二。在每个平面配置上，它的谱上确界却与二元对角张量相同。只考察能延拓到整个平面的系统，可能看不到完整的普通谱所能检出的限制障碍。}{By \chref{spectrum}, $W$ has asymptotic subrank strictly less than two. Yet at every planar placement its spectral supremum equals that of the binary diagonal. Systems that extend to the whole plane can therefore miss obstructions detected by the full ordinary spectrum.}
+
+\exercises{residue}
+\task{rankinf}{\bi{若矩阵 $Z$ 模 $p$ 为零，但 $p^{-1}Z$ 模 $p$ 非零，求 $P_\lambda(Z)+\lambda\ln p$ 的极限。取两点距离一。}{At unit distance suppose $Z$ vanishes modulo $p$ but $p^{-1}Z$ does not. Find the limit of $P_\lambda(Z)+\lambda\ln p$.}}{\bi{这等于 $P_\lambda(p^{-1}Z)$，故极限为 $\ln\rk_{\F_p}(p^{-1}Z\bmod p)$。}{The expression equals $P_\lambda(p^{-1}Z)$, giving $\ln\rk_{\F_p}(p^{-1}Z\bmod p)$.}}
+\task{liftplane}{\bi{对三点对角张量的任意模 $p$ 整数提升，证明 $\Pow_{\C}(Z)\ge\D(\{A,B,C\})\log d$。}{Prove $\Pow_{\C}(Z)\ge\D(\{A,B,C\})\log d$ for every integral lift of the three-site diagonal of size $d$ modulo $p$.}}{\bi{用 $\Z/d\Z$ 的对角子群及定理 \sref{optimalcode}，或直接对 \eq{rescompare} 的左端用半周长公式。}{Use the diagonal subgroup of $\Z/d\Z$ cubed and Theorem \sref{optimalcode}, or apply the half-perimeter formula to the left of \eq{rescompare}.}}
+\task{wmax}{\bi{用 \eq{rescompare} 证明某一个固定的复谱系统在所有三点放置上都使 $W$ 达到 \eq{wmin} 的上确界。}{Show from \eq{rescompare} that a single complex system attains the supremum in \eq{wmin} for every placement of the three sites.}}{\bi{对 $p=2$ 有 $J_2(W\bmod2)=w$，因为 $L$ 模二仍可逆。故同一 $H_*$ 满足 $w\le H_*(W)\le w$。}{For $p=2$ we have $J_2(W\bmod2)=w$ because $L$ remains invertible. Thus the same $H_*$ satisfies $w\le H_*(W)\le w$.}}
+
+\task{resrestrict}{\bi{若 $T_C\le_{\F_p}\bar Z$，证明 $\Pow_{\C}(Z)\ge\mathcal I(C;x)$，并说明是否需要把限制映射提升成可逆整数矩阵。}{If $T_C\le_{\F_p}\bar Z$, prove $\Pow_{\C}(Z)\ge\mathcal I(C;x)$. Must the restriction maps lift to invertible integer matrices?}}{\bi{由单调性，$\mathcal I(C;x)=J_p(T_C)\le J_p(\bar Z)\le H_*(Z)$。只用剩余域上的限制，不需要提升映射。}{By monotonicity $\mathcal I(C;x)=J_p(T_C)\le J_p(\bar Z)\le H_*(Z)$. Restriction over the residue field suffices, so no map needs lifting.}}
+\task{resdiag}{\bi{矩阵 $Z=\diag(p^{v_i}u_i)$ 中 $p\nmid u_i$ 且 $v_i\ge0$。设最小指数 $v$ 出现 $s$ 次。两点相距 $a$，求 $\lim_{a\downarrow0}(P_1(Z;a)+v\ln p)/a$。}{In $Z=\diag(p^{v_i}u_i)$ let $p\nmid u_i$ and $v_i\ge0$. Suppose the smallest exponent $v$ occurs $s$ times. At distance $a$ find $\lim_{a\downarrow0}(P_1(Z;a)+v\ln p)/a$.}}{\bi{由直和规则，商为 $\ln(s+\sum_{v_i>v}p^{-(v_i-v)/a})$，趋于 $\ln s$，即 $p^{-v}Z$ 模 $p$ 的秩的自然对数。}{The direct sum rule gives $\ln(s+\sum_{v_i>v}p^{-(v_i-v)/a})$ for the quotient. Its limit $\ln s$ is the natural logarithm of the rank of $p^{-v}Z$ modulo $p$.}}

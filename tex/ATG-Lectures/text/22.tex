@@ -1,0 +1,265 @@
+\ch{comparison}{共享指标的双误差比较定理}{The two-error comparison theorem}
+
+\bi{在单位矩阵的每个位置加一个偶数，行列式仍为奇数。对于三点或更多点共享的指标，各个二分上的子式也能给出平坦秩下界。我们在 \rref{little} 中已经看到，知道全部平坦秩还不足以确定谱值。若将一个共享指标张量的系数任意改变偶数，谱值的上确界会不会下降？}{Add an even integer at each entry of an identity matrix. Its determinant remains odd. For labels shared on three or more sites, minors likewise give lower bounds on the flattening ranks. Yet \rref{little} shows that all these ranks together need not determine the spectral value. Can even changes to the entries of a shared-label tensor lower the supremum of its spectral values?}
+
+\sct{decompose}{整除误差与范数误差}{Divisibility and norm errors}
+\exmp{traceorigin}{二次域中的一对共轭数}{Two conjugates in a quadratic field}
+\bi{先看一个使两类误差同时出现的算术例子。取}{To see how both errors can arise in arithmetic, take}
+\[
+        x=-16+12\sqrt2,\qquad x'=-16-12\sqrt2,\qquad A=-32-\tfrac{15}{16}.
+\]
+\bi{这里 $x$ 约为 $0.97056$，而 $A$ 近似 $x'$。迹恰为 $G=x+x'=-32$。写 $R=(x-1)+(x'-A)$，得}{Here $x$ is about $0.97056$, while $A$ approximates $x'$. The trace is exactly $G=x+x'=-32$. Setting $R=(x-1)+(x'-A)$ gives}
+\[
+             1=\underbrace{32+\tfrac{15}{16}}_{-A}
+                   \underbrace{\vphantom{\tfrac{15}{16}}-32}_{G}
+                   +\underbrace{\tfrac1{16}}_{-R}.
+\]
+\bi{近似值的分母为十六，整除项是三十二的倍数，剩余误差只有十六分之一。一般地，若 $T$ 是数域 $K$ 上的张量，逐项取迹得}{The approximation has denominator sixteen, the divisible part is a multiple of thirty-two and the remaining error is one sixteenth. More generally, for a tensor $T$ over a number field $K$ take the trace entrywise to obtain}
+\[
+             G=\Tr_{K/\Q}(\xi T)=\sum_\sigma\sigma(\xi)\sigma(T).
+\]
+\bi{若各嵌入之和可写为 $Y+A+R$，就有 $Y=(-A)+G-R$。要把 $-A$ 换成分母受控的近似，还须保持它的谱上界。逐项舍入可能增加秩。\chref{trace} 再来处理这个问题。}{If the sum of the conjugates has the form $Y+A+R$, then $Y=(-A)+G-R$. Approximating $-A$ with controlled denominators must also preserve a spectral upper bound. Entrywise rounding can increase rank. We return to this problem in \chref{trace}.}
+
+\defin{errorparams}{双误差分解}{A two-error decomposition}
+\bi{固定非空有限集 $S\subset\R^k$，系数域取 $\R$ 或 $\C$。设}{Fix a finite nonempty set $S\subset\R^k$, with coefficient field $\R$ or $\C$. Let}
+\begin{equation}\label{eq:target}
+          Y=\bt_\nu D_{I_\nu}(d_\nu),\qquad
+          w=w(Y)=\sum_\nu\D(I_\nu)\log d_\nu ,
+\end{equation}
+\bi{其中 $\varnothing\ne I_\nu\subseteq S$，$d_\nu\ge1$，允许同一子集重复出现。由 \rref{widthinput}，每个相容的 Euclidean 谱系统在 $Y$ 上都取值 $w$。取固定偶整数 $D\ge2$ 和整数 $b\ge0,q\ge1$。设有分解}{where $\varnothing\ne I_\nu\subseteq S$ and $d_\nu\ge1$, allowing repeated subsets. By \rref{widthinput} every compatible Euclidean spectral system gives $Y$ the value $w$. Fix an even integer $D\ge2$ and integers $b\ge0,q\ge1$. Consider a decomposition}
+\begin{equation}\label{eq:Ysplit}
+      Y=Z+L+G,\qquad D^b Z,\ D^{-q}G\ \text{\bi{逐项为整数}{integral entrywise}} .
+\end{equation}
+\bi{令}{Put}
+\begin{equation}\label{eq:params}
+ \varepsilon=\frac{\fn L}{\fn Y},\quad \alpha=\log(1+3\varepsilon),
+ \quad \beta=\frac b{b+q},\quad \theta=1-\alpha-\beta.
+\end{equation}
+\bi{若只有范数误差，即 $G=0$，则允许任意实或复系数，无须分母条件，取 $\beta=0$。记 $\Pow$ 为 \rref{power} 中的上确界，并置}{For norm error alone, $G=0$, allow arbitrary real or complex entries without a denominator restriction and set $\beta=0$. Write $\Pow$ for the supremum of \rref{power} and put}
+\[
+               K_A=(\Pow(A)-w)_+\quad(A\ne0),\qquad K_0=0.
+\]
+\bi{给定 $Y,Z,q,D$，若只求 $\fn L$ 最小，每个坐标取最接近 $Y_i-Z_i$ 的 $D^q$ 的倍数即可。稍后的定理还要用到 $K_L,K_G$，故容许其他分解。}{Given $Y,Z,q,D$, minimizing $\fn L$ alone amounts to choosing at each coordinate a multiple of $D^q$ nearest to $Y_i-Z_i$. The theorem also uses $K_L,K_G$, so we allow other decompositions.}
+
+\bi{参数 $\beta$ 是 \rref{divtail} 中使分母恰好抵消整除性的比例。$\alpha$ 来自 \eq{tail}。要使保留的每项都含正比例的 $Z$，须有 $\theta>0$。例如 $b/q=1/2$ 时，$\beta=1/3$，条件成为 $\varepsilon<(2^{2/3}-1)/3$。}{The number $\beta$ is the proportion at which denominators exactly offset divisibility in \rref{divtail}. The parameter $\alpha$ comes from \eq{tail}. To guarantee a positive fraction of $Z$ in every retained term we require $\theta>0$. For example, $b/q=1/2$ gives $\beta=1/3$ and the condition becomes $\varepsilon<(2^{2/3}-1)/3$.}
+
+\begin{diagram}{固定 $\beta=1/3$ 时的三个比例，横轴为 $\alpha$。}{The three proportions for $\beta=1/3$, plotted against $\alpha$.}
+\begin{scope}[x=11cm,y=2.8cm]
+\fill[ink!9] (0,0)rectangle(.66667,.33333);
+\fill[brick!16] (0,.33333)--(.66667,.33333)--(.66667,1)--cycle;
+\fill[sea!16] (0,.33333)--(.66667,1)--(0,1)--cycle;
+\draw[thick,ink] (0,0)rectangle(.66667,1);
+\draw[brick,thick] (0,.33333)--(.66667,1);
+\draw[slate] (0,.33333)--(.66667,.33333);
+\node at(.3333,.16){$\beta$};
+\node at(.47,.54){$\alpha$};
+\node at(.18,.8){$\theta$};
+\foreach \x/\lab in {0/0,.33333/{1/3},.66667/{2/3}}{
+ \draw[ink](\x,0)--(\x,-.035)node[below]{$\lab$};}
+\node[left]at(0,.33333){$1/3$};\node[left]at(0,1){$1$};
+\node[right]at(.705,0){$\alpha$};
+\end{scope}
+\end{diagram}
+
+\sct{entropy}{局部排列与熵}{Local arrangements and entropy}
+\bi{由 \eq{Tsplit}，保留项中 $L$ 和 $G$ 的出现次数分别不超过 $\ell n$ 和 $un$。若直接在边界上对所有排列求和，记录排列所需的位数可能与 $n$ 同阶。边界的尺度却只有 $N=n/R$。为此先固定每个中心的次数，再在该中心的各层之间求和。}{In the expansion retained in \eq{Tsplit}, the counts of $L$ and $G$ are at most $\ell n$ and $un$ respectively. If we sum all arrangements on the boundary, recording an arrangement may take order $n$ bits. The boundary has scale only $N=n/R$. We first fix the counts at each center and sum over arrangements of its layers there.}
+
+\bi{每个中心 $o$ 有 $t$ 层。记 $n_Z(o)+n_L(o)+n_G(o)=t$，用 $\mathbf n$ 表示整个格点区域的次数表。位置相同而格点标号不同的中心仍分开记录。设 $\Sigma_o$ 为符合这一行次数的排列集，$U_{o,\sigma}$ 为相应的中心张量，$\mathcal C$ 表示由全部校验给定的收缩。固定次数表后，各中心可以独立选取排列，故}{Each center $o$ has $t$ layers. Write $n_Z(o)+n_L(o)+n_G(o)=t$ and let $\mathbf n$ denote the count table for the whole lattice. Distinct lattice centers are recorded separately even if their positions coincide. Let $\Sigma_o$ be the arrangements satisfying a row, $U_{o,\sigma}$ the corresponding center tensor and $\mathcal C$ the contraction specified by the checks. Once the table is fixed the centers can choose their arrangements independently, so}
+\begin{equation}\label{eq:counttable}
+       A_{\mathbf n}=\mathcal C\left(\bt_o\sum_{\sigma\in\Sigma_o}
+                            U_{o,\sigma}\right),\qquad
+       A_N=\sum_{\mathbf n} A_{\mathbf n}.
+\end{equation}
+\bi{后一求和遍历满足两项截断条件的表。}{The second sum ranges over tables satisfying both truncation conditions.}
+
+\exmp{tablecount}{六层的排列数}{Six layers}
+\bi{两个中心各有六层，若两行均为 $(3,2,1)$，每处有 $6!/(3!2!1!)=60$ 种排列。只须在两处各作一次六十项的和，就包含了乘积展开中的 $3600$ 项。若两行改为 $(4,1,1)$ 和 $(2,3,1)$，总体次数仍是 $(6,4,2)$，两处排列数却为三十和六十。两个表给出的项互不重叠。每个中心可能有 $\binom82=28$ 种次数，逐层选取则共有 $3^6=729$ 种排列。}{For two centers with six layers each and both rows $(3,2,1)$, there are $6!/(3!2!1!)=60$ arrangements at each center. Two local sums of sixty terms account for all $3600$ product terms. Changing the rows to $(4,1,1)$ and $(2,3,1)$ retains the totals $(6,4,2)$ but gives thirty and sixty arrangements. The two tables are disjoint. A center has $\binom82=28$ possible rows compared with $3^6=729$ layer arrangements.}
+
+
+\bi{略去 $o$，令 $p_i=n_i/t$，$i\in\{Z,L,G\}$。定义 Shannon 熵 $\binh(p)=-\sum_i p_i\log p_i$，约定 $0\log0=0$。记}{Suppress $o$ and write $p_i=n_i/t$ for $i\in\{Z,L,G\}$. Use Shannon entropy $\binh(p)=-\sum_i p_i\log p_i$ with $0\log0=0$. Put}
+\[
+       m=\frac{t!}{n_Z!\,n_L!\,n_G!},\qquad l_0=\frac{\log m}{t}.
+\]
+\bi{由多项式展开，$m\prod_{i:p_i>0}p_i^{n_i}\le(\sum_i p_i)^t=1$。取对数得}{The multinomial expansion gives $m\prod_{i:p_i>0}p_i^{n_i}\le(\sum_i p_i)^t=1$. Taking logarithms yields}
+\begin{equation}\label{eq:multientropy}
+                    0\le l_0\le\binh(p)\le\log3<2.
+\end{equation}
+\bi{第三个不等式可由 $\ln v\le v-1$ 得到，因而也适用于有零分量的分布，}{The third inequality follows from $\ln v\le v-1$, including when some probabilities vanish. Indeed}
+\[
+    \binh(p)-\log3=\sum_{p_i>0}p_i\log\frac1{3p_i}
+              \le\frac1{\ln2}\sum_{p_i>0}(1/3-p_i)\le0.
+\]
+
+\bi{以下先用缩放前的位置。假设 $s=w-\Pow(Z)>0$，取 \eq{jointP} 与 \eq{Pzero} 的辅助因子 $P,P_0$，余量为 $\delta>0$，按 \eq{Ystar} 记扩大后的权重为 $w_*$。}{Work first at the unscaled positions. Suppose $s=w-\Pow(Z)>0$. Take the auxiliary products $P,P_0$ of \eq{jointP} and \eq{Pzero} with slack $\delta>0$ and write $w_*$ for the enlarged weight as in \eq{Ystar}.}
+
+\lemma{localentropy}{一个中心的排列和}{The sum at one center}
+\bi{固定一行次数，对每个非扩张像，中心排列和的谱值除以 $t$ 后至多为}{For a fixed row of counts and any nonexpansive placement, the spectral value of the sum at that center divided by $t$ is at most}
+\begin{equation}\label{eq:localentropy}
+             w_*-p_Zs+p_LK_L+p_GK_G+\D(S)\binh(p)+3\delta.
+\end{equation}
+\begin{pf}
+\bi{先看一个排列。计入每层的 $P$，暂不计 $P_0$。由 \eq{jointP} 和张量积的可加性，上界是}{For one arrangement include $P$ in each layer and set $P_0$ aside for now. By \eq{jointP} and additivity on tensor products the bound is}
+\[
+                    t\big(w+w(P)-p_Zs+p_LK_L+p_GK_G+\delta\big).
+\]
+\bi{若某项为零，含该项的排列均可略去。带符号的基置换可逆，不改变谱值。各层所用的置换可以不同，但给定一层，其辅助因子在每个排列中相同，故对排列求和时可以把所有辅助因子提出。}{A zero factor makes any arrangement containing it dispensable. Signed permutations are invertible and preserve spectral values. They can differ between layers, but within a given layer the auxiliary factors are the same for every arrangement. We can therefore factor them all out of the sum.}
+
+\bi{剩下的 $m$ 项只涉及原地点集 $S$，由 \eq{sum}，求和增加的上界为 $H_\phi(J)\log m$，其中 $J=D_S(2)$。现计入每层的两份 $P_0$，由 \eq{Pzero} 及 $0\le l_0<2$，每层平均还须加上}{The remaining $m$ terms involve only the original sites $S$. By \eq{sum} their summation adds at most $H_\phi(J)\log m$ with $J=D_S(2)$. Restore two copies of $P_0$ per layer. Using \eq{Pzero} and $0\le l_0<2$, the resulting increment per layer is bounded by}
+\[
+ \begin{aligned}
+  l_0 H_\phi(J)+2H_\phi(P_0)
+    &=l_0\big(H_\phi(J)+H_\phi(P_0)\big)+(2-l_0)H_\phi(P_0)\\
+    &\le 2w(P_0)+\binh(p)(\D(S)+\delta).
+ \end{aligned}
+\]
+\bi{合并两式，再用 $\binh(p)<2$ 即得结论。}{Combine the estimates and use $\binh(p)<2$.}
+\end{pf}
+
+\bi{设 $\bar p=R^{-r}\sum_o p(o)$ 为总体比例。由熵的凹性，}{Let $\bar p=R^{-r}\sum_o p(o)$ be the overall proportions. Concavity of entropy gives}
+\begin{equation}\label{eq:avgh}
+                R^{-r}\sum_o\binh(p(o))\le\binh(\bar p).
+\end{equation}
+\bi{事实上左端减右端等于对下式按中心取平均，}{Indeed the left side minus the right side is the average over centers of}
+\[
+          \sum_{i:p_i(o)>0}p_i(o)\log\frac{\bar p_i}{p_i(o)}
+            \le\frac1{\ln2}\sum_{i:p_i(o)>0}(\bar p_i-p_i(o))\le0.
+\]
+\bi{若两个中心分别全取 $Z$、全取 $L$，局部熵都是零而总体熵为一。由 \rref{netbound}，校验节点同地，谱值为零，故 \eq{localentropy} 把 $p$ 改为 $\bar p$ 后，仍是 $H_\phi(A_{\mathbf n})/n$ 的上界。}{If one of two centers uses only $Z$ and the other only $L$, both local entropies vanish but the overall entropy is one. Each check is at a single site and has value zero. Thus by \rref{netbound} the expression \eq{localentropy} with $p$ replaced by $\bar p$ is an upper bound for $H_\phi(A_{\mathbf n})/n$.}
+
+\sct{normalizedentropy}{归一化熵的单调性}{Monotonicity of normalized entropy}
+\bi{现在有 $\bar p_L\le\ell,\bar p_G\le u$。不能在熵中把这两个比例直接换成上限，因为连二元熵在比例超过 $1/2$ 后也会下降。但与谱差 $s$ 相乘的是 $\bar p_Z$。我们应先除以这个比例。}{We have $\bar p_L\le\ell,\bar p_G\le u$. Substituting the upper bounds directly into entropy would be invalid. Even binary entropy decreases past $1/2$. But the coefficient of the spectral gap $s$ is $\bar p_Z$. We should divide by this proportion first.}
+
+\lemma{monopsi}{归一化后的误差项}{Normalized error term}
+\bi{设 $K_L,K_G,\Delta\ge0$。对 $x,y\ge0$，$z=1-x-y>0$，定义}{For $K_L,K_G,\Delta\ge0$, $x,y\ge0$ and $z=1-x-y>0$ define}
+\begin{equation}\label{eq:psi}
+          \Psi(x,y)=\frac{xK_L+yK_G+\Delta\binh(z,x,y)}{z}.
+\end{equation}
+\bi{则 $\Psi$ 分别随 $x,y$ 单调不减。}{Then $\Psi$ is nondecreasing in each of $x,y$.}
+\begin{pf}
+\bi{置 $a=x/z,c=y/z$。直接展开得}{Put $a=x/z,c=y/z$. Expanding gives}
+\[
+   \frac{\binh(z,x,y)}{z}
+       =(1+a+c)\log(1+a+c)-a\log a-c\log c.
+\]
+\bi{对 $a>0$ 求偏导，得 $\log((1+a+c)/a)>0$，对 $c$ 同理。由连续性可延至坐标轴。另两项为 $aK_L+cK_G$。增大 $x$ 或 $y$，$a,c$ 均不减，故结论成立。}{The derivative for $a>0$ is $\log((1+a+c)/a)>0$ and similarly for $c$. Continuity covers the axes. The other terms are $aK_L+cK_G$. Increasing either $x$ or $y$ cannot decrease either of $a,c$.}
+\end{pf}
+
+\sct{twoerror}{双误差比较定理}{The two-error comparison theorem}
+\thm{arith}{共享指标的双误差比较}{Two-error comparison for shared labels}
+\bi{在 \eq{target} 至 \eq{params} 的假设下，若 $\theta>0$，则 $Z\ne0$ 且}{Under \eq{target}–\eq{params}, if $\theta>0$ then $Z\ne0$ and}
+\begin{equation}\label{eq:main}
+           \boxed{\theta\big(w-\Pow(Z)\big)
+              \le\alpha K_L+\beta K_G+\D(S)\binh(\theta,\alpha,\beta).}
+\end{equation}
+\bi{只有范数误差时取 $\beta=0$，不要求有理性。两种情形均有}{For a norm error alone use $\beta=0$ with no rationality assumption. In both cases}
+\begin{equation}\label{eq:chi}
+     0\le K_L,K_G\le\chi,\qquad
+     \chi=\min_{o\in\R^k}\sum_\nu(\log d_\nu)\sum_{x\in I_\nu}\nr{x-o}-w .
+\end{equation}
+\bi{这是 \citeppr{atg}{27}{\textit{Arithmetic tensor geometry}, Theorem 8.1}。所需的模谱平坦空间由 \rref{modflat} 给出。}{This is \citeppr{atg}{27}{\textit{Arithmetic tensor geometry}, Theorem 8.1}. The required modular flat is supplied by \rref{modflat}.}
+\begin{pf}
+\prstep{非零性与几何上界。}{Nonvanishing and the geometric bound.}
+\bi{若 $Z=0$，在每个 $Y_i=1$ 的坐标上都有 $|L_i|=|1-G_i|\ge1$，因为 $G_i$ 为偶整数，纯范数情形则有 $G_i=0$。于是 $\varepsilon\ge1$，与 $\theta>0$ 矛盾。}{If $Z=0$, at each entry with $Y_i=1$ we have $|L_i|=|1-G_i|\ge1$ since $G_i$ is even, or $G_i=0$ in the norm-only case. This gives $\varepsilon\ge1$, contradicting $\theta>0$.}
+
+\bi{将所有指标从 $o$ 沿二点对角因子送到各自地点，在 $o$ 给定系数，可以得到任意同型张量。于是 \eq{chi} 中的和是它们共同的谱上界，取 $Y$ 知 $\chi\ge0$，再取 $L,G$ 即得所需估计。只要有一个 $d_\nu>1$，此和在 $\nr o\to\infty$ 时趋于无穷，故最小值达到。若所有维数均为一，结论显然。}{Send all labels from $o$ to their sites using two-site diagonals. Prescribing coefficients at $o$ produces any tensor of this format. The sum in \eq{chi} therefore bounds their spectral values. Taking $Y$ proves $\chi\ge0$ and taking $L,G$ gives the required bounds. If some $d_\nu>1$ the sum tends to infinity as $\nr o\to\infty$, so the minimum is attained. When all dimensions equal one the assertion is immediate.}
+
+\prstep{严格不等式。}{A strict gap.}
+\bi{暂设 $d_\nu,|I_\nu|\ge2$。若 \eq{main} 不成立，取 $\Delta=\D(S)$，便有 $s=w-\Pow(Z)>\Psi(\alpha,\beta)$。由连续性，可选 $\ell>\alpha,u>\beta$，$\ell+u<1$ 及 $\xi>0$，使}{Assume first $d_\nu,|I_\nu|\ge2$. Failure of \eq{main} with $\Delta=\D(S)$ means $s=w-\Pow(Z)>\Psi(\alpha,\beta)$. By continuity choose $\ell>\alpha,u>\beta$ with $\ell+u<1$ and choose $\xi>0$ so that}
+\[
+                            s\ge\Psi(\ell,u)+\xi .
+\]
+\bi{纯范数情形只增大 $\ell$，保持 $u=0$。对每个保留的次数表，以 $p$ 表示其总体比例。由 \rref{monopsi}，}{For a norm error alone increase only $\ell$, keeping $u=0$. Write $p$ for the overall proportions of any retained table. By \rref{monopsi},}
+\[
+ \begin{aligned}
+   -p_Zs+p_LK_L+p_GK_G+\D(S)\binh(p)
+        &=p_Z\big(\Psi(p_L,p_G)-s\big)\\
+        &\le -(1-\ell-u)\xi .
+ \end{aligned}
+\]
+\bi{现在取 $3\delta<(1-\ell-u)\xi/2$，固定 \eq{Ystar} 的辅助因子及全部地点。由 $s>0$ 知 $w>0$。取 $0<\eta<\min\{w_*,(1-\ell-u)\xi/2\}$。}{Now choose $3\delta<(1-\ell-u)\xi/2$ and fix all auxiliary factors and sites of \eq{Ystar}. Since $s>0$ we have $w>0$. Choose $0<\eta<\min\{w_*,(1-\ell-u)\xi/2\}$.}
+
+\prstep{从体积到边界。}{From volume to boundary.}
+\bi{作 \chref{random} 的格点收缩与两次截断。由 \eq{localentropy} 与 \eq{avgh}，每个保留的 $A_{\mathbf n}$ 在未缩放的位置上都有统一谱上界 $n(w_*-\eta)$。一个中心可能全取 $L$，这里用的是对全部中心的平均。把位置除以 $R$，由 \rref{uniformbound} 的缩放性质，上界成为}{Use the lattice contraction and truncations of \chref{random}. By \eq{localentropy} and \eq{avgh} each retained $A_{\mathbf n}$ has uniform bound $n(w_*-\eta)$ at the unscaled positions. A particular center could use only $L$. We used the average over all centers. Divide positions by $R$. By the scaling property of \rref{uniformbound} the bound becomes}
+\[
+                           \frac nR(w_*-\eta)=N(w_*-\eta).
+\]
+\bi{而理想边界张量的通量是 $Nw_*$。还须在同一端点集上对 \eq{counttable} 的所有次数表求和。}{The ideal boundary tensor has flux $Nw_*$. It remains to sum over all count tables in \eq{counttable} on a common terminal set.}
+
+\bi{缩放后的边界位置都在一个固定有界区域内。由 $b_N\le CN$，可选固定有限 $\tau$ 网，使 $C\tau<\eta/4$。按 \rref{fluxnet} 的证明，把每个端口移至相距不超过 $\tau$ 的网点。每张表的上界至多增加 $\tau b_N$，理想通量至多降低 $\tau b_N$。保持原来的端口及各方向输入集，双射性及误差条件均不改变。}{The scaled boundary positions stay in a fixed bounded region. Since $b_N\le CN$ choose a fixed finite $\tau$-net with $C\tau<\eta/4$. As in the proof of \rref{fluxnet}, move each port to a net point within $\tau$. The bound for a table increases by at most $\tau b_N$ and the ideal flux decreases by at most $\tau b_N$. Keep the original ports and directional input sets. Bijectivity and the error conditions persist.}
+
+\prstep{次数表的求和。}{Summing over count tables.}
+\bi{每行至多有 $(t+1)^3$ 种取法，故表数至多为 $(t+1)^{3R^r}$。在网点上选一棵生成树，记 Euclidean 总长为 $D_0$。在每条边放一个二点二元对角张量，各顶点令相邻边指标相等，就得到网点上共享的二元指标。任何非扩张像中，它的谱值至多为 $D_0$。若只有一个网点，取 $D_0=0$。由 \eq{sum}，求和的上界增量至多为}{There are at most $(t+1)^3$ choices per row and hence at most $(t+1)^{3R^r}$ tables. Choose a spanning tree of the net points with total Euclidean length $D_0$. Put a binary two-site diagonal on each edge and equate incident labels at each vertex to produce a binary label shared by all net points. Its value on any nonexpansive image is at most $D_0$. For a single point take $D_0=0$. By \eq{sum} the increase due to summation is at most}
+\begin{equation}\label{eq:tableloss}
+      3D_0R^r\log(t+1)
+       =N\,\frac{3D_0R\log(t+1)}t=o(N),
+\end{equation}
+\bi{因为 $t=R^3$。于是移动后的通量 $F'_N$ 及总和的统一谱上界 $M'_N$ 满足}{because $t=R^3$. Thus the new flux $F'_N$ and a uniform bound $M'_N$ for the entire sum satisfy}
+\[
+ \begin{aligned}
+             F'_N&\ge Nw_*-\tau b_N,\\
+             M'_N&\le N(w_*-\eta)+\tau b_N+o(N),\\
+             F'_N-M'_N&\ge\eta N/2-o(N).
+ \end{aligned}
+\]
+\bi{端点集和方向分区均固定。\rref{signorder} 保证系数与双射条件，\rref{normtail} 与 \rref{divtail} 保证高精度。纯范数情形只需前一次截断。故 \rref{flux} 给出 $F'_N-M'_N\le o(N)$，矛盾。}{Both the terminals and the chambers are fixed. \rref{signorder} gives the coefficients and bijections, and \rref{normtail} and \rref{divtail} give high precision. Only the first truncation is needed for a norm error alone. Thus \rref{flux} gives $F'_N-M'_N\le o(N)$, a contradiction.}
+
+\prstep{单点因子。}{One-site factors.}
+\bi{删去维数为一的因子。将仅在一个地点出现的各指标同时固定，记切片为 $Y_j,Z_j,L_j,G_j$。每个 $Y_j$ 的权重仍为 $w$，且}{Remove factors of dimension one. Fix all labels confined to a single site and denote the slices by $Y_j,Z_j,L_j,G_j$. Each $Y_j$ still has weight $w$ and}
+\[
+                 \varepsilon^2
+                 =\sum_j\frac{\fn{Y_j}^2}{\fn Y^2}
+                          \frac{\fn{L_j}^2}{\fn{Y_j}^2}.
+\]
+\bi{至少一片有 $\varepsilon_j\le\varepsilon$，故 $\alpha_j\le\alpha$。整除与分母条件保持，仍有 $Z_j\ne0$。局部投影不增加 $\Pow$，因而两项 $K$ 也不增加。若没有共享因子留下，$w=0$ 即可。否则对该片使用已经证明的结论，再用 \rref{monopsi}，得}{Some slice has $\varepsilon_j\le\varepsilon$ and thus $\alpha_j\le\alpha$. Divisibility and denominators persist, and $Z_j\ne0$ as before. Local projections do not increase $\Pow$ or either $K$. If no shared factor remains, $w=0$ suffices. Otherwise apply the result just proved to that slice and use \rref{monopsi} to get}
+\[
+                w-\Pow(Z)\le w-\Pow(Z_j)\le\Psi(\alpha,\beta).
+\]
+\bi{乘以 $\theta$ 即得 \eq{main}。}{Multiplying by $\theta$ proves \eq{main}.}
+\end{pf}
+
+\sct{paritybound}{整数同余与范数逼近}{Integral congruences and norm approximation}
+\cor{parity}{同余下界}{Congruence bound}
+\bi{若 $Z$ 是整数张量，$Z\equiv Y\pmod2$，则 $\Pow(Z)\ge w(Y)$。取 $Z=Y$ 达到等号。}{If $Z$ is integral and $Z\equiv Y\pmod2$, then $\Pow(Z)\ge w(Y)$. Equality is attained at $Z=Y$.}
+\begin{pf}
+\bi{令 $D=2,b=0,q=1,L=0,G=Y-Z$。此时 $\alpha=\beta=0$、$\theta=1$，熵也为零。}{Set $D=2,b=0,q=1,L=0,G=Y-Z$. Then $\alpha=\beta=0$, $\theta=1$ and the entropy vanishes.}
+\end{pf}
+\bi{这个下界针对所有相容系统中谱值的上确界。因此要排除一个构造，须证明在每个相容系统中都有一个共同的较小上界。}{The lower bound concerns a supremum. To rule out a construction we therefore need a common smaller upper bound valid in every compatible system.}
+
+\cor{commonhub}{交于一点的线段}{Segments with a common point}
+\bi{若每个 $I_\nu$ 都只有两点，且相应线段经过同一点 $o$，则在 \rref{arith} 的假设下}{If every $I_\nu$ is a pair and all the segments pass through $o$, then under the hypotheses of \rref{arith},}
+\begin{equation}\label{eq:hubcommon}
+          w-\frac{\D(S)}{\theta}\binh(\theta,\alpha,\beta)
+                       \le \Pow(Z)\le w.
+\end{equation}
+\begin{pf}
+\bi{在 \eq{chi} 中取公共点，两端到它的距离和就是线段长度，故 $\chi=0$。同一构造也给出对 $Z$ 的上界。}{Take the common point in \eq{chi}. The two distances add to the length of each segment, so $\chi=0$. The same construction bounds $Z$ from above.}
+\end{pf}
+
+\exmp{identity256}{单位矩阵的双误差分解}{Two errors in the identity matrix}
+\bi{取相距一的两点，$Y=I_{256}$，令}{For two sites at distance one take $Y=I_{256}$ and set}
+\[
+       Z=I_{256}-4E_{12}-\tfrac12 E_{21},\quad
+       G=4E_{12},\quad L=\tfrac12 E_{21}.
+\]
+\bi{此时 $w=8$，$\fn Y=16$。取 $D=2,b=1,q=2$，得}{Then $w=8$ and $\fn Y=16$. Taking $D=2,b=1,q=2$ gives}
+\[
+        \alpha=\log(35/32),\qquad \beta=\tfrac13,\qquad
+        \theta\simeq0.53738,\qquad \binh\simeq1.39137.
+\]
+\bi{由 \eq{hubcommon}，$\log\rk Z\ge8-\binh/\theta\simeq5.41085$，所以 $\rk Z\ge43$。实际左上二阶块的行列式为 $1-4/2=-1$，故秩为 $256$。仅凭线段长度和误差比例，无法利用这个二阶块的特殊形状。}{By \eq{hubcommon}, $\log\rk Z\ge8-\binh/\theta\simeq5.41085$, so $\rk Z\ge43$. In fact the leading two-by-two block has determinant $1-4/2=-1$, giving rank $256$. The estimate from lengths and error proportions alone cannot see the special form of that block.}
+
+\exmp{shearreturn}{单坐标扰动的谱下界}{A single perturbed entry}
+\bi{回到 \eq{shear}。若三角形的半周长为 $a>0$，则 $Y=D_{ABC}(8)$ 的谱值为 $3a$。取 $L=-E/16,G=-256E$，两项都是简单张量，故 $K_L=K_G=0$。有}{Return to \eq{shear}. On a triangle of half-perimeter $a>0$ the tensor $Y=D_{ABC}(8)$ has spectral value $3a$. Take $L=-E/16,G=-256E$. Both terms are simple, so $K_L=K_G=0$. Here}
+\[
+       b=4,\quad q=8,\quad \varepsilon=\frac1{16\sqrt8},\quad
+       \alpha\simeq0.09260,\qquad\beta=\tfrac13.
+\]
+\bi{由 \eq{main}，$\Pow(Z)\ge a(3-\binh/\theta)\simeq0.72523a$。这足以排除秩一。利用该坐标扰动的具体位置，\eq{shear} 中的可逆变换进一步给出准确值 $\Pow(Z)=3a$。}{Formula \eq{main} yields $\Pow(Z)\ge a(3-\binh/\theta)\simeq0.72523a$, ruling out rank one. Exploiting the location of the perturbation, the invertible maps in \eq{shear} give the exact value $\Pow(Z)=3a$.}
+
+\para{与模渐近限制的关系}{Relation to modular asymptotic restriction}
+\bi{\rref{arith} 估计的是给定的一次分解。若要由 $U$ 的幂逐次逼近 $Y$ 的幂，\rref{mod} 还要求先指定重数指数和精度率，再为所有充分大的幂统一选择高度系数。单从 $D^bZ$ 的整性无法控制产生 $Z$ 的各局部矩阵的高度。}{\rref{arith} estimates a single decomposition. To approximate powers of $Y$ from powers of $U$, \rref{mod} further requires a height coefficient valid for every sufficiently large power once multiplicity and precision rates are specified. Integrality of $D^bZ$ alone does not control the heights of the local maps producing $Z$.}
+
+\exercises{comparison}
+\task{rate}{\bi{若 $t=\lceil R^a\rceil$，$a>0$，\eq{tableloss} 要求 $a$ 满足什么条件？取 $t=1$ 时该估计能说明什么？}{For $t=\lceil R^a\rceil$ with $a>0$, what condition on $a$ is needed in \eq{tableloss}? What if $t=1$?}}{\bi{比例为 $O(R\log(t+1)/t)$，此界恰在 $a>1$ 时趋于零。若 $t=1$，除以 $N$ 后上界为 $3D_0R$，$D_0>0$ 时不能据此推出低阶估计。}{The bound $O(R\log(t+1)/t)$ tends to zero exactly for $a>1$. For $t=1$ division by $N$ gives $3D_0R$, insufficient for a lower-order estimate when $D_0>0$.}}
+\task{loglayers}{\bi{将层数分别改成 $R^2$ 与 $\lceil R(\log R)^2\rceil$，检验次数表求和与分母估计。}{Check summation over tables and the denominator estimate with $R^2$ and $\lceil R(\log R)^2\rceil$ layers respectively.}}{\bi{\eq{tableloss} 除以 $N$ 后两种上界分别为 $O((\log R)/R)$ 和 $O(1/\log R)$。两者均有 $R\le N$，故 $\log(2+bn)=O(\log N)$。}{After division by $N$ the bounds in \eq{tableloss} are $O((\log R)/R)$ and $O(1/\log R)$. Both choices give $R\le N$, hence $\log(2+bn)=O(\log N)$.}}
+\task{monotonedirect}{\bi{令 $z=1-x-y>0$，$x,y>0$。计算 $z^2\partial_x(\binh(z,x,y)/z)$，直接证明 \rref{monopsi}。}{For $z=1-x-y>0$ and $x,y>0$ evaluate $z^2\partial_x(\binh(z,x,y)/z)$ to prove \rref{monopsi} directly.}}{\bi{因 $\partial_x\binh=\log(z/x)$，结果为 $z\log(z/x)+\binh=-(1-y)\log x-y\log y\ge0$。交换两变量，另两项显然单调，最后用连续性处理边界。}{Since $\partial_x\binh=\log(z/x)$ the answer is $z\log(z/x)+\binh=-(1-y)\log x-y\log y\ge0$. Interchange the variables, note monotonicity of the linear terms divided by $z$, and extend by continuity.}}

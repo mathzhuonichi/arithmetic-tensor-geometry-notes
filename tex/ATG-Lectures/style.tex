@@ -1,0 +1,187 @@
+% One set of equations and references, two independently typeset editions.
+\ifdefined\ATGEnglish
+ \long\def\bi#1#2{#2}
+\else
+ \long\def\bi#1#2{#1}
+\fi
+\usepackage[paperwidth=178mm,paperheight=252mm,inner=21.5mm,outer=18.5mm,
+ top=21.6mm,bottom=21.7mm,headheight=20pt,headsep=5.1mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\ifdefined\ATGEnglish\else
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\fi
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=.91]
+\usepackage{amsmath,amsthm}
+\usepackage{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,angles,quotes,patterns}
+\usepackage{array,booktabs,longtable,adjustbox,multicol,enumitem,fancyhdr,etoolbox,needspace,titlesec,graphicx}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{sea}{HTML}{1A5067}
+\definecolor{brick}{HTML}{814429}
+\definecolor{refblue}{HTML}{1E577B}
+\definecolor{faint}{HTML}{E5EFEF}
+\definecolor{slate}{HTML}{48616C}
+\definecolor{paper}{HTML}{F9F6ED}
+\usepackage[unicode,bookmarksnumbered=true,bookmarksopen,bookmarksopenlevel=1,
+ colorlinks=true,linkcolor=sea,urlcolor=refblue,filecolor=sea,citecolor=refblue,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={\bi{算术张量几何讲义}{Lectures on Arithmetic Tensor Geometry}},
+ pdfsubject={\bi{张量限制、渐近谱与算术比较}{Tensor restriction, asymptotic spectra and arithmetic comparison}}}
+\newcommand{\bookname}{\bi{算术张量几何}{Arithmetic Tensor Geometry}}
+\newcommand{\hd}{\ifdefined\ATGEnglish\rmfamily\bfseries\else\sffamily\bfseries\fi}
+\newcommand{\minor}{\color{sea}\hd}
+\newcommand{\first}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\term}[2]{{\bi{\bfseries\color{ink}#1}{\itshape #2}}}
+\linespread{\bi{1.16}{1.045}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{4.6pt plus 2pt minus 1pt}%
+\setlength{\belowdisplayskip}{4.6pt plus 2pt minus 1pt}%
+\setlength{\abovedisplayshortskip}{2.5pt plus 1pt}%
+\setlength{\belowdisplayshortskip}{3.8pt plus 1pt minus 1pt}%
+\setlength{\parindent}{\bi{2em}{1.35em}}}
+\setlength{\parskip}{1.1pt plus .5pt minus .4pt}
+\setlength{\emergencystretch}{2.2em}
+\hyphenpenalty=800 \widowpenalty=5200 \clubpenalty=5200
+\predisplaypenalty=10000 \postdisplaypenalty=280 \displaywidowpenalty=2800
+\raggedbottom
+\setlist{topsep=3pt,itemsep=1.3pt,parsep=.6pt,leftmargin=1.7em}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\fancyhead[LE,RO]{\small\hyperref[ch:contents]{\textcolor{ink}{\thepage}}}
+\fancyhead[RE]{\small\color{slate}\nouppercase{\adjustbox{max width=.90\linewidth}{\leftmark}}}
+\fancyhead[LO]{\small\color{slate}\nouppercase{\adjustbox{max width=.90\linewidth}{\rightmark}}}
+\renewcommand{\headrulewidth}{.32pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink!55}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\small\hyperref[ch:contents]{\textcolor{ink}{\thepage}}}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\chapter}[display]{\raggedright\hd\color{ink}}%
+{{\fontsize{10pt}{13pt}\selectfont\color{brick}\bi{第 \thechapter\ 章}{CHAPTER \thechapter}}\hspace{1em}\textcolor{ink!35}{\rule[.3em]{24mm}{.5pt}}\hfill{\normalfont\small\textcolor{slate}{\csuse{partname\activechapter}}}}%
+{7pt}{\fontsize{16.8pt}{20pt}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\raggedright\color{ink}\hd\fontsize{17pt}{20pt}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{13pt}
+\titleformat{\section}[hang]{\raggedright\color{ink}\hd\fontsize{11.5pt}{14.1pt}\selectfont}{\textcolor{ink}{\thesection}}{.75em}{}
+\titlespacing*{\section}{0pt}{10pt plus 3pt minus 2pt}{4.1pt}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{1}
+% Keep short runs of exercises with their chapter. The text face stays at 10pt.
+\ifdefined\ATGEnglish
+\forcsvlist{\listadd\DenseChapters}{crt,metric,elimination,flux,circle,adelic,gauss,signs,weiltame,cyclo,kw,complex}
+\else
+\forcsvlist{\listadd\DenseChapters}{spectrum,boundary,extension,random,comparison,circle,adelic,hilbert,actions}
+\fi
+\newcommand{\ChapterRhythm}[1]{%
+  \ifinlist{#1}{\DenseChapters}{%
+    \linespread{\bi{1.103}{1.003}}\selectfont
+    \setlength{\parskip}{.6pt plus .35pt minus .2pt}
+    \setlength{\abovedisplayskip}{3.9pt plus 1pt minus .8pt}
+    \setlength{\belowdisplayskip}{3.9pt plus 1pt minus .8pt}
+  }{%
+    \linespread{\bi{1.16}{1.045}}\selectfont
+    \setlength{\parskip}{1.1pt plus .5pt minus .4pt}
+    \setlength{\abovedisplayskip}{4.6pt plus 2pt minus 1pt}
+    \setlength{\belowdisplayskip}{4.6pt plus 2pt minus 1pt}}%
+  \setlength{\abovedisplayshortskip}{2.5pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{3.8pt plus 1pt minus 1pt}}
+\newcommand{\ch}[3]{\def\activechapter{#1}\chapter{\bi{#2}{#3}}\label{ch:#1}\ChapterRhythm{#1}\markboth{\thechapter\quad\bi{#2}{#3}}{\bi{#2}{#3}}}
+\newcommand{\sct}[3]{\par\Needspace{6.4\baselineskip}\section{\bi{#2}{#3}}\label{sc:#1}}
+\newcommand{\backpart}[3]{\chapter*{\bi{#2}{#3}}\phantomsection\label{ch:#1}\markboth{\bi{#2}{#3}}{\bi{#2}{#3}}\addcontentsline{toc}{chapter}{\bi{#2}{#3}}}
+\newcommand{\para}[2]{\par\addvspace{5pt}\Needspace{2.55\baselineskip}\noindent{\minor\bi{#1}{#2}}\quad\ignorespaces}
+\newcommand{\citeppr}[3]{\href{\csname url#1\endcsname\#page=#2}{#3}}
+\newcommand{\sectref}[1]{\hyperref[sc:#1]{\S\ref*{sc:#1}}}
+\newcommand{\chref}[1]{\hyperref[ch:#1]{\bi{第 \ref*{ch:#1} 章}{Chapter \ref*{ch:#1}}}}
+\newcommand{\eq}[1]{\eqref{eq:#1}}
+\newcounter{state}[chapter]\renewcommand{\thestate}{\thechapter.\arabic{state}}
+\makeatletter
+\newcommand{\statebookmark}[3]{\bookmark[level=2,dest=\@currentHref]{#1 \thestate\space\bi{#2}{#3}}}
+\makeatother
+\newcommand{\stmt}[4]{\par\addvspace{6pt}\Needspace{3.3\baselineskip}\refstepcounter{state}\label{st:#2}\statebookmark{#1}{#3}{#4}\noindent{\hd\color{sea}#1~\thestate}\enspace{\bfseries\color{ink}\bi{#3}{#4}}\enspace\ignorespaces}
+\newcommand{\lemma}[3]{\stmt{\bi{引理}{Lemma}}{#1}{#2}{#3.}}
+\newcommand{\prop}[3]{\stmt{\bi{命题}{Proposition}}{#1}{#2}{#3.}}
+\newcommand{\thm}[3]{\stmt{\bi{定理}{Theorem}}{#1}{#2}{#3.}}
+\newcommand{\inputthm}[3]{\stmt{\bi{引用定理}{Theorem}}{#1}{#2}{#3.}}
+\newcommand{\defin}[3]{\stmt{\bi{定义}{Definition}}{#1}{#2}{#3.}}
+\newcommand{\exmp}[3]{\stmt{\bi{例}{Example}}{#1}{#2}{#3.}}
+\newcommand{\sref}[1]{\hyperref[st:#1]{\ref*{st:#1}}}
+\newenvironment{pf}{\par\addvspace{2.5pt}\pushQED{\qed}\noindent{\hd\color{slate}\bi{证明}{Proof.}}\enspace\ignorespaces}{\popQED\par\addvspace{3pt}}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\rule{4.2pt}{4.2pt}}}
+\newcounter{exer}[chapter]\renewcommand{\theexer}{\thechapter.\arabic{exer}}
+\newcommand{\answers}{}
+\newcommand{\anspart}[1]{\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent\hyperref[ch:#1]{\hd\color{ink}\bi{第 \ref*{ch:#1} 章}{Chapter \ref*{ch:#1}}\enspace \nameref*{ch:#1}}\par}
+\newcommand{\answer}[2]{\par\smallskip\Needspace{2.5\baselineskip}\phantomsection\csedef{@currentlabel}{\getrefnumber{ex:#1}}\label{sol:#1}\noindent\hyperref[ex:#1]{\color{brick}\hd\ref*{ex:#1}}\quad #2\par}
+\newcommand{\exercises}[1]{\par\addvspace{7pt}\Needspace{5\baselineskip}\noindent{\hd\color{ink}\bi{习题}{Exercises}}\hspace{.65em}{\color{slate}\rule[.3em]{14mm}{.4pt}}\par\gappto\answers{\anspart{#1}}}
+\newcommand{\task}[3]{\par\addvspace{2.2pt}\Needspace{1.25\baselineskip}\refstepcounter{exer}\label{ex:#1}\noindent{\small\hyperref[sol:#1]{\hd\color{brick}\theexer}\enspace #2\par}\gappto\answers{\answer{#1}{#3}}}
+\newcounter{diagr}[chapter]\renewcommand{\thediagr}{\thechapter.\arabic{diagr}}
+\newenvironment{diagram}[2]{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\centering\def\captionwords{\bi{#1}{#2}}\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,font=\small,>=Stealth]}{\end{tikzpicture}\par\vspace{3.5pt}\refstepcounter{diagr}{\small\color{slate}\ifnum\value{chapter}>0 \bi{图}{Fig.}~\thediagr\quad\fi \captionwords\par}\end{minipage}\par\addvspace{5pt}}
+\newcommand{\dotpt}[2]{\fill[ink] (#1,#2) circle(1.75pt);}
+\newcommand{\emptypt}[2]{\draw[ink,fill=white,thick] (#1,#2) circle(1.8pt);}
+\newcommand{\F}{\mathbb F}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathbb E}\newcommand{\D}{\Delta}
+\newcommand{\Pow}{\mathcal P}\newcommand{\I}{\mathbf 1}\newcommand{\id}{\mathrm{id}}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\vol}{vol}
+\newcommand{\topm}{^{\mathsf T}}
+\newcommand{\ten}{\otimes}\newcommand{\bt}{\bigotimes}
+\newcommand{\nr}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\bits}{\log_2}
+\newcommand{\crefkey}[1]{\hyperref[ch:#1]{\bi{第 \pageref*{ch:#1} 页}{p.~\pageref*{ch:#1}}}}
+
+\newcommand{\cor}[3]{\stmt{\bi{推论}{Corollary}}{#1}{#2}{#3.}}
+\newcommand{\construction}[3]{\stmt{\bi{构造}{Construction}}{#1}{#2}{#3.}}
+\newcommand{\counterex}[3]{\stmt{\bi{反例}{Counterexample}}{#1}{#2}{#3.}}
+\newcommand{\rref}[1]{\hyperref[st:#1]{\csuse{kind-#1}~\ref*{st:#1}}}
+\newcommand{\xref}[1]{\hyperref[ex:#1]{\bi{习题}{Exercise}~\ref*{ex:#1}}}
+\newcommand{\source}[1]{\textcolor{slate}{\small #1}}
+\newcommand{\proofstart}{\par\addvspace{2.5pt}\Needspace{2.6\baselineskip}\noindent{\hd\color{slate}\bi{证明}{Proof.}}\enspace\ignorespaces}
+\newcommand{\proofend}{\unskip\nobreak\hfill\qedsymbol\par\addvspace{2.3pt}}
+\newenvironment{fitmath}{\begin{equation*}\begin{adjustbox}{max width=.996\linewidth}$\displaystyle}{\unskip$\end{adjustbox}\end{equation*}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\tfmt}[1]{{\hd\color{ink}#1}}
+\newcommand{\prstep}[2]{\par\addvspace{3pt}\noindent{\itshape\bi{#1}{#2}}\enspace\ignorespaces}
+\newenvironment{ctable}[1]{\par\begingroup\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}\setlength{\LTpre}{6pt}\setlength{\LTpost}{5pt}\begin{longtable}{#1}}{\end{longtable}\endgroup}
+\newcommand{\captionline}[2]{\par\addvspace{2pt}\noindent{\small\color{slate}\bi{#1}{#2}\par}\addvspace{4pt}}
+\input{sources}
+\input{text/sequence}
+
+\newcommand{\modle}{\preceq_{\mathrm M}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\binh}{\mathsf h}
+\newcommand{\mx}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\er}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pl}{\mathfrak p}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\newcommand{\cmin}{\mathscr C}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\divi}{div}
+\DeclareMathOperator{\Resu}{Res}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Art}{Art}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\kbar}{\overline{k}}

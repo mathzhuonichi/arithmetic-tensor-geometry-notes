@@ -1,0 +1,160 @@
+\ch{extension}{非扩张延拓与二点对角张量}{Nonexpansive extensions and two-site diagonals}
+
+\bi{要在边界上使用 \rref{flux}，须对每个非扩张像给出谱上界。可是网络的收缩还涉及内部节点，我们已知的 $\Pow(T)$ 又只在整个 Euclidean 空间上取上确界。这就有两个问题。边界移动以后，内部节点应放在哪里？整个空间上的谱估计怎样用于一个可能缩短距离的配置？}{Applying \rref{flux} requires a spectral bound on every nonexpansive image of the boundary. The contraction also involves interior vertices, and our bound $\Pow(T)$ takes a supremum over systems on the whole Euclidean space. Where can we put the interior vertices after moving the boundary? How can an estimate on the whole space be used for a placement that may shorten distances?}
+
+\sct{balls}{闭球的交与中点不等式}{Intersections of balls and the midpoint inequality}
+\bi{给定 $x_1,\ldots,x_s\in\R^k$ 及度量空间 $X$ 中的 $y_1,\ldots,y_s$，设 $d(y_i,y_j)\le\nr{x_i-x_j}$。将 $x_i\mapsto y_i$ 非扩张地延拓到点 $x$，等价于在下列闭球的交中选一点。}{Given $x_1,\ldots,x_s\in\R^k$ and points $y_1,\ldots,y_s$ of a metric space $X$, assume $d(y_i,y_j)\le\nr{x_i-x_j}$. A nonexpansive extension of $x_i\mapsto y_i$ to a new point $x$ requires a point of}
+\[
+                       \bigcap_{i=1}^s\overline B(y_i,R_i),
+                       \qquad R_i=\nr{x_i-x}.
+\]
+
+\counterex{nomid}{延拓的两个障碍}{Two obstructions to extension}
+\bi{令 $X$ 只有两个相距二的点。把数轴上的 $0,2$ 等距映到这两点，就无法为 $1$ 找到像。这个空间完备，还可取二倍对数矩阵秩为谱泛函。因而有时必须先把目标谱空间扩大。}{Let $X$ consist of just two points at distance two. Map $0,2$ isometrically to these points. There is nowhere to send $1$. This space is complete and even carries a spectral functional, twice the logarithmic matrix rank. We must sometimes enlarge the target spectral space.}
+
+\bi{一般的完备测地空间仍然不够。取周长六的圆，以短弧长为距离。把边长二的正三角形的顶点映到三个等分点，距离不变。中心的像须到三个点的距离都不超过 $2/\sqrt3$。但在任一段弧上，若距左端弧长为 $t\in[0,2]$，到第三个标记的两条弧长为 $2+t,4-t$，都至少为二。}{Even a complete geodesic space can fail. Give a circle of circumference six its shorter-arc metric. An equilateral triangle of side two maps isometrically on its vertices to three equally spaced points. Its center would need an image within $2/\sqrt3$ of all three. On any of the marked arcs, a point $t\in[0,2]$ from the left endpoint has arc lengths $2+t,4-t$ to the third mark, both at least two.}
+
+\inputthm{catzero}{谱空间的测地扩充与中点不等式}{Geodesic extensions and the midpoint inequality}
+\bi{每个普通谱空间均可等距嵌入一个完备测地的普通谱空间，并保持原有配置的一切谱值。完备测地谱空间满足 $\mathrm{CAT}(0)$ 三角形比较。特别地，对 $x,y$ 的中点 $m$ 有}{Every ordinary spectral space embeds isometrically in a complete geodesic one, preserving the spectral values of all original configurations. Complete geodesic spectral spaces satisfy $\mathrm{CAT}(0)$ triangle comparison. In particular, if $m$ is a midpoint of $x,y$, then}
+\begin{equation}\label{eq:midpointCAT}
+       d(z,m)^2\le\frac{d(z,x)^2+d(z,y)^2}2-\frac{d(x,y)^2}4 .
+\end{equation}
+\bi{见 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3 and Theorem 3.4}。在 Euclidean 空间中，平行四边形恒等式给出等号。对刚才的圆，取相邻标记的中点及第三个标记，两边分别为九和三。}{See \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3 and Theorem 3.4}. In Euclidean space the parallelogram identity gives equality. On the preceding circle, the midpoint of two consecutive marks and the third mark give nine on the left and three on the right.}
+
+\bi{若 $x_t$ 为 $x$ 至 $y$ 的等速测地线，令 $D=d(x,y)$。对任意两参数应用 \eq{midpointCAT}，可知函数 $t\mapsto d(z,x_t)^2-t^2D^2$ 中点凸。反复二等分，在二进有理点得到弦不等式，再由连续性推广到全段。于是}{Let $x_t$ be a constant-speed geodesic from $x$ to $y$ and set $D=d(x,y)$. Applying \eq{midpointCAT} to any two parameters shows that $t\mapsto d(z,x_t)^2-t^2D^2$ is midpoint convex. Repeated bisection gives the chord inequality at dyadic points, and continuity gives it on the whole segment. Thus}
+\begin{equation}\label{eq:strongconvex}
+ d(z,x_t)^2\le(1-t)d(z,x)^2+t d(z,y)^2-t(1-t)d(x,y)^2.
+\end{equation}
+
+\sct{variance}{重心与方差不等式}{Barycenters and the variance inequality}
+\lemma{baryvariance}{重心的方差不等式}{Variance inequality at a barycenter}
+\bi{设 $X$ 完备、测地并满足 \eq{midpointCAT}。取 $\lambda_i\ge0$，$\sum_i\lambda_i=1$，令}{Let $X$ be complete, geodesic and satisfy \eq{midpointCAT}. For $\lambda_i\ge0$ with $\sum_i\lambda_i=1$ put}
+\[
+                     E(z)=\sum_{i=1}^s\lambda_i d(z,y_i)^2 .
+\]
+\bi{则 $E$ 有唯一极小点 $b$，且 $E(b)+d(b,z)^2\le E(z)$。}{Then $E$ has a unique minimizer $b$ and $E(b)+d(b,z)^2\le E(z)$.}
+\begin{pf}
+\bi{置 $e=\inf E$。对极小化列 $b_n$ 的两项取中点，应用 \eq{midpointCAT} 并按权重求和，得}{Set $e=\inf E$. At the midpoint of two terms of a minimizing sequence $b_n$, sum \eq{midpointCAT} with the given weights to obtain}
+\[
+               e\le\frac{E(b_n)+E(b_m)}2-\frac{d(b_n,b_m)^2}4.
+\]
+\bi{故 $b_n$ 为 Cauchy 列。由完备性与连续性，极限 $b$ 满足 $E(b)=e$。代入两个极小点可知其距离为零。在 $b$ 至 $z$ 的测地线上，由 \eq{strongconvex}，}{Hence $b_n$ is Cauchy. Completeness and continuity give a limit $b$ with $E(b)=e$. Substitution of two minimizers forces their distance to vanish. On the geodesic from $b$ to $z$ use \eq{strongconvex} to obtain}
+\[
+         E(b)\le E(b_t)\le(1-t)E(b)+tE(z)-t(1-t)d(b,z)^2.
+\]
+\bi{同减 $(1-t)E(b)$，除以 $t>0$ 后令 $t\downarrow0$。}{Subtract $(1-t)E(b)$, divide by $t>0$ and let $t\downarrow0$.}
+\end{pf}
+\bi{将 $z$ 依次取为 $y_j$，按 $\lambda_j$ 加权求和。再用非扩张性，并以待延拓点 $x$ 为原点展开平方，得到}{Substitute $y_j$ for $z$ and sum with weights $\lambda_j$. Use nonexpansiveness and expand squares with the new point $x$ as origin. Then}
+\[
+ \begin{aligned}
+   E(b)&\le\tfrac12\sum_{i,j}\lambda_i\lambda_j d(y_i,y_j)^2
+        \le\tfrac12\sum_{i,j}\lambda_i\lambda_j\nr{x_i-x_j}^2\\
+       &=\sum_i\lambda_i R_i^2-\Big\|\sum_i\lambda_i(x_i-x)\Big\|^2
+        \le\sum_i\lambda_i R_i^2 .
+ \end{aligned}
+\]
+\bi{所以对每组权重 $\lambda$，都有一个 $b$ 使 $\sum_i\lambda_i(d(b,y_i)^2-R_i^2)\le0$。这个 $b$ 依赖于权重。要使所有的闭球条件同时成立，还需一步分离论证。}{For every choice of $\lambda$ there is therefore a $b$ satisfying $\sum_i\lambda_i(d(b,y_i)^2-R_i^2)\le0$. The point $b$ depends on the weights. A separation argument will produce a single point in all the balls.}
+
+\sct{extension}{有限点集上的 Kirszbraun 定理}{Kirszbraun’s theorem for finite sets}
+\thm{kirsz}{非扩张延拓}{Nonexpansive extension}
+\bi{设非空度量空间 $X$ 满足 \rref{baryvariance} 的假设。任一从 Euclidean 空间的有限子集到 $X$ 的非扩张映射，都能非扩张地延拓到任一指定的有限超集。}{Let the nonempty metric space $X$ satisfy the hypotheses of \rref{baryvariance}. A nonexpansive map from a finite subset of Euclidean space into $X$ extends nonexpansively to any prescribed finite superset.}
+\begin{pf}
+\bi{每次添加一个点。原定义域若为空，任选第一个像点。沿用 \sectref{balls} 的记号，设 $s\ge1$，写 $f_i(y)=d(y,y_i)^2-R_i^2$。考虑}{Add one point at a time. For an empty initial domain choose the first image arbitrarily. With the notation of \sectref{balls}, assume $s\ge1$ and write $f_i(y)=d(y,y_i)^2-R_i^2$. Consider}
+\[
+        \mathcal U=\{u\in\R^s:\exists y\in X,\ 
+                    f_i(y)\le u_i\ (1\le i\le s)\}.
+\]
+\bi{这个集合向上封闭。若 $u,v$ 分别对应 $y,z$，则 \eq{strongconvex} 表明 $(1-t)u+tv$ 对应从 $y$ 到 $z$ 的测地线上参数为 $t$ 的点。故闭包 $K=\overline{\mathcal U}$ 凸且向上封闭。}{This set is closed under coordinatewise increases. If $u,v$ correspond to $y,z$ respectively, then by \eq{strongconvex} the vector $(1-t)u+tv$ corresponds to the point at parameter $t$ on the geodesic from $y$ to $z$. Thus the closure $K=\overline{\mathcal U}$ is convex and upward closed.}
+
+\bi{假定 $0\notin K$，取 $K$ 中距原点最近的点 $q$。将 $K$ 截在一个足够大的闭球内即可得到极小点。若某个 $q_i<0$，将它改为零会使距离更小，故 $q_i\ge0$。对任意 $u\in K$，由 $\nr{q+t(u-q)}^2\ge\nr q^2$，在 $t=0$ 处取右导数，得 $q\cdot u\ge\nr q^2$。令 $\lambda_i=q_i/\sum_j q_j$，则每个 $y$ 都满足}{Suppose $0\notin K$. Take a point $q$ in $K$ nearest the origin, which exists by intersecting $K$ with a sufficiently large closed ball. If $q_i<0$, increasing it to zero decreases the distance, so $q_i\ge0$. For $u\in K$ differentiate $\nr{q+t(u-q)}^2\ge\nr q^2$ from the right at $t=0$ to get $q\cdot u\ge\nr q^2$. With $\lambda_i=q_i/\sum_j q_j$ every $y$ satisfies}
+\[
+           \sum_i\lambda_i f_i(y)\ge \frac{\nr q^2}{\sum_j q_j}>0.
+\]
+\bi{这与上一节末尾的加权不等式矛盾，故 $0\in K$。}{This contradicts the weighted inequality at the end of the preceding section. Hence $0\in K$.}
+
+\bi{还须从闭包回到原集合。令 $D(y)=\max_i f_i(y)$。它有下界，且 $\inf D\le0$。每个 $f_i$ 的中点不等式都有同一项 $-d(y,z)^2/4$，故取最大值后仍有}{It remains to pass from the closure to the set itself. Let $D(y)=\max_i f_i(y)$. It is bounded below and $\inf D\le0$. Each $f_i$ has the same term $-d(y,z)^2/4$ in its midpoint inequality, so taking maxima preserves the estimate}
+\[
+                D(m)\le\frac{D(y)+D(z)}2-\frac{d(y,z)^2}4 .
+\]
+\bi{由 \rref{baryvariance} 中的极小化列论证，$D$ 达到极小值。极小点属于全部闭球，正是所求的像点。}{The minimizing-sequence argument of \rref{baryvariance} shows that $D$ attains its minimum. A minimizer lies in all the balls and gives the desired image.}
+\end{pf}
+
+\cor{netbound}{有限网络的统一谱上界}{Uniform bounds for finite networks}
+\bi{有限网络的各局部张量有统一谱上界 $M_i$。若每次收缩配对的两个端口位于同一点，则输出张量的统一谱上界可取 $\sum_i M_i$。}{Suppose the tensors in a finite network have uniform spectral bounds $M_i$. If every contracted pair of ports occupies a single site, the output has uniform bound $\sum_i M_i$.}
+\begin{pf}
+\bi{先用 \rref{catzero} 将给定边界像所在的谱空间扩充，再用 \rref{kirsz} 延拓到内部节点。现在各次收缩都是局部映射。张量积的谱值相加，局部限制使谱值不增，原边界上的值在扩充时保持。}{First enlarge the spectral space containing the given boundary image by \rref{catzero}, then extend to the interior vertices by \rref{kirsz}. The contractions are now local maps. Spectral values add under tensor products and do not increase under local restrictions. Enlargement has preserved the value on the original boundary.}
+\end{pf}
+
+\bi{在 \citeppr{atg}{22}{\textit{Arithmetic tensor geometry}, \S7} 中，这一步使用 Lang 与 Schroeder 的一般延拓定理。有限网络只需要刚才证明的情形。}{\citeppr{atg}{22}{Section 7 of \textit{Arithmetic tensor geometry}} uses the more general extension theorem of Lang and Schroeder. The finite case just proved suffices for these networks.}
+
+\sct{probes}{二点对角张量的有限检验}{Finite tests with two-site diagonals}
+\bi{设 $T\ne0$ 位于有限集 $S\subset\R^k$，已知 $\Pow(T)\le b$。在非扩张像中，不同点的距离可以缩短。加一个 $D_{\{x,y\}}(2)$，便能从谱值中读出 $x,y$ 两点的距离。把这一因子重复 $j$ 次，两点间的距离只要缩短 $\eta$，乘积的相应谱值就减少 $j\eta$。}{Let $T\ne0$ be placed on a finite set $S\subset\R^k$ with $\Pow(T)\le b$. A nonexpansive image may shorten distances. The spectral value of $D_{\{x,y\}}(2)$ measures the distance between $x,y$. With $j$ copies of this factor a shortening by $\eta$ decreases the corresponding spectral value by $j\eta$.}
+
+\lemma{probe}{二点对角张量的有限检验}{Finite testing by two-site diagonals}
+\bi{对任意 $\delta>0$ 和 $o\in\R^k$，存在有限集 $U\supseteq S\cup\{o\}$ 和其上的二点二元对角张量的有限乘积 $P$，使每个到普通谱空间的非扩张映射 $\phi:U\to X$ 都满足}{For any $\delta>0$ and $o\in\R^k$ there are a finite set $U\supseteq S\cup\{o\}$ and a finite product $P$ of binary two-site diagonals on it such that every nonexpansive map $\phi:U\to X$ into an ordinary spectral space satisfies}
+\begin{equation}\label{eq:probe}
+                 H_\phi(T)+H_\phi(P)\le b+w(P)+\delta.
+\end{equation}
+\bi{这里 $w(P)$ 是各对角因子所连两点的原距离之和，重数计入。见 \citeppr{atg}{27}{\textit{Arithmetic tensor geometry}, Lemma 8.2}。}{Here $w(P)$ is the sum of the original distances of the pairs, counted with multiplicity. See \citeppr{atg}{27}{\textit{Arithmetic tensor geometry}, Lemma 8.2}.}
+\begin{pf}
+\bi{设各端口的位置和维数为 $x_i,q_i$。在 $o$ 处准备全部系数，再用二点对角张量逐一送出指标，得}{Write $x_i,q_i$ for the port positions and dimensions. Prepare the coefficients at $o$, then send out the labels one by one by two-site diagonals. This gives}
+\[
+                 H_\phi(T)\le B=\sum_i\nr{x_i-o}\log q_i .
+\]
+\bi{取递增的有限集 $U_j$，含 $S\cup\{o\}$，并集在 $\R^k$ 中稠密。在 $U_j$ 的每对不同点之间放置 $j$ 个二点二元对角因子，记乘积为 $P_j$。于是}{Choose increasing finite sets $U_j$ containing $S\cup\{o\}$ with dense union in $\R^k$. Place $j$ binary diagonals between each distinct pair of $U_j$, with product $P_j$. Then}
+\[
+ \begin{aligned}
+      H_\phi(T)&+H_\phi(P_j)-w(P_j)\\
+              &=H_\phi(T)-j\sum_{\{x,y\}\subset U_j}
+                   \big(\nr{x-y}-d(\phi x,\phi y)\big).
+ \end{aligned}
+\]
+\bi{若每个 $j$ 都有违例 $\phi_j:U_j\to X_j$，则 $H_{\phi_j}(T)>b+\delta$。因每一项距离差非负，故}{If each $j$ had a counterexample $\phi_j:U_j\to X_j$ we would have $H_{\phi_j}(T)>b+\delta$. Every distance deficit is nonnegative, so}
+\begin{equation}\label{eq:probeclose}
+       0\le\nr{x-y}-d_j(\phi_j x,\phi_j y)<\frac{B-b-\delta}j .
+\end{equation}
+
+\bi{以 $\phi_j(o)$ 为基点，沿非主超滤 $\mathcal U$ 取带基点的度量超极限。对并集内的固定点 $x$，序列 $\phi_j(x)$ 到基点的距离至多为 $\nr{x-o}$，有限个未定义的初项用基点补齐。由 \eq{probeclose}，所得映射在并集上等距。}{Take a pointed metric ultralimit at $\phi_j(o)$ along a nonprincipal ultrafilter $\mathcal U$. For a fixed $x$ in the union, the sequence $\phi_j(x)$ stays within $\nr{x-o}$ of the basepoints, using the basepoint for any missing initial terms. By \eq{probeclose} this gives an isometry on the union.}
+
+\bi{由 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3}，超极限与完备化保留谱结构及固定配置的极限谱值。故完备化中有整个 $\R^k$ 的等距像，并且 $H(T)=\lim_{\mathcal U}H_{\phi_j}(T)\ge b+\delta$，与 $\Pow(T)\le b$ 矛盾。}{By \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3}, ultralimits and completion preserve spectral structure and limiting spectral values on fixed configurations. The completion thus contains an isometric copy of all $\R^k$ with $H(T)=\lim_{\mathcal U}H_{\phi_j}(T)\ge b+\delta$, contradicting $\Pow(T)\le b$.}
+\end{pf}
+\bi{若只在 $S$ 中的点对上加因子，极限中只能保证恢复 $S$ 的距离。\sectref{extlimits} 说明，有限点上的等距谱配置未必来自整个空间。这正是要加入稠密点集的原因。}{Testing only pairs in $S$ would recover just the distances on $S$. As \sectref{extlimits} shows, a spectrum realizing a finite set of distances need not extend to the whole space. This explains the dense set.}
+
+\sct{finitecompact}{谱坐标的紧性}{Compactness in spectral coordinates}
+\bi{不用超极限，也可直接作紧性论证。令 $U_\infty=\bigcup_jU_j$。对其上每个有限配置和每个非零张量 $V$ 引入实坐标 $H(V)$。由集中到 $o$ 的构造，它处于某个固定区间 $[0,B_V]$ 中。下界来自每个非零张量都可限制为单位标量。}{We can replace the ultralimit by a direct compactness argument. Put $U_\infty=\bigcup_jU_j$. Introduce a real coordinate $H(V)$ for every nonzero tensor $V$ on every finite configuration in this set. Gathering at $o$ bounds the coordinate in some fixed interval $[0,B_V]$. The lower endpoint follows by restricting a nonzero tensor to a unit scalar.}
+
+\bi{要求这些坐标满足局部限制的单调性、张量积的可加性、添加一维因子的相容性、\eq{tag} 及规定的二点距离。每条关系只涉及有限个坐标。对两个非零项，尺度为 $d>0$ 时，直和公式为}{Impose monotonicity under local restriction, additivity on tensor products, compatibility on adjoining trivial factors, \eq{tag}, and the specified two-point distances. Each relation uses finitely many coordinates. For two nonzero summands the direct-sum formula at scale $d>0$ is}
+\[
+        \max(u,v)\le d\log(2^{u/d}+2^{v/d})\le\max(u,v)+d.
+\]
+\bi{所以在 $d=0$ 处连续延拓为最大值。零张量另行处理。由此所有关系均为闭条件，再添上 $H(T)\ge b+\delta$。}{Thus the formula extends continuously as the maximum at $d=0$. Handle zero tensors separately. All constraints are closed. Add $H(T)\ge b+\delta$.}
+
+\bi{任取有限批条件，涉及的点最终都在 $U_j$ 内。把上述违例的谱值限制到这批坐标，取收敛子列。由 \eq{probeclose}，二点距离趋于规定的值，其他闭条件也保持。因此每批有限条件可同时满足。由闭区间乘积的紧性，全部条件有公共解。此处不能只逐个坐标抽取子列，因为允许的张量族未必可数。}{For any finite list of conditions all sites eventually belong to $U_j$. Restrict the counterexamples to these coordinates and take a convergent subsequence. By \eq{probeclose} the pairwise distances tend to their prescribed values, and the remaining closed conditions persist. Every finite list is therefore consistent. Compactness of a product of closed intervals gives a simultaneous solution. Successive extraction of subsequences coordinate by coordinate would not suffice, since the tensor family need not be countable.}
+
+\bi{最后，以稠密集中的点逼近任意实坐标点。由 \eq{transport}，固定张量的谱值有极限，且与逼近方式无关。在每条有限关系中，同一点取同一个逼近点，不同的点最终仍然相异。因此所得谱系统延拓到整个 $\R^k$，再次导出矛盾。}{Finally approximate each real point by points of the dense set. For a fixed tensor \eq{transport} gives a limit independent of the approximation. In any finite relation use a common approximant for repeated sites. Distinct sites remain distinct eventually. The system thus extends to all $\R^k$, again a contradiction.}
+
+\sct{jointtest}{同时检验与直和的分量指标}{Simultaneous tests and direct-sum labels}
+\bi{对有限多个非零张量，分别应用 \rref{probe}，再将所得辅助因子取积。因为其余二点因子的谱值在非扩张像中各自不超过原来的值，这一个乘积就能同时用于所有不等式。}{For finitely many nonzero tensors apply \rref{probe} separately and multiply the auxiliary factors. Each of the other two-site factors has spectral value at most its original one under a nonexpansive map, so the same product works in every inequality.}
+
+\bi{具体地，设 $Y=Z+L+G$，其中 $Y$ 是原地点集 $S$ 上的对角张量乘积，$Z\ne0$。令 $w=w(Y)$，$s=w-\Pow(Z)$，对非零项令 $K_A=(\Pow(A)-w)_+$，并置 $K_0=0$。则有共同的辅助张量 $P$，使}{More explicitly, suppose $Y=Z+L+G$, with $Y$ a product of diagonals on the original sites $S$ and $Z\ne0$. Set $w=w(Y)$ and $s=w-\Pow(Z)$, write $K_A=(\Pow(A)-w)_+$ for nonzero terms and put $K_0=0$. There is a common auxiliary tensor $P$ with}
+\begin{equation}\label{eq:jointP}
+ \begin{aligned}
+ H_\phi(Z)+H_\phi(P)&\le w-s+w(P)+\delta,\\
+ H_\phi(L)+H_\phi(P)&\le w+K_L+w(P)+\delta,\\
+ H_\phi(G)+H_\phi(P)&\le w+K_G+w(P)+\delta .
+ \end{aligned}
+\end{equation}
+\bi{零项对应的不等式略去。还要对 $J=D_S(2)$ 单独取一个 $P_0$，使}{Omit the inequalities for zero terms. Separately test $J=D_S(2)$ with a product $P_0$ satisfying}
+\begin{equation}\label{eq:Pzero}
+        H_\phi(J)+H_\phi(P_0)\le\D(S)+w(P_0)+\delta.
+\end{equation}
+\bi{其用途在对不同排列求和时才显出来。在同一中心放 $t$ 层，每层从 $Z,L,G$ 中选一项，至多有 $3^t$ 种排列。各排列中辅助因子相同，可以全部提出，故只在原来的 $S$ 上需要一个记录排列的指标。因 $3^t\le2^{2t}$，每层备两份 $P_0$ 就够了。为此在扩大格点区域之前固定}{The reason for this separate test appears on summing over arrangements. At a center with $t$ layers, choosing one of $Z,L,G$ per layer gives at most $3^t$ arrangements. The auxiliary factors are common and can be factored out, so only the original set $S$ needs the label recording the arrangement. Since $3^t\le2^{2t}$, two copies of $P_0$ per layer suffice. Before enlarging the lattice we therefore fix}
+\begin{equation}\label{eq:Ystar}
+        Y_*=Y\ten P\ten P_0^{\ten2},\qquad
+        w_*=w+w(P)+2w(P_0).
+\end{equation}
+\bi{\chref{comparison} 将按实际出现的排列数估计这个指标的维数。}{In \chref{comparison} we will use the actual number of arrangements to estimate the dimension of this label.}
+
+\exercises{extension}
+\task{uniquegeo}{\bi{在 \rref{baryvariance} 的假设下证明两点间的等速测地线唯一。}{Under the hypotheses of \rref{baryvariance} show that the constant-speed geodesic between two points is unique.}}{\bi{设 $m,m'$ 是同一对点的中点，在 \eq{midpointCAT} 中令 $z=m'$，得 $d(m,m')^2\le0$。反复平分，两条测地线在所有二进有理参数处一致，由连续性处处一致。}{For two midpoints $m,m'$ put $z=m'$ in \eq{midpointCAT}. Then $d(m,m')^2\le0$. Repeated bisection gives agreement at dyadic parameters and continuity gives equality everywhere.}}
+\task{threshold}{\bi{若只要求 \eq{probe} 对至少有一对距离缩短 $\eta>0$ 的配置成立，每对之间加入多少个二点二元因子就够了？}{If \eq{probe} is required only for configurations shortening some distance by at least $\eta>0$, how many binary diagonals per pair suffice?}}{\bi{取 $m=\max(0,\lceil(B-b-\delta)/\eta\rceil)$，则左边扣去 $w(P)$ 后至多为 $B-m\eta\le b+\delta$。当每对距离的缩短都小于 $\eta$ 时，此估计不能直接使用。}{Take $m=\max(0,\lceil(B-b-\delta)/\eta\rceil)$. Subtracting $w(P)$ leaves at most $B-m\eta\le b+\delta$ on the left. This estimate alone does not cover configurations where every shortening is below $\eta$.}}

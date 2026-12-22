@@ -1,0 +1,237 @@
+\ch{lifting}{高精度逼近与模比较}{From high-precision approximation to modular comparison}
+
+\bi{已知某些幂次上有高精度逼近，怎样得到每个充分大幂次上的模限制？先选定一个长度 $n$，以后只重复使用这个长度的构造。这样，依赖于 $n$ 的常数都可以吸收到高度界的系数中。困难在于，重复使用近似会产生混合误差。本章先讨论只有范数误差的情形，再引入整除误差，比较两个证明在展开张量幂时的差别。}{How can approximations at scattered powers yield modular restrictions at every sufficiently large power? Choose a single length $n$ and reuse the construction for that length. Constants depending on $n$ can then enter the coefficient of the height bound. Repetition, however, produces mixed errors. We begin with norm error alone so that the change required in the expansion when divisibility enters can be seen explicitly.}
+
+\bi{固定 $S$，记 $p=|S|\ge2$，$F=\R$ 或 $\C$。$d_V$ 表示张量 $V$ 的坐标数，$\mx V$ 表示最大坐标绝对值。于是 $\mx{V\ten W}=\mx V\mx W$。本章的提升论证见 \citeppr{atg}{19}{\textit{Arithmetic tensor geometry}, Lemma 6.2}。}{Fix $S$, put $p=|S|\ge2$ and take $F=\R$ or $\C$. Write $d_V$ for the number of entries of $V$ and $\mx V$ for their largest absolute value. Then $\mx{V\ten W}=\mx V\mx W$. Our treatment of lifting follows \citeppr{atg}{19}{\textit{Arithmetic tensor geometry}, Lemma 6.2}.}
+
+\sct{liftblock}{固定长度的谱比较}{Spectral comparison at a fixed block length}
+\bi{取非零整数张量 $T,X$，先假设 $X$ 有一个坐标等于 $1$。设沿某个无界正整数序列有与 $T^n$ 同型的 $F$ 张量 $A_n$，满足}{Let $T,X$ be nonzero integral tensors. For now assume that $X$ has an entry equal to $1$. Suppose that along an unbounded sequence of positive integers there are $F$-tensors $A_n$ of the same format as $T^n$ with}
+\begin{equation}\label{eq:strictblock}
+           \varphi(A_n)<\varphi(X)^n
+       \qquad\text{\bi{对每个 $F$ 上的普通谱点 $\varphi$}{for every ordinary spectral point $\varphi$ over $F$}} .
+\end{equation}
+\bi{以下固定模比较所要求的 $\eta>0$ 和正整数 $c$。只要先对长为 $nb$ 的幂得到精度指数至少为 $(c+1)nb$、重数至多为 $2^{3\eta nb/4}$、高度为 $O_n(b)$ 的构造，即可处理所有充分大的幂次。}{Fix the parameters $\eta>0$ and a positive integer $c$ required for modular comparison. It suffices to handle powers $nb$ with precision exponent at least $(c+1)nb$, multiplicity at most $2^{3\eta nb/4}$ and height $O_n(b)$. Here and below constants in this notation may depend on the fixed block length.}
+
+\lemma{fillpowers}{补足余数幂}{Filling in the remaining powers}
+\bi{对固定的 $n$，若上述构造对每个充分大的 $b$ 都存在，则在参数 $\eta,c$ 下 \eq{mod} 对所有充分大的幂次成立。}{For fixed $n$, if the construction just described exists for every sufficiently large $b$, then \eq{mod} holds at parameters $\eta,c$ for all sufficiently large powers.}
+\begin{pf}
+\bi{写幂次为 $nb+j$，$0\le j<n$。由 $X$ 的单位坐标，逐项展开 $T^j$ 只需 $d_T^j$ 份 $X^j$，映射可取整数。额外重数有界，整除性不变，范数误差至多乘 $\max(1,\mx T)^n$。因 $(c+1)nb-c(nb+j)=nb-cj$ 趋于正无穷，精度足够。映射的高度至多增加一个仅依赖 $n,T$ 的常数。}{Write the power as $nb+j$ with $0\le j<n$. Using the unit entry of $X$, the coordinate expansion of $T^j$ needs only $d_T^j$ copies of $X^j$ and integral maps. The extra multiplicity is bounded. Divisibility is preserved, and the norm error grows by at most $\max(1,\mx T)^n$. Since $(c+1)nb-c(nb+j)=nb-cj$ tends to infinity, the precision suffices. The height increases by at most a constant depending only on $n,T$.}
+\end{pf}
+
+\lemma{boundedmaps}{局部映射的指数界}{An exponential bound on the local maps}
+\bi{设 $n$ 固定，$A=A_n$，$D\ge2$。对每个 $s\ge1$，$A^s$ 是至多 $C_n2^{\eta ns/8}$ 个 $X^{ns}$ 的限制之和，所有局部映射的系数绝对值至多为 $D^{K_n(s+1)}$。这里 $C_n,K_n$ 与 $s$ 无关。}{Fix $n$, put $A=A_n$, and take $D\ge2$. For every $s\ge1$ the tensor $A^s$ is a sum of at most $C_n2^{\eta ns/8}$ restrictions of $X^{ns}$. The local map entries have absolute value at most $D^{K_n(s+1)}$. The constants $C_n,K_n$ are independent of $s$.}
+\begin{pf}
+\bi{若 $A=0$，用零映射。否则由 \rref{strict}，有固定的 $J$ 使 $A^s\le_F J\cdot X^{ns}$ 对所有 $s$ 成立。这个结论本身没有控制矩阵元。取 $v$ 使 $\log J<\eta nv/8$，只对长度 $1,\ldots,v$ 各选一组映射。写 $s=uv+r$，$0\le r<v$，将长度为 $v$ 的映射用 $u$ 次，再用一次余数对应的映射。于是重数至多为}{Use the zero map if $A=0$. Otherwise \rref{strict} supplies a fixed $J$ with $A^s\le_F J\cdot X^{ns}$ for every $s$. This alone gives no control over the entries. Choose $v$ with $\log J<\eta nv/8$ and select maps just for lengths $1,\ldots,v$. Write $s=uv+r$ with $0\le r<v$. Use length $v$ a total of $u$ times and then the map for the remainder. The multiplicity is at most}
+\[
+                      J^{u+1}\le J2^{\eta ns/8}.
+\]
+\bi{取 $D^{K_n}$ 控制有限组矩阵元的绝对值和一。新的每个系数都是至多 $s+1$ 个旧系数的乘积。将直和限制按块展开即得。}{Take $D^{K_n}$ to bound the finitely many chosen entries in absolute value and also one. Each new entry is a product of at most $s+1$ old entries. Expand the restriction of the direct sum block by block.}
+\end{pf}
+
+\sct{purerr}{仅有范数误差的提升}{Lifting with norm error alone}
+\thm{liftpure}{范数逼近的提升}{Lifting a norm approximation}
+\bi{在 \eq{strictblock} 的假设下，若沿所给序列有}{Under \eq{strictblock}, suppose along the given sequence that}
+\[
+              T^n=A_n+N_n,\qquad \mx{N_n}\le2^{-\lambda_n n},
+                    \qquad \lambda_n\longrightarrow\infty .
+\]
+\bi{则 $T\modle X$。对 $N_n$ 不作分母假设。}{Then $T\modle X$. There is no denominator hypothesis on $N_n$.}
+\begin{pf}
+\bi{取 $0<\delta<1$ 使 $\delta\log d_T<\eta/8$。写 $A=A_n,N=N_n$，展开 $(A+N)^b$。保留至多含 $\delta b$ 个 $N$ 的项。若有 $j$ 个 $N$，按坐标展开这些位置，由 $X$ 的单位坐标，用至多 $d_T^{nj}$ 份 $X^{nj}$ 可实现它们。其余位置用 \rref{boundedmaps}。计入位置选择，总重数至多为}{Choose $0<\delta<1$ with $\delta\log d_T<\eta/8$. Write $A=A_n,N=N_n$ and expand $(A+N)^b$. Retain the terms containing at most $\delta b$ copies of $N$. If there are $j$ copies of $N$, expand those positions by coordinates. The unit entry of $X$ lets us realize them from at most $d_T^{nj}$ copies of $X^{nj}$. For the other positions use \rref{boundedmaps}. Counting the choices of positions, the multiplicity is at most}
+\[
+                     2^b d_T^{n\delta b} C_n 2^{\eta nb/8}.
+\]
+\bi{先取 $n$ 足够大，再令 $b$ 增大，上式小于 $2^{\eta nb/2}$。又有 $\mx A\le\mx{T}^{n}+1\le2^{an}$，其中 $a$ 只依赖 $T$。舍去项之和的范数至多为}{For sufficiently large $n$ and then sufficiently large $b$ this is less than $2^{\eta nb/2}$. Also $\mx A\le\mx{T}^{n}+1\le2^{an}$ for $a$ depending only on $T$. The norm of the sum of discarded terms is at most}
+\[
+                    2^{\,b+anb-\lambda_n n\delta b}.
+\]
+\bi{选 $n$ 时再要求 $\lambda_n\delta>a+c+4$，即可使它小于 $2^{-(c+2)nb}$。}{Choose $n$ also to satisfy $\lambda_n\delta>a+c+4$, making this less than $2^{-(c+2)nb}$.}
+
+\bi{复数情形取近似的实部。因目标是实张量，误差不增加。逐因子展开实部与虚部，只保留虚部出现偶数次的项，项数至多乘 $2^{p-1}$。例如}{Over the complex numbers take the real part of the approximation. The target is real, so the error cannot increase. Expanding real and imaginary parts factor by factor leaves the terms with an even number of imaginary parts, at most a factor $2^{p-1}$ more terms. For instance,}
+\[
+  \operatorname{Re}\big((U+\ii V)\ten(W+\ii Z)\big)=U\ten W-V\ten Z .
+\]
+\bi{固定 $n$ 后，映射系数、坐标数及求和项数均至多为 $2^{O_n(b)}$。按 \rref{trans} 逐项舍入，保留足够多的 $O_n(b)$ 位二进小数，新增误差小于 $2^{-(c+2)nb}$。把各项相加写成从直和的限制，应用 \rref{fillpowers} 即得。}{For fixed $n$ the coefficients, dimensions and numbers of summands are at most $2^{O_n(b)}$. Round as in \rref{trans}, keeping sufficiently many binary places, still $O_n(b)$, to make the added error less than $2^{-(c+2)nb}$. Realize the sum as a restriction of a direct sum and apply \rref{fillpowers}.}
+\end{pf}
+
+\sct{digitdecomp}{整系数中间张量与局部映射的数位分解}{An integral intermediate tensor and digits of local maps}
+\bi{再加入整除误差 $P$。本章其余部分固定偶整数 $D\ge2$，在 \eq{strictblock} 之外假设}{Now introduce a divisible error $P$. For the rest of the chapter fix an even integer $D\ge2$ and assume, in addition to \eq{strictblock}, that}
+\begin{equation}\label{eq:latticehp}
+ \begin{aligned}
+ T^n&=A+P+N,\qquad \lambda_n\to\infty,\\
+ P_i&\in D^{\lceil\lambda_n n\rceil}\Z,\qquad
+ \mx N\le D^{-\lambda_n n},\qquad D^{h_n}N_i\in\Z.
+ \end{aligned}
+\end{equation}
+\bi{这里 $h_n$ 是非负整数，$i$ 遍历所有坐标。没有对 $\mx P$ 的任何上界。前一节舍去项的估计会遇到形如 $P\ten N$ 的乘积，很大的一项可以完全抵消另一项的小量。先写}{Here $h_n$ is a nonnegative integer and $i$ runs through all entries. There is no upper bound on $\mx P$. The preceding estimate for discarded terms would encounter products like $P\ten N$, where a large factor could annul the gain from a small one. Instead write}
+\[
+               T^n=P+Z,\qquad Z=T^n-P=A+N.
+\]
+\bi{由第一式，$Z$ 是整数张量。由第二式，$D^{h_n}A$ 也是整数张量。即使使用复系数的谱点，$A$ 本身仍为实张量。}{The first identity makes $Z$ integral. By the second, $D^{h_n}A$ is integral too. In particular, even when the spectral points are complex-field points, $A$ itself is real.}
+
+\exmp{redigit}{先判定整除性再作近似}{Testing divisibility before approximation}
+\bi{设 $2^3N$ 为整数张量，考察 $2^{12}N^4$。直接清除四个分母只能保证整性。改写为 $2^{12}(Z-A)^4$，至多含一个 $A$ 的五项都被 $2^9$ 整除。若所需的模数为 $2^8$，这五项已经可以除去。其余 $6+4+1=11$ 项都含有至少两个 $A$。将这些 $A$ 一起实现后，再把余下的 $Z$ 换回 $A+N$，则尚待处理的 $N$ 至多剩两个。}{Suppose $2^3N$ is integral and consider $2^{12}N^4$. Clearing four denominators directly guarantees only integrality. Write $2^{12}(Z-A)^4$ instead. The five terms with at most one $A$ are divisible by $2^9$. For a desired modulus $2^8$ these five terms can already be set aside. Each of the other $6+4+1=11$ terms has at least two copies of $A$. Realize these copies of $A$ together, then expand each remaining $Z$ back into $A+N$. At most two factors of $N$ are still to be treated.}
+
+\bi{数字展开应当用在局部映射上。若在收缩以后的张量上逐项取某个数位，结果未必仍是输入张量的限制。对于矩阵，同一数位的全部系数可以组成一个整矩阵。例如}{A digit of the final contracted tensor need not itself be a restriction of the input. We take digits of the local maps instead. All coefficients at the same place form one integral matrix. For example,}
+\[
+       \binom{13/4}{-5/2}=2\binom{1}{-1}+\binom10
+                        +\tfrac12\binom0{-1}+\tfrac14\binom10 .
+\]
+\bi{每个数按绝对值展开，再将原符号赋给各位。}{Expand absolute values first and give every digit the original sign.}
+
+\lemma{digitblock}{局部映射的数位分解}{Digit decomposition of local maps}
+\bi{固定 $n$ 和 $L_n>0$。对 $1\le s\le b$，有}{Fix $n$ and $L_n>0$. For $1\le s\le b$ there is a decomposition}
+\[
+             A^s=\sum_\nu D^{e_\nu}V_\nu+E_s,\qquad
+                         \mx{E_s}\le D^{-L_n b},
+\]
+\bi{其中每个 $V_\nu$ 都由 $X^{ns}$ 经过系数绝对值小于 $D$ 的整系数局部映射得到。常数可选到满足}{where each $V_\nu$ is obtained from $X^{ns}$ by integral local maps with entries of magnitude less than $D$. The constants can be chosen so that}
+\begin{equation}\label{eq:digbudget}
+   \mx{V_\nu}\le D^{ans},\qquad
+   \#\{\nu\}\le C_n2^{\eta ns/8}b^p,\qquad
+      -O_n(b)\le e_\nu\le K'_n(s+1).
+\end{equation}
+\bi{其中 $a$ 与 $n$ 无关，$K'_n$ 与 $L_n$ 无关。$s=0$ 时直接取标量一。}{Here $a$ is independent of $n$ and $K'_n$ is independent of $L_n$. For $s=0$ use the scalar one.}
+\begin{pf}
+\bi{对 \rref{boundedmaps} 的表示先取实部，再把每个实矩阵元向零截断到 $O_n(b)$ 位 $D$ 进小数。和前一节一样，位数可取到让总误差不超过 $D^{-L_n b}$。向零截断不会产生进位，正指数上界仍只由原映射的大小决定。}{Take real parts in the representation of \rref{boundedmaps}. Truncate each real entry toward zero to $O_n(b)$ places in base $D$. As above, take sufficiently many places that the total error is at most $D^{-L_n b}$. Truncation toward zero introduces no carry, so the upper exponent bound depends only on the original map sizes.}
+
+\bi{每个点的矩阵有 $O_n(b)$ 个数位。展开 $p$ 个矩阵的张量积，项数至多乘 $O_n(b^p)$，提出各点幂因子就得到所需的 $e_\nu$。最后，按坐标求和有}{There are $O_n(b)$ digit matrices at each site. Expanding the tensor product of the $p$ matrices multiplies the number of terms by at most $O_n(b^p)$. Extracting the powers of the base gives the stated $e_\nu$. Finally, summing over the input coordinates gives}
+\[
+                \mx{V_\nu}\le d_X^{ns}D^p\mx X^{ns}.
+\]
+\bi{故 $a$ 只依赖 $X,D,p$。}{Thus $a$ need depend only on $X,D,p$.}
+\end{pf}
+
+\sct{mixedlift}{整除误差与范数误差的递归分离}{Separating divisible and norm errors by recursion}
+\thm{liftmixed}{双误差提升定理}{Lifting with two errors}
+\bi{在 \eq{strictblock} 与 \eq{latticehp} 的假设下，对每个满足下式的非负整数 $k$，都有}{Under \eq{strictblock} and \eq{latticehp}, for every nonnegative integer $k$ one has}
+\begin{equation}\label{eq:liftcond}
+       \limsup_n\frac{\log(2+h_n)}{n}\le k
+       \quad\Longrightarrow\quad T\modle X\ten D_S(2^k).
+\end{equation}
+\bi{特别地，$h_n$ 为多项式增长时可取 $k=0$。所有极限都沿给定序列计算。}{In particular if $h_n$ grows polynomially we may take $k=0$. All limits refer to the given sequence.}
+\begin{pf}
+\bi{定 $M=C=c+2$，取 $0<\delta<1$ 使 $\delta\log d_T<\eta/8$。要构造长度 $nb$ 的近似，使整除指数至少为 $Mnb$，最大绝对误差至多为 $D^{-Cnb}$。先沿给定序列选择足够大的 $n$，再对所有充分大的 $b$ 作构造。}{Set $M=C=c+2$ and choose $0<\delta<1$ with $\delta\log d_T<\eta/8$. We seek an approximation at length $nb$ with divisibility exponent at least $Mnb$ and maximum absolute error at most $D^{-Cnb}$. We first choose $n$ sufficiently large in the given sequence and then work for all sufficiently large $b$.}
+
+\prstep{第一次展开。}{First expansion.}
+\bi{展开 $(P+Z)^b$，只对各个 $P$ 按坐标作带符号的数位分解。每个非零位的指数至少为 $\lceil\lambda_n n\rceil$。各个 $Z$ 暂不展开。若提取出的指数和 $d\ge Mnb$，由整性，整项可归入整除误差。余下各项中原来出现 $P$ 的位置数 $p_0$ 满足}{Expand $(P+Z)^b$ and decompose each $P$ entrywise into signed digits. Every nonzero digit has exponent at least $\lceil\lambda_n n\rceil$. Keep each $Z$ intact. If the total exponent extracted is $d\ge Mnb$, integrality puts the whole term into the divisible error. In any remaining term the number $p_0$ of positions originally occupied by $P$ satisfies}
+\[
+                   p_0\le Mb/\lambda_n<\delta b/2
+\]
+\bi{其中取 $n$ 足够大。未用 $P$ 的位置记指数零。保留的指数列表是和小于 $Mnb$ 的非负整数 $b$ 元组。引入一个余量变量，列表数至多为}{for sufficiently large $n$. Record exponent zero at a position with no $P$. A retained exponent list is a $b$-tuple of nonnegative integers of sum below $Mnb$. Introducing a slack variable bounds the number of lists by}
+\begin{equation}\label{eq:stars}
+               \binom{Mnb+b}b\le\big(\er(Mn+1)\big)^b .
+\end{equation}
+\bi{右端与 $P$ 的最高非零位无关。现在展开 $Z=A+N$。把同一项里出现的所有 $A$ 合为一组，用 \rref{digitblock} 替换。替换时产生的截断误差单独记录，不再展开。忽略因子的排列，每个待处理项都成为}{This bound is independent of the largest nonzero digit position of $P$. Now expand $Z=A+N$. Collect all occurrences of $A$ in one term as a group and apply \rref{digitblock}. Record truncation errors when they arise and do not expand them further. Up to factor order each pending term has the form}
+\begin{equation}\label{eq:recnode}
+                     D^d\,U\ten N^l,\qquad \mx U\le D^{a'nb}.
+\end{equation}
+\bi{此时 $d$ 已计入新提出的指数。整数张量 $U$ 是原来 $P$ 的数位张量与已经得到的 $V_\nu$ 的张量积。各组占用的位置不相交，由 \eq{digbudget} 可使 $a'$ 与 $n$ 无关。}{Here $d$ includes all newly extracted exponents. The integral tensor $U$ is a product of digits of the original $P$ and the completed tensors $V_\nu$. The groups occupy disjoint positions, so \eq{digbudget} allows $a'$ to be independent of $n$.}
+
+\prstep{递归规则。}{Recursion.}
+\bi{考虑 \eq{recnode}，依次检验以下条件。}{For a term of \eq{recnode} test the following conditions in order.}
+
+\smallskip\noindent
+\textit{(i)}\enspace
+\bi{若 $p_0+l\le\delta b$，保留此项。将最初来自 $P$ 的各数位和余下的 $N$ 按坐标展开，至多增加因子 $d_T^{n\delta b}$。其余张量已由整系数局部映射实现，$D^d$ 可并入一个局部映射。}{If $p_0+l\le\delta b$, retain the term. Expanding the initial digits of $P$ and the remaining copies of $N$ in coordinates increases the number of terms by a factor of at most $d_T^{n\delta b}$. All other tensors are realized by integral local maps. Absorb $D^d$ into one such map.}
+
+\smallskip\noindent
+\textit{(ii)}\enspace
+\bi{若 $p_0+l>\delta b$ 而 $d\le(M+2)nb$，则 $l>\delta b/2$。将整项并入范数误差，因为}{If $p_0+l>\delta b$ but $d\le(M+2)nb$ then $l>\delta b/2$. Put the term in the norm error, since}
+\begin{equation}\label{eq:smallnode}
+              \mx{D^d U\ten N^l}\le D^{(M+2+a'-\lambda_n\delta/2)nb}.
+\end{equation}
+
+\noindent
+\textit{(iii)}\enspace
+\bi{若 $p_0+l>\delta b$ 且 $d>(M+2)nb$，将 $N^l$ 改写为 $(Z-A)^l$。取}{If $p_0+l>\delta b$ and $d>(M+2)nb$, rewrite $N^l$ as $(Z-A)^l$. Set}
+\[
+          R=\left\lceil4+\frac{4h_n}{n}+\frac4\delta\right\rceil,
+                    \qquad r=\lceil b/R\rceil .
+\]
+\bi{在这次展开中，若 $A$ 出现不足 $r$ 次，因 $Z$ 为整数张量，分母指数至多为}{If fewer than $r$ copies of $A$ occur in a term of this expansion, integrality of $Z$ bounds its denominator exponent by}
+\[
+                  h_n(r-1)\le h_nb/R\le nb/4 .
+\]
+\bi{从 $d$ 中扣除它，仍余至少 $Mnb$，故归入整除误差。此处的 $A$ 必须保留原值。若先用截断近似替换，便没有这个分母界。}{Subtracting this from $d$ still leaves at least $Mnb$, so the term belongs to the divisible error. At this step we must use $A$ itself. The truncated approximation has no such denominator bound.}
+
+\bi{若至少出现 $r$ 个 $A$，再把余下的 $Z$ 展开成 $A+N$。这两次展开中的 $A$ 合为一组，再用 \rref{digitblock}。每项重新具有 \eq{recnode} 的形式，且 $l$ 至少减少 $r$。所以递归至多进行 $R$ 次，连同初次展开共有至多 $R+1$ 组。固定 $n$ 后，$R$ 与 $b$ 无关，因此始终有 $|d|=O_n(b)$。}{If at least $r$ copies of $A$ occur, expand the remaining $Z$ as $A+N$. Treat all copies of $A$ from the two expansions as one group by \rref{digitblock}. We recover \eq{recnode}, with $l$ decreased by at least $r$. Thus at most $R$ recursive steps are possible and there are at most $R+1$ groups including the initial one. For fixed $n$ the integer $R$ is independent of $b$, so $|d|=O_n(b)$ throughout.}
+
+\begin{diagram}{每次继续展开，未处理的因子至少减少 $r$ 个。}{Each further expansion removes at least $r$ pending factors.}
+\node[draw=slate,rounded corners=2pt,inner sep=4pt] (root) at (0,0) {$D^d U\ten N^l$};
+\node[draw=sea,inner sep=4pt] (keep) at (-3.64,-1.35) {\bi{按坐标展开}{coordinate expansion}};
+\node[draw=slate,inner sep=4pt] (small) at (0,-1.35) {\bi{范数误差}{norm error}};
+\node[draw=slate,inner sep=4pt] (split) at (3.25,-1.35) {$(Z-A)^l$};
+\node[draw=slate,inner sep=4pt] (div) at (1.18,-2.9) {\bi{整除误差}{divisible error}};
+\node[draw=sea,inner sep=4pt] (again) at (4.42,-2.9) {$l'\le l-r$};
+\foreach \s/\t/\b in {root/keep/i,root/small/ii,root/split/iii}{\draw[->,slate] (\s)--node[fill=white,inner sep=1pt]{(\b)} (\t);}
+\draw[->,slate](split)--node[midway,fill=white,inner sep=1pt]{$\#A<r$}(div);
+\draw[->,sea](split)--node[midway,fill=white,inner sep=1pt]{$\#A\ge r$}(again);
+\draw[->,sea,rounded corners=3pt] (again.east)--(5.55,-2.9)--(5.55,0)--(root.east);
+\end{diagram}
+
+\prstep{分母指数为何只以对数出现。}{Counting the dependence on the denominator.}
+\bi{若在每一轮记录所有位置的选择，会得到 $Rb$ 个二元记录，即使 $h_n$ 只是 $n^3$ 也太多。可以改为对每个位置只记首次进入某组 $A$ 的轮次和符号，始终未进入的留空。这些数据唯一确定此前的选择。一个位置若在某轮才取 $-A$，它在初次展开时必选 $N$，较早的每一轮也只能先取 $Z$，再取 $N$，否则早已进入某组。}{Recording every position at every stage would use $Rb$ bits, too many even if $h_n$ were just $n^3$. Instead record, for each position, the first round in which it joins a group of $A$ and the sign of that occurrence. Leave the record blank if it never joins. This determines all earlier choices. A position first selected as $-A$ must have contributed $N$ initially, then $Z$ followed by $N$ at every earlier round, or it would have entered a group sooner.}
+
+\bi{每个位置至多有 $2R+3$ 种记录。为计入中间步骤，再记当前轮次，并允许每个位置用一位记录本轮尚未完成的选择。结合 \eq{stars}，记录数的对数至多为}{Each position thus admits at most $2R+3$ records. To count intermediate stages also, record the round and allow one extra bit per position for an unfinished choice. Including \eq{stars}, the logarithm of the record count is at most}
+\[
+  b\log(2R+3)+b+O_n(\log(b+1))+O_M\big(b\log(2+n)\big).
+\]
+\bi{因 $2R+3\le C_\delta(2+h_n)$，首项至多为 $b\log(2+h_n)+O_\delta(b)$。还要计入各组在 \eq{digbudget} 中的选择。各组大小之和至多为 $b$，故这一步的因子至多为}{Since $2R+3\le C_\delta(2+h_n)$, the first term is bounded by $b\log(2+h_n)+O_\delta(b)$. We must also count the choices in \eq{digbudget} for each group. As the group sizes sum to at most $b$, they contribute at most}
+\[
+                  2^{\eta nb/8}(C_nb^p)^{R+1}.
+\]
+\bi{固定 $n$ 后，右侧的多项式因子为 $2^{o(b)}$。由 \eq{liftcond}，对足够大的 $n$，再对足够大的 $b$，所有需估计范数的项连同中间步骤不超过 $2^{(k+\eta/2)nb}$ 个。情形 (i) 的坐标展开至多再乘 $2^{\eta nb/8}$。每组至多 $2^{knb}$ 项可合为 $(X\ten D_S(2^k))^{nb}$ 的一次限制，故所需重数不超过 $\lceil 2^{5\eta nb/8}\rceil$。}{With $n$ fixed the polynomial factor is $2^{o(b)}$. By \eq{liftcond}, for sufficiently large $n$ and then sufficiently large $b$, at most $2^{(k+\eta/2)nb}$ terms require norm estimates, including intermediate stages. The coordinate expansions in (i) add a factor of at most $2^{\eta nb/8}$. Each group of at most $2^{knb}$ terms is a single restriction of $(X\ten D_S(2^k))^{nb}$. Thus multiplicity at most $\lceil 2^{5\eta nb/8}\rceil$ suffices.}
+
+\prstep{同时控制两种误差。}{Controlling the two errors.}
+\bi{所有按整除性舍去的项都属于 $D^{Mnb}\Z$。由 \eq{smallnode}，若在选 $n$ 时要求}{All terms discarded by divisibility belong entrywise to $D^{Mnb}\Z$. By \eq{smallnode} choose $n$ subject also to}
+\[
+              \lambda_n\delta/2>M+2+a'+k+\eta+C+2 ,
+\]
+\bi{则 (ii) 中各项范数之和至多为 $D^{-(C+1)nb}$。这个条件可行，因为 $a'$ 与 $n$ 无关。}{so the sum of norms in (ii) is at most $D^{-(C+1)nb}$. This is possible because $a'$ is independent of $n$.}
+
+\bi{最后才选截断精度 $L_n$。每次替换产生的误差只计一次，乘在它前面的因子至多为 $D^d\mx U$，未处理的 $N$ 范数不超过一。由 \eq{digbudget}，}{Choose the truncation precision $L_n$ last. Count each truncation error once at its creation. Its multiplier is bounded by $D^d\mx U$ since the remaining copies of $N$ have norm at most one. By \eq{digbudget},}
+\[
+             d\le Mnb+K'_n(b+R+1).
+\]
+\bi{因 $K'_n$ 不依赖截断精度，对 $b\ge R+1$ 可取}{Since $K'_n$ is independent of truncation precision, for $b\ge R+1$ we may take}
+\[
+            L_n>(M+a'+k+\eta+C+2)n+2K'_n .
+\]
+\bi{结合中间步骤的计数，全部截断误差之和的范数也至多为 $D^{-(C+1)nb}$。增加 $L_n$ 只改变多项式因子的常数，选好以后再增大 $b$ 的下限即可。}{With the count of intermediate stages this bounds the total truncation error by $D^{-(C+1)nb}$ as well. Increasing $L_n$ changes only the constant in the polynomial factor. Increase the lower threshold for $b$ afterwards.}
+
+\bi{保留项的局部映射在 $\Z[1/D]$ 中。余下各 $N$ 的分母指数之和不超过 $h_nb$，加上 $|d|=O_n(b)$，分母指数与绝对值的对数均为 $O_n(b)$。由 \rref{evenbase} 的舍入法，可得高度为 $O_n(b)$ 的二进有理映射。因 $M=C=c+2$，整除性与最大绝对误差均至少达到 $(c+1)nb$ 位。重数对大 $b$ 不超过 $2^{3\eta nb/4}$，由 \rref{fillpowers} 完成证明。}{The retained maps have entries in $\Z[1/D]$. The remaining factors $N$ have total denominator exponent at most $h_nb$. Together with $|d|=O_n(b)$ this gives $O_n(b)$ bounds on both denominator exponents and logarithmic magnitudes. Rounding as in \rref{evenbase} gives dyadic maps of height $O_n(b)$. Since $M=C=c+2$, both divisibility and maximum absolute precision reach at least $(c+1)nb$ bits. For large $b$ the multiplicity is at most $2^{3\eta nb/4}$. Apply \rref{fillpowers}.}
+\end{pf}
+
+\exmp{reccalc}{一次递归中的数值界}{Thresholds in one recursive step}
+\bi{单独看规则 (iii)。取 $n=1,h_n=9,\delta=1/4,b=112,M=1$，则 $R=56,r=2$。若 $p_0=10,l=20,d=337$，则 $p_0+l=30>28$，而 $d>336$。在 $(Z-A)^{20}$ 中至多含一个 $A$ 的 $21$ 项，乘回标量后至少被 $D^{328}$ 整除，远超过所需的 $D^{112}$。其余项至少有两个 $A$，下一次的 $l$ 至多为 $18$，故转入 (i)。这些数只演示递归的一步，未用渐近条件。}{Consider rule (iii) alone. For $n=1,h_n=9,\delta=1/4,b=112,M=1$ we have $R=56,r=2$. If $p_0=10,l=20,d=337$ then $p_0+l=30>28$ and $d>336$. The $21$ terms of $(Z-A)^{20}$ containing at most one $A$ are divisible by $D^{328}$ after the scalar is restored, well beyond the required $D^{112}$. Each other term contains at least two copies of $A$. The new $l$ is at most $18$, so rule (i) applies. These numbers illustrate one step independently of the asymptotic hypotheses.}
+
+\sct{liftweak}{非严格谱不等式与一般整数张量}{Weak spectral inequalities and arbitrary integral tensors}
+\cor{liftweak}{去掉单位坐标条件}{Removing the unit-entry hypothesis}
+\bi{在 \rref{liftpure} 和 \rref{liftmixed} 中，可以去掉 $X$ 有单位坐标的条件，同时将 \eq{strictblock} 换成 $\varphi(A_n)\le\varphi(X)^n$。}{In \rref{liftpure} and \rref{liftmixed} one can drop the unit-entry hypothesis on $X$ and at the same time replace \eq{strictblock} by $\varphi(A_n)\le\varphi(X)^n$.}
+\begin{pf}
+\bi{固定正整数 $j$，令 $b=\lceil n/j\rceil$，$r=jb-n<j$。取}{Fix a positive integer $j$ and let $b=\lceil n/j\rceil$, $r=jb-n<j$. Set}
+\[
+       T'=T^j,\qquad U=X^j\oplus1,\qquad A'_b=A_n\ten T^r.
+\]
+\bi{原误差乘 $T^r$ 后，范数至多增加固定因子，整除性和分母条件不变。因 $n/b\to j$，以 $b$ 为幂次的精度率仍趋于无穷。对任一普通谱点，}{Multiplying the original errors by $T^r$ changes the norm by at most a fixed factor, preserving divisibility and the denominator condition. Since $n/b\to j$, the precision rate at power $b$ still tends to infinity. For every ordinary spectral point,}
+\[
+\begin{aligned}
+ \varphi(A'_b)&\le\varphi(X)^n d_T^r
+                       \le\varphi(X)^{jb}d_T^j,\\
+ \varphi(U)^b&=\varphi(X)^{jb}(1+\varphi(X)^{-j})^b
+                       \ge\varphi(X)^{jb}(1+d_X^{-j})^b.
+\end{aligned}
+\]
+\bi{固定 $j$ 后，$(1+d_X^{-j})^b$ 最终严格大于 $d_T^j$，与谱点无关。$U$ 有单位坐标，相对于 $b$ 的分母指数满足 $\limsup b^{-1}\log(2+h_n)\le jk$。纯范数情形取 $k=0$。应用提升定理，得}{With $j$ fixed, $(1+d_X^{-j})^b$ eventually exceeds $d_T^j$ uniformly in the spectral point. The tensor $U$ has a unit entry, and at scale $b$ the denominator exponents satisfy $\limsup b^{-1}\log(2+h_n)\le jk$. Take $k=0$ in the norm-only case. Lifting yields}
+\[
+              T^j\modle (X^j\oplus1)\ten D_S(2^{jk}).
+\]
+\bi{在任一模谱点 $\psi$ 处有 $\psi(T)^j\le 2^{jk}(\psi(X)^j+1)\le2(2^k\psi(X))^j$。取 $j$ 次根，令 $j\to\infty$，由 \rref{modcomparison} 得结论。}{At each modular spectral point $\psi$ we obtain $\psi(T)^j\le 2^{jk}(\psi(X)^j+1)\le2(2^k\psi(X))^j$. Take $j$-th roots, let $j\to\infty$ and apply \rref{modcomparison}.}
+\end{pf}
+\bi{直和里添入的单位起了两个作用。它提供坐标展开所需的标量一，也使所有普通谱点上的比较同时成为严格不等式。}{The extra unit supplies the scalar one needed in the coordinate expansion and makes the inequalities strict simultaneously at every ordinary spectral point.}
+
+\exercises{lifting}
+\task{diagentry}{\bi{若 $A_n=0$，证明 \eq{strictblock} 仍成立。为什么在 \rref{liftpure} 中，充分大的 $n$ 不可能出现这种情形？}{If $A_n=0$ show that \eq{strictblock} still holds. Why is this impossible for sufficiently large $n$ in \rref{liftpure}?}}{\bi{非零 $X$ 满足 $\varphi(X)\ge1$，而 $\varphi(0)=0$。零映射即可实现所需的限制。纯范数情形有 $\mx{T^n}\ge1$，与误差趋于零矛盾。}{Nonzero $X$ satisfies $\varphi(X)\ge1$, whereas $\varphi(0)=0$. Zero maps realize the required restrictions. For norm error alone $\mx{T^n}\ge1$ contradicts convergence of the error to zero.}}
+\task{realalpha}{\bi{若 $h_n=\lceil2^{\alpha n}n^\beta\rceil$，$\alpha,\beta\ge0$，求 \eq{liftcond} 中最小的整数 $k$。对任意模谱点证明 $\psi(T)\le2^\alpha\psi(X)$。}{If $h_n=\lceil2^{\alpha n}n^\beta\rceil$ with $\alpha,\beta\ge0$, find the smallest integer $k$ in \eq{liftcond}. Show that $\psi(T)\le2^\alpha\psi(X)$ for every modular point.}}{\bi{由 $\log(2+h_n)=\alpha n+O(\log(n+1))$ 得 $k=\lceil\alpha\rceil$。照 \rref{liftweak}，以长度 $j$ 为一个因子，用 $\lceil j\alpha\rceil$，得 $\psi(T)^j\le2^{\lceil j\alpha\rceil}(\psi(X)^j+1)$。开根取极限。}{Since $\log(2+h_n)=\alpha n+O(\log(n+1))$, we get $k=\lceil\alpha\rceil$. Use length $j$ in \rref{liftweak} with $\lceil j\alpha\rceil$ to get $\psi(T)^j\le2^{\lceil j\alpha\rceil}(\psi(X)^j+1)$. Take roots and pass to the limit.}}
+\task{recursivecount}{\bi{在 (iii) 中若取 $r=1$，递归是否仍会终止？为什么此时计数不足以证明 \eq{liftcond}？}{Would recursion still terminate with $r=1$ in (iii)? Why is the resulting count insufficient for \eq{liftcond}?}}{\bi{每步至少处理一个位置，至多 $b$ 步。但每个位置有 $O(b)$ 种轮次，对数计数为 $O(b\log b)$，且多项式因子也可能重复 $b$ 次。恢复 $r=\lceil b/R\rceil$ 后，深度与 $b$ 无关，分母损失至多 $nb/4$，结合 \eq{digbudget} 即得所需界。}{At least one position is processed per step, hence at most $b$ steps. Each position now has $O(b)$ choices of round, giving a logarithmic bound $O(b\log b)$, and a polynomial factor can recur $b$ times. Restoring $r=\lceil b/R\rceil$ makes the depth independent of $b$ and the denominator loss at most $nb/4$. Now \eq{digbudget} suffices.}}

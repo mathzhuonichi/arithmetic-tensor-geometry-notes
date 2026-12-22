@@ -1,0 +1,122 @@
+\ch{qr}{Paley 矩阵与二次互反律}{Paley matrices and quadratic reciprocity}
+
+\bi{模 $7$ 的非零平方只有 $1,2,4$，所以 $x^2\equiv3\pmod7$ 无解。交换 $3$ 和 $7$，$x^2\equiv7\pmod3$ 却有解。换一对素数试试。模 $7$ 的平方中没有 $5$，模 $5$ 的平方中也没有 $7$。二次互反律说明，交换两个不同的奇素数以后，方程的可解性发生变化，当且仅当这两个素数除以 $4$ 都余 $3$。}{The nonzero squares modulo $7$ are $1,2,4$. Thus $x^2\equiv3\pmod7$ has no solution, whereas $x^2\equiv7\pmod3$ does. Try $5$ and $7$ instead. Neither prime is a square modulo the other. Quadratic reciprocity tells us exactly when the two questions have different answers. For distinct odd primes this happens just when both leave remainder $3$ on division by $4$.}
+
+\bi{平方剩余对乘法的行为很简单。两个非零平方的积仍是平方。若把乘法换成加法，规律就不那么明显了。试把一行平方剩余表逐次向右循环移一格，按差 $i-j$ 是非零平方、非平方还是零，在第 $(i,j)$ 格分别填 $+,-,0$。模 $7$ 时前四行如下。}{Squares are easy to multiply. What happens to them under translation? Write a row of signs and shift it cyclically one place to the right at each step. The entry in position $(i,j)$ is $+,-$ or $0$ according as $i-j$ is a nonzero square, a nonsquare or zero. Here are the first four rows modulo $7$.}
+\[
+\begin{array}{c|rrrrrrr}
+ i\backslash j&0&1&2&3&4&5&6\\ \hline
+ 0&0&-&-&+&-&+&+\\
+ 1&+&0&-&-&+&-&+\\
+ 2&+&+&0&-&-&+&-\\
+ 3&-&+&+&0&-&-&+
+\end{array}
+\]
+\bi{把正负号看成 $\pm1$。前两行的内积为 $-1$，第一行与第三、四行的内积也都是 $-1$。给每行添一个 $1$，这些内积就都变成了零。下面对任意奇素数证明这个正交关系。证明中有趣的一点是，根本不必逐对计算内积。}{Read the signs as $\pm1$. The first row has inner product $-1$ with each of the next three. Append a $1$ to each row and these inner products become zero. We shall prove orthogonality for every odd prime without computing any of the inner products individually.}
+
+\sct{det}{Hadamard 不等式与行列式的整除性}{Hadamard’s inequality and determinant divisibility}
+
+\bi{设 $A$ 是非奇异的 $n$ 阶整数矩阵，行向量为 $a_1,\ldots,a_n$。平行多面体的体积不超过各棱长之积。逐行减去在先前各行张成空间上的正交投影，行列式不变，各行长度只能缩短，所得各行正交。这就证明了 Hadamard 不等式及其等号条件。}{Let $A$ be a nonsingular integral $n$ by $n$ matrix with rows $a_1,\ldots,a_n$. A parallelotope has volume at most the product of its edge lengths. Subtract from each successive row its orthogonal projection onto the span of the preceding rows. The determinant is unchanged and lengths can only decrease. The new rows are orthogonal. This proves Hadamard's inequality and its equality criterion.}
+\[
+ |\det A|\le\prod_i\nr{a_i}_2,\qquad
+ \bi{\text{等号成立当且仅当各行两两正交。}}{\text{Equality holds exactly for orthogonal rows.}}
+\]
+
+\bi{若 $A$ 的各行模素数 $p$ 以后高度相关，行列式必须含有很高次的 $p$ 因子。事实上，令 $r=\rk_{\F_p}(A\bmod p)$，选出模 $p$ 后构成行空间一组基的 $r$ 行。从其余各行中减去这 $r$ 行适当的整系数线性组合，每一行便都能提出一个因子 $p$。于是}{Linear dependence modulo a prime $p$ gives a lower bound on the same volume. Put $r=\rk_{\F_p}(A\bmod p)$ and choose $r$ rows that give a basis modulo $p$. Subtracting an integral combination of these from each remaining row makes that row divisible by $p$. We can therefore extract $n-r$ factors of $p$ from the determinant, giving}
+\begin{equation}\label{eq:det}
+ p^{n-r}\mid \det A,\qquad p^{n-r}\le|\det A|\le\prod_i\nr{a_i}_2.
+\end{equation}
+
+\prop{rigid}{模秩条件下的正交判据}{An orthogonality criterion from modular rank}
+\bi{若 $\det A\ne0$，每行的长度至多为 $\sqrt p$，且 $r\le n/2$，则 $r=n/2$ 且 $AA^{\mathsf T}=pI_n$。}{If $\det A\ne0$, each row has length at most $\sqrt p$, and $r\le n/2$, then $r=n/2$ and $AA^{\mathsf T}=pI_n$.}
+\begin{pf}
+\bi{由 \eq{det}，$p^{n/2}\le p^{n-r}\le|\det A|\le p^{n/2}$。于是 $r=n/2$，每行的长度都等于 $\sqrt p$，且 Hadamard 不等式取等号。}{By \eq{det}, $p^{n/2}\le p^{n-r}\le|\det A|\le p^{n/2}$. Thus $r=n/2$, every row has length $\sqrt p$, and equality holds in Hadamard's inequality.}
+\end{pf}
+
+\bi{这里必须事先知道 $\det A\ne0$，因为零可以被任意次幂整除。对下面的矩阵，模 $2$ 就能看出这一点。}{We have to know that $\det A\ne0$ at the outset. Zero is divisible by every power of $p$. For the matrix below, reduction modulo $2$ will suffice.}
+
+\sct{paley}{Paley 矩阵的模 \texorpdfstring{$p$}{p} 秩与正交性}{Rank modulo \texorpdfstring{$p$}{p} and orthogonality of the Paley matrix}
+
+\bi{设 $p$ 为奇素数。记 $\chi_p(a)=\Leg{a}{p}$ 为 Legendre 符号，在 $0$、非零平方和非平方上分别取 $0,1,-1$。令 $h=(p-1)/2$。对 $a\ne0$，乘以 $a$ 重排 $\F_p^\times$，比较所有元素的乘积即得 $a^{p-1}=1$，故 $a^h=\pm1$。非零平方都有两个平方根，所以恰有 $h$ 个。它们都是 $X^h-1$ 的根，次数已足以排除其余元素。由此得到}{Let $p$ be an odd prime. The Legendre symbol $\chi_p(a)=\Leg{a}{p}$ takes the values $0,1,-1$ at zero, nonzero squares and nonsquares, respectively. Put $h=(p-1)/2$. Multiplication by $a\ne0$ permutes $\F_p^\times$. Comparing products gives $a^{p-1}=1$, so $a^h=\pm1$. Each nonzero square has two square roots, so there are $h$ such squares. They account for all the roots of $X^h-1$. Thus}
+\begin{equation}\label{eq:euler}
+ \chi_p(a)\equiv a^h\pmod p,\quad
+ \chi_p(ab)=\chi_p(a)\chi_p(b),\quad
+ \varepsilon:=\chi_p(-1)=(-1)^h.
+\end{equation}
+\bi{第一个式子称为 Euler 判别法。后两个式子是整数等式，因为 $0,1,-1$ 模 $p$ 仍然不同。}{The first formula is Euler's criterion. The others hold over the integers since $0,1,-1$ remain distinct modulo $p$.}
+
+\bi{记 $\mathbf e$ 为全一列，$J=\mathbf e\mathbf e^{\mathsf T}$。以 $C$ 记二次特征矩阵，$M$ 记相应的加边 Paley 矩阵。}{With $\mathbf e$ the column of ones and $J=\mathbf e\mathbf e^{\mathsf T}$, form the bordered Paley matrix}
+\[
+ C=(\chi_p(i-j))_{i,j\in\F_p},\qquad
+ M=\begin{pmatrix} C&\mathbf e\\ \mathbf e^{\mathsf T}&0\end{pmatrix},
+ \qquad n=p+1.
+\]
+\bi{每行恰有一个零，长度为 $\sqrt p$。用 $J_n$ 表示 $n$ 阶全一矩阵，则在 $\F_2$ 上 $M=I_n+J_n$，而 $J_n^2=nJ_n=0$。所以 $M^2=I_n$，$\det M$ 为奇数。}{Each row contains one zero and has length $\sqrt p$. Let $J_n$ be the all-ones matrix of order $n$. Over $\F_2$ we have $M=I_n+J_n$ and $J_n^2=nJ_n=0$. Thus $M^2=I_n$ over $\F_2$, and $\det M$ is odd.}
+
+\bi{再看模 $p$ 的列空间。由 \eq{euler}，对 $j\in\F_p$，第 $j$ 列的前 $p$ 项是 $(X-j)^h$ 在 $\F_p$ 上的取值，末项 $1$ 恰是首项系数。考虑线性映射}{Now reduce modulo $p$. For $j\in\F_p$, the first $p$ entries of column $j$ are the values of $(X-j)^h$ by \eq{euler}, and the last entry is its leading coefficient. Consider the linear map}
+\[
+ \Phi:\F_p[X]_{\le h}\longrightarrow\F_p^{\,p+1},
+ \qquad f\longmapsto \big((f(i))_{i\in\F_p},[X^h]f\big).
+\]
+\bi{前 $p$ 列是 $\Phi((X-j)^h)$，末列是 $\Phi(1)$。故秩至多为 $h+1=n/2$。由命题 \sref{rigid}，}{The first $p$ columns are $\Phi((X-j)^h)$ and the last is $\Phi(1)$. Thus the rank is at most $h+1=n/2$. Proposition \sref{rigid} gives}
+\[
+ \rk_{\F_p} M=\frac{p+1}{2},\qquad MM^{\mathsf T}=pI_n,\qquad CC^{\mathsf T}=pI_p-J .
+\]
+\bi{特别地，对每个 $a\ne0$ 都有 $\sum_{i\in\F_p}\chi_p(i)\chi_p(i+a)=-1$。由 $\chi_p(-a)=\varepsilon\chi_p(a)$，有 $C^{\mathsf T}=\varepsilon C$。又因每一行、列的正负号数目相同，$CJ=JC=0$。相乘得}{In particular $\sum_{i\in\F_p}\chi_p(i)\chi_p(i+a)=-1$ for each $a\ne0$. Now $C^{\mathsf T}=\varepsilon C$ by multiplicativity, and $CJ=JC=0$ because both signs occur equally often. It follows that}
+\begin{equation}\label{eq:Csquare}
+ C^2=\varepsilon(pI_p-J),\qquad C^{2m+1}=(\varepsilon p)^m C\quad(m\ge0).
+\end{equation}
+
+\sct{frob}{循环矩阵代数上的 Frobenius 与二次互反律}{Frobenius on circulants and quadratic reciprocity}
+\bi{固定另一奇素数 $q\ne p$。矩阵代数通常不交换，等式 $(A+B)^q=A^q+B^q$ 在特征 $q$ 下也可能失败。这里可以使用 Frobenius 的原因是所有循环矩阵均为同一平移算子的多项式。}{Fix an odd prime $q\ne p$. Even in characteristic $q$, two matrices can fail to satisfy $(A+B)^q=A^q+B^q$. For circulants Frobenius applies because every such matrix is a polynomial in the same shift operator.}
+
+\thm{QR}{二次互反律}{Quadratic reciprocity}
+\bi{对不同的奇素数 $p,q$，有}{For distinct odd primes $p,q$,}
+\[
+                 \Leg{q}{p}\Leg{p}{q}=(-1)^{(p-1)(q-1)/4}.
+\]
+\begin{pf}
+\bi{令 $Ue_j=e_{j+1}$，下标模 $p$。平移各列的做法给出 $C=\sum_{a\in\F_p}\chi_p(a)U^a$。模 $q$ 后，所有项都在交换代数 $\F_q[U]$ 里，可以用 Frobenius。}{Let $Ue_j=e_{j+1}$, with indices modulo $p$. The cyclic shifts of our columns give $C=\sum_{a\in\F_p}\chi_p(a)U^a$. After reduction modulo $q$, all summands lie in the commutative algebra $\F_q[U]$, where Frobenius applies.}
+\[
+ C^q\equiv\sum_a\chi_p(a)U^{qa}=\chi_p(q)C\pmod q .
+\]
+\bi{最后用 $a\mapsto qa$ 换元，并注意 $\chi_p(q^{-1})=\chi_p(q)$。另一方面，\eq{Csquare} 给出 $C^q=(\varepsilon p)^{(q-1)/2}C$。因 $C\mathbf e=0$，矩阵 $C$ 不可逆。比较两式的 $(1,0)$ 元，利用 $C_{1,0}=1$ 与 Euler 判别法，得到}{Reindex by $a\mapsto qa$ and use $\chi_p(q^{-1})=\chi_p(q)$. On the other hand, \eq{Csquare} gives $C^q=(\varepsilon p)^{(q-1)/2}C$. Since $C\mathbf e=0$, the matrix $C$ is singular. Comparing the $(1,0)$ entries and using $C_{1,0}=1$ and Euler's criterion gives}
+\[
+     \chi_p(q)\equiv(\varepsilon p)^{(q-1)/2}
+       \equiv(-1)^{h(q-1)/2}\chi_q(p)\pmod q .
+\]
+\bi{两边均为 $\pm1$，而 $q$ 是奇数，故上式在整数中也是等式。}{Both sides are signs and $q$ is odd, so the congruence is an equality of integers.}
+\end{pf}
+
+\bi{取 $p=7,q=3$，就有 $C^3=-7C$，而 $C^3\equiv\chi_7(3)C\bmod 3$。因此 $\chi_7(3)=-1$。反过来 $\chi_3(7)=1$，两者相差一个符号，正来自 $C^{\mathsf T}=-C$。}{For $p=7,q=3$ we have $C^3=-7C$ and $C^3\equiv\chi_7(3)C\bmod 3$. Thus $\chi_7(3)=-1$, whereas $\chi_3(7)=1$. The change of sign comes precisely from $C^{\mathsf T}=-C$.}
+
+\sct{two}{二次剩余的指示函数与素数 2 的补充律}{The residue indicator and the supplementary law for two}
+\bi{当 $q=2$ 时，两个符号 $1$ 与 $-1$ 的像相同，最后一步失效。改用非零平方的指示函数，可在模二约化后保留区分两类剩余所需的信息。}{For $q=2$ the signs $1$ and $-1$ agree after reduction, so the final step fails. The indicator of the nonzero squares still distinguishes the two classes modulo two.}
+
+\thm{supplement}{素数 2 的补充律}{The supplementary law for two}
+\[
+             \Leg{2}{p}=(-1)^{(p^2-1)/8}.
+\]
+\begin{pf}
+\bi{记 $P=\sum_{\chi_p(a)=1}U^a$。在整数矩阵环里 $2P=J-I+C$。先平方，再用 $J^2=pJ$、$JC=CJ=0$ 及 \eq{Csquare}，得}{Put $P=\sum_{\chi_p(a)=1}U^a$. Over the integers $2P=J-I+C$. Square first, using $J^2=pJ$, $JC=CJ=0$ and \eq{Csquare}, to get}
+\[
+ \begin{aligned}
+ 4(P^2+P)&=(J-I+C)^2+2(J-I+C)\\
+          &=(\varepsilon p-1)I+(p-\varepsilon)J
+            =(p-\varepsilon)(J+\varepsilon I).
+ \end{aligned}
+\]
+\bi{$p-\varepsilon$ 被四整除。在整数中除以四，然后才模二，便有}{Since $4\mid p-\varepsilon$, divide by four over the integers and only then reduce modulo two. We have}
+\[
+              P^2+P\equiv\frac{p-\varepsilon}{4}(J-I)\pmod2 .
+\]
+\bi{另一方面，模 $2$ 的 Frobenius 把每个 $U^a$ 送到 $U^{2a}$。若 $2$ 是模 $p$ 的平方，乘以 $2$ 重排非零平方，故 $P^2=P$。否则非零平方恰好映到全体非平方，故 $P^2=J-I-P$。因此 $2$ 是平方当且仅当 $(p-\varepsilon)/4$ 为偶数，亦即 $p\equiv1,7\pmod8$。}{In characteristic two Frobenius sends $U^a$ to $U^{2a}$. If $2$ is a square modulo $p$, multiplication by $2$ permutes the nonzero squares, giving $P^2=P$. Otherwise it carries them onto the nonsquares, giving $P^2=J-I-P$. Thus $2$ is a square precisely when $(p-\varepsilon)/4$ is even, or $p\equiv1,7\pmod8$.}
+\end{pf}
+
+\bi{回看 \eq{det}，如果只知道 $A$ 的某个 $r$ 阶子式模 $p$ 非零，那么给各项任意加上 $p$ 的倍数，所得矩阵的秩仍至少为 $r$。同样的想法用于三阶张量，究竟能保留多少信息？要回答这个问题，先得说清楚张量允许作哪些变换。至于本章的矩阵，\sectref{paleyreturn} 将计算 $M$ 的 Smith 因子，\sectref{gausssum} 将用 Gauss 和解释 $C$ 的特征值。}{In \eq{det}, suppose we know only that a minor of $A$ of order $r$ is nonzero modulo $p$. Even after adding arbitrary multiples of $p$ to the entries, the matrix still has rank at least $r$. To ask how much this observation tells us about a three-tensor, we first have to decide what operations to allow on a tensor. We shall meet the matrices of this chapter again, in the Smith factors of $M$ (\sectref{paleyreturn}) and the Gauss sums that occur as eigenvalues of $C$ (\sectref{gausssum}).}
+
+\exercises{qr}
+\task{p3}{\bi{写出 $p=3$ 时的 $M$，核对 $M^2$ 与 $MM^{\mathsf T}$ 是否相同。}{Write $M$ for $p=3$. Do $M^2$ and $MM^{\mathsf T}$ agree?}}{\bi{按 $0,1,2,\infty$ 排列，}{In the order $0,1,2,\infty$,}
+$M=\left(\begin{smallmatrix}0&-1&1&1\\1&0&-1&1\\-1&1&0&1\\1&1&1&0\end{smallmatrix}\right)$\bi{。左上块 $C$ 反对称，故 $M^2$ 的首个对角元为 $-1$，而 $MM^{\mathsf T}=3I_4$。}{. The upper left block is skew-symmetric. The first diagonal entry of $M^2$ is $-1$, whereas $MM^{\mathsf T}=3I_4$.}}
+\task{border}{\bi{去掉末行和末列。证明 $C\bmod p$ 的秩恰为 $h+1$。}{Remove the border. Prove that $C\bmod p$ has rank exactly $h+1$.}}{\bi{取 $h+1$ 个不同的 $j$。多项式 $(X-j)^h$ 的系数矩阵是倒排列的 Vandermonde 矩阵乘以可逆的对角矩阵，因为 $\binom hi$ 模 $p$ 非零。次数小于 $p$ 的多项式在 $\F_p$ 上求值是单射。}{Choose $h+1$ distinct shifts $j$. The coefficient matrix of the polynomials $(X-j)^h$ is a reversed Vandermonde matrix with nonzero binomial factors. Evaluation is injective in degrees below $p$.}}
+\task{several}{\bi{若 $\det A\ne0$，记 $r_p=\rk_{\F_p}(A\bmod p)$。证明 $\prod_p p^{n-r_p}\le\prod_i\nr{a_i}_2$，并说明左边为何是有限乘积。}{For $\det A\ne0$ put $r_p=\rk_{\F_p}(A\bmod p)$. Prove $\prod_p p^{n-r_p}\le\prod_i\nr{a_i}_2$ and explain why the product is finite.}}{\bi{每个 $p^{n-r_p}$ 都整除同一个非零整数 $\det A$，它们两两互素。将它们的乘积代入 \eq{det}。}{The pairwise coprime powers $p^{n-r_p}$ all divide the same nonzero determinant. Their product divides it too. Apply \eq{det}.}}

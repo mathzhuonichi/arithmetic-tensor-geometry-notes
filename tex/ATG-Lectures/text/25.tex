@@ -1,0 +1,261 @@
+\ch{variants}{相关性不等式与正交误差}{Correlation and orthogonal errors}
+
+\bi{将 $I_{100}$ 的最后一个对角元改成零。两点相距一个单位时，谱值减少 $\log(100/99)$，相对 Frobenius 误差为 $1/10$。在 \eq{main} 中，$K_L=K_G=0$，若去掉熵项，便会得到 $\log100\le\log99$。保留这一项又使所得上界远大于实际的损失。}{Set the last diagonal entry of $I_{100}$ equal to zero. At two sites a unit apart this reduces the spectral value by $\log(100/99)$. The relative Frobenius error is $1/10$. Since $K_L=K_G=0$ in \eq{main}, dropping the entropy term would give $\log100\le\log99$. Keeping it gives an upper bound much larger than the actual loss.}
+
+\bi{一般地，从 $I_r$ 中保留 $s$ 个对角元，$1\le s\le r$，得}{More generally, keeping $s$ diagonal entries of $I_r$, with $1\le s\le r$, gives}
+\begin{equation}\label{eq:erase}
+   \varepsilon^2=(r-s)/r,\qquad w-\Pow(Z)=-\log(1-\varepsilon^2).
+\end{equation}
+\bi{这个等式提示了一个问题。固定相对误差，删去若干坐标是否已经使谱值损失达到最大？先看哪些假设与此有关。}{For a prescribed relative error, can one do more damage than by erasing coordinates? We first examine the hypotheses behind the question.}
+
+\sct{basiserror}{同余类、坐标与归一化}{Congruence classes, bases and normalization}
+\counterex{binaryminor}{一般整数张量的降秩}{Rank loss for an integral target}
+\bi{若 \rref{parity} 对任意整数矩阵 $Y$ 及 $w=\Pow(Y)$ 都成立，模二同余就不能降低秩。然而 $\diag(1,2)$ 与 $\diag(1,0)$ 模二同余。将第一块矩阵的第二行除以二，虽把目标化成了单位矩阵，误差也失去了整除因子。}{If \rref{parity} held for every integral matrix $Y$ with $w=\Pow(Y)$, rank could never fall in a congruence class modulo two. Yet $\diag(1,2)$ and $\diag(1,0)$ are congruent. Dividing the second row of the first matrix by two restores the identity at the expense of removing the factor of two from the error.}
+
+\bi{即使只考虑零一目标也有反例。取}{Even a zero-one target can lose rank. Take}
+\[
+ Y=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}0&-1&1\\1&0&1\\1&1&0\end{pmatrix}.
+\]
+\bi{两个行列式依次为 $2,0$，而 $Z$ 左上角的二阶子式为一。这是阶数最小的零一方阵反例，因为一阶和二阶的非零子式都只能是 $\pm1$。}{The determinants are $2,0$, respectively, and the leading two by two minor of $Z$ is one. This is the smallest square zero-one counterexample, since every nonzero minor of order one or two in a zero-one matrix is $\pm1$.}
+
+\prop{minmodrank}{素数模同余类的最小秩}{Minimum rank in a congruence class modulo a prime}
+\bi{若 $Y$ 为整数矩阵，$p$ 为素数，则}{For an integer matrix $Y$ and a prime $p$,}
+\begin{equation}\label{eq:minmodrank}
+       \min_{Z\equiv Y\bmod p}\rk_{\Q} Z=\rk_{\F_p}\bar Y,
+       \qquad\bar Y=Y\bmod p ,
+\end{equation}
+\bi{其中 $Z$ 遍历同型整数矩阵。}{where $Z$ ranges over integer matrices of the same size.}
+\begin{pf}
+\bi{设右边为 $s$。一个模 $p$ 非零的 $s$ 阶子式在任何提升中都非零。反过来，从 $\bar Y$ 中选 $s$ 个基列组成 $U$，用 $V$ 记录全部列在这组基下的坐标。将分解 $\bar Y=UV$ 的两个因子分别提升到整数上再相乘，所得秩至多为 $s$。若 $s=0$，取零矩阵。}{Write $s$ for the right side. A minor of order $s$ nonzero modulo $p$ is nonzero in every lift. Conversely choose $s$ basis columns of $\bar Y$ to form $U$ and let $V$ record the coordinates of all the columns in this basis. Lift the factors in $\bar Y=UV$ separately to integer matrices and multiply. This gives rank at most $s$. For $s=0$ use the zero matrix.}
+\end{pf}
+\bi{因此所有提升都保持秩下界 $\rk_{\Q} Y$，当且仅当有一个达到此秩的子式在模 $p$ 后仍非零。\chref{smith} 将讨论素数幂与一般模数。}{All lifts have rank at least $\rk_{\Q} Y$ precisely when some minor of this size stays nonzero modulo $p$. We turn to prime powers and general moduli in \chref{smith}.}
+
+\para{换基}{Changes of basis}
+\bi{取 $Y=\diag(1,t)$，$Z=\diag(1,0)$，$t>0$。相对误差 $t/\sqrt{1+t^2}$ 可任意小，对数秩之差却恒为一。实正交或复酉换基保持 Frobenius 范数。若还要求对每个整数向量都保持整性，换基矩阵的列必为两两正交的整数单位向量，故只能得到带符号的置换矩阵。这些换基也保持 \eq{Ysplit} 的两个算术条件。}{Take $Y=\diag(1,t)$, $Z=\diag(1,0)$ with $t>0$. The relative error $t/\sqrt{1+t^2}$ can be arbitrarily small while the logarithmic rank gap remains one. Real orthogonal and complex unitary changes of basis preserve the Frobenius norm. If they must also carry every integral vector to an integral vector, their columns are orthogonal integral unit vectors. The resulting signed permutations preserve both arithmetic conditions in \eq{Ysplit}.}
+
+\para{误差的度量}{Measuring error}
+\bi{即使 $Y=Z=1$，也可取 $G=2^q$，$L=-2^q$，故总误差并不控制给定分解中的 $\fn L$。若去掉整除条件，取 $Y=I_2,\ Z=E_{11}$ 及 $G=E_{22},\ L=0$ 就会与 \eq{main} 冲突。容许 $q=0$ 也有同样的问题。此时 $b=0$ 使 $\beta$ 无定义，$b>0$ 又使 $\beta=1$。}{Even with $Y=Z=1$ one can take $G=2^q$ and $L=-2^q$. The total error gives no control of $\fn L$ for a specified decomposition. Without divisibility, $Y=I_2,\ Z=E_{11}$ and $G=E_{22},\ L=0$ would contradict \eq{main} with $\beta=0$. Allowing $q=0$ creates the same difficulty. For $b=0$ the ratio $\beta$ is undefined, and for $b>0$ we get $\beta=1$.}
+
+\bi{还须在全部坐标上取范数。全一矩阵在 $I_r$ 的支集上完全正确，秩却为一。若用 $E_{11}$ 逼近 $I_r$，每坐标平均平方误差为 $(r-1)/r^2\to0$，相对平方误差却为 $(r-1)/r\to1$。若已知的是其他范数，可作如下换算，第二式中不能略去坐标总数 $N$ 的影响。}{The norm must include every entry. The all-ones matrix agrees with $I_r$ on its support yet has rank one. For the approximation of $I_r$ by $E_{11}$, the mean squared error per entry is $(r-1)/r^2\to0$ whereas the squared relative error is $(r-1)/r\to1$. Other norms can be used via the following inequalities. The second depends explicitly on the number $N$ of entries.}
+\[
+                  \fn L\le\sum_i|L_i|,\qquad \fn L\le\sqrt N\,\mx L .
+\]
+
+\sct{denratio}{分母与整除指数的比例}{Denominators and divisibility exponents}
+\exmp{oddunit}{秩一逼近中的分母}{Denominators in a rank-one approximation}
+\bi{令 $M=2^q$。在 $I_2=Z+L+G$ 中取}{Let $M=2^q$. In $I_2=Z+L+G$ take}
+\[
+ Z=\begin{pmatrix}1&1/M\\ M&1\end{pmatrix},\qquad
+ L=-M^{-1}E_{12},\qquad G=-ME_{21}.
+\]
+\bi{这里 $\rk Z=1$，$b=q$，$\beta=1/2$，而 $\varepsilon=1/(\sqrt2 M)\to0$。若忽略分母而取 $\beta=0$，则 \eq{main} 的右边趋于零，左边趋于一。相反，若 $L=0$，则 $Z=Y-G$ 已是整数张量，总可取 $b=0$。}{Here $\rk Z=1$, $b=q$, $\beta=1/2$ and $\varepsilon=1/(\sqrt2 M)\to0$. Ignoring denominators by setting $\beta=0$ would send the right side of \eq{main} to zero and the left side to one. In contrast, when $L=0$ the tensor $Z=Y-G$ is already integral and we may take $b=0$.}
+
+\bi{只计分母中的因子二也不够。取奇数 $s=M+1$，置}{Counting just the factors of two in a denominator also fails. For the odd integer $s=M+1$ put}
+\[
+       x=M+1/s,\qquad Z=\begin{pmatrix}1&1/x\\ x&1\end{pmatrix}.
+\]
+\bi{$x$ 与 $1/x$ 的既约分母均为奇数。仍取 $G=-ME_{21}$，则 $L$ 的两个非零元的绝对值为 $1/s,1/x$。它们都趋于零，而秩仍为一。\eq{Ysplit} 要求以同一底数的幂消去全部分母并度量整除性。}{Both $x$ and $1/x$ have odd denominators in lowest terms. With $G=-ME_{21}$ as before, the two nonzero entries of $L$ have absolute values $1/s,1/x$. Both tend to zero and the rank stays one. In \eq{Ysplit} powers of the same base clear all denominators and measure divisibility.}
+
+\prop{divexact}{逐项整除的临界比例}{Sharp threshold for termwise divisibility}
+\bi{在 $Y^n$ 的展开中含 $j$ 个 $G$、其余因子为 $L$ 或 $Z$ 的一项，其全部坐标属于}{Each entry of a term in the expansion of $Y^n$ with $j$ copies of $G$ and the remaining factors $L$ or $Z$ belongs to}
+\[
+                       D^{qj-b(n-j)}\Z .
+\]
+\bi{只知道 $b,q,n,j$ 时，不能提高这个指数。}{The exponent is best possible given only $b,q,n,j$.}
+\begin{pf}
+\bi{$D^bZ$ 和 $D^bL$ 都是整数张量，乘起来即得。为说明精确性，取 $Y=I_2$，$G=D^q E_{11}$，$L=D^{-b}E_{12}$，$Z=Y-G-L$。在每个 $G$ 上取坐标 $(1,1)$，其余因子均取 $(1,2)$，乘积就是 $\pm D^{qj-b(n-j)}$。}{Multiply the entries, using the integrality of $D^bZ$ and $D^bL$. For equality take $Y=I_2$, $G=D^q E_{11}$, $L=D^{-b}E_{12}$ and $Z=Y-G-L$. Choose entry $(1,1)$ of each $G$ and entry $(1,2)$ of every other factor. Their product is $\pm D^{qj-b(n-j)}$.}
+\end{pf}
+\bi{在 $j/n=\beta$ 处可能只剩一个单位。若要逐项保证指数随 $n$ 线性增长，$j/n$ 必须超过 $\beta$ 一个固定正数。若将多项合并后再检验整除性，还可能有抵消。}{At $j/n=\beta$ a unit can remain. A termwise guarantee of linear growth in $n$ requires $j/n$ to exceed $\beta$ by a fixed positive margin. Grouping terms before testing divisibility leaves room for cancellation.}
+
+\para{奇数底}{Odd bases}
+\bi{\rref{evenbase} 用到 $2^n\mid D^n$。纵使精度提高到 $3^{100n}$，这个数也没有因子二。矩阵子式的证明则对任意整数 $D\ge2$ 都成立。事实上，\rref{robustrank} 中非零子式的绝对值下界改成 $D^{qs-(q+b)R}$，对数改取底 $D$ 就得到}{The reduction in \rref{evenbase} uses $2^n\mid D^n$. Even $3^{100n}$ has no factor of two. The minor argument works for every integer $D\ge2$. Indeed, in \rref{robustrank} the lower bound for the absolute value of the minor becomes $D^{qs-(q+b)R}$. Taking logarithms to base $D$ gives}
+\[
+         R\ge(1-\varepsilon^2)r
+          \,\frac{q-\log_D(1+\varepsilon/\sqrt{1-\varepsilon^2})}{q+b}
+          \qquad(\varepsilon<1).
+\]
+\bi{\rref{errorcut} 中选取单位子矩阵的论证照旧适用。由此可估计各个平坦秩，仍不能推出 \eq{main} 对奇数底成立。}{The selection of an identity submatrix in \rref{errorcut} still applies. This bounds each flattening rank and leaves the odd-base version of \eq{main} undecided.}
+
+\sct{correlation}{共享指标的相关性不等式}{Correlation with shared labels}
+\bi{回到 \eq{erase}。沿着 $Z$ 所在的直线寻找最好的近似，只需知道 $Z$ 与 $Y$ 的夹角。以下内积对第一个变量共轭线性。}{Return to \eq{erase}. For the best approximation along the line through $Z$ we need only the angle between $Z$ and $Y$. We take the inner product conjugate-linear in the first variable.}
+
+\thm{correlation}{相关性与最优系数}{Correlation with sharp coefficient}
+\bi{取 \eq{target} 中的 $Y$，令 $\Delta=\D(S)$。设 $X$ 是同型的非零实或复张量，}{For $Y$ as in \eq{target}, put $\Delta=\D(S)$. Let $X$ be a nonzero real or complex tensor of the same format, and suppose}
+\[
+             \gamma=\frac{|\langle X,Y\rangle|}{\fn X\fn Y}>0.
+\]
+\bi{则有}{Then}
+\begin{equation}\label{eq:cor}
+                    w-\Pow(X)\le\Delta\log(\gamma^{-2}).
+\end{equation}
+\bi{若 $\fn{Y-X}\le\varepsilon\fn Y$，$0\le\varepsilon<1$，则}{If $\fn{Y-X}\le\varepsilon\fn Y$ for $0\le\varepsilon<1$, then}
+\begin{equation}\label{eq:purenorm}
+        w-\Pow(X)\le\Delta\log(\gamma^{-2})
+                    \le\Delta\log\frac1{1-\varepsilon^2}.
+\end{equation}
+\bi{两个上界中的系数 $\Delta$ 都最优。见 \citeppr{atg}{31}{\textit{Arithmetic tensor geometry}, Theorem 8.3}。}{The coefficient $\Delta$ in both bounds is sharp. See \citeppr{atg}{31}{\textit{Arithmetic tensor geometry}, Theorem 8.3}.}
+
+\begin{pf}
+\bi{正交投影给出 $(1-\gamma^2)\fn Y^2=\min_a\fn{Y-aX}^2$，这就证明了第二个不等号。为证 \eq{cor}，须把可能很小的相关系数转化为 \eq{main} 能用的近似精度。}{Orthogonal projection gives $(1-\gamma^2)\fn Y^2=\min_a\fn{Y-aX}^2$, proving the second inequality. To prove \eq{cor} we must turn a possibly small correlation into an approximation accurate enough for \eq{main}.}
+
+\prstep{带符号的置换平均。}{Averaging signed permutations.}
+\bi{考虑一个由 $a$ 个点共享的指标。在前 $a-1$ 个点，给每个基向量独立乘上等概率的随机正负号。在最后一点，对每个基向量乘以前面各点同一指标的符号之积。最后在各点施行同一个均匀随机置换。}{Consider a label shared by $a$ sites. At the first $a-1$ sites multiply each basis vector by an independent fair sign. At the last site use, for each index, the product of the preceding signs at that index. Then apply the same uniform random permutation at all sites.}
+
+\bi{若指标不全相同，必有一点与末点不同，该处的一个独立符号只出现一次，故平均为零。各指标相同时符号相消，置换使对角系数平均。若 $a=1$，只用置换即可。对所有共享指标独立施行这些变换，平均就是向 $F Y$ 的正交投影，其中 $F=\R$ 或 $\C$。}{If the indices disagree, some site differs from the last, leaving an independent sign that occurs just once. Its mean vanishes. On equal indices the signs cancel, and the permutation averages the diagonal coefficients. For $a=1$ the permutation alone suffices. Acting independently on all labels gives the orthogonal projection onto $F Y$ in expectation, for $F=\R$ or $\C$.}
+
+\prstep{张量幂上的平均。}{Averages on tensor powers.}
+\bi{在 $X^m,Y^m$ 上作此平均，各指标现在有 $d_\nu^m$ 个值。相关系数为 $\gamma^m$，先将 $X^m$ 乘一个非零标量使它的投影等于 $Y^m$。所得随机样本 $V$ 满足}{Apply the average to $X^m,Y^m$, using alphabets of size $d_\nu^m$. The correlation is $\gamma^m$. First scale $X^m$ by a nonzero scalar so its projection is $Y^m$. The resulting random sample $V$ satisfies}
+\[
+          \E V=Y^m,\quad \fn V=\gamma^{-m}\fn{Y^m},\quad
+          \E\fn{V-Y^m}^2=(\gamma^{-2m}-1)\fn{Y^m}^2 .
+\]
+\bi{给定 $\tau>0$，以 $A$ 表示 $M=\lceil\tau^{-2}\gamma^{-2m}\rceil$ 个独立样本的平均。中心化后交叉项的期望为零，均方误差除以 $M$，故可选一次实现使}{Given $\tau>0$, let $A$ be the average of $M=\lceil\tau^{-2}\gamma^{-2m}\rceil$ independent samples. The centered cross terms have zero expectation, so averaging divides the mean squared error by $M$. Some realization therefore satisfies}
+\begin{equation}\label{eq:averageX}
+   \fn{A-Y^m}\le\tau\fn{Y^m},\qquad
+   H(A)\le mH(X)+\Delta\log M\quad\bi{\text{对每个 }H}{\text{for every }H}.
+\end{equation}
+\bi{第二式来自 \eq{sum}。每个样本都是 $X^m$ 经可逆局部变换并乘标量所得，选择样本只需一个在 $S$ 上共享的指标。}{The second assertion follows from \eq{sum}. Each sample is a scaled invertible local image of $X^m$, and choosing a sample takes a single label shared on $S$.}
+
+\prstep{比较。}{Comparison.}
+\bi{固定 $0<\tau<1/3$。若 \eq{cor} 不成立，由 $\log M\le m\log(\gamma^{-2})+\log(\tau^{-2}+1)$，$mw-\Pow(A)$ 至少随 $m$ 线性增长。当 $m$ 充分大时，\eq{sum} 给出 $\Pow(Y^m-A)\le mw+\Delta$。故可对 $Y^m=A+(Y^m-A)$ 用 \eq{main}，取 $\beta=0$，$K_L\le\Delta$。由于 $\theta\ge1-\log(1+3\tau)>0$ 且二元熵至多为一，$mw-\Pow(A)$ 有与 $m$ 无关的上界，矛盾。}{Fix $0<\tau<1/3$. If \eq{cor} failed, the estimate $\log M\le m\log(\gamma^{-2})+\log(\tau^{-2}+1)$ would force $mw-\Pow(A)$ to grow at least linearly in $m$. For large $m$ we have $\Pow(Y^m-A)\le mw+\Delta$ by \eq{sum}. Apply \eq{main} to $Y^m=A+(Y^m-A)$ with $\beta=0$ and $K_L\le\Delta$. Since $\theta\ge1-\log(1+3\tau)>0$ and binary entropy is at most one, we get an upper bound on $mw-\Pow(A)$ independent of $m$, a contradiction.}
+
+\prstep{等号。}{Equality.}
+\bi{在 $Y=D_S(r)$ 中保留 $s$ 个对角坐标。此时 $\gamma^2=s/r=1-\varepsilon^2$，$\Pow(X)=\Delta\log s$，两个不等号同时取等。对任意指定的 $\varepsilon<1$，取 $s=\lceil(1-\varepsilon^2)r\rceil$，让 $r$ 增大，实际误差不超过指定值，损失趋于 \eq{purenorm} 的上界。}{Retain $s$ diagonal entries of $Y=D_S(r)$. Then $\gamma^2=s/r=1-\varepsilon^2$ and $\Pow(X)=\Delta\log s$, giving equality throughout. For any prescribed $\varepsilon<1$ choose $s=\lceil(1-\varepsilon^2)r\rceil$ and let $r$ grow. The actual relative error stays within the prescription and the loss approaches the bound in \eq{purenorm}.}
+\end{pf}
+\bi{当 $\varepsilon\to0$ 时，最优损失的首项是 $\Delta\varepsilon^2/\ln2$。另一端只保留一个坐标即可使损失随 $r$ 无界增长。}{As $\varepsilon\to0$, the sharp loss has leading term $\Delta\varepsilon^2/\ln2$. At the other extreme, retaining a single coordinate lets the loss grow without bound with $r$.}
+
+\sct{allcor}{同时成立的相关性不等式}{Simultaneous correlation inequalities}
+\bi{每个 $X$ 都可以在 \eq{cor} 中单独取上确界。能否事先选定同一种取平均的方法，适用于所有 $X$？这里要留意两件事。一般没有 $\Pow(X\ten X')=\Pow(X)+\Pow(X')$，而且把两组端点合起来通常会增大宽度。}{In \eq{cor} we may take the supremum separately for each $X$. Can we choose a single averaging procedure in advance that works for all $X$? There are two difficulties. The definition does not give $\Pow(X\ten X')=\Pow(X)+\Pow(X')$, and taking a union of site sets can increase the width.}
+
+\cor{allcor}{一个共同的概率测度}{A common probability measure}
+\bi{固定系数域及 $k$。在整个 $\R^k$ 上的普通谱系统所成的空间 $\mathcal H$ 上，存在一个概率测度 $\mu$，使每一组满足 \rref{correlation} 假设的 $X,Y,S$ 都有}{Fix the field and $k$. On the space $\mathcal H$ of ordinary spectral systems on all of $\R^k$ there is a probability measure $\mu$ such that every test $X,Y,S$ in \rref{correlation} satisfies}
+\begin{equation}\label{eq:allcor}
+          \int H(X)\,\dd\mu(H)+\D(S)\log(\gamma^{-2})\ \ge\ w(Y).
+\end{equation}
+\bi{积分保持张量积上的可加性和限制下的单调性。这里并未断言积分所得函数本身是某个谱点的对数乘以常数。见 \citeppr{atg}{32}{\textit{Arithmetic tensor geometry}, Corollary 8.4}。}{Integration preserves additivity on tensor products and monotonicity under restriction. The assertion makes no claim that the integral is itself a scaled logarithm of a spectral point. See \citeppr{atg}{32}{\textit{Arithmetic tensor geometry}, Corollary 8.4}.}
+
+\begin{pf}
+\bi{取有限组检验，记 $v_i(H)=H(X_i)-w_i+\D(S_i)\log(\gamma_i^{-2})$。分别用 \eq{averageX}，取 $\tau=1/2$，得到 $A_i$。由投影公式，它与 $Y_i^m$ 的相关系数至少为 $\sqrt3/2$，且}{For finitely many tests write $v_i(H)=H(X_i)-w_i+\D(S_i)\log(\gamma_i^{-2})$. Use \eq{averageX} separately with $\tau=1/2$ to obtain $A_i$. Its correlation with $Y_i^m$ is at least $\sqrt3/2$ by projection, and}
+\[
+            H(A_i)-mw_i\le m v_i(H)+O_i(1)
+\]
+\bi{对 $H$ 一致。固定非负整数 $p_i$，不全为零。对 $\bt_i A_i^{p_i}$ 及相应目标应用 \eq{cor}。端点集包含于 $\bigcup_i S_i$，相关系数至少为 $(\sqrt3/2)^{\sum p_i}$。故右边的损失与 $m$ 无关。将上式乘以 $p_i$ 求和，除以 $m$ 并令 $m\to\infty$，得}{uniformly in $H$. Fix nonnegative integers $p_i$, not all zero. Apply \eq{cor} to $\bt_i A_i^{p_i}$ and the corresponding target. The sites lie in $\bigcup_i S_i$ and the correlation is at least $(\sqrt3/2)^{\sum p_i}$. The loss is thus bounded independently of $m$. Multiply the preceding estimates by $p_i$, sum, divide by $m$ and let $m\to\infty$. We get}
+\[
+                  \sup_H\sum_i p_i v_i(H)\ge0 .
+\]
+\bi{由齐次性和连续性，这对所有非负实权也成立。}{By homogeneity and continuity this holds for all nonnegative real weights.}
+
+\bi{在逐点收敛拓扑下，$\mathcal H$ 是紧的。事实上，取所有有限点集上的归一化谱的乘积，距离和相容性都是闭条件，见 \rref{space}。因此 $v(\mathcal H)$ 的凸包是有限维紧凸集。若它与非负象限不相交，严格分离给出的法向量可取为非负向量，恰与上式矛盾。故某个有限支集概率测度满足这有限组检验。}{In the topology of pointwise convergence $\mathcal H$ is compact. Indeed, in the product of the normalized spectra on finite sets, the metric and compatibility conditions are closed, as in \rref{space}. Thus the convex hull of $v(\mathcal H)$ is a compact convex set in finite dimensions. If it missed the nonnegative orthant, strict separation would supply nonnegative weights contradicting the last inequality. A finitely supported probability measure therefore meets the finite list of tests.}
+
+\bi{最后，紧 Hausdorff 空间上的概率测度在弱星拓扑下构成紧空间，每一项检验都是闭条件。用有限交性质便得到同一个 $\mu$。}{Finally, probability measures on a compact Hausdorff space form a weak-star compact space. Each test is closed, so the finite intersection property gives a common $\mu$.}
+\end{pf}
+
+\sct{ortherr}{正交分解与二项尾和}{Orthogonal decompositions and binomial tails}
+\bi{在 $G$ 很大时，$Z$ 与 $Y$ 的相关性可能很小。另一种有用的几何信息是 \eq{BL} 中 $B=Z+G$ 与 $L$ 正交。删去坐标得到的误差就有此性质。}{For large $G$ the correlation of $Z$ with $Y$ may be small. A different geometric condition is useful here, namely orthogonality of $B=Z+G$ and $L$ in \eq{BL}. Erasing coordinates gives an example.}
+
+\prop{ortherror}{正交误差的截断比例}{Truncation for an orthogonal error}
+\bi{在 \eq{Ysplit} 中，若 $\langle Y-L,L\rangle=0$，令 $p=\varepsilon^2$。只要 $\theta_*=1-p-\beta>0$，就有}{In \eq{Ysplit} suppose $\langle Y-L,L\rangle=0$ and put $p=\varepsilon^2$. Whenever $\theta_*=1-p-\beta>0$,}
+\begin{equation}\label{eq:ortherror}
+    \theta_*(w-\Pow(Z))
+       \le pK_L+\beta K_G+\Delta\binh(\theta_*,p,\beta).
+\end{equation}
+\begin{pf}
+\bi{暂设每个非平凡指标出现在至少两个点。未经收缩时，$L\ten B$ 与 $B\ten L$ 正交。线性收缩会破坏正交性，例如行向量 $(1,1)$ 把两个基向量都送到一。所需的是收缩后的平均内积。}{Assume first that each nontrivial label occurs at two or more sites. Before contraction $L\ten B$ and $B\ten L$ are orthogonal. A linear contraction can destroy orthogonality, as the row $(1,1)$ sends both basis vectors to one. We need the expected inner product after contraction.}
+
+\prstep{混合二阶矩。}{Mixed second moments.}
+\bi{在同一位置的两次计算中取矩阵 $U,V$，输入维数为 $d$，两次共用端口上的随机变换。与 \eq{gramid} 相同的计算给出}{At one position in two calculations take matrices $U,V$ with input dimension $d$, using the same random changes of basis at their ports. The calculation in \eq{gramid} gives}
+\begin{equation}\label{eq:mixgram}
+         \E(\widetilde U^*\widetilde V)=\frac{\langle U,V\rangle}d I_d .
+\end{equation}
+\bi{输出端变换相消。两个输入只要在某一端口上不同，该端口的符号平均就为零。各端口独立置换使任一给定输入组均匀分布，所以对角元的期望是 $\Tr(U^*V)/d$。设前一步的两组结果为 $u,v$，由独立性，}{The output transformations cancel. A mismatch at any input port makes the sign average zero. Independent permutations at the ports make each input tuple uniform, so the diagonal has expectation $\Tr(U^*V)/d$. Given the preceding results $u,v$, independence gives}
+\[
+ \E\big(\langle\widetilde Uu,\widetilde Vv\rangle\mid u,v\big)
+                 =\frac{\langle U,V\rangle}d\langle u,v\rangle.
+\]
+\bi{旁边尚未作用的因子可先固定坐标，最后求和。}{One can hold the coordinates of the idle factors fixed and then sum over them.}
+
+\prstep{收缩后的内积。}{Inner products after contraction.}
+\bi{对 \rref{netmoment} 中的 $U_J,U_{J'}$ 沿同一拓扑次序计算。校验因子贡献一，辅助因子的范数平方与其输入维数相消。若 $J\ne J'$，某一位置出现内积 $\langle B,L\rangle$ 或其共轭。若 $J=J'$，用 $\fn B^2=(1-p)\fn Y^2$。因此}{Evaluate $U_J,U_{J'}$ in \rref{netmoment} in the same topological order. Each check contributes one. The squared norm of the auxiliary tensor cancels its input dimension. If $J\ne J'$ some position contributes $\langle B,L\rangle$ or its conjugate. If $J=J'$ use $\fn B^2=(1-p)\fn Y^2$. Consequently}
+\begin{equation}\label{eq:orthnet}
+ \E\langle U_J,U_{J'}\rangle
+ =\begin{cases}
+ 0,&J\ne J',\\
+ 2^{a_N}p^{|J|}(1-p)^{n-|J|},&J=J'.
+ \end{cases}
+\end{equation}
+\bi{$J$ 记录各副本的序号。即使几何位置重合，各副本的端口仍各自独立随机化。}{The set $J$ records copy numbers. The ports of different copies are randomized independently even when their sites coincide.}
+
+\prstep{尾和。}{The tail.}
+\bi{对 $\ell>p$ 及 $t>1$，展开范数平方，得到}{For $\ell>p$ and $t>1$ expand the squared norm to get}
+\[
+ \E\left\|\sum_{|J|>\ell n}U_J\right\|_{\mathrm F}^2
+  =2^{a_N}\!\sum_{j>\ell n}\binom njp^j(1-p)^{n-j}
+  \le 2^{a_N}\left(\frac{1-p+pt}{t^\ell}\right)^n .
+\]
+\bi{末式由每项乘以 $t^{j-\ell n}$ 再补成二项式得到。括号内的函数在 $t=1$ 时取值一，导数为 $p-\ell<0$，故可使其严格小于一。选一次实现，使范数平方不超过期望。由 $a_N=O(N)$ 及 $n=RN$，此尾和的范数小于任何固定速率的 $2^{-cN}$，只要 $R$ 充分大。}{Multiply each term by $t^{j-\ell n}$ and complete the binomial expansion. At $t=1$ the expression in parentheses equals one with derivative $p-\ell<0$, so we can make it strictly less than one. Choose a realization whose squared norm is at most the expectation. Since $a_N=O(N)$ and $n=RN$, the tail norm is smaller than $2^{-cN}$ for every fixed positive rate once $R$ is large enough.}
+
+\bi{分母条件保持不变。再展开 $B=Z+G$ 并取 $u>\beta$，使 $\ell+u<1$。在 \rref{arith} 的证明中，\eq{localentropy} 及其后的网格估计只用了两种误差所占比例的上界。令 $\ell\downarrow p$，$u\downarrow\beta$ 即得 \eq{ortherror}。若 $G=0$，照旧取 $u=0$。由 $p<1$ 知 $Z\ne0$。}{The denominator bound is unchanged. Now expand $B=Z+G$ and take $u>\beta$ with $\ell+u<1$. In the proof of \rref{arith}, \eq{localentropy} and the ensuing net estimates use only the upper bounds on the two proportions. Let $\ell\downarrow p$ and $u\downarrow\beta$ to obtain \eq{ortherror}. As before, if $G=0$ keep $u=0$. The condition $p<1$ ensures $Z\ne0$.}
+
+\prstep{单点指标。}{One-site labels.}
+\bi{按某一指标取切片未必保持正交性，两个切片的内积可以分别为 $1,-1$。若一个 $d$ 值指标只出现在一点，就保留整个端口，在相邻中心之前执行一个只有此端口的校验。校验无输入，唯一输出为符号零。中心从该端口读入，全一向量在这个输入上的值为一。}{Taking a slice can destroy orthogonality, as two slices might give inner products $1,-1$. For a $d$-valued label at one site, retain the full port and insert a one-port check before the adjacent center. It has no input and its unique output is the symbol zero. The center reads this port, on which the all-ones vector takes value one.}
+
+\bi{校验的输入维数与范数平方均为一。中心的输入维数与 $\fn Y^2$ 都乘以 $d$，两端独立变换使 \eq{mixgram} 仍在全部 $d$ 个坐标上平均。没有新增的边界端口，单点宽度与通量贡献都为零。若所有指标都是单点指标，则 $w=0$，由非零性即得结论。}{Both the input dimension and squared norm of this check are one. The center’s input dimension and $\fn Y^2$ acquire the same factor $d$. Independent transformations at the two ends make \eq{mixgram} average over all $d$ coordinates. There is no extra boundary port, and both width and flux contributions vanish. If all labels occur at single sites, $w=0$ and nonvanishing suffices.}
+\end{pf}
+
+\exmp{orth64}{支集相交的正交误差}{Orthogonality with overlapping supports}
+\bi{取 $Y=I_{64}$，置}{With $Y=I_{64}$ put}
+\[
+ L=E_{11}+\tfrac12 E_{22}+\tfrac12 E_{23},\qquad
+ G=2^{12}E_{33},\qquad Z=Y-L-G.
+\]
+\bi{两个坐标相消，$\langle Y-L,L\rangle=\tfrac14-\tfrac14=0$。取 $D=2,\ b=1,\ q=12$，则 $p=3/128$，$\beta=1/13$。两超额均为零。表中最后一列是将前一列对应的秩向上取整所得。}{Two coordinates cancel, giving $\langle Y-L,L\rangle=\tfrac14-\tfrac14=0$. Taking $D=2,\ b=1,\ q=12$ yields $p=3/128$ and $\beta=1/13$. Both excesses vanish. The last column rounds up the rank corresponding to the preceding column.}
+\begin{ctable}{lcccc}
+\toprule
+\bi{估计}{Bound}&\bi{阈值}{Threshold}&\bi{剩余比例}{Remainder}&$\log\rk Z\ \ge$&$\rk Z\ \ge$\\
+\midrule
+\eq{main}&$0.54526$&$0.37782$&$2.57962$&$6$\\
+\eq{ortherror}&$0.02344$&$0.89964$&$5.38994$&$42$\\
+\bottomrule
+\end{ctable}
+\bi{第二行在取整前约为 $41.93$。删去第一行和第一列，余下的上三角块对角元全部非零，故实际秩为 $63$。}{Before rounding, the second row gives about $41.93$. Deleting the first row and column leaves an upper triangular block with nonzero diagonal, so the actual rank is $63$.}
+
+\sct{signedgap}{保留谱值差的符号}{Keeping the signs of the spectral differences}
+\bi{在 \eq{main} 中把负的谱值差换成零，换来了 \rref{monopsi} 的单调性。若误差张量本身的谱值很小，这一步会舍去有用的信息。}{Replacing negative differences by zero in \eq{main} gave the monotonicity in \rref{monopsi}. This step can discard useful information when the error tensors have small spectral values.}
+
+\prop{signedgap}{矩形上的极大值}{A maximum over a rectangle}
+\bi{在 \rref{arith} 的条件下，设 $L,G\ne0$，令 $k_L=\Pow(L)-w$，$k_G=\Pow(G)-w$。则}{Under the hypotheses of \rref{arith}, assume $L,G\ne0$ and put $k_L=\Pow(L)-w$, $k_G=\Pow(G)-w$. Then}
+\begin{equation}\label{eq:signedgap}
+ w-\Pow(Z)\le
+ \max_{\substack{0\le x\le\alpha\\0\le y\le\beta}}
+      \frac{xk_L+yk_G+\Delta\binh(1-x-y,x,y)}{1-x-y}.
+\end{equation}
+\bi{某项误差为零时，固定其比例为零并略去该项。在 \rref{ortherror} 的假设下可将 $\alpha$ 换成 $p$。}{For a zero error, set its proportion to zero and omit its term. Under the hypotheses of \rref{ortherror} one may replace $\alpha$ by $p$.}
+\begin{pf}
+\bi{在 \eq{jointP} 中直接对 $L,G$ 使用 \rref{probe}，即可将 $K_L,K_G$ 换成 $k_L,k_G$。由 \eq{localentropy}，在所有中心取平均以后，线性项仍保持等式，熵项仍由凹性控制。}{Applying \rref{probe} directly to $L,G$ in \eq{jointP} replaces $K_L,K_G$ by $k_L,k_G$. In averaging \eq{localentropy} over the centers the linear terms still average exactly and concavity still bounds the entropy.}
+
+\bi{右边至少为零，在闭矩形上分母至少为 $\theta>0$。若 \eq{signedgap} 失败，由紧性和连续性可稍微增大两上限，使 $s=w-\Pow(Z)$ 仍超过新矩形上的最大值一个固定正数。此时 \rref{arith} 证明中的每张次数表仍给出一个严格的线性缺口，移到网点并求和后与 \rref{flux} 矛盾。单点指标可以像 \rref{ortherror} 那样保留。正交情形只须用 \eq{orthnet} 改变第一次截断。}{At the origin the quotient is zero, and on the closed rectangle the denominator is at least $\theta>0$. If \eq{signedgap} failed, compactness and continuity would let us increase the bounds slightly while keeping $s=w-\Pow(Z)$ strictly above the new maximum by a fixed margin. Every count table in the proof of \rref{arith} would still give a strict linear gap, contradicting \rref{flux} after relocation to the net and summation. Retain one-site labels as in \rref{ortherror}. In the orthogonal case use \eq{orthnet} for the first truncation.}
+\end{pf}
+
+\exmp{eraseagain}{删去对角元时的精确界}{The exact bound for erased entries}
+\bi{回到 \eq{erase}，假设 $0<s<r$。只有 $L$ 一种误差，$\Delta=1$，$k_L=\log((r-s)/r)=\log p$，其中 $p=\varepsilon^2$。由正交性只须计算}{Return to \eq{erase} with $0<s<r$. The only error is $L$, and $\Delta=1$, $k_L=\log((r-s)/r)=\log p$ with $p=\varepsilon^2$. Orthogonality reduces the calculation to}
+\[
+          \max_{0\le x\le p}\frac{x\log p+\binh(1-x,x)}{1-x}.
+\]
+\bi{导数为 $\log(p/x)/(1-x)^2$，故最大值在 $x=p$ 处，恰为 $-\log(1-p)$。这也说明在 \eq{signedgap} 中应当先极大化。若把上限扩大到超过 $p$，最大值就不在右端点了。}{The derivative is $\log(p/x)/(1-x)^2$. The maximum occurs at $x=p$ and equals $-\log(1-p)$, as desired. This also explains the maximization in \eq{signedgap}. If the allowed interval extends beyond $p$, the maximum moves off the right endpoint.}
+
+\sct{realcomplex}{实张量上的谱值与复化}{Spectral values under complexification}
+\prop{realcomplex}{实谱与复谱的上确界}{Real and complex suprema}
+\bi{若 $T$ 是 $\R^k$ 中给定配置上的实张量，则 $\Pow_{\R}(T)=\Pow_{\C}(T)$，两个上确界均取遍整个空间上的普通谱系统。}{For a real tensor $T$ placed in $\R^k$ one has $\Pow_{\R}(T)=\Pow_{\C}(T)$, taking both suprema over ordinary spectral systems on the whole space.}
+\begin{pf}
+\bi{复谱系统限制到实张量给出实谱系统，故 $\Pow_{\C}(T)\le\Pow_{\R}(T)$。反过来，固定一个实谱系统。由 \rref{strict} 的扩域结论，在每个有限点集上都可延拓到复数域，保持全部实张量的谱值。}{Restricting a complex system to real tensors gives a real system, so $\Pow_{\C}(T)\le\Pow_{\R}(T)$. Conversely fix a real system. The scalar extension assertion in \rref{strict} extends it on any finite set to a complex spectral point with all real evaluations preserved.}
+
+\bi{为同时保持有限批相容性条件，在涉及的点集之并上延拓一次，再按 \rref{rescale} 限制回各子集。规定实张量的值及相容性都是闭条件，对各有限谱的乘积使用紧性，就得到整个空间上的延拓。取上确界即得反向不等式。}{For finitely many compatibility conditions extend once on the union of the site sets and restrict back to each subset by \rref{rescale}. Compatibility and prescribed real evaluations are closed conditions. Compactness of the product of the finite spectra gives an extension on the whole space. Taking suprema proves the reverse inequality.}
+\end{pf}
+\bi{这并不保证实数域与复数域上的最短分解有相同的长度。见 \xref{diagpencil} 中的矩阵束。}{The lengths of shortest decompositions can still depend on the field. Compare the matrix pencils in \xref{diagpencil}.}
+
+\exercises{variants}
+\task{overlap}{\bi{对 $\fn{Y-X}\le\varepsilon\fn Y$，$0<\varepsilon<1$，求 $\gamma$ 的最小可能值，并说明等号条件。}{Under $\fn{Y-X}\le\varepsilon\fn Y$ with $0<\varepsilon<1$, find the least possible $\gamma$ and characterize equality.}}{\bi{投影给出 $\gamma\ge\sqrt{1-\varepsilon^2}$。取等当且仅当 $X$ 是 $Y$ 在 $F X$ 上的正交投影且误差取满上界。总维数至少为二时，取与 $Y$ 的夹角为 $\arcsin\varepsilon$ 的直线即可达到。总维数为一时 $\gamma=1$。}{Projection gives $\gamma\ge\sqrt{1-\varepsilon^2}$. Equality holds exactly when $X$ is the projection of $Y$ onto $F X$ and the error attains its bound. In ambient dimension at least two take a line making angle $\arcsin\varepsilon$ with $Y$. In dimension one $\gamma=1$.}}
+\task{exactmatrix}{\bi{将 \eq{cor} 用于相距一的两点及 $Y=I_d$，导出矩阵迹不等式。再作直接证明，刻画非零矩阵的等号情形。}{Apply \eq{cor} at two sites a unit apart with $Y=I_d$ to derive a trace inequality. Give a direct proof and characterize equality for nonzero matrices.}}{\bi{代入 $\gamma^2=|\Tr X|^2/(d\fn X^2)$，得 $|\Tr X|^2\le\rk(X)\fn X^2$，迹为零时显然。设 $P$ 为到列空间的正交投影，则 $\Tr X=\langle P,X\rangle$，$\fn P^2=\rk X$。由 Cauchy--Schwarz 不等式即得，取等当且仅当 $X$ 是正交投影的非零倍。}{Substitution of $\gamma^2=|\Tr X|^2/(d\fn X^2)$ gives $|\Tr X|^2\le\rk(X)\fn X^2$, immediate also for zero trace. For the orthogonal projection $P$ onto the column space we have $\Tr X=\langle P,X\rangle$ and $\fn P^2=\rk X$. Apply Cauchy--Schwarz. Equality holds precisely when $X$ is a nonzero multiple of an orthogonal projection.}}
+\task{sharpgap}{\bi{若 $0\ne X\le U_{32}^n$，以 $D_*^n$ 为目标，证明 $\gamma^2\le 2^{-0.1683n/(3/2)}$。}{If $0\ne X\le U_{32}^n$ with target $D_*^n$, prove $\gamma^2\le 2^{-0.1683n/(3/2)}$.}}{\bi{相关系数为零时显然。否则将 \eq{u32gap} 代入 \eq{cor}，用 $\Delta=3/2$。}{This is immediate at zero correlation. Otherwise substitute \eq{u32gap} in \eq{cor} with $\Delta=3/2$.}}
+\task{tailentropy}{\bi{设 $0<p<\ell<1$。极小化 \rref{ortherror} 证明中的二项尾和上界。}{For $0<p<\ell<1$ minimize the binomial tail bound in the proof of \rref{ortherror}.}}{\bi{自然对数的导数是 $p/(1-p+pt)-\ell/t$，在 $t=\ell(1-p)/(p(1-\ell))>1$ 处由负变正。概率界为 $2^{-nD_2(\ell\Vert p)}$，其中 $D_2(\ell\Vert p)=\ell\log(\ell/p)+(1-\ell)\log((1-\ell)/(1-p))$。}{The logarithmic derivative $p/(1-p+pt)-\ell/t$ changes from negative to positive at $t=\ell(1-p)/(p(1-\ell))>1$. The probability is bounded by $2^{-nD_2(\ell\Vert p)}$ with $D_2(\ell\Vert p)=\ell\log(\ell/p)+(1-\ell)\log((1-\ell)/(1-p))$.}}

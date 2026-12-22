@@ -1,0 +1,133 @@
+\ch{fibres}{支集投影的纤维与带权边界张量}{Fibers of support projections and weighted tensors}
+
+\bi{\rref{flux} 的证明有两处用到了双射性。计算平均宽度时，用到了每个方向的输入总位数都是 $a_N$。解码时，用到了各组输入都能唯一确定支集元素。这两个条件可以分别放宽。}{The proof of \rref{flux} used bijectivity twice. In computing mean widths we used the fact that every direction had $a_N$ input bits. In decoding we used uniqueness of the support point given the inputs. These conditions can be weakened separately.}
+
+\sct{fibrecounter}{单射、满射与平均纤维大小}{Injections, surjections and average fiber size}
+\bi{在数轴上的 $0,1$ 放置一个 $m\times m$ 矩阵，$m=2^N$。右向的输入取右端口，左向的输入取左端口。以下均用指定的端口维数按 \eq{fluxN} 计算通量。}{Place an $m\times m$ matrix at $0,1$ on the line, with $m=2^N$. Use the right port for the rightward direction and the left port for the leftward one. Compute flux by \eq{fluxN} using the stated port dimensions.}
+
+\counterex{injectonly}{单射与冗余指标}{Injectivity and redundant labels}
+\bi{若只有左上角非零，则两个投影都是单射，通量是 $N$，对数秩却是零。即使每个端口上的每个指标都出现了，也还有问题。让两端各有两个 $m$ 维端口，支集取为}{If only the top left entry is nonzero, both projections are injective. The flux is $N$, yet the logarithmic rank is zero. The difficulty persists even if every label occurs at every port. Give each end two ports of size $m$ and use the support}
+\[
+                        \{(i,i,i,i):1\le i\le m\}.
+\]
+\bi{每次选相应端点的两个端口。两项合起来的标称容量为 $2N$ 位，实际只取 $m$ 个值。通量为 $2N$，对数秩为 $N$。各取一个端口，便恢复了 \rref{flux} 的假设。}{Select both ports at the appropriate end. Together they have capacity $2N$ bits but take only $m$ values. The flux is $2N$ and the logarithmic rank is $N$. Selecting one port at each end restores the hypotheses of \rref{flux}.}
+
+\counterex{surjonly}{小平均纤维与低秩}{Small average fibers and low rank}
+\bi{全一矩阵向任一坐标的支集投影都是满射，矩阵的秩却只有一。甚至可以把平均纤维大小降到二以下。令}{The all-ones matrix has surjective support projections onto either coordinate and rank one. We can even bring the average fiber size below two. Set}
+\[
+       T_{ij}=[\,i=1\ \text{\bi{或}{or}}\ j=1\,],\qquad
+       T_4=\begin{pmatrix}
+          1&1&1&1\\1&0&0&0\\1&0&0&0\\1&0&0&0
+       \end{pmatrix}.
+\]
+\bi{支集有 $2m-1$ 项，每行每列平均不到两项。第一行与第二行线性无关，其余行都等于第二行。故对数秩为一，通量却是 $N$。}{There are $2m-1$ entries in the support, fewer than two per row or column on average. The first two rows are independent and all remaining rows equal the second. Thus the logarithmic rank is one while the flux is $N$.}
+
+\bi{除第一行外每行都有唯一延拓，除第一列外每列也有唯一延拓。但支集中的每一点都在第一行或第一列上，没有一点能同时由行号和列号分别确定。要保留的是一组对所有方向都适用的支集元素。}{Every row except the first has a unique extension, and so does every column except the first. But every point lies in the first row or the first column. No point is separately determined by its row and by its column. We need one set of support points that works for all directions.}
+
+\counterex{smallcoeff}{支集不变时的系数缩放}{Rescaling the coefficients on a fixed support}
+\bi{非零标量乘法不改变矩阵的秩。逼近条件却有自己的尺度。$2I_m$ 虽模二为零，通常并不被 $2^{N^2}$ 整除。反之，$2^{N^2}I_m$ 与零的差完全属于允许的整除误差，$2^{-N^2}I_m$ 与零的差完全属于允许的范数误差。两者都有通量 $N$，近似张量的统一谱上界却可取零。}{Multiplication by a nonzero scalar preserves rank. Approximation has its own scale. The matrix $2I_m$ vanishes modulo two but generally not modulo $2^{N^2}$. In contrast, the zero approximation to $2^{N^2}I_m$ uses only the allowed divisible error, and that to $2^{-N^2}I_m$ only the allowed norm error. Both targets have flux $N$ while the approximant admits the uniform bound zero.}
+
+\sct{color}{有限纤维的附加编码}{Extra labels for small fibers}
+\bi{在 $\Z/4\Z$ 上取支集 $(i,i),(i,i+1)$。知道第一坐标后，第二坐标有两个相邻的可能值，奇偶性即可区分。若改为 $\Z/5\Z$，则四和零的奇偶性相同。不过将五个元素依次映到 $0,1,0,1,2$，仍可区分任意循环相邻的两项。}{On $\Z/4\Z$ take the support $(i,i),(i,i+1)$. Given the first coordinate there are two consecutive possibilities for the second, distinguished by parity. On $\Z/5\Z$, four and zero have the same parity, but assigning colors $0,1,0,1,2$ in order separates all cyclically adjacent pairs.}
+
+\lemma{localcolor}{用局部标号区分纤维中的点}{Separating points of fibers by local labels}
+\bi{设 $\mathcal G\subseteq\mathcal R\subseteq\prod_{j=1}^m Q_j$。给定 $s$ 个投影 $p_{I_v}$，假定经过每个 $u\in\mathcal G$ 的每个投影纤维在整个 $\mathcal R$ 中至多有 $L$ 个元素。则存在函数}{Let $\mathcal G\subseteq\mathcal R\subseteq\prod_{j=1}^m Q_j$. Given $s$ projections $p_{I_v}$, suppose that for each $u\in\mathcal G$ every fiber through it has at most $L$ points in the full set $\mathcal R$. There are maps}
+\[
+        \chi_j:Q_j\longrightarrow\{1,\ldots,2sL\}
+\]
+\bi{和大小至少为 $|\mathcal G|/2$ 的子集 $\mathcal H\subseteq\mathcal G$，使对每个 $u\in\mathcal H$ 和每个 $v$，下列数据在整个 $\mathcal R$ 内唯一确定 $u$，}{and a subset $\mathcal H\subseteq\mathcal G$ of size at least $|\mathcal G|/2$ such that for every $u\in\mathcal H$ and $v$ the following data determine $u$ uniquely within $\mathcal R$,}
+\[
+              \big(p_{I_v}(u),\chi_1(u_1),\ldots,\chi_m(u_m)\big).
+\]
+\begin{pf}
+\bi{对每个端口的每个指标独立均匀地选一种颜色，共有 $K=2sL$ 种。不同两点至少有一个坐标不同，所有颜色都相同的概率至多为 $1/K$。固定 $u\in\mathcal G$，每个投影至多有 $L-1$ 个其他候选者。对所有投影和候选者取并集界，至少有一个投影仍不能区分 $u$ 的概率至多为}{Independently color each value at each port uniformly with one of $K=2sL$ colors. Distinct points differ in at least one coordinate, so their entire color lists coincide with probability at most $1/K$. Fix $u\in\mathcal G$. For each projection there are at most $L-1$ other candidates. A union bound over projections and candidates bounds the probability that $u$ fails for some projection by}
+\[
+                         s(L-1)/K\le\tfrac12.
+\]
+\bi{故能在全部投影下区分的点数，期望至少为 $|\mathcal G|/2$。取一种达到此下界的着色。}{The expected number of points distinguished for all projections is at least $|\mathcal G|/2$. Some coloring attains this bound.}
+\end{pf}
+\bi{只保留一半，支集大小的对数至多减少一。更要紧的是，唯一性在整个支集中成立，这样舍去其余各点时，便不会误把它们的系数加到保留的点上。}{Losing half the points reduces the logarithm of the size by at most one. More importantly, uniqueness holds in the full support. Discarding the remaining points cannot add their coefficients to those we keep.}
+
+\sct{weighted}{带权边界张量的通量下界}{The flux bound with weights}
+\thm{weightflux}{小纤维与带权系数}{Small fibers and weighted coefficients}
+\bi{保留 \rref{flux} 关于端点、方向分区、模谱平坦空间、总位数 $b_N=O(N)$、逼近精度和统一谱上界 $M_N$ 的假设。把系数和输入投影的条件改为如下条件。记 $\mathcal R_N=\supp T_N\ne\varnothing$，$a_N=\log|\mathcal R_N|$，$w_u=T_N(u)$。}{Retain the hypotheses of \rref{flux} on terminals, chambers, the modular flat, total size $b_N=O(N)$, precision and the uniform bound $M_N$. Replace the coefficient and input projection conditions as follows. Write $\mathcal R_N=\supp T_N\ne\varnothing$, $a_N=\log|\mathcal R_N|$ and $w_u=T_N(u)$.}
+\begin{enumerate}
+\item
+\bi{每个区域 $U$ 的指定端口集合 $I_U$ 满足}{For each chamber $U$ the selected ports $I_U$ satisfy}
+\[
+                c_{U,N}=\sum_{j\in I_U}r_j\le a_N+o(N).
+\]
+\item
+\bi{存在同一个非空集合 $\mathcal G_N\subseteq\mathcal R_N$ 和正整数 $L_N$，满足}{There are a common nonempty set $\mathcal G_N\subseteq\mathcal R_N$ and positive integers $L_N$ with}
+\[
+         \log|\mathcal G_N|\ge a_N-o(N),\qquad \log L_N=o(N).
+\]
+\bi{对每个 $u\in\mathcal G_N$ 和每个 $U$，经过 $u$ 的 $p_{I_U}$ 纤维在 $\mathcal R_N$ 内大小至多为 $L_N$。}{For every $u\in\mathcal G_N$ and $U$, the fiber of $p_{I_U}$ through $u$ in $\mathcal R_N$ has size at most $L_N$.}
+\item
+\bi{在 $\mathcal G_N$ 上，纯范数情形要求 $|w_u|\ge 2^{-CN}$。混合误差情形取 $D=2$，要求 $w_u$ 为非零整数且 $\nu_2(w_u)\le CN$。这里 $C$ 为固定常数。}{On $\mathcal G_N$ require $|w_u|\ge 2^{-CN}$ for norm error alone. For mixed errors take $D=2$ and require nonzero integral $w_u$ with $\nu_2(w_u)\le CN$. The constant $C$ is fixed.}
+\end{enumerate}
+\bi{则仍有 $M_N\ge F_N-o(N)$，其中 $F_N$ 按 \eq{fluxN} 计算。}{Then $M_N\ge F_N-o(N)$ still holds, with $F_N$ as in \eq{fluxN}.}
+\begin{pf}
+\prstep{容量。}{Capacity.}
+\bi{本证明用 $L_N$ 表示纤维界，范数误差改记为 $E_N$。每个区域的输入至多有 $2^{c_{U,N}}$ 种，每种在 $\mathcal G_N$ 中至多出现 $L_N$ 次，故}{Here $L_N$ denotes the fiber bound. We use $E_N$ for the norm error. A chamber admits at most $2^{c_{U,N}}$ input words, each occurring at most $L_N$ times on $\mathcal G_N$. Hence}
+\[
+          \log|\mathcal G_N|-\log L_N\le c_{U,N}\le a_N+o(N),
+          \qquad c_{U,N}=a_N+o(N).
+\]
+\bi{区域只有有限个，余项一致。若只有一个端点，则共同的 $a_N$ 项积分为零，$F_N=o(N)$。否则取 \rref{pole} 的极点集 $P$，令 $s=|P|$。如 \sectref{replication} 合并端口后，应用 \rref{localcolor} 得到 $\mathcal H_N$。记 $a'=\log|\mathcal H_N|$，$a=a_N$，则}{The remainder is uniform over the finitely many chambers. For a single terminal the common $a_N$ term integrates to zero, giving $F_N=o(N)$. Otherwise choose the poles $P$ of \rref{pole} and put $s=|P|$. Group the ports as in \sectref{replication} and use \rref{localcolor} to obtain $\mathcal H_N$. With $a'=\log|\mathcal H_N|$ and $a=a_N$ we have}
+\[
+                  0\le a-a'\le a-\log|\mathcal G_N|+1=o(N).
+\]
+
+\prstep{附加指标与解码。}{Additional labels and decoding.}
+\bi{中点插值仍用整个支集。第一种配置在一个极点乘上 $w_u$，构造是精确的。第二种使用实际近似张量。前一配置中的乘子不会作用于后一配置的误差，因为每个分支只用一种配置。}{Midpoint interpolation still uses the entire support. The first placement inserts $w_u$ at one pole and is exact. The second uses the actual approximation. The multiplier from the first never acts on errors from the second, since each branch uses a single placement.}
+
+\bi{在每个 $\tau v+x_j$ 处作局部基映射 $e_i\mapsto e_i\ten e_{\chi_j(i)}$，用二点对角张量把附加标号送到 $(\tau+1)v$。所需距离为 $\nr{v-x_j}$，与 $\tau$ 无关，附加上界为}{At each $\tau v+x_j$ use the local map $e_i\mapsto e_i\ten e_{\chi_j(i)}$ and a two-site diagonal to send the extra label to $(\tau+1)v$. The distance $\nr{v-x_j}$ is independent of $\tau$. The extra bound is}
+\[
+                     \sum_{v\in P}\sum_{j=1}^m\nr{v-x_j}\log(2sL_N)=o(N).
+\]
+\bi{原来选中的完整指标仍按 \eq{Etau} 复制。在每个外层极点，用收到的输入和全部附加标号，在 $\mathcal R_N$ 中寻找候选。仅当候选唯一且属于 $\mathcal H_N$ 时才输出相应的基向量，否则映到零。对一个未保留的点，该点本身总是候选，故不可能唯一命中另一个保留点。于是除去独立辅助因子，所得目标为}{Copy the selected full labels as in \eq{Etau}. At each outer pole look for a point of $\mathcal R_N$ matching the received inputs and all extra labels. Output the corresponding basis vector only for a unique match in $\mathcal H_N$, and zero otherwise. A discarded point is always its own candidate and cannot give a unique match to a different retained point. Apart from independent auxiliary factors the target is therefore}
+\[
+                         \sum_{u\in\mathcal H_N}w_u\bt_{v\in P}e_u .
+\]
+
+\bi{在 \rref{supportdiff} 的证明中，极限函数的第一项现为 $c_{U,N}h_P(g)$。由于 $h_P$ 有界，积分只改变 $o(N)$。中点使用了 $a$ 位，最后仅有 $a'$ 位，另少了 $(\tau+1)\D(P)(a-a')=o(N)$。两处都先固定了 $\tau$。}{In \rref{supportdiff} the first term of the limiting function is now $c_{U,N}h_P(g)$. Since $h_P$ is bounded, the integral changes by only $o(N)$. The midpoint used $a$ bits and the final diagonal has just $a'$. This loses a further $(\tau+1)\D(P)(a-a')=o(N)$. Both estimates are for fixed $\tau$.}
+
+\prstep{消去权重。}{Removing the weights.}
+\bi{只有范数误差时，在一个极点乘以 $1/w_u$，误差放大至多 $2^{CN}$ 倍。混合情形中，记原误差深度为 $\lambda_N N$，取}{For norm error alone, multiply by $1/w_u$ at one pole. This amplifies the error by at most $2^{CN}$. In the mixed case write the original depth as $\lambda_N N$ and take}
+\[
+       q_N=\lfloor\lambda_N N/3\rfloor,\qquad
+       w_u=2^{e_u}v_u,\quad v_u\ \text{\bi{为奇数}{odd}}.
+\]
+\bi{取 $0\le t_u<2^{q_N}$ 使 $t_uv_u\equiv1\pmod{2^{q_N}}$，在一个极点乘 $t_u/2^{e_u}$。例如 $w_u=12,q_N=5$ 时，取 $t_u=11$，乘以 $11/4$ 得 $33\equiv1\pmod{32}$。}{Choose $0\le t_u<2^{q_N}$ with $t_uv_u\equiv1\pmod{2^{q_N}}$ and multiply by $t_u/2^{e_u}$ at one pole. For $w_u=12,q_N=5$ take $t_u=11$. Multiplication by $11/4$ gives $33\equiv1\pmod{32}$.}
+
+\bi{变换后权重与一的差可归入整除误差。原整除项至多损失 $\lceil CN\rceil$ 个因子二，仍能被 $2^{q_N}$ 整除。变换后的范数误差和分母指数满足}{The transformed weights differ from one by an admissible divisible error. The original divisible term loses at most $\lceil CN\rceil$ factors of two and is still a multiple of $2^{q_N}$. The new norm error and denominator exponent satisfy}
+\[
+ \begin{aligned}
+        \mx{E'_N}&\le 2^{-\lambda_N N+O(N)+q_N}\le 2^{-q_N},\\
+        h'_N&\le h_N+\lceil CN\rceil,\qquad\log(2+h'_N)=o(N).
+ \end{aligned}
+\]
+\bi{因 $q_N/N\to\infty$，恢复了 \rref{terminalhp} 的假设。末步是局部线性映射，普通谱上界不增。这里仅对最终输出用高精度下界，因而无须将 $t_u$ 看作高度线性有界的模限制矩阵。}{Since $q_N/N\to\infty$ the hypotheses of \rref{terminalhp} are restored. The final local map does not increase the ordinary spectral bound. We apply the precision theorem only to the final output, so there is no need to realize the $t_u$ by modular restriction maps of linearly bounded height.}
+
+\bi{至此 \eq{fluxcancel} 只多出 $o(N)$ 的损失。同样先定 $\tau$，再定 $\epsilon$，最后让 $N$ 趋于无穷，便得结论。}{The only additional loss in \eq{fluxcancel} is $o(N)$. As before fix $\tau$, then $\epsilon$, and finally let $N$ tend to infinity.}
+\end{pf}
+\bi{特别地，若所有非零系数都是 $\pm1$，所有纤维大小至多为 $\lceil2^{\sqrt N}\rceil$，就可取 $\mathcal G_N=\mathcal R_N$，只须另查容量上界。\rref{injectonly} 违反容量条件，\rref{surjonly} 缺少共同的小纤维子集。}{For nonzero entries $\pm1$ and fibers of size at most $\lceil2^{\sqrt N}\rceil$ we can take $\mathcal G_N=\mathcal R_N$ and need only check the capacity bound. \rref{injectonly} violates capacity. \rref{surjonly} lacks a common set of small fibers.}
+
+\sct{discretize}{变化的方向与端点}{Varying directions and terminals}
+\cor{fluxnet}{平面上的离散化}{Discretization in the plane}
+\bi{在 \rref{weightflux} 中，可让输入集随方向和 $N$ 改变，只须投影和可积，容量与纤维条件对所有相关方向一致成立。若端点也随 $N$ 改变而始终在同一有界区域内，结论仍成立。}{In \rref{weightflux} the selected ports may vary with direction and $N$ provided the projection sum is integrable and the capacity and fiber conditions hold uniformly in the relevant directions. The terminals may also vary with $N$ within a common bounded region.}
+\begin{pf}
+\bi{将单位圆分成偶数条等长小弧，弧长至多为 $\delta$。分点成对对径，故来自固定的直线分区。在每条弧内出现过的输入集中，选使弧中点方向的加权投影和最大的一组。每个 $N$ 只有有限个端口，故最大值取得。对任意固定的一组端口，方向转动不超过 $\delta$ 时，投影和的改变量至多为}{Divide the circle into an even number of equal arcs of length at most $\delta$. Antipodal pairs of endpoints give a fixed arrangement of lines. Among the input sets used on an arc, choose one maximizing the weighted sum at the middle direction. There are only finitely many ports for each $N$, so a maximum exists. For any fixed set a rotation by at most $\delta$ changes the sum by at most}
+\[
+                             \delta b_N\max_j\nr{x_j}.
+\]
+\bi{经弧中点比较两次，积分至多减少 $O(\delta N)$。选中的每组端口仍满足假设。}{Comparing twice through the middle direction loses at most $O(\delta N)$ in the integral. Each chosen set still meets the hypotheses.}
+
+\bi{再取固定有限 $\delta$ 网，将每个端口移到相距不超过 $\delta$ 的网点。由 \xref{fluxmove}，通量再减少至多 $\delta b_N$。为估计移动后的统一谱上界，用下一章的 \rref{kirsz} 将网点的非扩张映射延拓到原位置，必要时先扩充目标谱空间。用 \eq{transport} 中的二点对角张量传递指标，统一上界至多增加 $\delta b_N$，各系数与误差原样传递。}{Next choose a fixed finite $\delta$-net and move each port to a net point within $\delta$. By \xref{fluxmove} the flux loses at most another $\delta b_N$. To bound the new tensor uniformly use \rref{kirsz} of the next chapter to extend any nonexpansive map from the net points to the original sites, enlarging the spectral target first if necessary. The two-site transfers in \eq{transport} add at most $\delta b_N$ to the uniform bound and preserve every entry and error.}
+
+\bi{现在端点与分区均已固定。应用 \rref{weightflux}，先令 $N$ 趋于无穷，再令 $\delta$ 趋于零。}{Both the terminals and the arrangement are now fixed. Apply \rref{weightflux}, let $N$ tend to infinity and then let $\delta$ tend to zero.}
+\end{pf}
+\exercises{fibres}
+\task{fewentries}{\bi{一个矩阵共有 $K$ 个非零元，每行、每列至多 $L$ 个。证明不论系数取何非零值，秩至少为 $K/(2L^2)$。}{A matrix has $K$ nonzeros, at most $L$ per row or column. Show that its rank is at least $K/(2L^2)$ for arbitrary nonzero coefficients.}}{\bi{选一个非零位置 $(i,j)$，删去第 $j$ 列非零元所在的行和第 $i$ 行非零元所在的列。每次至多删 $2L^2$ 项。反复选取所得位置的交叉项都为零，故构成非奇异对角子矩阵。}{Select a nonzero $(i,j)$ and remove the rows meeting column $j$ and the columns meeting row $i$ in nonzeros. Each step removes at most $2L^2$ entries. Iteration gives a nonsingular diagonal submatrix since every cross entry of selected positions is zero.}}
+\task{cyclecolor}{\bi{在 $\Z/m\Z$ 上取支集 $(i,i),(i,i+1)$，$m\ge3$。第一坐标已知时，第二坐标至少要用几种颜色才能唯一解码？若 $\log m=N+o(N)$，两方向各取一个端口，是否满足 \rref{weightflux} 的组合条件？}{On $\Z/m\Z$ take support $(i,i),(i,i+1)$ with $m\ge3$. Given the first coordinate, how many colors on the second suffice and are necessary for decoding? If $\log m=N+o(N)$, do the two single-port projections meet the combinatorial conditions of \rref{weightflux}?}}{\bi{相邻指标必须异色。偶环可交替用两色，奇环两色必在首尾冲突，第三色用于最后一点即可。支集大小为 $2m$，输入位数为 $\log m$，所有纤维大小为二，可取整个支集。}{Neighbors need distinct colors. Alternate two colors on an even cycle. On an odd cycle two colors fail at the join and a third on the last vertex suffices. The support has size $2m$, the input has $\log m$ bits and every fiber has size two. The full support works.}}

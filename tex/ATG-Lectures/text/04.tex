@@ -1,0 +1,118 @@
+\ch{minor}{整除误差与矩阵逼近的秩下界}{Divisibility and rank bounds for matrix approximation}
+\bi{整数矩阵 $Z$ 若模 $2$ 同余于单位阵，行列式就是奇数，故 $Z$ 可逆。实矩阵 $Z$ 若充分接近单位阵，由行列式的连续性可知它也可逆。把两种误差加在一起，结论却变了。取任意正整数 $q$，有}{If an integral matrix $Z$ reduces to the identity modulo $2$, its determinant is odd. If a real matrix $Z$ is sufficiently close to the identity, continuity of the determinant also ensures invertibility. Now allow both kinds of error at once. For every positive integer $q$,}
+\[
+ I_2=
+ \underbrace{\begin{pmatrix}1&2^q\\2^{-q}&1\end{pmatrix}}_{Z}
+ +\underbrace{\begin{pmatrix}0&-2^q\\0&0\end{pmatrix}}_{G}
+ +\underbrace{\begin{pmatrix}0&0\\-2^{-q}&0\end{pmatrix}}_{L}.
+\]
+\bi{尽管 $G$ 的各项都能被 $2^q$ 整除，而 $L$ 趋于零，矩阵 $Z$ 的秩始终为一。原因就在两个非对角元的乘积 $2^q2^{-q}=1$。要使这个例子不再成立，最自然的办法是限制分母。}{The entries of $G$ are divisible by $2^q$ and $L$ tends to zero, yet $Z$ has rank one for every $q$. The two off-diagonal entries multiply to $2^q2^{-q}=1$. This suggests imposing a bound on the denominators.}
+
+\sct{errors}{二进分母、整除性与范数误差}{Dyadic denominators, divisibility and norm error}
+\bi{称 $2^{-b}m$（$m\in\Z,\ b\ge0$）为二进有理数。对任意张量，固定坐标基，记 $\fn T^2=\sum_{\mathbf i}|T_{\mathbf i}|^2$。此后除非明确写 $\ln$，$\log$ 均以 $2$ 为底。}{A dyadic rational is a number $2^{-b}m$ with $m\in\Z$ and $b\ge0$ integral. Fix coordinate bases and put $\fn T^2=\sum_{\mathbf i}|T_{\mathbf i}|^2$. From here on $\log$ is to base two. We write $\ln$ for the natural logarithm.}
+
+\bi{若 $x\in\Q^\times$，唯一地写成 $x=2^h u/v$，其中 $u,v$ 为互素奇数，$v>0$。记 $v_2(x)=h$，$v_2(0)=+\infty$。提出两项中较小的二次幂，再把余下的奇分母通分，即得}{Every $x\in\Q^\times$ has a unique expression $x=2^h u/v$ with $u,v$ coprime and odd, $v>0$. Set $v_2(x)=h$ and $v_2(0)=+\infty$. Extract the smaller power of two from a sum and put the remaining terms over a common odd denominator. This gives}
+\[
+  v_2(x+y)\ge\min\{v_2(x),v_2(y)\}.
+\]
+\bi{两赋值不同，通分后的分子是奇数，故等号成立。等价地，$|x|_2=2^{-v_2(x)}$ 满足强三角不等式。这里有个容易忽略的区别。若 $0\ne x\in2^h\Z$，则通常绝对值 $|x|\ge 2^h$。若只知 $v_2(x)\ge h$，这个结论对 $x=2^h/3$ 就不成立。}{If the valuations differ, the numerator is odd and equality holds. Equivalently, $|x|_2=2^{-v_2(x)}$ satisfies the strong triangle inequality. There is an important distinction here. Membership of a nonzero $x$ in $2^h\Z$ implies $|x|\ge 2^h$ for the ordinary absolute value. The valuation bound $v_2(x)\ge h$ alone allows $x=2^h/3$.}
+
+\exmp{twoSquares}{Fermat 二平方和定理}{Fermat's two-square theorem}
+\bi{素数 $p\equiv1\pmod4$ 都可以写成两个整数的平方和。}{Every prime $p\equiv1\pmod4$ is a sum of two integer squares.}
+\begin{pf}
+\bi{由 \eq{euler} 取 $u^2\equiv-1\pmod p$。当 $0\le i,j\le\lfloor\sqrt p\rfloor$ 时，数对比模 $p$ 的剩余类多，故有两对不同的 $(i,j)$ 给出相同的 $i+uj\bmod p$。取坐标差 $x,y$，则}{By \eq{euler} choose $u$ with $u^2\equiv-1\pmod p$. The pairs $(i,j)$ with $0\le i,j\le\lfloor\sqrt p\rfloor$ outnumber the residue classes modulo $p$. Two distinct pairs give the same $i+uj\bmod p$. Their coordinate differences $x,y$ satisfy}
+\[
+ x+uy\equiv0\pmod p,\qquad p\mid x^2+y^2,\qquad 0<x^2+y^2<2p.
+\]
+\bi{故 $x^2+y^2=p$。例如 $p=13$ 时可取 $u=5$，$x=3,y=2$。}{Thus $x^2+y^2=p$. For instance, $p=13$ allows $u=5$ and $x=3,y=2$.}
+\end{pf}
+\bi{这个\href{https://doi.org/10.1007/978-3-662-57265-8_4}{经典证明}先使一个正整数被 $p$ 整除，再限制它的大小。在矩阵问题中起同样作用的是一个非零子式。}{This \href{https://doi.org/10.1007/978-3-662-57265-8_4}{classical argument} makes a positive integer divisible by $p$ and then bounds its size. A nonzero minor plays the same role for matrices.}
+
+\defin{errors}{双误差分解}{A two-error decomposition}
+\bi{给定非零整数张量 $Y$，取整数 $b\ge0,\ q\ge1$，考虑}{Given a nonzero integer tensor $Y$ and integers $b\ge0$, $q\ge1$, consider}
+\begin{equation}\label{eq:split}
+ Y=Z+G+L,\quad 2^bZ\ \bi{\text{整}}{\text{integral}},\quad
+ 2^{-q}G\ \bi{\text{整}}{\text{integral}},\quad
+ \fn L\le\epsilon\fn Y .
+\end{equation}
+\bi{整性都按坐标来讲。称 $G$ 为整除误差，$L$ 为范数误差。两个误差可以出现在同一个坐标上。只有范数误差时，也可考虑任意实或复张量 $Z$。}{Integrality is understood entry by entry. We call $G$ the divisible error and $L$ the norm error. Both can occur in the same entry. When only the norm error is present, we shall also allow arbitrary real or complex tensors $Z$.}
+
+\bi{给定 $Z$，将 $Y-Z$ 的各项舍入到最近的 $2^q$ 的倍数，就得到使 $\fn L$ 最小的 $G$。余量仍在 $2^{-b}\Z$ 中，所以 $\fn L<2^{-b}$ 蕴含 $L=0$。然而 \eq{split} 约束的是相对误差。只要 $\fn Y$ 足够大，$\epsilon$ 很小时也可能有许多非零的余量。}{For fixed $Z$, rounding each entry of $Y-Z$ to the nearest multiple of $2^q$ minimizes $\fn L$. Each remainder belongs to $2^{-b}\Z$, so $\fn L<2^{-b}$ forces $L=0$. The bound in \eq{split} is relative, however. If $\fn Y$ is large, there may be many nonzero remainders even for small $\epsilon$.}
+
+\begin{diagram}{对一个坐标作最近点舍入。细刻度给出分母，粗刻度给出整除条件。}{Nearest-point rounding in one coordinate. Fine ticks describe denominators, coarse ticks describe divisibility.}
+\draw[ink,->] (-.4,0)--(10.6,0);
+\foreach \i in {0,...,16}{\draw[slate] ({.625*\i},-.075)--({.625*\i},.075);}
+\foreach \x/\n in {0/0,5/{2^q},10/{2^{q+1}}}{\draw[very thick,sea] (\x,-.15)--(\x,.15) node[below=4pt] {$\n$};}
+\draw[brick,very thick,<-] (3.75,.32)--(5,.32) node[midway,above] {$L$};
+\fill[brick] (3.75,0) circle(2pt) node[below=3pt] {$Y-Z$};
+\node[sea] at (5.38,.4) {$G$};
+\draw[<->,slate] (.625,.4)--(1.25,.4) node[midway,above] {$2^{-b}$};
+\end{diagram}
+
+\sct{minor}{非零子式的估计与秩下界}{Rank bounds from nonzero minors}
+\bi{先取 $Y=I_r$。只管小误差，设 $B=I_r-L$，$s=\rk B$。若 $v$ 在 $B$ 的核中，则 $Lv=v$。在核中取标准正交基，再补成全空间的标准正交基。Frobenius 范数的平方是任一组标准正交基的像的平方长度之和，故}{First take $Y=I_r$. Put $B=I_r-L$ and $s=\rk B$. For $v$ in the kernel of $B$, $Lv=v$. Extend an orthonormal basis of the kernel to one of the ambient space. The squared Frobenius norm is the sum of squared lengths of the images of any orthonormal basis. Hence}
+\begin{equation}\label{eq:kernel}
+                 r-s\le\fn L^2\le\epsilon^2r.
+\end{equation}
+\bi{取 $G=0$，将单位阵的 $r-s$ 个对角元改为零，就使左边取等号。允许 $G$ 非零时，$B=Z+G$ 即使可逆，$Z$ 也可能只有秩一。上例中恰是如此。}{With $G=0$, erasing $r-s$ diagonal entries gives equality on the left. For nonzero $G$, even an invertible $B=Z+G$ can have $Z$ of rank one, as in the opening example.}
+
+\thm{robustrank}{单位矩阵的逼近秩下界}{Approximate rank of the identity}
+\bi{若 $Y=I_r$ 在 \eq{split} 中满足 $0\le\epsilon<1$，则 $R=\rk Z$ 满足}{For $Y=I_r$ in \eq{split} with $0\le\epsilon<1$, the rank $R=\rk Z$ satisfies}
+\begin{equation}\label{eq:robustrank}
+      R\ge (1-\epsilon^2)r\,
+      \frac{q-\log(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.
+\end{equation}
+
+\begin{pf}
+\bi{由 \eq{kernel} 有 $s>0$。从 $B$ 选一个非零的 $s$ 阶子式 $D$。若 $R\ge s$ 则结论已成立。否则在 $D$ 中逐行展开 $Z+G$。从 $Z$ 中取超过 $R$ 行的项都为零。恰取 $j\le R$ 行的项是 $2^{q(s-j)-bj}$ 的整数倍。因此}{By \eq{kernel}, $s>0$. Choose a nonzero minor $D$ of order $s$ in $B$. If $R\ge s$ we are done. Otherwise expand $Z+G$ row by row in $D$. Any term taking more than $R$ rows from $Z$ vanishes. A term taking $j\le R$ such rows is an integral multiple of $2^{q(s-j)-bj}$. Thus}
+\[
+                           |D|\ge 2^{qs-(q+b)R}.
+\]
+\bi{指数可以为负。这时用到的是最小的非零格距。另一方面，该子矩阵的 Frobenius 范数至多为 $\sqrt s+\epsilon\sqrt r$，因为单位矩阵的任意 $s$ 阶子矩阵至多有 $s$ 个一。对各行用 Hadamard 不等式，再对行长的平方用算术几何平均不等式，得}{The exponent may be negative. We are using the smallest nonzero grid spacing. On the other hand the submatrix has Frobenius norm at most $\sqrt s+\epsilon\sqrt r$, since an $s$ by $s$ submatrix of the identity has at most $s$ ones. Apply Hadamard's inequality and then the arithmetic-geometric mean inequality to the squared row lengths. This gives}
+\[
+ |D|\le \left(\frac{\sqrt s+\epsilon\sqrt r}{\sqrt s}\right)^s
+ \le\left(1+\frac{\epsilon}{\sqrt{1-\epsilon^2}}\right)^s.
+\]
+\bi{取对数，移项。若分子非负，用 $s\ge(1-\epsilon^2)r$。分子若为负，原结论自动成立。}{Take logarithms and rearrange. Use $s\ge(1-\epsilon^2)r$ if the numerator is nonnegative. Otherwise the assertion is automatic.}
+\end{pf}
+
+\sct{blocks}{共享指标张量的矩阵化与单位子矩阵}{Identity submatrices of shared-label flattenings}
+\prop{errorcut}{双误差下的平坦秩下界}{A cut bound under two errors}
+\bi{若 $Y$ 是若干共享指标的乘积，令 $r=r_Y(J)$、$R=r_Z(J)$，则式 \eq{robustrank} 对每个非平凡二分都成立。}{If $Y$ is a product of shared labels, \eq{robustrank} holds for every nontrivial cut, with $r=r_Y(J)$ and $R=r_Z(J)$.}
+\begin{pf}
+\bi{固定只在左侧出现的全部指标，再固定只在右侧出现的全部指标。余下横跨两侧的指标有 $r$ 种联合取值，给出一个 $I_r$。改变所固定的值，这些块的坐标两两不交，且覆盖 $Y$ 的所有非零元。若有 $m$ 块，$\fn Y^2=mr$。至少一块上的小误差平方和不超过 $\epsilon^2r$，否则总和已超过容许值。在这一块应用定理 \sref{robustrank} 即可。}{Fix all labels confined to the left and all those confined to the right. The crossing labels have $r$ joint choices and give $I_r$. As the fixed labels vary, the blocks have disjoint entries and cover all nonzero entries of $Y$. If there are $m$ blocks then $\fn Y^2=mr$. Some block has squared error at most $\epsilon^2r$, since otherwise the total would be too large. Apply Theorem \sref{robustrank} to that block.}
+\end{pf}
+
+\bi{这就是 \citeppr{atg}{6}{\textit{Arithmetic tensor geometry} 定理 2.1} 的子式证明。各个二分由此分别给出必要条件。}{This proof by minors is the argument of \citeppr{atg}{6}{Theorem 2.1 of \textit{Arithmetic tensor geometry}}. It works for any cut, but treats the cuts one at a time.}
+
+\sct{evaluation}{二项式求值矩阵的扰动}{Perturbing a binomial evaluation matrix}
+\bi{下面的矩阵来自 \href{https://doi.org/10.1007/978-3-662-57265-8_18}{Borsuk 猜想中的有限点集构造}。取 $q=2^m$，$m\ge1$。设 $\mathcal V$ 是一族长为 $4q-2$ 的符号向量，首项为 $1$，负号的数目为偶数，且不同向量的内积均不为 $\pm2$。令}{The following matrix occurs in a \href{https://doi.org/10.1007/978-3-662-57265-8_18}{finite configuration related to Borsuk's conjecture}. Put $q=2^m$ with $m\ge1$. Let $\mathcal V$ consist of sign vectors of length $4q-2$, each starting with $1$ and having an even number of minus signs. Suppose no two distinct vectors have inner product $\pm2$. Set}
+\[
+ M_{xy}=\binom{z-2}{q-2},\qquad z=\frac{\langle x,y\rangle+2}{4},\qquad x,y\in\mathcal V .
+\]
+\lemma{evalparity}{二项式系数的奇偶性}{Parity of the evaluation matrix}
+\bi{$M$ 是整数矩阵，且 $M\equiv I\pmod2$。}{The matrix $M$ is integral and $M\equiv I\pmod2$.}
+\begin{pf}
+\bi{若 $x,y$ 有 $2s$ 个坐标不同，则 $z=q-s$ 是整数，广义二项式系数也为整数。对角元为一。其余情形中 $1\le s\le2q-2$，且 $z\ne0,1$。若 $2\le z<q$，则 $M_{xy}=0$。否则 $z=-a$，$1\le a\le q-2$，因 $q-2$ 为偶数，$M_{xy}=\binom{q+a-1}{q-2}$。在 $\F_2[t]$ 中有}{If $x,y$ differ in $2s$ coordinates, then $z=q-s$ is an integer, so the generalized binomial coefficient is integral. The diagonal entries are one. Off the diagonal, $1\le s\le2q-2$ and $z\ne0,1$. For $2\le z<q$ the entry vanishes. Otherwise $z=-a$, with $1\le a\le q-2$, and $M_{xy}=\binom{q+a-1}{q-2}$ since $q-2$ is even. In $\F_2[t]$,}
+\[
+      (1+t)^{q+a-1}=(1+t^q)(1+t)^{a-1}.
+\]
+\bi{右边没有 $t^{q-2}$ 项，故所求系数为偶数。}{The coefficient of $t^{q-2}$ on the right is zero.}
+\end{pf}
+
+\exmp{evalperturb}{有理扰动后的秩}{Rank after a rational perturbation}
+\bi{任取 $16$ 阶整数矩阵 $M\equiv I\pmod2$。将每项独立地改动 $0$ 或 $\pm1/16$，所得矩阵 $Z$ 的秩至少为三。}{Let $M$ be any integral matrix of order $16$ with $M\equiv I\pmod2$. Change each entry independently by $0$ or $\pm1/16$. The resulting matrix $Z$ has rank at least three.}
+\begin{pf}
+\bi{令 $Y=I,\ G=I-M,\ L=M-Z$。由于 $\fn L\le1$，式 \eq{robustrank} 中可取 $b=4,q=1,\epsilon=1/4$，故}{Put $Y=I$, $G=I-M$, $L=M-Z$. Since $\fn L\le1$, use $b=4$, $q=1$, $\epsilon=1/4$ in \eq{robustrank} to obtain}
+\[
+ \rk Z\ge3\bigl(1-\log(1+1/\sqrt{15})\bigr)>2.
+\]
+\bi{最后一步等价于 $(1+1/\sqrt{15})^3<2$。}{The strict inequality amounts to $(1+1/\sqrt{15})^3<2$.}
+\end{pf}
+
+\exercises{minor}
+\task{stair}{\bi{取 $Z_{ij}=2^{q(i-j)}$，$1\le i,j\le r$。用它逼近 $I_r$，求最小分母指数和相对小误差的一个上界。固定 $r$，令 $q\to\infty$，比较 \eq{robustrank}。}{For $Z_{ij}=2^{q(i-j)}$, $1\le i,j\le r$, approximate $I_r$. Find the least denominator exponent and bound the relative small error. Compare \eq{robustrank} as $q\to\infty$ for fixed $r$.}}{\bi{严格下三角部分取负送入 $G$，严格上三角部分取负送入 $L$。$b=(r-1)q$，$\epsilon^2\le\sum_{j\ge1}2^{-2qj}=1/(2^{2q}-1)$。矩阵为两向量的外积，秩一，右端趋于一。}{Put the negatives of the strictly lower and strictly upper parts in $G$ and $L$, respectively. Then $b=(r-1)q$ and $\epsilon^2\le\sum_{j\ge1}2^{-2qj}=1/(2^{2q}-1)$. The outer product $Z$ has rank one and the bound tends to one.}}
+\task{purenorm}{\bi{只有小误差时，在所有秩至多 $s$ 的实矩阵中逼近 $I_r$ 的最小相对误差是多少？设 $0\le s\le r$。}{With only a small error, what is the best relative approximation to $I_r$ by real matrices of rank at most $s$, $0\le s\le r$?}}{\bi{由 \eq{kernel} 及只留下前 $s$ 个对角元的例子，恰为 $\sqrt{1-s/r}$。}{By \eq{kernel} and keeping the first $s$ diagonal entries, it is $\sqrt{1-s/r}$.}}
+\task{odddenom}{\bi{若只要求 $G$ 的每项有形如 $2^q a/b'$ 的表示，$a,b'$ 为整数且 $b'$ 为奇数，证明连标量 $Y=1$ 都可用 $Z=0$ 任意逼近。}{Allow each entry of $G$ to have the form $2^q a/b'$ with integral $a$ and odd $b'$. Show that even $Y=1$ admits arbitrarily good approximations with $Z=0$.}}{\bi{取 $G=2^qm/(2^qm+1)$，令 $m\to\infty$。}{Take $G=2^qm/(2^qm+1)$ and let $m\to\infty$.}}
+\task{minor13}{\bi{设 $2Z,2^{-8}G$ 为 $16$ 阶整数矩阵，$\fn{I-Z-G}\le1$。式 \eq{robustrank} 给出什么整数下界？}{Suppose $2Z,2^{-8}G$ are integral matrices of order $16$ and $\fn{I-Z-G}\le1$. What integer bound follows from \eq{robustrank}?}}{\bi{右端为 $15(8-\log(1+1/\sqrt{15}))/9$，在 $12$ 与 $13$ 之间，故至少为 $13$。}{The expression $15(8-\log(1+1/\sqrt{15}))/9$ lies strictly between $12$ and $13$, so the rank is at least $13$.}}
+\task{kernelEquality}{\bi{当 $G=0$ 时，刻画 \eq{kernel} 左端的所有等号情形。}{For $G=0$ characterize all cases of equality in the first bound of \eq{kernel}.}}{\bi{$L$ 在 $\ker B$ 上是恒等映射。等号成立恰好要求它在正交补上为零，故 $L$ 是正交投影，$B$ 为互补投影。}{The map $L$ is the identity on $\ker B$. Equality requires precisely that $L$ vanish on the orthogonal complement, so $L$ and $B$ are complementary orthogonal projections.}}

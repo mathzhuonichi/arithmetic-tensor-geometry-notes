@@ -1,0 +1,37 @@
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1cm,y=1cm]
+\fill[paper] (0,0) rectangle (17.8,25.2);
+\begin{scope}[shift={(.45,.9)}]
+\draw[sea,line width=.6pt] (1.98,21.4)--(14.92,21.4);
+\node[anchor=west,text=sea,inner sep=0pt,font=\sffamily\bfseries\small] at (2,21.88) {\bi{ARITHMETIC TENSOR GEOMETRY}{ARITHMETIC TENSOR GEOMETRY}};
+\node[anchor=east,text=sea,inner sep=0pt,font=\sffamily\small] at (14.9,21.88) {2026};
+\ifdefined\ATGEnglish
+\node[anchor=north west,align=left,inner sep=0pt,text=ink,font=\bfseries\fontsize{29}{32}\selectfont] at (1.95,20.05) {Lectures on Arithmetic\\Tensor Geometry};
+\node[anchor=west,inner sep=0pt,text=slate,font=\fontsize{12.3}{17}\selectfont] at (2,16.84) {Tensor restriction, asymptotic spectra and arithmetic comparison};
+\else
+\node[anchor=north west,inner sep=0pt,text=ink,font=\fontsize{30}{35}\selectfont\bfseries] at (1.94,19.94) {算术张量几何讲义};
+\node[anchor=west,inner sep=0pt,text=slate,font=\fontsize{14}{18}\selectfont] at (2,17.77) {张量限制、渐近谱与算术比较};
+\fi
+\begin{scope}[shift={(8.45,9.56)},scale=.97]
+ \foreach \t in {0,5,...,175}{
+   \draw[sea!20,line width=.38pt] (\t:5.57) -- ({180-\t}:5.57);
+   \draw[sea!20,line width=.38pt] ({-\t}:5.57) -- ({\t-180}:5.57);
+ }
+ \draw[sea!50,line width=.4pt] (0,0) circle (5.57);
+ \foreach \a in {7,14,...,84}{
+   \draw[sea!40,line width=.4pt] (\a:5.57) rectangle ({180+\a}:5.57);
+ }
+ \draw[sea,thick] (34:5.57) rectangle (214:5.57);
+ \draw[ink,line width=.95pt] (34:5.57)--(214:5.57) (146:5.57)--(-34:5.57);
+ \foreach \ang in {34,146,214,326}{\fill[ink] (\ang:5.57) circle(2.6pt);}
+ \foreach \x in {1,-1}{
+ \draw[brick,line width=1.08pt] ({90-56*\x}:5.57)--({1.52*\x},0)--({270+56*\x}:5.57);
+ \fill[brick] ({1.52*\x},0) circle(2.5pt);}
+ \draw[brick,line width=1.08pt] (-1.52,0)--(1.52,0);
+ \fill[ink] (0,0) circle (1.9pt);
+\end{scope}
+\draw[sea,line width=.6pt] (1.98,2.23)--(14.92,2.23);
+\node[anchor=west,text=slate,inner sep=0pt,font=\small] at (2,1.65) {\bi{交叉配对分解的秩指数边界\quad 第二十四章}{Rank exponents for crossing pairings\quad Chapter 24}};
+\node[anchor=east,text=slate,inner sep=0pt,font=\small] at (14.9,1.65) {$\rho^2+\sigma^2=4$};
+\end{scope}
+\end{tikzpicture}\null\clearpage

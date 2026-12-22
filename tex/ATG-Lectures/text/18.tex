@@ -1,0 +1,160 @@
+\ch{decode}{远点解码与边界通量下界}{Decoding at distant points and the flux bound}
+
+\bi{给 $T_N$ 的每个支集元素编一个号。在同一方向区域内，知道选中的输入就能读出这个号。如果能给每个区域分配一个地点，将相应的输入送到那里，就得到了所有这些地点共享的一个指标。怎样安排这些地点，才能在最后的比较中留下原来的通量？}{Number the points of the support of $T_N$. In a given chamber one can recover the number from just the selected inputs. Assign a site to each chamber and send its inputs there. All the sites can now read a common label. How should the sites be placed so that the original flux survives in the final comparison?}
+
+\sct{poles}{方向区域与极点}{Chambers and poles}
+\lemma{pole}{方向区域的极点表示}{Realizing chambers by poles}
+\bi{给 \rref{idealboundary} 的分界超平面添上所有坐标超平面，细分后各区域沿用原输入集。存在固定的有限点集 $P=\{v_U\}$，每个区域 $U$ 对应一点，使对每个单位方向 $g\in U$ 都有}{Add the coordinate hyperplanes to the arrangement of \rref{idealboundary}, retaining the old input sets on the refined chambers. There is a fixed finite set $P=\{v_U\}$, one point per chamber $U$, such that every unit direction $g\in U$ satisfies}
+\[
+     v_U\cdot g>\max_{v\in P\setminus\{v_U\}}v\cdot g,\qquad
+     v_U\cdot g>\max_{x\in S_0}\nr x .
+\]
+\begin{pf}
+\bi{各超平面取一个法向量 $n_i$，坐标超平面取标准基向量。固定 $L>\max_{x\in S_0}\nr x$。对任意 $g_U\in U$，令}{Choose a normal $n_i$ to each hyperplane, using the standard basis vectors for the coordinate planes. Fix $L>\max_{x\in S_0}\nr x$. For any $g_U\in U$ put}
+\[
+               v_U=L\sum_i\sgn(n_i\cdot g_U)n_i.
+\]
+\bi{各符号在 $U$ 内恒定，且 $v_U\cdot g=L\sum_i|n_i\cdot g|\ge L\sum_j|g_j|\ge L$。每个符号型给出若干开半空间的交，是凸的。不同区域至少差一个符号。改变这个符号会严格减小相应项的投影，其他项也不能增加。}{The signs are constant on $U$ and $v_U\cdot g=L\sum_i|n_i\cdot g|\ge L\sum_j|g_j|\ge L$. Each sign pattern describes an intersection of open half-spaces, hence a convex set. Different chambers differ in at least one sign. Changing that sign strictly decreases the corresponding projection, and none of the other terms can increase.}
+\end{pf}
+\bi{这些点都是 $\conv P$ 的暴露点，称为极点，记对应输入集为 $I(v_U)$。例如平面中取两条坐标轴，再加上 $g_1=g_2$，取法向量 $n=(1,-1)$。第一象限的两个极点除以 $L$ 后为 $(1,1)\pm n$，投影差为 $2(g_1-g_2)$。}{These exposed points of $\conv P$ are called poles. Write $I(v_U)$ for the corresponding inputs. For example, in the plane take the axes and $g_1=g_2$, with extra normal $n=(1,-1)$. The two poles for the first quadrant, divided by $L$, are $(1,1)\pm n$. Their projections differ by $2(g_1-g_2)$.}
+
+\begin{diagram}{左图为方向分区，右图为六个极点的凸包。两幅图中标出的方向相同。}{The chambers and the convex hull of the six poles. The marked directions agree in both drawings.}
+\begin{scope}[scale=.85]
+\fill[faint] (0,0)--(2,0) arc(0:45:2)--cycle;
+\draw[slate] (0,0)circle(2) (-2.25,0)--(2.25,0) (0,-2.25)--(0,2.25) (-1.6,-1.6)--(1.6,1.6);
+\draw[brick,thick,->] (0,0)--(1.85,.8)node[right]{$g$};
+\node[sea] at(1.18,.21) {$U$};
+\node[slate] at(1.96,1.89) {$g_1=g_2$};
+\end{scope}
+\begin{scope}[shift={(6.7,0)},scale=.78]
+\draw[slate!60] (-2.4,0)--(2.4,0) (0,-2.4)--(0,2.4);
+\draw[fill=faint,draw=sea,thick] (-2,2)--(0,2)--(2,0)--(2,-2)--(0,-2)--(-2,0)--cycle;
+\foreach \x/\y in {-2/2,0/2,2/0,2/-2,0/-2,-2/0}{\dotpt{\x}{\y}}
+\draw[->,brick,thick] (0,0)--(1.2,.519) node[above]{$g$};
+\draw[brick,dashed] (1.35,1.503)--(2.65,-1.503);
+\fill[brick](2,0)circle(2.6pt) node[right=2pt]{$v_U/L$};
+\node[above] at(0,2){$(0,2)$};
+\end{scope}
+\end{diagram}
+
+\sct{replication}{复制张量的两种配置}{Two placements of a replicated tensor}
+\bi{给每个端口 $j$ 记下它的位置 $x_j$，以及在哪些极点处需要它，即集合}{Record for each port $j$ its position $x_j$ and the set of poles where it is needed,}
+\[
+                      E_j=\{v\in P:j\in I(v)\}.
+\]
+\bi{仅当 $(x_j,E_j)$ 完全相同时，才把若干端口合为一个。维数相乘，位数相加。因每区要么选取整组，要么一项都不选，通量及输入集的双射性都保留。若只按位置合并，可能会在某些区域多选了指标。}{Group ports only when $(x_j,E_j)$ agree. Dimensions multiply and bit lengths add. A chamber uses all of a group or none of it, so the flux and bijectivity are unchanged. Grouping by position alone might force unwanted labels into the inputs of a chamber.}
+
+\bi{合并后至多有 $|S_0|2^{|P|}$ 个端口，可加一维因子补成固定个数 $m$。这时每个端口以 $h$ 位分块，补零至多损失 $mh$ 位。若给 $N$ 个一位端口各自补零，则要多出 $(h-1)N$ 位。}{At most $|S_0|2^{|P|}$ ports remain. Add trivial factors to reach a fixed number $m$. Coding each port in blocks of $h$ bits uses at most $mh$ extra bits, whereas padding $N$ one-bit ports separately would use $(h-1)N$ extra bits.}
+
+\bi{以下暂略下标 $N$，写 $\mathcal R=\supp T$，$a=\log|\mathcal R|$，$\varepsilon_u=T(u)$。对每个 $v$ 复制整组指标，定义}{Suppress $N$ and write $\mathcal R=\supp T$, $a=\log|\mathcal R|$ and $\varepsilon_u=T(u)$. Replicate the entire tuple of labels once per $v$ to form}
+\begin{equation}\label{eq:repl}
+        \widetilde T=\sum_{u\in\mathcal R}\varepsilon_u
+                   \bt_{v\in P}\bt_{j=1}^m e_{u_j}.
+\end{equation}
+\bi{注意系数只出现一次。若有四个极点，$\widetilde T$ 仍只有 $|\mathcal R|$ 项，而 $T^{\ten4}$ 有 $|\mathcal R|^4$ 项，四个相同的负号还会乘成正号。复制用的是 $e_i\mapsto e_i\ten e_i$ 的线性延拓，故 $e_0+e_1$ 只给出 $e_0\ten e_0+e_1\ten e_1$，没有交叉项。}{The coefficient occurs only once. With four poles $\widetilde T$ still has just $|\mathcal R|$ terms, while $T^{\ten4}$ has $|\mathcal R|^4$ terms and turns four equal negative signs into a positive one. Duplication is the linear extension of $e_i\mapsto e_i\ten e_i$, so $e_0+e_1$ gives just $e_0\ten e_0+e_1\ten e_1$, without cross terms.}
+
+\prop{midpole}{极点附近的中点配置}{A midpoint placement near the poles}
+\bi{令 $\tau>0$ 固定。若 $A$ 近似 $T$ 并有统一谱上界 $M$，则可在 $\tau v+x_j$ 实现 $\widetilde T$ 的近似，调整后的端点谱上界至多为}{Fix $\tau>0$. Suppose $A$ approximates $T$ with uniform bound $M$. We can approximate $\widetilde T$ with port $(v,j)$ at $\tau v+x_j$ and adjusted terminal bound at most}
+\begin{equation}\label{eq:midpole}
+                     \tau\D(P)a+M+\epsilon N.
+\end{equation}
+\bi{这里和下文均固定 $\epsilon>0$，令 $N$ 充分大，保持原来的高精度条件。}{Here and below $\epsilon>0$ is fixed and $N$ sufficiently large. The original precision hypothesis is preserved.}
+\begin{pf}
+\bi{选定包含全部操作地点的有限集 $S$。先说明统一谱上界可以在这里使用。对 $S$ 上的普通谱点 $\varphi$，将 $\log\varphi$ 除以 \eq{tf} 中的 $t_\varphi$。由定义中的两点项，所得伪度量不超过指定的距离。合并距离为零的点，取完备化，保持原有的谱值，见 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3}。因此统一谱上界给出 \rref{terminalbound} 所需的不等式。}{Fix a finite set $S$ containing all sites to be used. To see why a uniform bound suffices, take an ordinary spectral point $\varphi$ on $S$ and divide $\log\varphi$ by $t_\varphi$ from \eq{tf}. The two-point terms make the induced pseudometric no larger than the prescribed distances. Identifying points at distance zero and taking a completion preserve the spectral values by \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3}. A uniform bound thus supplies the inequality of \rref{terminalbound}.}
+
+\bi{第一种配置把每组 $v$ 的端口放到 $2\tau v$。用 $D_{2\tau P}(|\mathcal R|)$ 将 $u$ 送到每个极点，在各点局部生成全部坐标，只在一个固定极点乘上 $\varepsilon_u$。准确得到 \eq{repl}，上界为 $2\tau\D(P)a$。}{In the first placement all ports of group $v$ lie at $2\tau v$. Use $D_{2\tau P}(|\mathcal R|)$ to distribute $u$ to every pole. Generate all coordinates locally, inserting $\varepsilon_u$ at just one fixed pole. This produces \eq{repl} exactly with bound $2\tau\D(P)a$.}
+
+\bi{第二种配置把同一 $j$ 的端口全放在 $2x_j$。将 $A$ 的位置放大两倍，局部复制基指标。由 \rref{uniformbound}，上界为 $2M$。将 $A$ 换成 $T$ 时，得到的仍为 \eq{repl}。两种配置各赋概率一半，由 \rref{interpint} 得结论。}{In the second placement all ports with the same $j$ lie at $2x_j$. Dilate the positions of $A$ by two and duplicate the basis labels locally. By \rref{uniformbound} the bound is $2M$. Substituting $T$ for $A$ gives precisely \eq{repl} again. Give the two placements equal probability and apply \rref{interpint}.}
+\end{pf}
+
+\sct{polewidth}{外层极点与支撑函数}{Outer poles and support functions}
+\bi{在中点配置中，第 $j$ 个指标已经在 $A_j=\tau P+x_j$ 上可读。在外层极点 $(\tau+1)v$ 要恢复整个 $u$，只须读到 $I(v)$ 中的指标。故第 $j$ 个指标只须再复制到}{In the midpoint placement label $j$ is already readable on $A_j=\tau P+x_j$. At the outer pole $(\tau+1)v$ we can recover $u$ from just the labels in $I(v)$. Thus label $j$ need be copied only to}
+\[
+                  C_j=\{(\tau+1)v:v\in E_j\}.
+\]
+\bi{这个集合可以为空。逐次应用 \rref{intcopy}，每次把新地点加入可读集合。除去可任意小的线性余项，调整后上界的增量至多为}{This set may be empty. Apply \rref{intcopy} repeatedly, adding each new site to the set of readers. Up to an arbitrarily small multiple of the scale, the adjusted bound increases by at most}
+\begin{equation}\label{eq:Etau}
+      E_\tau=\sum_{j=1}^m r_j\big(\D(A_j\cup C_j)-\D(A_j)\big).
+\end{equation}
+\exmp{linepole}{直线上的远点复制}{Replication on the line}
+\bi{在 $0,1$ 两端共享一个 $a$ 位指标，右向选右端口，左向选左端口。取 $P=\{-2,2\}$。两个左端口在 $-2\tau,2\tau$，加入 $-2\tau-2$，长度从 $4\tau$ 增到 $4\tau+2$。两个右端口在 $-2\tau+1,2\tau+1$，加入 $2\tau+2$，长度只增加一。故 $E_\tau=3a$。}{Share a label of $a$ bits between $0,1$ and use the right port for the rightward direction and the left port for the leftward one. Take $P=\{-2,2\}$. The two left ports lie at $-2\tau,2\tau$. Adjoining $-2\tau-2$ increases length from $4\tau$ to $4\tau+2$. The two right ports lie at $-2\tau+1,2\tau+1$, so adjoining $2\tau+2$ increases length by just one. Thus $E_\tau=3a$.}
+\begin{diagram}{左、右两组端口的投影区间。深色短线段为新增的部分。}{The two intervals for the left and right ports. Dark segments show the additions.}
+\draw[slate,->] (-.4,0)--(10.6,0);
+\foreach \x in {0,2,3,5,8,9,10}{\draw[slate] (\x,.05)--(\x,-.05);}
+\draw[sea,very thick] (2,.8)--(8,.8) (3,1.65)--(9,1.65);
+\draw[brick,line width=2pt] (0,.8)--(2,.8)node[midway,above]{$2$} (9,1.65)--(10,1.65)node[midway,above]{$1$};
+\foreach \x/\y in {0/.8,2/.8,8/.8,3/1.65,9/1.65,10/1.65}{\fill[ink](\x,\y) circle(2pt);}
+\foreach \x/\labelx in {0/{-2\tau-2},2/{-2\tau},5/{0},8/{2\tau},10/{2\tau+2}}{\node[below]at(\x,0){$\labelx$};}
+\node[below] at (3,1.65){$-2\tau+1$};\node[below]at(9,1.65){$2\tau+1$};
+\end{diagram}
+\bi{外层两点相距 $4\tau+4$。比较中出现的两项为 $(4\tau+4)a$ 和 $4\tau a+M+3a$。消去相同的部分，余下的恰是原来的通量 $a$ 与 $M$ 的比较。}{The outer points are $4\tau+4$ apart. The two terms to compare are $(4\tau+4)a$ and $4\tau a+M+3a$. Cancellation leaves precisely the comparison of the original flux $a$ with $M$.}
+
+\lemma{supportdiff}{复制所增的平均宽度}{Mean width added by copying}
+\bi{存在只依赖固定几何数据和 \eq{abn} 中线性上界的函数 $\eta(\tau)\to0$，使对所有 $N$ 有}{There exists a function $\eta(\tau)\to0$ depending only on the fixed geometry and the linear bound in \eq{abn} such that, for every $N$,}
+\begin{equation}\label{eq:etadiff}
+                  |E_\tau-(a\D(P)-F_N)|\le \eta(\tau)N.
+\end{equation}
+\begin{pf}
+\bi{记支撑函数为 $h_X(g)=\max_{x\in X}x\cdot g$。固定无并列的方向 $g$，设 $v$ 是投影最大的极点，则 $h_{A_j}(g)=\tau v\cdot g+x_j\cdot g$。}{Write $h_X(g)=\max_{x\in X}x\cdot g$ for the support function. Fix a direction $g$ away from the walls. If $v$ is the maximizing pole, then $h_{A_j}(g)=\tau v\cdot g+x_j\cdot g$.}
+
+\bi{若 $j\in I(v)$，则 $C_j$ 中的最大投影来自 $(\tau+1)v$。由 \rref{pole}，支撑函数恰增加 $(v-x_j)\cdot g$。若 $j\notin I(v)$，每个新增点 $(\tau+1)w$ 都有 $w\ne v$，且}{For $j\in I(v)$ the largest projection in $C_j$ comes from $(\tau+1)v$. By \rref{pole} the support function increases by exactly $(v-x_j)\cdot g$. For $j\notin I(v)$ every added point $(\tau+1)w$ has $w\ne v$, and}
+\[
+      h_{A_j}(g)-(\tau+1)w\cdot g
+          =\tau(v-w)\cdot g+(x_j-w)\cdot g\longrightarrow+\infty.
+\]
+\bi{因此几乎处处有}{Thus almost everywhere}
+\[
+       h_{A_j\cup C_j}(g)-h_{A_j}(g)
+             \longrightarrow [j\in I(v)](v-x_j)\cdot g .
+\]
+\bi{每个新增点与原有的 $\tau w+x_j$ 相距 $\nr{w-x_j}$，故左端一致有界。由支配收敛定理可取积分的极限。类型 $(x_j,E_j)$ 只有有限个，故对各类型取积分误差的最大值，仍得到与 $N$ 无关的趋零量。乘以总位数 $O(N)$ 即得所需的统一误差界。}{Each new point is at distance $\nr{w-x_j}$ from the old point $\tau w+x_j$, so the left side is uniformly bounded. Dominated convergence applies. Only finitely many types $(x_j,E_j)$ occur. The largest integral error over these types still tends to zero independently of $N$. Multiplying by the total $O(N)$ bits gives the required uniform estimate.}
+
+\bi{最后，按 $r_j$ 加权求和，由每个方向的输入总位数为 $a$，得到}{Finally weight the limits by $r_j$. Each direction has $a$ input bits, so}
+\[
+       \sum_{j\in I(v)}r_j(v-x_j)\cdot g
+         =a h_P(g)-\sum_{j\in I_g}r_jx_j\cdot g .
+\]
+\bi{两项积分分别为 $a\D(P)$ 和 $F_N$。}{The two integrals are $a\D(P)$ and $F_N$.}
+\end{pf}
+\bi{这里不能要求在同一个有限的 $\tau$ 处对所有方向同时稳定。方向逼近分界时，$(v-w)\cdot g$ 可任意小。平面情形可直接估计这些方向所占的弧长，见 \xref{polerate}。}{One cannot generally expect stabilization in every direction at the same finite $\tau$. Near a wall $(v-w)\cdot g$ can be arbitrarily small. In the plane the exceptional arc length can be estimated directly (\xref{polerate}).}
+
+\sct{decode}{边界通量定理}{The boundary flux theorem}
+\thm{flux}{边界通量下界}{Boundary flux bound}
+\bi{假设存在 $k$ 维模谱平坦空间，固定普通系数域 $F=\R$ 或 $\C$。设 $T_N$ 为 \rref{idealboundary} 中固定端点集和方向分区上的边界张量，$A_N$ 满足 \rref{hpconditions} 中的任一逼近条件。若 $M_N$ 是 $A_N$ 在 \rref{uniformbound} 意义下的统一谱上界，则}{Assume a modular $k$-flat exists and fix the ordinary coefficient field $F=\R$ or $\C$. Let $T_N$ have boundary data as in \rref{idealboundary} with fixed terminals and chambers. Suppose $A_N$ satisfies either precision condition of \rref{hpconditions}. If $M_N$ is a uniform spectral bound for $A_N$ as in \rref{uniformbound}, then}
+\begin{equation}\label{eq:boundflux}
+                        \boxed{M_N\ge F_N-o(N).}
+\end{equation}
+\bi{这是 \citeppr{atg}{23}{\textit{Arithmetic tensor geometry}, Lemma 7.1}。}{This is \citeppr{atg}{23}{\textit{Arithmetic tensor geometry}, Lemma 7.1}.}
+\begin{pf}
+\bi{若 $S_0=\{x\}$，被积函数为 $a_Nx\cdot g$，故 $F_N=0$。以下假定至少有两个端点。固定 $\tau,\epsilon$ 和相应的分块参数，取 $S$ 为所有原地点、放大后的端点、中点、外层极点及辅助端点的并集。该集合有限且与 $N$ 无关。}{If $S_0=\{x\}$ the integrand is $a_Nx\cdot g$, so $F_N=0$. Otherwise there are at least two terminals. Fix $\tau,\epsilon$ and the corresponding block parameters. Let $S$ include all original sites, scaled endpoints, midpoints, outer poles and auxiliary endpoints. The set is finite and independent of $N$.}
+
+\prstep{解码。}{Decoding.}
+\bi{先用 \rref{midpole}，再按 \eq{Etau} 复制。固定支集 $\mathcal R$ 的一个枚举。在 $(\tau+1)v$ 用 $p_{I(v)}^{-1}$ 把收到的指标组映到相应支集元素的基向量，编码范围外取零。对目标张量，每个极点都得到同一个 $u$。在一个极点再乘 $\varepsilon_u$，原符号因 $\varepsilon_u^2=1$ 而消去。在中点处所有余下端口施以全一线性泛函。每个输出编号只来自一个 $u$，故没有重数。}{Apply \rref{midpole} and copy as in \eq{Etau}. Enumerate $\mathcal R$ once. At $(\tau+1)v$ map the incoming tuple by $p_{I(v)}^{-1}$ to the basis vector for its support point, sending unused encodings to zero. On the ideal tensor every pole recovers the same $u$. Multiply by $\varepsilon_u$ at one pole to remove the sign, since $\varepsilon_u^2=1$. Apply the all-ones functional at all remaining midpoint ports. Each output number comes from just one $u$, so there is no multiplicity.}
+
+\prstep{比较。}{Comparison.}
+\bi{设 $V_N$ 为全部独立辅助对角因子的乘积。理想输出及其权重为}{Let $V_N$ be the product of all independent auxiliary diagonals. The ideal output and its weight are}
+\[
+ \begin{aligned}
+         Y_N&= D_{(\tau+1)P}(|\mathcal R|)\ten V_N,\\
+         w(Y_N)&=(\tau+1)\D(P)a+w(V_N).
+ \end{aligned}
+\]
+\bi{将所有复制步骤的余项合计限制在 $\epsilon N$ 内。按 \eq{midpole}、\eq{Etau} 和 \rref{terminalcalc}，实际输出 $Y'_N$ 的端点谱上界可取为}{Allow $\epsilon N$ in total for the remainders from copying. By \eq{midpole}, \eq{Etau} and \rref{terminalcalc}, a terminal spectral bound for the actual output $Y'_N$ is}
+\[
+           c_N=\tau\D(P)a+M_N+E_\tau+w(V_N)+2\epsilon N .
+\]
+\bi{在 \rref{interpint} 中，分支选取只比较各配置的上界，与端点谱点 $\varphi$ 无关，故对每个 $\varphi$ 都有 $\log\varphi(Y'_N)\le t_\varphi c_N$。两式相减，$\tau\D(P)a$ 与 $w(V_N)$ 均消去。由 \eq{etadiff}，}{The choices in \rref{interpint} depend only on the bounds for the placements, independently of the terminal spectral point $\varphi$. Thus every $\varphi$ satisfies $\log\varphi(Y'_N)\le t_\varphi c_N$. Subtraction cancels both $\tau\D(P)a$ and $w(V_N)$. By \eq{etadiff},}
+\begin{equation}\label{eq:fluxcancel}
+            w(Y_N)-c_N\ge F_N-M_N-\eta(\tau)N-2\epsilon N.
+\end{equation}
+
+\prstep{精度与极限次序。}{Precision and order of limits.}
+\bi{原支集指标有 $a=O(N)$ 位，辅助因子共 $O_{\epsilon,\tau}(N)$ 位。各分支至多用一次 $A_N$。复制、插值和解码的完整映射为整数矩阵，计入求和后最大绝对行和仍为 $2^{O_{\epsilon,\tau}(N)}$。由 \rref{boundedint}，$Y_N-Y'_N$ 保持原高精度条件。故 \rref{terminalhp} 给出 $w(Y_N)-c_N\le o(N)$。在混合误差情形中，\eq{hp} 的附加项 $\D(S)\log(2+h_N)$ 也是 $o(N)$，因为 $S$ 已固定。}{The support label has $a=O(N)$ bits and the auxiliaries have $O_{\epsilon,\tau}(N)$ bits. Each branch uses $A_N$ at most once. The full maps for copying, interpolation and decoding are integral, with absolute row sums at most $2^{O_{\epsilon,\tau}(N)}$ even after summation. By \rref{boundedint}, $Y_N-Y'_N$ retains the original precision. Hence \rref{terminalhp} gives $w(Y_N)-c_N\le o(N)$. In the mixed case the extra term $\D(S)\log(2+h_N)$ in \eq{hp} is also $o(N)$ since $S$ is fixed.}
+
+\bi{若在一个子列上有 $M_N\le F_N-\delta N$，$\delta>0$，先取 $\tau$ 使 $\eta(\tau)<\delta/4$，再取 $2\epsilon<\delta/4$，最后沿子列令 $N$ 趋于无穷。\eq{fluxcancel} 的右端至少为 $\delta N/2$，矛盾。}{Suppose $M_N\le F_N-\delta N$ along a subsequence for some $\delta>0$. Choose $\tau$ with $\eta(\tau)<\delta/4$, then $2\epsilon<\delta/4$, and finally send $N$ to infinity along that subsequence. The right side of \eq{fluxcancel} is at least $\delta N/2$, a contradiction.}
+\end{pf}
+
+\exercises{decode}
+\task{polarchamber}{\bi{平面上只用坐标轴分区，求极点及其支撑函数。}{Find the poles and support function for the coordinate axes in the plane.}}{\bi{四点为 $(\pm L,\pm L)$，符号独立。取与 $g$ 各坐标相同的符号，得 $L(|g_1|+|g_2|)\ge L$。}{The points are $(\pm L,\pm L)$ with independent signs. Matching the signs of $g$ gives $L(|g_1|+|g_2|)\ge L$.}}
+\task{reversepole}{\bi{将 \rref{linepole} 的两个输入对调，求 $E_\tau$ 与相应下界。再取 $x_0<x_1$ 和极点 $\pm L$，按最大投影选择时又如何？}{Exchange the inputs in \rref{linepole} and find $E_\tau$ and the lower bound. Then take $x_0<x_1$ with poles $\pm L$ and maximize projections.}}{\bi{对调后两段增加二和三，$E_\tau=5a$，故 $M\ge-a-o(N)$。一般按最大投影选择，两段各增加 $L+x_0,L-x_1$，故 $E_\tau=(2L-x_1+x_0)a$，余下 $(x_1-x_0)a$。}{The increases become two and three. Thus $E_\tau=5a$ and $M\ge-a-o(N)$. With maximizing inputs the increases are $L+x_0,L-x_1$, so $E_\tau=(2L-x_1+x_0)a$, leaving $(x_1-x_0)a$.}}
+\task{polerate}{\bi{平面上 $P$ 固定。证明 \eq{etadiff} 中可取 $\eta(\tau)=O(1/\tau)$。}{For fixed $P$ in the plane prove that $\eta(\tau)=O(1/\tau)$ suffices in \eq{etadiff}.}}{\bi{非最大点 $w$ 的新增点若能起作用，必有 $0<(v-w)\cdot g\le C/\tau$，$C=\max_{w,x}\nr{w-x}$。以 $v-w$ 为极轴，可行角度满足 $|\cos\theta|\le C/(\tau\nr{v-w})$，总弧长为 $O(1/\tau)$。极点对有限，被积函数一致有界，故积分误差同阶。}{For a nonmaximizer $w$ to affect the increment we need $0<(v-w)\cdot g\le C/\tau$ with $C=\max_{w,x}\nr{w-x}$. Taking $v-w$ as polar axis restricts the angles to $|\cos\theta|\le C/(\tau\nr{v-w})$, of total length $O(1/\tau)$. There are finitely many pairs and the integrands are uniformly bounded.}}

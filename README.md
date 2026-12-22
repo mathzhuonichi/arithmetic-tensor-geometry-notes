@@ -1,8 +1,16 @@
-# 算术张量几何讲义
+# 算术张量几何讲义 · Lectures on Arithmetic Tensor Geometry
 
-讲义从中国剩余定理、拉丁方与凸包周长出发，研究张量限制、欧氏谱、模比较和双误差估计，并考察互反律中的置换作用。全书六编四十二章，附四篇附录、文献索引和八十八道带解答的习题。预印本中的外部输入与讲义内证明分别标明。
+[中文完整版（235 页）](pdf/算术张量几何讲义.pdf) · [English edition (250 pages)](pdf/Lectures-on-Arithmetic-Tensor-Geometry.pdf) · [LaTeX 源码](tex/ATG-Lectures/) · [下载源码包](outputs/ATG-Lectures-TeX.zip)
 
-## 阅读与编辑
+中英文各一册，共八编四十四章，含 153 道习题及解答。两版的章节、定理、公式与习题编号一致。引言从两个三阶张量出发，讨论各个平坦秩都相等时，三个点上的局部线性映射还能区分什么。第 iv 页列出先修知识，并说明怎样从[双误差比较定理](tex/ATG-Lectures/text/22.tex)读到[第 23.3 节的三点算例](tex/ATG-Lectures/text/23.tex)。
+
+Each language edition contains all 44 chapters and 153 exercises with solutions. The numbering is shared across editions. Page iv outlines the prerequisites and traces the argument from the opening example to Theorem 22.6 and Section 23.3.
+
+在 [tex/ATG-Lectures](tex/ATG-Lectures/) 目录运行 `sh build.sh both` 可编译两版。详见[编译和校验说明](tex/ATG-Lectures/README.md)。
+
+## 旧版归档
+
+以下目录和章节编号适用于此前的六编四十二章中文版。
 
 | 用途 | 入口 |
 |---|---|
@@ -14,7 +22,7 @@
 
 原版采用 Markdown、KaTeX 和浏览器排版。TeX 工程由同一份定稿逐章转换，配有独立的矢量插图。两版的分页与书签层级不同，互引时请使用章号和定理号。下载离线阅读包后先解压，直接在浏览器中打开交互版或命题索引。要使用本地原文对读，请克隆仓库或下载完整仓库快照，保留各目录的相对位置。
 
-## 分编与重点章节
+### 旧版分编与重点章节
 
 | 编次 | 章节 | 主题 |
 |---|---|---|

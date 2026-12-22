@@ -1,0 +1,165 @@
+\ch{flux}{边界通量与投影宽度}{Boundary flux and projection width}
+
+\bi{在 \rref{eightcentre} 中，三类端口任取两类都能确定整个支集。因此，只要改变消元方向，同一张量就有好几套坐标。这些坐标的个数相同，位置却不同。我们将用它们的位置从边界算出所有中心的谱值之和。}{In \rref{eightcentre} any two of the three types of ports determine a point of the support. A change in the direction of elimination gives a new coordinate system on the same support. The number of coordinates is fixed, but their positions vary. From their positions alone we shall recover the sum of the spectral values at all centers.}
+
+\sct{bits}{边界维数与支集大小}{Boundary dimension and support size}
+\bi{从现在起把中心集写作 $\mathcal B$。给每个边界端口 $j$ 赋权 $r_j=\log|Q_j|$，记}{From now on write $\mathcal B$ for the set of centers. Give each boundary port $j$ weight $r_j=\log|Q_j|$ and put}
+\begin{equation}\label{eq:AB}
+       A=\sum_{j\in I_g}r_j=\log|\supp T_\partial|,\qquad
+       B=\sum_{j\in J}r_j.
+\end{equation}
+\bi{由 \rref{latticeorder}，$A$ 与方向无关。边界张量有 $2^B$ 个系数，其中 $2^A$ 个非零。由 \rref{signorder}，作过带符号的置换后仍有 $\fn{T_\partial}=2^{A/2}$。}{By \rref{latticeorder}, $A$ is independent of direction. Of the $2^B$ coefficients of the boundary tensor, $2^A$ are nonzero. Even after signed permutations, \rref{signorder} gives $\fn{T_\partial}=2^{A/2}$.}
+
+\bi{例如八中心的立方体有 $A=22\log5$，$B=33\log5$。位数的计算不宜逐项取整。二十二个五值指标合在一起只需 $\lceil22\log5\rceil=52$ 个二进制位，分别编码却要六十六位。}{For the cube with eight centers, $A=22\log5$ and $B=33\log5$. Rounding one port at a time would give a poor measure of size. Twenty-two five-valued labels together need only $\lceil22\log5\rceil=52$ bits, compared with sixty-six if encoded separately.}
+
+\prop{cubecount}{立方体的边界计数}{Boundary count for a cube}
+\bi{取 $\mathcal B=\{1,\ldots,R\}^S$，$r=|S|$。一个由 $k$ 个地点共享的指标所对应的校验节点数 $M$ 和每种类型的边界端口数 $b$ 分别是}{In the box $\mathcal B=\{1,\ldots,R\}^S$ with $r=|S|$, a label shared by $k$ sites gives $M$ checks and $b$ boundary ports of each type, where}
+\[
+    M=R^r-R^{r-k}+kR^{r-1},\qquad b=kR^{r-1}-R^{r-k}.
+\]
+\begin{pf}
+\bi{令 $I$ 为这 $k$ 个地点的集合。立方体内的点 $y$ 属于校验节点集，当且仅当有一个 $x\in I$ 使 $y_x\ge2$。不合条件的点在 $I$ 对应的坐标上都等于一，共 $R^{r-k}$ 个。外部校验节点恰有一个坐标等于 $R+1$，这个坐标有 $k$ 种选法，其他坐标各有 $R$ 种选法。相加得 $M$，再减去 $R^r$ 即得 $b$。}{Let $I$ be the set of the $k$ sites. A point $y$ inside the cube is a check if some $x\in I$ has $y_x\ge2$. The excluded points have all coordinates in $I$ equal to one, giving $R^{r-k}$ exceptions. Each exterior check has one coordinate equal to $R+1$, with $k$ choices of this coordinate and $R$ choices for each of the others. This gives $M$. Subtract $R^r$ to obtain $b$.}
+\end{pf}
+\bi{取 $R=2,r=3$。若在八中心的例子中再加一个仅由 $a,b$ 共享的二元指标，便有 $k=2$，$b=6$。固定第三坐标，得到 \rref{fourcentres} 中的三条路径。两个截面合起来，$A$ 增加六，$B$ 增加十二。}{For $R=2,r=3$ add a binary label shared by $a,b$ alone to the eight-center example. Then $k=2$ and $b=6$. Each section at a fixed third coordinate contains the three paths of \rref{fourcentres}. Together the two sections add six to $A$ and twelve to $B$.}
+
+\bi{把 $t$ 份独立的网络叠在同一组位置上，称为 $t$ 层。中心总数为 $n=tR^r$，各层一个面的格点数之和为 $N=tR^{r-1}$，故 $n=RN$。由 \eq{suppBd} 及 \rref{cubecount}，}{Superimpose $t$ independent copies of the network at the same positions, giving $t$ layers. The number of centers is $n=tR^r$ and one face per layer has $N=tR^{r-1}$ lattice points in all, so $n=RN$. By \eq{suppBd} and \rref{cubecount},}
+\begin{equation}\label{eq:face}
+ \begin{aligned}
+  A&=t\sum_\nu(k_\nu-1)b_\nu\log d_\nu,\\
+  B&=t\sum_\nu k_\nu b_\nu\log d_\nu\le CN,\qquad
+  C=\sum_\nu k_\nu^2\log d_\nu .
+ \end{aligned}
+\end{equation}
+\bi{这里 $C$ 只依赖于单个中心上的张量。若 $\fn E\le \rho^n\fn{T_\partial}$，$0<\rho<1$，置 $\lambda=-\log\rho$，则}{The constant $C$ depends only on the tensor at one center. Suppose $\fn E\le \rho^n\fn{T_\partial}$ with $0<\rho<1$. Writing $\lambda=-\log\rho$ gives}
+\begin{equation}\label{eq:faceerror}
+             \mx E\le\fn E\le 2^{(C/2-\lambda R)N}.
+\end{equation}
+\bi{给定 $c>0$，只需 $R>(C/2+c)/\lambda$ 即得 $\mx E<2^{-cN}$。这一点取 $t=1$ 就已成立。\chref{comparison} 取更多层，是为了控制中心上不同张量的排列数。}{Given $c>0$ we obtain $\mx E<2^{-cN}$ as soon as $R>(C/2+c)/\lambda$. Even $t=1$ suffices here. The extra layers in \chref{comparison} will help us count arrangements of different tensors at the centers.}
+
+\sct{fluxdefinition}{方向与通量}{Directional sums and flux}
+\defin{fluxdef}{边界通量}{Boundary flux}
+\bi{将位置统一除以 $R$，令 $p_j=\pi(y)/R$ 为端口 $j=(\nu,y,x)$ 的位置。按 \citeppr{atg}{22}{\textit{Arithmetic tensor geometry}, \S7} 的归一化，取 $g_\theta=(\cos\theta,\sin\theta)$，定义}{Divide all positions by $R$, so that $p_j=\pi(y)/R$ is the position of port $j=(\nu,y,x)$. With the normalization of \citeppr{atg}{22}{\textit{Arithmetic tensor geometry}, \S7}, put $g_\theta=(\cos\theta,\sin\theta)$ and define}
+\begin{equation}\label{eq:flux}
+ W(g)=\sum_{j\in I_g}r_j\,g\cdot p_j,\qquad
+ F=\int W(g)\,\dd\sigma(g)=\frac12\int_0^{2\pi} W(g_\theta)\,\dd\theta.
+\end{equation}
+\bi{这里 $\sigma$ 的总质量为 $\pi$。这个常数的选择使 $\int(g\cdot v)_+\,\dd\sigma(g)=\nr v$，只需以 $v$ 为极轴，对余弦的正部积分即得。}{The measure $\sigma$ has mass $\pi$. The normalization gives $\int(g\cdot v)_+\,\dd\sigma(g)=\nr v$, as one sees by taking $v$ as polar axis and integrating the positive part of the cosine.}
+
+\exmp{cube34}{直角三角形上的反向投影}{Opposite projections of a right triangle}
+\bi{在 \rref{eightcentre} 中取 $a=(3,0), b=(0,4), c=(0,0)$，仍取 $R=2,t=1$。沿 $g=(2,1)/\sqrt5$ 投影，三点的投影分别为 $6/\sqrt5,4/\sqrt5,0$。故 $I_g$ 取 $b,c$ 两类，$I_{-g}$ 取 $a,b$ 两类。校验 $y=(i,j,k)$ 的投影为 $(6i+4j)/(2\sqrt5)$。}{In \rref{eightcentre} set $a=(3,0), b=(0,4), c=(0,0)$ and keep $R=2,t=1$. The projections along $g=(2,1)/\sqrt5$ are $6/\sqrt5,4/\sqrt5,0$, respectively. Thus $I_g$ uses types $b,c$ and $I_{-g}$ uses types $a,b$. The projection of check $y=(i,j,k)$ is $(6i+4j)/(2\sqrt5)$.}
+
+\bi{从 \rref{eightcentre} 右半表读出 $a$ 型边界端口的坐标，第一坐标为一的有七个，为二的有四个，和为十五。由对称性得其余两行。}{The right half of the table in \rref{eightcentre} lists the positions of the boundary ports of type $a$. Seven first coordinates are one and four are two, giving fifteen in all. Symmetry supplies the other rows.}
+\begin{ctable}{cccccc}
+\toprule
+\bi{类型}{Type}&\bi{个数}{Count}&$\sum i$&$\sum j$&$\sum k$&$\sum(6i+4j)$\\\midrule
+$a$&11&15&23&23&182\\
+$b$&11&23&15&23&198\\
+$c$&11&23&23&15&230\\\bottomrule
+\end{ctable}
+\[
+ W(g)=\frac{198+230}{2\sqrt5}\log5,\qquad
+ W(-g)=-\frac{182+198}{2\sqrt5}\log5.
+\]
+\bi{两式相加，$b$ 型端口的贡献相消，余下 $24\log5/\sqrt5$。恰好是八个中心各贡献一个缩小一半的投影宽度，再乘 $\log5$。若反向时不改变输入集，两式之和就恒为零。}{Adding cancels the ports of type $b$ and leaves $24\log5/\sqrt5$. This is exactly eight times the projection width at half scale, multiplied by $\log5$. Keeping the input set fixed upon reversing direction would give zero every time.}
+
+\begin{diagram}{沿 $g$ 的投影。两次选取的极点正好是投影区间的两端。}{Projection along $g$. The two choices of extreme site give the endpoints of the interval.}
+\begin{scope}[x=.75cm,y=.75cm]
+\draw[ink,thick] (0,0) node[left] {$c$} -- (3,0) node[right] {$a$} -- (0,4) node[left] {$b$} --cycle;
+\draw[slate,dashed] (0,0)--(1,-2) (3,0)--(3.4,-.8) (0,4)--(2.6,-1.2);
+\draw[sea,very thick,->] (.75,-2.125)--(4.7,-.15) node[right] {$g$};
+\foreach \x/\y/\lb in {1/-2/c,2.6/-1.2/b,3.4/-.8/a}{
+\fill[brick] (\x,\y) circle (2.7pt) node[below right] {$\lb$};}
+\end{scope}
+\begin{scope}[shift={(6.25,.55)}]
+\draw[slate] (0,0)--(5.05,0);
+\foreach \x/\lab/\v in {0/c/0,3/b/4,4.5/a/6}{
+\fill[ink] (\x,0) circle(1.6pt) node[above=2pt] {$\lab$} node[below=2pt] {$\v$};}
+\draw[brick,thick,->] (.15,1.08)--(4.5,1.08) node[midway,above] {$g$};
+\draw[sea,thick,<-] (0,-1.08)--(4.35,-1.08) node[midway,below] {$-g$};
+\node[anchor=west] at (4.76,.08) {$\sqrt5\,g\cdot x$};
+\end{scope}
+\end{diagram}
+
+\sct{widthpair}{宽度恒等式}{The width identity}
+\thm{widthid}{正反方向的投影和}{Pairing opposite directions}
+\bi{对任意有限中心集，以 $n$ 表示各层中心总数。记 $w_I(g)=\max_{x\in I}g\cdot x-\min_{x\in I}g\cdot x$。除投影相等的分界方向外，}{For an arbitrary finite set of centers let $n$ denote the total number in all layers. Write $w_I(g)=\max_{x\in I}g\cdot x-\min_{x\in I}g\cdot x$. In every direction without ties,}
+\begin{equation}\label{eq:widthpair}
+ W(g)+W(-g)=\frac nR\sum_\nu w_{I_\nu}(g)\log d_\nu .
+\end{equation}
+\begin{pf}
+\bi{只看一层中的一个因子，略去下标 $\nu$。设校验节点集为 $\mathcal A$，投影最大、最小的地点为 $x_+,x_-$。先将每个校验的 $k-1$ 个输入全部计入，再减去由中心提供的内部输入，便得到这个因子在边界上的贡献}{Consider one factor in one layer and suppress $\nu$. Let $\mathcal A$ denote the set of checks, and $x_+,x_-$ the sites of maximum and minimum projection. Count all $k-1$ inputs at each check, then subtract those supplied internally by the centers. The contribution from this factor is}
+\[
+ \frac{RW_I(g)}{\log d}
+ = (k-1)\sum_{y\in\mathcal A}g\cdot\pi(y)
+     -\sum_{o\in\mathcal B}\sum_{x\in I\setminus\{x_+\}}g\cdot(\pi(o)+x).
+\]
+\bi{每个校验的所有端口都在同一地点，故第一项在反向时只变号。第二项中，单个中心连同负号给出}{All ports of a check are at the same position, so the first term simply changes sign under reversal. The contribution of a single center to the second term, including its sign, is}
+\[
+       g\cdot x_+ -\sum_{x\in I}g\cdot x-(k-1)g\cdot\pi(o).
+\]
+\bi{反向时后两项抵消，首项与反向的首项之和是 $g\cdot(x_+-x_-)=w_I(g)$。对各中心、因子和层求和即可。}{On reversal the last two terms cancel, and the first terms add to $g\cdot(x_+-x_-)=w_I(g)$. Sum over centers, factors and layers.}
+\end{pf}
+\cor{fluxvalue}{边界通量公式}{The boundary flux formula}
+\bi{在平面上，令 $w=\sum_\nu\D(I_\nu)\log d_\nu$。则 $F=nw/R$。特别地，对 $t$ 层的立方体有}{In the plane set $w=\sum_\nu\D(I_\nu)\log d_\nu$. Then $F=nw/R$. In particular, for a cube with $t$ layers,}
+\begin{equation}\label{eq:FN}
+                           \boxed{F=Nw.}
+\end{equation}
+\begin{pf}
+\bi{将 \eq{flux} 的后半圈与前半圈配对。由 \eq{widthpair} 和 Cauchy 公式 \eq{width}，}{Pair the two semicircles in \eq{flux}. By \eq{widthpair} and Cauchy’s formula \eq{width},}
+\[
+ \begin{aligned}
+ F&=\tfrac12\int_0^\pi\bigl(W(g_\theta)+W(-g_\theta)\bigr)\,\dd\theta\\
+  &=\frac{n}{2R}\sum_\nu\log d_\nu
+        \int_0^\pi w_{I_\nu}(g_\theta)\,\dd\theta
+   =\frac nR\sum_\nu\D(I_\nu)\log d_\nu .
+ \end{aligned}
+\]
+\bi{对立方体，$n/R=N$。}{For the cube $n/R=N$.}
+\end{pf}
+\bi{在 \rref{cube34} 中，$N=4$，故 $F=24\log5$。也可从表中直接看出。以 $a$ 为最大点时，两行输入的坐标和为 $(46,38,38)$。一般为 $(38,38,38)+8e_{x_+}$。第一项投影后整圈积分为零。第二项除以二，正反配对恰得四倍宽度。}{In \rref{cube34}, $N=4$, so $F=24\log5$. The table gives a direct check. For $a$ maximal, the two input rows sum to $(46,38,38)$. In general the sum is $(38,38,38)+8e_{x_+}$. The projection of the constant part integrates to zero. Divide the remaining term by two and pair opposite directions to get four times the width.}
+
+\sct{maximalinput}{输入集的极值性质}{Extremal input sets}
+\bi{在 \rref{onecentre} 中有十二个输入集，\rref{latticeorder} 却至多给出三个。这些选择为何已经足够？}{The six-port tensor of \rref{onecentre} has twelve input sets. \rref{latticeorder} gives at most three. Why do so few suffice?}
+
+\prop{maxinput}{逐方向的极大性}{Maximality in each direction}
+\bi{保持格点网络的端口和位置不变，允许作带符号的基置换。在任一无并列的方向 $g$ 上，每个输入集 $K$ 都满足}{Keep the ports and positions of the lattice network fixed, allowing signed basis permutations. For a direction $g$ without ties, every input set $K$ satisfies}
+\[
+                \sum_{j\in K}r_j\,g\cdot p_j\le W(g).
+\]
+\bi{等号成立当且仅当在每个投影高度上，$K$ 与 $I_g$ 所选端口的总权重相等。}{Equality holds precisely when $K$ and $I_g$ select equal total weights at each projection height.}
+\begin{pf}
+\bi{取实数 $h$，令 $J_h=\{j:g\cdot p_j>h\}$。先看 $I_g\cap J_h$ 上的输入能否决定 $J_h$ 的全部指标。校验 $y$ 若从中心 $o=y-e_x$ 取得一项输入，决定该项的校验为 $y'=o+e_{x_\nu}$，而}{Fix $h$ and let $J_h=\{j:g\cdot p_j>h\}$. We claim that the inputs on $I_g\cap J_h$ determine all labels on $J_h$. If check $y$ takes an input from center $o=y-e_x$, this input is determined by check $y'=o+e_{x_\nu}$, and}
+\[
+          g\cdot\frac{\pi(y')-\pi(y)}R
+            =\frac{g\cdot(x_\nu-x)}R>0.
+\]
+\bi{因而按高度递减求解高于 $h$ 的校验就够了。此处用到了中心张量的因子分解，各因子可以分开求解。各端口上的置换可逆，符号不影响支集。}{Thus it suffices to visit the checks above $h$ in descending order. Here we use the factorization at a center to solve separately for each factor. Port permutations are invertible and signs do not change the support.}
+
+\bi{记 $\Omega=\supp T_\partial$，$U_h(K)=\sum_{j\in K\cap J_h}r_j$。任意指定 $I_g\cap J_h$ 上的指标，补齐其余输入即可延拓到支集。结合唯一性，得到下面的等式。对 $K\cap J_h$ 也可自由指定，故}{Put $\Omega=\supp T_\partial$ and $U_h(K)=\sum_{j\in K\cap J_h}r_j$. Every assignment on $I_g\cap J_h$ extends to the support by filling in the other inputs. Together with uniqueness on the upper set this gives the equality below. Since $K\cap J_h$ also admits arbitrary assignments,}
+\begin{equation}\label{eq:upperbits}
+          U_h(K)\le\log |p_{J_h}(\Omega)|=U_h(I_g).
+\end{equation}
+\bi{把不同的投影高度列为 $s_1<\cdots<s_m$。每个输入集的总权重均为 $A$，故}{List the distinct heights as $s_1<\cdots<s_m$. Every input set has weight $A$, so}
+\[
+   \sum_{j\in K}r_j\,g\cdot p_j
+     =s_1A+\sum_{i=1}^{m-1}(s_{i+1}-s_i)U_{s_i}(K).
+\]
+\bi{各相邻高度差为正，故在 $I_g$ 处达到最大值。等号要求各阈值的总权重都相同，逐层相减即得结论。}{All successive differences are positive. The maximum is therefore attained by $I_g$. Equality forces equality at every threshold. Subtract consecutive totals to obtain the stated criterion.}
+\end{pf}
+\bi{再看 \rref{cube34}，把高度乘以 $2\sqrt5$。高于二十五的节点只有 $321,322$，各有两个边界输入。高于二十三的还包括 $231,232$，共八个端口，六个输入。其中}{In \rref{cube34} multiply heights by $2\sqrt5$. Only $321,322$ lie above twenty-five, each with two boundary inputs. Above twenty-three we also find $231,232$, giving eight ports and six inputs in all. In particular}
+\[
+      x_{221}=-b_{321}-c_{321},\qquad
+      a_{231}=b_{321}+c_{321}-c_{231}.
+\]
+\bi{将末坐标一换为二得到另一组独立的方程。因此八个端口的投影恰有 $5^6$ 种取值。任取七个必包含完整的一组，无法独立指定。另一方面，可以用 $a_{231}$ 换出 $c_{231}$，原输入仍能唯一恢复。这两个端口同地，故极大输入集未必唯一。}{Replacing the final coordinate one by two gives a second independent system. The projection onto the eight ports takes exactly $5^6$ values. Any seven ports contain an entire dependent group. Yet we can substitute $a_{231}$ for $c_{231}$ and still recover the original inputs. Both ports are at the same position, so the maximizing set need not be unique.}
+
+\sct{netmove}{端点位置的扰动}{Perturbing terminal positions}
+\bi{立方体中每个坐标缩放后都在 $[0,2]$ 中，故所有 $p_j$ 均落在一个与 $R$ 无关的有界集内。选定这个集合的有限 $\delta$ 网，将每个端口移到相距不超过 $\delta$ 的网点。即使移到同一点，端口仍保留各自的指标。}{Each scaled coordinate of a check in the cube belongs to $[0,2]$. Thus the positions $p_j$ stay in a bounded set independent of $R$. Choose a finite $\delta$-net in this set and move each port to a net point within distance $\delta$. Ports that come to coincide retain separate labels.}
+
+\bi{仍沿用原来的方向分区及输入集。由 \xref{fluxmove}，通量的改变量至多为 $\delta B\le\delta CN$。移动后无须再证极大性。若要在每个中心再添几个二点对角因子，可先定好新增的地点与维数，再取 $R$ 趋于无穷。每加一个二元指标，$w$ 增加两点间的距离，$F$ 就增加这个距离的 $N$ 倍。}{Keep the original partition of directions and the original input sets. By \xref{fluxmove} the flux changes by at most $\delta B\le\delta CN$. Maximality at the new positions is unnecessary. We can also add two-site diagonals at each center by fixing the extra sites and dimensions before sending $R$ to infinity. Each binary label adds its distance to $w$ and $N$ times its distance to $F$.}
+
+\exercises{flux}
+\task{fluxhole}{\bi{任意删去一些中心及不再邻接中心的校验，余下 $m$ 个中心。证明 $F=mw/R$。是否仍有 $A=O(R^{r-1})$？}{Delete some centers and all checks left without a neighbor. If $m$ centers remain, prove $F=mw/R$. Must we still have $A=O(R^{r-1})$?}}{\bi{\rref{widthid} 对任何中心集成立，积分即得。反之在二元二点模型中，$R$ 为偶数时只留第一坐标为奇数的中心。它们互不相邻，每个中心各成一路，故 $A=R^2/2$。}{Integrate \rref{widthid}, valid for arbitrary sets of centers. In the two-site binary model with $R$ even, keep only centers whose first coordinate is odd. Each has a path to itself, so $A=R^2/2$.}}
+\task{fluxmiddle}{\bi{若 $b$ 在 $a,c$ 之间，把三元校验改成 $j_a+j_c=f(j_b)$，其中 $f$ 任意。证明宽度恒等式仍成立。直接删去中间端口又如何？}{For $b$ strictly between $a,c$ change the ternary check to $j_a+j_c=f(j_b)$ with arbitrary $f$. Prove the width identity still holds. What if the middle port is deleted?}}{\bi{极大点总在两端之一，给定另外两项必能唯一求出它，输入数也不变。删去 $b$ 会改变局部空间与支集。虽然宽度相等，原空间上的误差估计仍须另行处理。}{The maximizing site is an endpoint. Its label is uniquely determined by the other two, with the same input count. Deleting $b$ changes the local space and support. Equality of widths alone says nothing about errors on the original space.}}
+\task{fluxmove}{\bi{保持 $I_g$，令 $p_j\mapsto p_j+v_j$。证明共同平移不改变通量，且一般有 $|F'-F|\le\sum_j r_j\nr{v_j}$。}{Keeping $I_g$, move $p_j\mapsto p_j+v_j$. Show that common translations preserve flux and that in general $|F'-F|\le\sum_j r_j\nr{v_j}$.}}{\bi{共同平移使 $W$ 增加 $A\,g\cdot v$，整圈积分为零。任意方向子集上，投影积分介于负部与正部的积分之间，即介于 $-\nr{v_j}$ 和 $\nr{v_j}$ 之间。逐项加权求和。}{A translation adds $A\,g\cdot v$ to $W$ with zero integral. Over any subset of directions the projection integral lies between the integrals of its negative and positive contributions, namely $-\nr{v_j}$ and $\nr{v_j}$. Multiply by the weights and sum.}}
+\task{binaryflux}{\bi{直接用 \eq{flux} 计算连接 $x,y$ 的二点二元对角张量的通量，并与 \eq{width} 的归一化比较。}{Compute the flux of a binary diagonal on $x,y$ directly from \eq{flux}. Compare the normalization with \eq{width}.}}{\bi{平移一端至零，另一端至 $v=y-x$。取较大投影作输入，$\int_0^{2\pi}(g_\theta\cdot v)_+\,\dd\theta=2\nr v$，故用 $\dd\theta/2$ 得 $\nr v$。\eq{width} 则对投影长度的绝对值积分，须再除以二。}{Translate the endpoints to zero and $v=y-x$. Use the greater projection as input. Since $\int_0^{2\pi}(g_\theta\cdot v)_+\,\dd\theta=2\nr v$, integration against $\dd\theta/2$ gives $\nr v$. In \eq{width} one integrates the full absolute projection and divides by a further two.}}

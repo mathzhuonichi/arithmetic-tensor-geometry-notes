@@ -1,0 +1,137 @@
+\ch{crt}{中国剩余定理与张量限制}{The Chinese remainder theorem and tensor restriction}
+
+\bi{能否找到一个整数，除以 $6,10,15$ 的余数依次为 $5,3,8$？这三个模数并不两两互素。先把每个同余式拆成两条素数模的同余式，排成下表。}{Can an integer have remainders $5,3,8$ on division by $6,10,15$, respectively? The moduli are not pairwise coprime. Split each of the three congruences into two congruences with prime moduli.}
+
+\[
+\begin{array}{c|ccc}
+ &\bmod\,2&\bmod\,3&\bmod\,5\\ \hline
+ A:\ 5\bmod6&1&2&\\
+ B:\ 3\bmod10&1&&3\\
+ C:\ 8\bmod15&&2&3
+\end{array}
+\]
+\bi{每列的两个数都相等，余下的问题是解 $x\equiv1\pmod2$、$x\equiv2\pmod3$、$x\equiv3\pmod5$。答案是 $23\bmod30$。一般地，$(a,b,c)$ 是某个整数模 $6,10,15$ 的余数，当且仅当}{The two entries in each column agree. This leaves $x\equiv1\pmod2$, $x\equiv2\pmod3$, $x\equiv3\pmod5$, with solution $23\bmod30$. In general, a triple $(a,b,c)$ arises in this way precisely when}
+\begin{equation}\label{eq:CRT}
+ a\equiv b\bmod 2,\qquad a\equiv c\bmod 3,\qquad b\equiv c\bmod 5 .
+\end{equation}
+\bi{事实上，映射 $x\mapsto (x\bmod2,x\bmod3,x\bmod5)$ 在 $\Z/30\Z$ 上是单射，因为同时被 $2,3,5$ 整除的数必被 $30$ 整除。两边各有 $30$ 个元素，单射也就是双射。这就证明了充分性。图中每条边的数字是沿该边共用的余数的取值数。}{Indeed, the map $x\mapsto (x\bmod2,x\bmod3,x\bmod5)$ on $\Z/30\Z$ is injective since divisibility by $2,3,5$ implies divisibility by $30$. There are $30$ elements on either side, so the map is bijective. This proves sufficiency. The number on an edge in the figure counts the possible values of the shared residue.}
+
+\begin{diagram}{左图只保留余数。右图把原数也记录下来，同色的三条支线共用一个指标。}{Left, only the residues remain. Right, the original integer is recorded as well. Each three-armed junction carries one common label.}
+\foreach \shift in {0,6.15}{
+\begin{scope}[shift={(\shift,0)}]
+ \coordinate (a) at (0,0); \coordinate (b) at (3.7,0); \coordinate (c) at (1.85,2.28);
+ \ifdim\shift pt=0pt
+ \draw[sea,very thick] (a)--node[below] {$2$}(b);
+ \draw[brick,very thick] (a)--node[above left] {$3$}(c);
+ \draw[refblue,very thick] (b)--node[above right] {$5$}(c);
+ \else
+ \coordinate (x) at (1.85,.78);
+ \foreach \u/\v/\w/\col/\val in {a/b/{1.85,.18}/sea/2,a/c/{1.02,1.05}/brick/3,b/c/{2.68,1.05}/refblue/5}{
+ \draw[\col,thick] (\u)--(\w)--(\v) (\w)--(x);
+ \fill[\col] (\w) circle(2pt);}
+ \node[below] at (1.85,0) {$2$}; \node[above left] at (.9,1.12) {$3$};
+ \node[above right] at (2.8,1.12) {$5$};
+ \node[draw=ink,fill=white,inner sep=1.2pt] at (x) {$X$};
+ \fi
+ \foreach \v/\name/\pos in {a/A/left,b/B/right,c/C/above}{\fill[ink] (\v) circle(2pt) node[\pos] {$\name$};}
+\end{scope}}
+\end{diagram}
+
+\sct{coordinates}{有限关系的指示张量}{Indicator tensors of finite relations}
+\bi{设 $K$ 为域，$E$ 为有限集。空间 $K^E$ 的标准基记为 $(e_i)_{i\in E}$。两个列向量 $u,v$ 的外积是矩阵 $uv^{\mathsf T}$，其 $(i,j)$ 元为 $u_iv_j$。同样，由三个向量可作出数组 $(u_i v_j w_k)$，称为\term{简单张量}{simple tensor}，记作 $u\ten v\ten w$。}{Let $K$ be a field and $E$ a finite set. Write $(e_i)_{i\in E}$ for the standard basis of $K^E$. The outer product of two columns $u,v$ is the matrix $uv^{\mathsf T}$ with entries $u_iv_j$. With three columns the analogous array $(u_iv_jw_k)$ is called a \term{简单张量}{simple tensor} and is denoted by $u\ten v\ten w$.}
+
+\bi{任意三阶张量在这组基下的展开式为}{An arbitrary three-tensor has the unique expansion}
+\[
+                T=\sum_{i,j,k}T_{ijk}\,e_i\ten e_j\ten e_k .
+\]
+\bi{右端的系数可以任取。这就得到了有限维张量积的坐标表示。若 $\mathcal R\subset E_1\times E_2\times E_3$ 是一个关系，令 $T_{ijk}=\mathbf1_{(i,j,k)\in\mathcal R}$，所得的 $T$ 称为 $\mathcal R$ 的\term{指示张量}{indicator tensor}。因子数更多时定义相同。}{The coefficients are arbitrary. This is the coordinate description of the tensor product of finite-dimensional spaces. For a relation $\mathcal R\subset E_1\times E_2\times E_3$, taking $T_{ijk}=\mathbf1_{(i,j,k)\in\mathcal R}$ gives its \term{指示张量}{indicator tensor}. The definition works with any number of factors.}
+
+\defin{shared}{共享指标与对角张量}{Shared labels and diagonal tensors}
+\bi{把一个有限集 $S$ 看成因子的标号集，称它的元素为点。给定非空子集 $I\subseteq S$，令}{Index the factors by a finite set $S$ whose elements we call sites. For a nonempty subset $I\subseteq S$ put}
+\[
+ D_I(d)=\sum_{i=1}^d\bt_{x\in I}e_i,\qquad d\ge1.
+\]
+\bi{未列出的位置带一维因子 $1$。两点间的 $D_{AB}(d)$ 是单位矩阵，画成标有 $d$ 的线。三个点共用一个指标时，$D_{ABC}(d)$ 只有 $i=j=k$ 的项取值一。指标从 $0$ 或 $1$ 开始仅是编号的差别。}{Sites outside $I$ carry a trivial factor $1$. The two-site tensor $D_{AB}(d)$ is the identity matrix, drawn as a wire marked $d$. For $D_{ABC}(d)$ the only nonzero entries are the ones with $i=j=k$, each equal to one. Numbering labels from zero or one is immaterial.}
+
+\bi{在同一点有两个指标时，用有序对作新指标，把 $e_i\ten e_j$ 写成 $e_{(i,j)}$。以后两个张量相乘，总是先作张量积，再合并同一点上的因子。例如 $D_I(m)\ten D_I(n)$ 经重编号后就是 $D_I(mn)$。}{When two indices occur at a site we use the ordered pair as a single index and write $e_i\ten e_j=e_{(i,j)}$. In multiplying tensors we always regroup the factors at each site. Thus $D_I(m)\ten D_I(n)$ becomes $D_I(mn)$ after relabeling.}
+
+\exmp{crttriangle}{同余关系的三角形分解}{Triangle factorization of a congruence relation}
+\bi{在 \eq{CRT} 成立处填 $1$，其余填 $0$。把 $a,b,c$ 分别改记为 $(u,v)$、$(u,w)$ 和 $(v,w)$。其中 $u,v,w$ 的取值数依次为 $2,3,5$。左图的表就成为}{Put $1$ where \eq{CRT} holds and $0$ elsewhere. In the three residue spaces use the pair labels $(u,v),(u,w),(v,w)$, with $2,3,5$ choices for $u,v,w$. The left-hand array becomes}
+\begin{equation}\label{eq:triangle}
+ \sum_{u,v,w}e_{(u,v)}\ten e_{(u,w)}\ten e_{(v,w)}
+  = D_{AB}(2)\ten D_{AC}(3)\ten D_{BC}(5).
+\end{equation}
+\bi{若保留原数，还要在 $X$ 处添上指标 $(u,v,w)$。右图的张量就是 $D_{XAB}(2)\ten D_{XAC}(3)\ten D_{XBC}(5)$。两个张量各有 $30$ 个非零系数。}{Keeping the original integer adds a factor $X$ indexed by $(u,v,w)$. Thus the right-hand tensor is $D_{XAB}(2)\ten D_{XAC}(3)\ten D_{XBC}(5)$. Each tensor has $30$ nonzero coefficients.}
+
+\sct{restrict}{局部线性映射与张量收缩}{Local linear maps and tensor contraction}
+\defin{restriction}{局部限制}{Local restriction}
+\bi{若有线性映射 $A_x:V_x\to W_x$ 使}{Given linear maps $A_x:V_x\to W_x$ with}
+\[
+               T'=\Big(\bt_{x\in S}A_x\Big)T ,
+\]
+\bi{就称 $T'$ 是 $T$ 的一个\term{限制}{restriction}，记作 $T'\le_K T$。若二者互为限制，就称它们等价。}{we call $T'$ a \term{限制}{restriction} of $T$ and write $T'\le_K T$. Two tensors are equivalent if each is a restriction of the other.}
+
+\bi{在上例中，取 $A_X e_x=1$，其余映射取恒等，左图的张量就是右图的一个限制。一般地，把基向量映到零相当于删去一张切片，把几个基向量映到同一个基向量相当于将相应的切片相加。}{In our example, take $A_Xe_x=1$ and use identity maps elsewhere. This exhibits the tensor on the left as a restriction of the one on the right. Mapping a basis vector to zero deletes a slice. Mapping several basis vectors to the same basis vector adds their slices.}
+
+\bi{同一点的两个指标可以一起\term{收缩}{contract}，例如取 $e_i\ten e_j\mapsto\mathbf1_{i=j}$。若分居两点，分别取两个线性泛函，只能得到 $a_i b_j$。因为这个矩阵的秩至多为一，当 $d>1$ 时就不能实现上述收缩。}{At a single site we can \term{收缩}{contract} two indices, for instance by $e_i\ten e_j\mapsto\mathbf1_{i=j}$. At distinct sites a pair of linear forms yields only $a_i b_j$. The resulting matrix has rank at most one, so it cannot realize the same contraction when $d>1$.}
+
+\exmp{projectdiagonal}{取矩阵的对角部分}{Projection onto the diagonal}
+\bi{取 $2\times2$ 矩阵 $M$ 的对角部分是线性运算，却不能写成 $M\mapsto AMB\topm$。将它作用于全一矩阵 $J$，秩就从一变为二。若另有一个两点共享的二元指标，倒可以用}{Taking the diagonal part of a $2\times2$ matrix $M$ is a linear operation. It cannot have the form $M\mapsto AMB\topm$, since it raises the rank of the all-ones matrix $J$ from one to two. A binary index shared between the two sites suffices, however. Write}
+\[
+       \diag(M_{00},M_{11})= E_{00}ME_{00}+E_{11}ME_{11}.
+\]
+\bi{在两个点都取 $u\ten e_i\mapsto E_{ii}u$，作用于 $M\ten D_{AB}(2)$，就得到右边。再由 $J$ 的例子可知，辅助矩阵的秩至少是二。}{Apply $u\ten e_i\mapsto E_{ii}u$ at both sites to $M\ten D_{AB}(2)$. This gives the expression on the right. The test matrix $J$ shows that every auxiliary matrix that works has rank at least two.}
+
+\bi{把每个实数换成它的正部，虽对每列用同一规则，却会把 $(1,-1)\topm(1,-1)$ 变成 $I_2$。若只在简单张量上规定这种操作，就连 $1\ten1=(-1)\ten(-1)$ 的两种写法也给出不同结果。一般情形由以下命题说明。}{Replacing every real entry by its positive part follows the same rule in every column, yet it takes $(1,-1)\topm(1,-1)$ to $I_2$. Trying to act on the first factor of a simple tensor runs into an even earlier difficulty. The two expressions in $1\ten1=(-1)\ten(-1)$ give different answers.}
+
+\prop{inducedlinear}{单个因子上的诱导映射}{Maps induced on one factor}
+\bi{设 $V\ne0$。集合映射 $f:U\to U'$ 诱导加法群同态 $\Phi:U\ten_K V\to U'\ten_K V$，满足 $\Phi(u\ten v)=f(u)\ten v$，当且仅当 $f$ 是 $K$ 线性映射。这样的同态若存在，必唯一。}{Let $V\ne0$. A map of sets $f:U\to U'$ induces an additive homomorphism $\Phi:U\ten_K V\to U'\ten_K V$ with $\Phi(u\ten v)=f(u)\ten v$ if and only if $f$ is $K$-linear. Such a homomorphism is unique when it exists.}
+\begin{pf}
+\bi{固定 $v\ne0$，取 $\ell(v)=1$。将 $\Phi$ 作用于}{Fix $v\ne0$ and choose a linear form with $\ell(v)=1$. Apply $\Phi$ to}
+\[
+ (u+w)\ten v=u\ten v+w\ten v,\qquad (au)\ten v=u\ten(av).
+\]
+\bi{再以 $\ell$ 收缩第二因子，便得可加性与齐次性。反之可取 $f\ten\id_V$。简单张量生成整个加法群，故唯一。}{Contracting the second factor with $\ell$ gives additivity and homogeneity. Conversely take $f\ten\id_V$. Simple tensors generate the additive group, giving uniqueness.}
+\end{pf}
+
+\prop{move}{利用二点对角张量传递指标}{Transfer by a two-site diagonal}
+\bi{若 $A$ 处有一个 $d$ 维指标，与 $D_{AB}(d)$ 相乘后就能将这个指标完整地移到 $B$ 处。}{An index of dimension $d$ at $A$ can be moved intact to $B$ after tensoring with $D_{AB}(d)$.}
+\begin{pf}
+\bi{在 $A$ 处收缩。对一个基向量，运算为}{Contract at $A$. On one basis vector the map is}
+\[
+      e_i\ten\sum_j e_j\ten e_j\longmapsto
+                      \sum_j\mathbf1_{i=j}e_j=e_i .
+\]
+\bi{对 $A$ 处的标准基逐个验证，结论由线性性即得。}{This is the identity on the given basis and hence on the entire space.}
+\end{pf}
+
+\bi{这里还可以只施行 $e_i\ten e_j\mapsto\mathbf1_{i=j}e_i$，这样 $A$ 留下一份，$B$ 也得到一份。它把 $\sum_i a_i e_i$ 送到 $\sum_i a_i e_i\ten e_i$，通常不等于 $(\sum_i a_i e_i)^{\ten2}$。所复制的是一个基指标。}{If we use $e_i\ten e_j\mapsto\mathbf1_{i=j}e_i$ instead, $A$ keeps one copy and $B$ gets another. This sends $\sum_i a_i e_i$ to $\sum_i a_i e_i\ten e_i$, usually different from $(\sum_i a_i e_i)^{\ten2}$. It is a basis label that is copied.}
+
+\ifdefined\ATGEnglish\Needspace{36\baselineskip}\fi
+\sct{cut}{张量的矩阵化与平坦秩}{Matrix flattenings and flattening rank}
+\bi{设 $J$ 是 $S$ 的非空真子集。把 $J$ 中的指标合成行指标，其余指标合成列指标。所得矩阵的秩 $r_T(J)$ 称为 $T$ 关于这一二分的\term{平坦秩}{flattening rank}（flattening rank）。对于三阶张量，依次以各单个指标为行指标，所得三个秩组成的有序三元组称为多线性秩。}{Let $J$ be a nonempty proper subset of $S$. Combine the indices in $J$ into a row index and the remaining ones into a column index. The resulting matrix is a \emph{flattening}. Its rank $r_T(J)$ is the \emph{flattening rank} of $T$ for this bipartition. For a three-way tensor, the ordered triple of ranks obtained by taking each index in turn as the row index is the multilinear rank.}
+
+\bi{矩阵的局部限制形如 $M\mapsto AMB\topm$，故秩不会增大。反过来，秩为 $r$ 的矩阵经初等行列变换，可化为在 $I_r$ 上补零行、零列所得的矩阵。因此它能限制到任一秩不超过 $r$ 的矩阵。}{For matrices a restriction has the form $M\mapsto AMB\topm$, so rank cannot increase. Conversely, elementary row and column operations reduce any matrix of rank $r$ to $I_r$ padded with zero rows and columns. It therefore restricts to every matrix of rank at most $r$.}
+
+\prop{cut}{平坦秩的单调性与乘法性}{Monotonicity and multiplicativity of flattening rank}
+\bi{若 $T'\le_K T$，则每个 $J$ 都满足 $r_{T'}(J)\le r_T(J)$。若 $Y=\bt_\nu D_{I_\nu}(d_\nu)$，则}{If $T'\le_K T$, then $r_{T'}(J)\le r_T(J)$ for every $J$. For $Y=\bt_\nu D_{I_\nu}(d_\nu)$,}
+\begin{equation}\label{eq:cut}
+         r_Y(J)=\prod_{\nu:\, I_\nu\cap J\ne\varnothing,\ I_\nu\cap J^c\ne\varnothing}d_\nu .
+\end{equation}
+\begin{pf}
+\bi{将各侧的局部映射合并便得两个矩阵映射。一个共享指标若只在一侧出现，给出非零向量，秩为一。若横跨两侧，删除零行零列后得到单位矩阵。最后用 Kronecker 积的秩等于两秩之积，这由两矩阵同时各自化为单位块立刻可见。}{Group the maps on either side to obtain two matrix maps. A label confined to one side gives a nonzero vector of rank one. A crossing label gives an identity matrix after zero rows and columns are removed. Finally, ranks multiply under Kronecker product, as is clear after reducing both matrices to identity blocks.}
+\end{pf}
+\bi{在 \eq{triangle} 中，分别以 $A,B,C$ 为行指标，三个平坦秩依次为 $6,10,15$。再看图中的 $X$。把 $X$ 与 $A,B,C$ 分开，右图的秩为 $30$，左图补上一维的 $X$ 因子后秩只有一。可见忘去原数的映射虽然在余数组成的集合上可逆，却没有逐因子的逆映射。}{In \eq{triangle} the three singleton ranks are $6,10,15$. Flatten now across $X$ versus $A,B,C$. The rank on the right is $30$. On the left, with a one-dimensional factor at $X$, it is one. Forgetting the original integer is reversible as a map of sets, yet no collection of separate linear maps can reverse it.}
+
+\para{矩阵乘法张量}{The matrix multiplication tensor}
+\bi{在 \eq{triangle} 的 $A,C$ 两点分别取系数为 $P_{uv},Q_{vw}$ 的线性泛函。剩下的 $B$ 因子在 $(u,w)$ 处的系数为}{Contract the factors $A,C$ in \eq{triangle} against linear forms with coefficients $P_{uv},Q_{vw}$. The coefficient at $(u,w)$ in the remaining factor $B$ is}
+\[
+                         \sum_v P_{uv}Q_{vw}=(PQ)_{uw}.
+\]
+\bi{因此，模 $6,10,15$ 的余数关系经重编号恰好给出 $2\times3$ 与 $3\times5$ 矩阵的乘法张量。两个输入共用的模 $3$ 余数，正是矩阵乘法中的求和指标。}{Up to relabeling, the residue relation modulo $6,10,15$ is the tensor for multiplying a $2\times3$ by a $3\times5$ matrix. The residue modulo $3$, shared by the two inputs, is precisely the index summed out in matrix multiplication.}
+
+\exercises{crt}
+\task{primelevels}{\bi{记录 $x\bmod12,x\bmod18$ 以及原数 $x\bmod36$。按素数的每一位分解这个张量。}{Record $x\bmod12$, $x\bmod18$ and $x\bmod36$ itself. Factor the resulting tensor by prime-power digits.}}{\bi{用 $A,B,X$ 依次标记三个位置。最低二进制位和最低三进制位到处可见。再高一位分别只在 $X,A$ 及 $X,B$ 可见。得}{Call the sites $A,B,X$ in the stated order. The low binary and ternary digits occur everywhere. The next digit is shared on $X,A$ or $X,B$, respectively. This gives} $D_{XAB}(6)\ten D_{XA}(2)\ten D_{XB}(3)$.}
+\task{trianglecost}{\bi{要用三条边上的维数 $a,b,c$ 产生 $D_{ABC}(d)$。证明 $abc\ge d^{3/2}$，再给出 $abc=d^2$ 的构造。}{Produce $D_{ABC}(d)$ using edge dimensions $a,b,c$. Show $abc\ge d^{3/2}$ and construct a solution with $abc=d^2$.}}{\bi{三个平坦秩分别给出 $ab,bc,ca\ge d$，相乘开方即可。沿两条边各用一条 $d$ 维线，在公共端点把两个基指标相同的项留下并输出该指标，第三边只须一维。}{The cuts give $ab,bc,ca\ge d$. Multiply and take a square root. Use two $d$-dimensional wires meeting at a vertex. There keep equal pairs and output their label. The third edge needs dimension one.}}
+\task{middle}{\bi{将 $d$ 维指标经中间点传给另一点，在线的中间接入任意 $d$ 阶矩阵 $M$。写出结果坐标。}{Send a label through an intermediate point and insert a $d$ by $d$ matrix $M$ there. What are the output coordinates?}}{\bi{收缩两个线端的局部映射为 $e_i\ten e_j\mapsto M_{ij}$。所得为}{Use the contraction $e_i\ten e_j\mapsto M_{ij}$ on the two inner legs. The output is} $\sum_{i,j}M_{ij}e_i\ten e_j$\bi{。}{.}}
+\task{scalars}{\bi{说明素域上可加映射必线性。举例说明在 $\C$ 上可加性和齐次性互不蕴含。}{Prove that an additive map over a prime field is linear. Show by examples that over $\C$ neither additivity nor homogeneity implies the other.}}{\bi{有限素域中的标量都是整数的像。在 $\Q$ 上用 $qf((p/q)u)=pf(u)$。共轭可加却不复线性。令 $f(x,0)=x$，$y\ne0$ 时令 $f(x,y)=0$，则 $f$ 齐次，却不保持 $(1,0)+(0,1)$ 的和。}{In a finite prime field every scalar comes from an integer. Over $\Q$ use $qf((p/q)u)=pf(u)$. Conjugation is additive but fails complex homogeneity. Set $f(x,0)=x$ and, for $y\ne0$, set $f(x,y)=0$. Then $f$ is homogeneous and fails additivity on $(1,0)+(0,1)$.}}

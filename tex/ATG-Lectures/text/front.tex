@@ -1,0 +1,95 @@
+\input{text/cover}
+\backpart{guide}{引言\texorpdfstring{\quad}{ }从矩阵到三阶张量}{Introduction\texorpdfstring{\quad}{ }From matrices to three-tensors}
+
+\noindent\bi{给定两个同型矩阵 $U,D$，什么时候可以找到矩阵 $A,B$，使 $AUB^{\mathsf T}=D$？只须比较秩。必要性显然。反过来，把两个矩阵各自化成左上角为单位阵、其余元素全为零的标准形。若 $U$ 的秩较大，删去多余的几个对角元，再把 $D$ 变回原形即可。}{Given two matrices $U,D$ of the same size, when can we solve $AUB^{\mathsf T}=D$ for $A$ and $B$? The rank of $D$ cannot exceed that of $U$. This is the only condition. Reduce each matrix to a block of ones on the diagonal with zeros elsewhere. Erase the surplus ones in the normal form of $U$ and undo the changes of basis made on $D$.}
+
+\bi{现在给矩阵添一个下标。写 $e_{ijk}=e_i\ten e_j\ten e_k$，下标由 $0$ 起算。考虑两个 $d\times d\times d$ 的数组，其中 $d\ge3$，}{Add a third index. Write $e_{ijk}=e_i\ten e_j\ten e_k$, with indices starting at zero, and consider the following two arrays of size $d\times d\times d$, where $d\ge3$.}
+\[
+ U_d=\sum_{j=1}^{d-1}(e_{0jj}+e_{j0j}+e_{jj0}),\qquad
+ D_d=\sum_{j=0}^{d-1}e_{jjj}.
+\]
+\bi{能否在三个方向上各作一次线性变换，使}{Can we find three linear maps satisfying}
+\[
+             (A\ten B\ten C)U_d=D_d\,?
+\]
+\bi{以 $i$ 为行号，以 $(j,k)$ 为列号，两个矩阵都有 $d$ 个非零行，各行的支集互不相交。所以二者的秩都是 $d$。换用 $j$ 或 $k$ 作行号也一样。这三次秩的比较虽未解决问题，却说明 $A,B,C$ 必须都可逆。}{Take $i$ as row index and $(j,k)$ as column index. Each of the two matrices has $d$ nonzero rows with disjoint supports, and hence rank $d$. By symmetry the same holds for the other two choices of row index. The three rank tests do tell us something. All of $A,B,C$ would have to be invertible.}
+
+\bi{沿第一个方向取线性组合，系数为 $x_0,\ldots,x_{d-1}$。令 $v=(x_1,\ldots,x_{d-1})^{\mathsf T}$，所得的两个矩阵分别为}{Take a linear combination of the slices perpendicular to the first axis with coefficients $x_0,\ldots,x_{d-1}$. Writing $v=(x_1,\ldots,x_{d-1})^{\mathsf T}$, we obtain}
+\[
+ \begin{pmatrix}0&v^{\mathsf T}\\ v&x_0 I_{d-1}\end{pmatrix},
+ \qquad \diag(x_0,x_1,\ldots,x_{d-1}) .
+\]
+\bi{右边可以取到秩一的矩阵，左边却不能。若 $x_j\ne0$，其中 $j>0$，则左边有二阶子式 $-x_j^2$。若 $v=0$ 而 $x_0\ne0$，则秩为 $d-1$。可逆的 $A$ 只不过给线性组合换了一组参数，可逆的 $B,C$ 又不改变矩阵的秩。因此所求的变换不存在。}{The second family contains a matrix of rank one. The first contains none. If $x_j\ne0$ for some $j>0$, there is a minor of order two equal to $-x_j^2$. If $v=0$ and $x_0\ne0$, the rank is $d-1$. An invertible $A$ merely reparametrizes the family. Invertible $B$ and $C$ preserve the rank of each member. This proves that the equation has no solution.}
+
+\para{带有整除条件的逼近}{Approximation with a divisibility condition}
+\bi{假如只要求近似相等，刚才的证明还能用吗？一个秩二矩阵可以任意接近秩一矩阵。更麻烦的是，把数组的每个元素都改动一个偶整数，切片的秩还可能完全改变。仍以刚才的两个张量为例。}{How much of this argument survives an error in the equation? Matrices of rank two can approach a matrix of rank one. And changing entries by arbitrary even integers may alter the ranks of the slices beyond recognition. Here is one version of the problem in which we can still prove a separation.}
+
+\bi{取 $d=32$。把 $n$ 份张量的同名因子合并，记 $Z=(A\ten B\ten C)U_{32}^{\ten n}$，其中 $A,B,C$ 为任意 $32^n$ 阶复矩阵。若 $n\ge22$ 且 $2Z$ 的各项都是整数，则对任意同型整数张量 $G$ 有}{Take $d=32$. Group corresponding factors of $n$ copies and set $Z=(A\ten B\ten C)U_{32}^{\ten n}$ for arbitrary complex matrices of order $32^n$. If $n\ge22$ and $2Z$ has integral entries, then for every integral tensor $G$ of the same size,}
+\[
+       \big\|D_{32}^{\ten n}-Z-2^{31}G\big\|_{\mathrm F}
+               >\tfrac1{64}\big\|D_{32}^{\ten n}\big\|_{\mathrm F}.
+\]
+\bi{这里的范数是所有坐标的平方模之和的平方根。证明在 \sectref{robustlittle}。指数 $31$ 与常数 $64$ 只是方便计算的一组取值。}{The norm is the square root of the sum of squared moduli of the entries. We prove the inequality in \sectref{robustlittle}. The numbers $31$ and $64$ are convenient choices for the calculation.}
+\clearpage
+
+\para{三角形的半周长}{Half the perimeter of a triangle}
+\bi{为什么这个问题会牵涉几何？把三个向量空间分别放在三点 $A,B,C$，先看最简单的两种情形。一个二值指标由 $A,B$ 共用，或者由三点共用。相应的张量为}{Where does geometry enter? Place our three vector spaces at points $A,B,C$. A binary index can be shared by $A,B$ alone, or by all three sites. The corresponding tensors are}
+\[
+       D_{AB}(2)=\sum_{i=0}^1 e_{ii0},\qquad
+       D_{ABC}(2)=\sum_{i=0}^1 e_{iii}.
+\]
+
+\begin{diagram}{二元对角张量的谱值在两点上等于距离，在三点上等于三角形的半周长。}{The spectral value of a shared bit is the distance for two sites and the half-perimeter for three.}
+\foreach \x in {0,5.5}{
+ \draw[sea,thick](\x,0)--(\x+2.54,0);
+ \fill[ink](\x,0)circle(1.8pt)node[below]{$A$};
+ \fill[ink](\x+2.54,0)circle(1.8pt)node[below]{$B$};}
+\draw[ink!35,dashed](0,0)--(1.27,2.2)--(2.54,0);
+\draw[ink!50,fill=white](1.27,2.2)circle(1.8pt)node[above]{$C$};
+\draw[sea,thick](5.5,0)--(6.77,2.2)--(8.04,0);
+\fill[ink](6.77,2.2)circle(1.8pt)node[above]{$C$};
+\node[ink] at (1.27,.53){$1$};
+\node[ink] at (6.77,.6){$3/2$};
+\end{diagram}
+
+\bi{设想给每个非零张量 $T$ 赋一个实数 $H(T)$。逐因子施行线性映射时，这个数不能增大。作张量积时，两个数相加。直和另有一条加法律。约定两点共享一个二值指标时，谱值等于两点的距离。能否在平面的一切有限点集上相容地选取这样的谱泛函 $H$？\rref{flat} 给出肯定的回答。看似还可以自由指定三个点的谱值。其实由 \rref{plane}，必有}{We seek a spectral functional $H$ whose value $H(T)$ on nonzero tensors cannot increase under separate linear maps, adds under tensor product, and satisfies an addition law for direct sums. For a binary index shared by two sites we prescribe their distance as its value. Can we make these choices compatibly on all finite subsets of the plane? By \rref{flat} we can. It seems we might still prescribe the value at three sites, but \rref{plane} forces}
+\[
+        H(D_{ABC}(2))=\tfrac12\bigl(|AB|+|BC|+|CA|\bigr).
+\]
+\bi{在边长为一的正三角形上，把 $U_d$ 按零下标所在的位置分成三项。每一项只在一条边上共享一个取 $d-1$ 个值的指标。先作直和再将各块映回原空间，由 \eq{sum} 得}{On a unit equilateral triangle, split $U_d$ into three sums according to the position of the zero index. Each sum shares one label with $d-1$ possible values along a single edge. Taking the direct sum and mapping the blocks back into the original spaces gives, by \eq{sum},}
+\[
+       H(U_d)\le\log_2(d-1)+\tfrac32\log_2 3,\qquad
+       H(D_d)=\tfrac32\log_2 d .
+\]
+\bi{当 $d=32$ 时，$27\cdot31^2<32^3$，两边的差随张量幂次成正比。要证明开头的范数不等式，还须知道两类误差会使这个差缩小多少。第四、五编的边界通量和熵估计正是为此而作。}{For $d=32$ we have $27\cdot31^2<32^3$. The gap grows linearly with the tensor power. To recover the opening norm inequality we have to estimate how much of this gap the two errors can erase. This is the purpose of the boundary flux and entropy estimates in Parts IV and V.}
+
+\clearpage
+\para{比较定理的证明次序}{The proof of the comparison theorem}
+
+\bi{上面的计算还差一步。单凭谱泛函的单调性，可以把 $U_{32}$ 的上界传给 $Z$。但要获得矛盾，还得从 $D_{32}$ 的谱值给 $Z$ 一个下界。何以能隔着误差把一个张量的谱值传给另一个？}{There is still a gap in the argument. Monotonicity transfers the upper bound for $U_{32}$ to $Z$. To obtain a contradiction we also need a lower bound on $Z$ from the value of $D_{32}$. How can we compare the two tensors across an error term?}
+
+\bi{先看 \rref{arith} 在平面上的结论。设 $Y$ 由若干共享指标组成，$w$ 是它的谱值。若 $Y=Z+L+G$，其中 $2^bZ$ 与 $2^{-q}G$ 逐项为整数，记}{Here is the planar case of \rref{arith}. Let $Y$ be a product of shared labels, with spectral value $w$. Write $Y=Z+L+G$, where $2^bZ$ and $2^{-q}G$ are integral entrywise. Set}
+\[
+  \alpha=\log_2(1+3\fn L/\fn Y),\qquad
+  \beta=b/(b+q),\qquad\theta=1-\alpha-\beta .
+\]
+\bi{则当 $b\ge0,\ q\ge1$ 为整数且 $\theta>0$ 时，}{For integers $b\ge0,\ q\ge1$ with $\theta>0$ we have}
+\[
+   \theta\big(w-\Pow(Z)\big)
+       \le (\alpha+\beta)\chi+\D(S)\binh(\theta,\alpha,\beta).
+\]
+\bi{其中 $\Pow(Z)$ 是所有相容平面谱泛函在 $Z$ 上的谱值上确界，$\D(S)$ 是点集凸包的半周长，$\binh$ 是三项熵。几何量 $\chi$ 在 \eq{chi} 中由距离给出。若各共享指标都只连接两点，且这些线段经过同一点，就有 $\chi=0$。此时固定误差参数后，即使增大指标的取值范围，右端也不随之增长。}{Here $\Pow(Z)$ is the supremum of the values of all compatible planar spectral functionals at $Z$, $\D(S)$ is half the perimeter of the convex hull of the sites, and $\binh$ is the entropy of the three proportions. The geometric term $\chi$ is a sum of weighted distances minus the target value, minimized as in \eq{chi}. If the labels join pairs of sites and the segments all pass through one point, $\chi=0$. Increasing the alphabet sizes then leaves the right side unchanged for fixed error parameters.}
+
+\para{精度、通量和熵}{Precision, flux and entropy}
+\bi{\chref{modular} 开头的例子说明，直接把近似式相乘时，误差中的分母会抵消整除因子。\rref{liftmixed} 先将局部映射按数位分解，使两种误差能分别估计。由此得到固定端点上的高精度比较 \eq{hp}。}{The example opening \chref{modular} shows what goes wrong when we multiply approximations. Denominators in one error cancel divisibility in the other. The digit decomposition in \rref{liftmixed} separates the two estimates and leads to the high-precision comparison \eq{hp} for fixed terminals.}
+
+\bi{端点个数随区域一起增大时，\eq{hp} 不能直接套用。先读 \rref{boxcount} 的正方形算例，再看 \rref{flux} 如何把区域边界上许多指标归并到固定数目的点。\rref{netmoment} 估计多次收缩后范数误差的大小。\rref{localentropy} 则数出不同误差位置的排列数。这正是上式中出现熵的缘故。}{When the number of terminals grows with the region, \eq{hp} no longer applies directly. Start with the square in \rref{boxcount}. Then \rref{flux} reduces the many boundary indices to a fixed number of sites. The second moment in \rref{netmoment} bounds the norm error after repeated contraction. The count of possible arrangements of the error positions in \rref{localentropy} accounts for the entropy term above.}
+
+\bi{初读时可以先用这个不等式读 \sectref{robustlittle}，看看 $1/64$ 的误差怎样影响结论，再回来读证明。若关心数论应用，可接着读 \chref{trace} 的两个实嵌入。若关心三个点能分辨什么，\sectref{binmap} 与 \sectref{marked} 给出有限集上的例子。}{On a first reading, try the inequality in \sectref{robustlittle} to see the effect of an error of $1/64$ before going through the proof. For a number-theoretic application, continue to the two real embeddings in \chref{trace}. For examples of what three sites can detect on finite sets, see \sectref{binmap} and \sectref{marked}.}
+
+\para{预备知识与记号}{Prerequisites and conventions}
+\bi{开篇只需线性代数、初等同余和微积分，张量积从 \sectref{coordinates} 的坐标定义讲起。第四、五编用到有限概率空间上的期望和熵。第六、七编假定读者学过域扩张与 Galois 理论，第八编还用到单复变函数。引用的专门定理在使用处列明假设和结论。}{Linear algebra, elementary congruences and calculus suffice to begin. Tensor products start in coordinates in \sectref{coordinates}. Parts IV and V use expectation and entropy on finite spaces. Parts VI and VII assume field extensions and Galois theory. Part VIII also uses complex analysis. More specialized results are stated where they enter the proofs.}
+
+\bi{除特别说明外，$\log=\log_2$，$\ln$ 为自然对数。对张量 $T$，$T^n$ 简记第 $n$ 个张量幂，同名因子合并。作线性算子复合时用通常的矩阵幂。在张量限制式中，两因子张量也沿用张量幂的约定。$\F_q$ 表示有 $q$ 个元素的域。Frobenius 取算术约定，在剩余域扩张上为 $x\mapsto x^q$。}{Unless otherwise indicated, $\log=\log_2$ and $\ln$ is the natural logarithm. For a tensor $T$, we abbreviate the grouped tensor power by $T^n$. Powers of linear operators denote composition. In tensor restrictions the grouped-power convention includes two-site tensors. The field with $q$ elements is denoted by $\F_q$. We use arithmetic Frobenius, acting as $x\mapsto x^q$ on extensions of the residue field.}
+
+\input{text/contents}

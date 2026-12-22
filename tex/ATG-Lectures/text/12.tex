@@ -1,0 +1,177 @@
+\ch{precision}{模比较中的重数、精度与高度}{Multiplicity, precision and height in modular comparison}
+
+\bi{在 \rref{mod} 中，各个参数的先后次序是}{The quantifiers in \rref{mod} occur in the order}
+\[
+  \forall\eta>0\quad \forall c\in\Z_{>0}\quad
+  \exists K,n_0\quad \forall n\ge n_0\quad
+  \exists\, (m_n,(A_{s,n})_{s\in S},G_n,L_n).
+\]
+\bi{有些量词可以合并。例如只需检验 $(\eta,c)=(1/j,j)$，$j=1,2,\ldots$，因为总能选 $1/j\le\eta$ 且 $j\ge c$。若两种精度率分别为 $c_G,c_L$，取 $c=\max(c_G,c_L)$ 即可。本章考察另三个变化。固定一个正的重数率会怎样？高度只控制分母是否足够？若可用的幂次极为稀疏，还能否推出模比较？}{Some of these tests combine. It suffices to use $(\eta,c)=(1/j,j)$ for $j=1,2,\ldots$, since one can arrange $1/j\le\eta$ and $j\ge c$. To prescribe rates $c_G,c_L$ separately take $c=\max(c_G,c_L)$. Three other changes call for more work. What if we fix a positive multiplicity rate? Is a denominator bound alone sufficient? How sparse can the available powers be?}
+
+\sct{multprec}{直和重数与逐幂精确限制}{Direct-sum multiplicity and exact restriction at each power}
+\bi{对两个单位矩阵，从 $m$ 份 $I_s^n$ 的直和精确限制到 $I_r^n$ 的充要条件为 $ms^n\ge r^n$。必要性由秩给出，充分性只需选取相应的行列。固定一个 $\eta_0>0$，取 $s$ 充分大使 $1+1/s<2^{\eta_0}$。若只要求这一种重数率，取}{An exact restriction of the direct sum of $m$ copies of $I_s^n$ to $I_r^n$ exists precisely when $ms^n\ge r^n$. Necessity follows from rank and sufficiency by selecting rows and columns. Fix $\eta_0>0$ and take $s$ large enough that $1+1/s<2^{\eta_0}$. If only this multiplicity rate is required, take}
+\[
+                m_n=\left\lceil((s+1)/s)^n\right\rceil .
+\]
+\bi{则对所有充分大的 $n$ 有 $m_n\le2^{\eta_0n}$，仅用零一映射就能使目标的秩从 $s$ 增至 $s+1$。这与 \rref{modrank} 所要求的原关系不同。}{For all sufficiently large $n$ we have $m_n\le2^{\eta_0n}$. Zero-one maps can now increase the base rank from $s$ to $s+1$, which \rref{modrank} forbids for modular comparison.}
+
+\bi{取 $\eta_0=1$，则可由 $I_1$ 得到 $I_2$，也可由 $I_2$ 得到 $I_4$。若能由 $I_1$ 直接得到 $I_4$，把至多 $2^n$ 个单位直和补齐，便可用一份 $I_2^n$ 实现同样近似。对每个精度率都如此，就有 $I_4\modle I_2$，矛盾。可见即使允许两种误差，固定重数率也可能破坏传递性。}{For $\eta_0=1$ we can obtain $I_2$ from $I_1$ and $I_4$ from $I_2$. If we could pass directly from $I_1$ to $I_4$, padding the direct sum to $2^n$ units would give the same approximation from one copy of $I_2^n$. Doing this at every precision rate would give $I_4\modle I_2$, a contradiction. Thus fixing the rate can destroy transitivity even when both errors are allowed.}
+
+\prop{Wfinite}{每个有限幂次上的严格秩差}{A strict rank gap at every finite power}
+\bi{令 $D=D_{ABC}(2)$。有 $W\modle D$，但在任何域上，任意 $n\ge1$ 都有 $R(W^n)>2^n$。}{Let $D=D_{ABC}(2)$. We have $W\modle D$, yet over every field and for every $n\ge1$ we have $R(W^n)>2^n$.}
+\begin{pf}
+\bi{记 $E_n$ 为 $W^n$ 在第一因子上的切片空间。按后两个因子的首个指标分块，有}{Let $E_n$ be the slice space of $W^n$ in the first factor. Splitting the last two factors by their first indices gives}
+\[
+ E_1=\left\{\begin{pmatrix}b&a\\a&0\end{pmatrix}:a,b\in K\right\},\qquad
+ E_n=\left\{\begin{pmatrix}B&A\\A&0\end{pmatrix}:A,B\in E_{n-1}\right\}.
+\]
+\bi{故 $\dim E_n=2^n$。若 $A_{ij}\ne0$，相应的二阶子式为 $-A_{ij}^2$，故秩一矩阵只能有 $A=0$。再对 $B$ 归纳，可知 $E_n$ 中的秩一矩阵只在同一条直线上。若 $W^n$ 有 $2^n$ 项的简单张量分解，则后两因子给出的秩一矩阵将构成 $E_n$ 的一组基，矛盾。}{Thus $\dim E_n=2^n$. If $A_{ij}\ne0$ the corresponding minor is $-A_{ij}^2$, so rank one forces $A=0$. Induction on $B$ shows that all rank-one matrices in $E_n$ lie on a single line. A decomposition of $W^n$ into $2^n$ simple tensors would supply a basis of $E_n$ consisting of rank-one matrices from the last two factors, a contradiction.}
+
+\bi{模比较则可用有理插值。令 $V(t)=(e_0+te_1)^{\ten3}-e_0^{\ten3}$。因 $V(t)$ 的一次项是 $tW$，且常数项为零，取 $t^n$ 的系数得到}{For modular comparison use rational interpolation. Put $V(t)=(e_0+te_1)^{\ten3}-e_0^{\ten3}$. The linear term of $V(t)$ is $tW$ and the constant term vanishes. Extracting the coefficient of $t^n$ gives}
+\[
+ W^n=\sum_{j=0}^{3n}\left([t^n]\prod_{\substack{0\le i\le3n\\i\ne j}}
+                       \frac{t-i}{j-i}\right)V(j)^n .
+\]
+\bi{每个 $V(j)$ 的秩至多为二，于是有重数 $3n+1$ 的精确有理限制。为控制高度，固定 $l$ 使 $\log(3l+1)<\eta l/2$。只在长度 $l$ 插值。写 $n=lt+r$，$0\le r<l$，将余下因子逐项展开，重数至多为 $(3l+1)^t3^r$，最终小于 $2^{\eta n}$。这些映射来自有限组固定矩阵的张量积，系数至多指数增长。由 \rref{trans} 中的舍入估计即得结论。}{Each $V(j)$ has rank at most two, yielding an exact rational restriction of multiplicity $3n+1$. To control height fix $l$ with $\log(3l+1)<\eta l/2$. Interpolate only at length $l$. Write $n=lt+r$ with $0\le r<l$ and expand the remainder by coordinates. The multiplicity is at most $(3l+1)^t3^r$, eventually less than $2^{\eta n}$. The maps come from tensor products of finitely many fixed matrices with at most exponential growth in their entries. The rounding estimate of \rref{trans} finishes the proof.}
+\end{pf}
+\bi{这个切片论证排除的是每次只用一份输入的精确限制。允许误差后，子式不再保持，因而尚不能据此判断有误差时能否去掉额外重数。}{The slice argument rules out an exact restriction from a single copy at each power. It does not settle the necessity of extra multiplicity in the presence of errors, where the minors can change.}
+
+\sct{fixedrates}{固定精度率的反例}{Counterexamples at fixed precision}
+\bi{把整除精度率固定为正整数 $c_0$，从零就能逼近标量 $2^{c_0}$ 的各次幂，误差全部归入整除项。该标量可精确限制到一，但零不能在同样精度下逼近一。若固定范数精度率，把标量改成 $2^{-c_0}$ 即可。下面的例子在非零本原整数矩阵之间也产生秩的增长。}{Fix the divisibility rate at a positive integer $c_0$. Zero now approximates all powers of $2^{c_0}$ by putting the entire difference into the divisible error. That scalar restricts exactly to one, yet zero cannot approximate one at the same precision. For a fixed norm rate use $2^{-c_0}$ instead. Rank can increase even between nonzero primitive integral matrices.}
+
+\counterex{fixedbinary}{本原对角矩阵}{Primitive diagonal matrices}
+\bi{令 $A=8c_0$，取 $X=\diag(1,2^A,2^A)$，$Y=I_2$。在 $X^{\ten n}$ 的对角元中，若后两种字母合计出现 $j$ 次，该项为 $2^{Aj}$，重数 $\binom nj2^j$。当 $j\ge n/8$ 时已被 $2^{c_0n}$ 整除。其余对角元的数目满足}{With $A=8c_0$, consider the pair of matrices $X=\diag(1,2^A,2^A)$ and $Y=I_2$. In $X^{\ten n}$, a word containing $j$ occurrences of the last two letters contributes $2^{Aj}$. Its multiplicity is $\binom nj2^j$. When $j\ge n/8$ this is divisible by $2^{c_0n}$. The number of remaining diagonal entries is bounded by}
+\[
+     \sum_{j<n/8}\binom nj2^j\le8^{n/8}(1+2/8)^n
+        =\big(2^{3/8}\cdot5/4\big)^n<2^n.
+\]
+\bi{故从一份 $Y^n$ 选取坐标，并在一端乘所需系数就够了。高度至多为 $An$，范数误差为零。若把 $A$ 换成 $-A$，同样的删项给出固定范数精度率下的二进有理反例。}{Thus one copy of $Y^n$ suffices. Select coordinates and multiply by the needed coefficients at one end. The height is at most $An$ and the norm error is zero. Replacing $A$ by $-A$ gives a dyadic counterexample for a fixed norm rate by the same deletion.}
+
+\prop{normfixed}{固定范数精度下的单位矩阵}{Identity matrices at a fixed norm rate}
+\bi{设 $s=2^{2c_0+1}$。对每个充分大的 $n$，有从一份 $I_s^n$ 到 $I_{2s}^n$ 的近似限制，整除误差为零，范数误差至多为 $2^{-c_0n}$，高度至多为 $(2c_0+1)n$。}{Let $s=2^{2c_0+1}$. For every sufficiently large $n$ there is an approximate restriction from a single $I_s^n$ to $I_{2s}^n$ with zero divisible error, norm error at most $2^{-c_0n}$ and height at most $(2c_0+1)n$.}
+\begin{pf}
+\bi{置 $m=s^n$，取 $(2s)^n\times m$ 矩阵 $C$，各项独立等概率取 $\pm1$。不同两行的归一化内积 $B$ 是 $m$ 个独立随机符号的平均。由 $\cosh t\le\exp(t^2/2)$ 和 Markov 不等式，对 $t>0$ 有}{Put $m=s^n$. Take an $(2s)^n\times m$ matrix $C$ with independent uniform entries in $\pm1$. The normalized inner product $B$ of two distinct rows is the mean of $m$ independent random signs. Using $\cosh t\le\exp(t^2/2)$ and Markov’s inequality gives, for $t>0$,}
+\[
+        \Pr(B>u)\le \exp(-tmu+mt^2/2).
+\]
+\bi{取 $t=u$，结合对称性，得 $\Pr(|B|>u)\le 2\exp(-mu^2/2)$。当 $u=2^{-c_0n}$ 时，$mu^2=2^n$。对所有行对取并集，总失败概率至多为 $(2s)^{2n}\exp(-2^n/2)$，趋于零。于是可选 $C$ 使 $CC\topm/m$ 满足误差要求。取两端映射 $C,C/m$，因 $m$ 是二的幂，高度符合要求。}{Put $t=u$ and use symmetry to get $\Pr(|B|>u)\le 2\exp(-mu^2/2)$. For $u=2^{-c_0n}$ we have $mu^2=2^n$. The union bound over row pairs gives a failure probability at most $(2s)^{2n}\exp(-2^n/2)$, tending to zero. Choose $C$ so that $CC\topm/m$ meets the error bound. The two maps $C,C/m$ meet the height bound since $m$ is a power of two.}
+\end{pf}
+\bi{在 \rref{modrank} 的证明中，先固定张量和非零子式，再选精度率。这里先固定精度率，然后选取矩阵阶数。}{In the proof of \rref{modrank} we fixed the tensors and a nonzero minor before choosing the precision rate. Here we fixed the rate before choosing the matrix size.}
+
+\para{两种误差的和与交。}{Sum and intersection of the errors.}
+\bi{若同一个误差既是 $2^{cn}$ 的整数倍，绝对值又不超过 $2^{-cn}$，它只能是零。由标量 $3$ 出发，无论用多少个直和分量，二进有理映射的输出都在 $3^n\Z[1/2]$ 中，不可能等于一。若允许范数误差，可以舍入 $3^{-n}$。若只允许整除误差，也可以取 $0\le a<2^{cn}$ 使 $a3^n\equiv1\pmod{2^{cn}}$，在一点乘 $a$。}{An error simultaneously divisible by $2^{cn}$ and bounded by $2^{-cn}$ in absolute value must vanish. Starting from the scalar $3$, any dyadic maps on any number of summands give an output in $3^n\Z[1/2]$, which cannot equal one. With norm error available one may round $3^{-n}$. With divisible error alone choose $0\le a<2^{cn}$ satisfying $a3^n\equiv1\pmod{2^{cn}}$ and multiply by $a$ at one site.}
+
+\sct{heightone}{高度的单侧条件}{One-sided height bounds}
+\prop{heightone}{分母界与绝对值界}{Denominator and magnitude bounds}
+\bi{在 \rref{mod} 中，可以将高度条件换为下列任一条件而不改变模比较。}{Either of the following conditions can replace the height condition in \rref{mod} without changing modular comparison.}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=2pt,leftmargin=2em]
+\item \bi{所有局部矩阵为实矩阵，各项绝对值至多为 $2^{Kn}$。}{All local maps are real with entries bounded in absolute value by $2^{Kn}$.}
+\item \bi{所有局部矩阵为二进有理矩阵，各项分母整除 $2^{Kn}$。}{All local maps are dyadic with denominators dividing $2^{Kn}$.}
+\end{enumerate}
+\begin{pf}
+\bi{原条件显然蕴含两者。设 $p=|S|$，$v=d_Y$，输入 $Y$ 的高度至多为整数 $a$，$K$ 也取整数。每个输出坐标至多合并 $2^{\eta n}v^n$ 项，每项含 $p$ 个局部系数和一个输入坐标。}{The original condition implies both. Put $p=|S|$, $v=d_Y$ and bound the height of the input $Y$ by an integer $a$. Take $K$ integral as well. Each output combines at most $2^{\eta n}v^n$ terms with $p$ local entries and one input entry each.}
+
+\bi{在 (i) 中，先用精度率 $c+1$，再把所有实系数舍入到 $2^{-hn}\Z$。逐个替换，输出的总改变量至多为}{In (i) take precision rate $c+1$, then round all real entries to $2^{-hn}\Z$. Replacing one at a time changes any output by at most}
+\[
+             2^{\eta n}v^n2^{an}\,p\,2^{(p-1)(K+1)n}2^{-hn}.
+\]
+\bi{在 $K$ 固定后取 $h$ 使上式不超过 $2^{-(c+1)n}$，即可并入范数误差。}{With $K$ fixed choose $h$ to bound this by $2^{-(c+1)n}$ and include the change in the norm error.}
+
+\bi{在 (ii) 中，取 $h=c+(p-1)K+a$，将每个系数 $u$ 换成}{In (ii) put $h=c+(p-1)K+a$ and replace every entry $u$ by}
+\[
+           u'=u-2^{hn}\lfloor u/2^{hn}\rfloor,\qquad 0\le u'<2^{hn}.
+\]
+\bi{分母不增。逐项替换时，改变量中有一个因子是 $2^{hn}$ 的整数倍，其余系数与输入的分母至多损失 $((p-1)K+a)n$ 位。因此全部改动都可并入整除误差。}{Denominators do not increase. At each replacement one factor of the change is a multiple of $2^{hn}$, and the remaining entries and input lose at most $((p-1)K+a)n$ bits of divisibility. Include every change in the divisible error.}
+\end{pf}
+
+\bi{上面两种条件各自要对全部因子使用。若允许每个因子另作选择，\rref{precisionloss} 中的向量 $(M^i)_i$ 满足 (ii)，$(M^{-j})_j$ 满足 (i)，两边甚至都能取 $K=0$。这会错误地允许由一产生 $I_2$。也可以同时控制既约分子与分母，因为高度 $Kn$ 给出分子上界 $2^{2Kn}$，而分子的绝对值反过来控制原数的绝对值。}{Each alternative must hold for all factors together. Allowing a separate choice at each site would admit the vectors $(M^i)_i$ of \rref{precisionloss} under (ii) and $(M^{-j})_j$ under (i), both with $K=0$. This would allow one to produce $I_2$ from the unit. Bounding reduced numerators and denominators together is also equivalent. Height $Kn$ bounds the numerator by $2^{2Kn}$, and the numerator in turn bounds the magnitude of the rational number.}
+
+\counterex{heightorder}{高度系数与精度率的先后次序}{Dependence of height on precision}
+\bi{若在选择精度率 $c$ 以前就固定 $K$，由标量三得到一也会失败。取 $\eta=1$。若有高度界 $Kn$，则}{If we choose $K$ before the precision rate $c$, even passing from three to one fails. Take $\eta=1$. Under the height bound $Kn$ we have}
+\[
+        P_n\in 3^n2^{-pKn}\Z,\qquad |P_n|\le2^{(1+pK+\log3)n}.
+\]
+\bi{取整数 $c>2+pK+\log3$。因 $L_n=1-P_n-G_n$ 属于 $2^{-pKn}\Z$，其绝对值小于最小正步长，只能为零。再由 $|1-P_n|<2^{cn}$ 知 $G_n=0$。这就要求 $P_n=1$，矛盾。}{Choose an integer $c>2+pK+\log3$. Then $L_n=1-P_n-G_n$ belongs to $2^{-pKn}\Z$ and is smaller in magnitude than the least positive step, so it vanishes. Since $|1-P_n|<2^{cn}$ we also have $G_n=0$. This would force $P_n=1$, a contradiction.}
+
+\bi{将高度改为 $o(n)$ 同样过强。从单位产生标量二，取 $\eta=1/4,c=2$，输出绝对值至多为 $2^{n/4+o(n)}$，而 $2^n$ 到 $2^{2n}\Z$ 的距离为 $2^n$。若只许整数映射，则由二得到一也不可能，因为输出与整除误差均为偶数。}{Requiring height $o(n)$ is also too restrictive. To obtain two from the unit take $\eta=1/4,c=2$. The output is bounded by $2^{n/4+o(n)}$ in absolute value, while the distance from $2^n$ to $2^{2n}\Z$ is $2^n$. Requiring integral maps even prevents passage from two to one, since the output and the divisible error would both be even.}
+
+\sct{sparse}{稀疏幂次上的比较判据}{A comparison criterion on sparse powers}
+\bi{局部映射可以很大而输出很小。例如 $1=2^{n^2}+(1-2^{n^2})$。若第一项的输入一有 $2^{-cn}$ 的扰动，输出会改变 $2^{n^2-cn}$。因此仅由输出大小无法对原映射作复合估计。但若允许用前两章的方法重新构造局部映射，就能只用输出的分母判定比较。}{Large local coefficients can cancel in a small output. For example $1=2^{n^2}+(1-2^{n^2})$. A perturbation of $2^{-cn}$ in the unit input of the first term changes the output by $2^{n^2-cn}$. Controlling the output size would not justify composing these particular maps. Reconstructing maps by lifting, however, will give a criterion involving only output denominators.}
+
+\bi{先设 $X,Y$ 为整数张量，$Y$ 有单位坐标，已在平方数幂次上得到 \eq{mod} 的构造。写 $n=j^2+r$，$0\le r\le2j$。取参数 $\eta/2,c+1$，在 $j^2$ 处的构造后，用坐标展开补上 $r$ 份。额外的对数重数是 $O(r)=o(n)$。若 $\mx X\le2^a$，则}{First let $X,Y$ be integral tensors with a unit entry in $Y$ and suppose we have constructions as in \eq{mod} at square powers. Write $n=j^2+r$ with $0\le r\le2j$. Take parameters $\eta/2,c+1$ at $j^2$ and add the remaining $r$ copies by coordinate expansion. This adds logarithmic multiplicity $O(r)=o(n)$. For $\mx X\le2^a$,}
+\[
+               (c+1)j^2-cn-ar=j^2-(c+a)r\longrightarrow\infty .
+\]
+\bi{故精度仍足够。这个办法适用于相对间隔趋于零的序列。对于 $2^j$ 等更稀疏的序列，余下的部分可能占固定比例，须另作处理。}{The precision therefore suffices. This argument works when relative gaps tend to zero. For sparser sequences such as $2^j$ the remainder can occupy a fixed fraction of the target power.}
+
+\thm{sparsebound}{重数与分母的定量判据}{Quantitative bounds from multiplicity and denominators}
+\bi{设 $X,Y$ 为同一有限点集上的非零整数张量。沿一个无界幂次序列，设 $A_n$ 为 $m_n\cdot Y^n$ 的实限制，局部映射不受高度约束。若}{Let $X,Y$ be nonzero integral tensors on the same sites. Along an unbounded sequence of powers let $A_n$ be a real restriction of $m_n\cdot Y^n$ with no height bound on the maps. Suppose that}
+\begin{equation}\label{eq:sparse}
+\begin{aligned}
+ X^n&=A_n+G_n+L_n,\quad (G_n)_i\in2^{d_n}\Z,\quad
+              \mx{L_n}\le2^{-d_n},\\
+ d_n/n&\to\infty,\qquad 2^{h_n}(L_n)_i\in\Z
+\end{aligned}
+\end{equation}
+\bi{其中 $d_n,h_n$ 为非负整数，且以下上极限有限，}{for nonnegative integers $d_n,h_n$ and that the following upper limits are finite,}
+\[
+       \rho=\limsup_n\frac{\log m_n}n,\qquad
+       \sigma=\limsup_n\frac{\log(2+h_n)}n .
+\]
+\bi{则每个模谱点 $\psi$ 都满足}{Then every modular spectral point $\psi$ satisfies}
+\begin{equation}\label{eq:rho}
+                \log\psi(X)-\log\psi(Y)\le\rho+\sigma .
+\end{equation}
+\begin{pf}
+\bi{将 $Y$ 除以非零坐标的最大公因数，谱点值不变，实限制也可在一处乘回该因子。由 \eq{integralR}，存在固定 $C$ 使 $X\le_{\Z}C\cdot Y$。对固定正整数 $j$，令 $b=\lceil n/j\rceil$，$r=jb-n<j$。将分解同乘 $X^r$，近似项 $A'_b=A_n\ten X^r$ 是 $m_nC^r$ 份 $Y^{jb}$ 的直和的实限制。精度率仍趋于无穷，且}{Divide $Y$ by the gcd of its nonzero entries. This preserves spectral point evaluations and the real restriction can absorb the factor at one site. By \eq{integralR} there is a fixed $C$ with $X\le_{\Z}C\cdot Y$. Fix a positive integer $j$, put $b=\lceil n/j\rceil$ and $r=jb-n<j$. Tensor the decomposition with $X^r$. The approximant $A'_b=A_n\ten X^r$ is a real restriction of $m_nC^r$ copies of $Y^{jb}$ in direct sum. The precision rate still tends to infinity, and}
+\[
+       \limsup\frac{\log(m_n C^r)}b\le j\rho,\qquad
+       \limsup\frac{\log(2+h_n)}b\le j\sigma .
+\]
+\bi{取 $R_j=\lfloor 2^{j\rho}\rfloor+1$，$U=(R_j\cdot Y^j)\oplus1$。对每个普通实谱点 $\varphi$，都有}{Put $R_j=\lfloor 2^{j\rho}\rfloor+1$ and $U=(R_j\cdot Y^j)\oplus1$. For each ordinary real spectral point $\varphi$,}
+\[
+          \varphi(A'_b)\le m_nC^r\varphi(Y)^{jb}
+                          <R_j^b\varphi(Y)^{jb}\le\varphi(U)^b
+\]
+\bi{其中中间一步对充分大的 $b$ 成立，起点与谱点无关。由 \rref{liftmixed}，取 $k_j=\lceil j\sigma\rceil$ 得 $X^j\modle U\ten D_S(2^{k_j})$。在 $\psi$ 处求值，}{where the strict step holds for all sufficiently large $b$, uniformly in the point. By \rref{liftmixed} with $k_j=\lceil j\sigma\rceil$ we obtain $X^j\modle U\ten D_S(2^{k_j})$. Evaluating at $\psi$,}
+\[
+          \psi(X)^j\le2^{k_j}\big(R_j\psi(Y)^j+1\big)
+                         \le2^{k_j}(R_j+1)\psi(Y)^j .
+\]
+\bi{取对数，除以 $j$，再用 $k_j/j\to\sigma$、$\log(R_j+1)/j\to\rho$。}{Take logarithms, divide by $j$ and use $k_j/j\to\sigma$ and $\log(R_j+1)/j\to\rho$.}
+\end{pf}
+
+\bi{若坚持由 $Y^j$ 的直和通过整数限制得到 $U$，也只须额外用固定份数。事实上，设 $Y$ 的非零坐标为 $y_1,\ldots,y_s$，则 $y_1^j,\ldots,y_s^j$ 仍互素，故有 $\sum_i a_i y_i^j=1$。逐份取这些坐标即可，份数为 $s$，与 $j$ 无关。}{Even an integral construction of $U$ from a direct sum of copies of $Y^j$ requires only a bounded number of extra copies. Indeed the nonzero entries $y_1,\ldots,y_s$ of $Y$ have powers $y_1^j,\ldots,y_s^j$ with gcd one. Thus $\sum_i a_i y_i^j=1$ for suitable integers. Extract one coordinate from each of $s$ copies, independently of $j$.}
+
+\cor{sparsecriterion}{稀疏幂次判据}{Sparse-powers criterion}
+\bi{对非零整数张量，$X\modle Y$ 当且仅当存在满足 \eq{sparse} 及 $\log m_n=o(n)$、$\log(2+h_n)=o(n)$ 的无界序列。必要性中可以事先指定任意无界幂次集合，再从中选取该序列。}{For nonzero integral tensors $X\modle Y$ holds exactly when there is an unbounded sequence satisfying \eq{sparse} with $\log m_n=o(n)$ and $\log(2+h_n)=o(n)$. In the forward direction the sequence may be chosen within any prescribed unbounded set of powers.}
+\begin{pf}
+\bi{充分性由 \eq{rho} 和 \rref{modcomparison} 得到。反过来，在 \eq{mod} 中取 $\eta=1/j,c=j$。取得高度系数 $K_j$ 及起始幂次后，从指定集合选取递增的 $n_j$，使 $n_j\ge\lceil K_j\rceil$ 且超过起始幂次。因输入为整数，输出的分母整除}{Sufficiency follows from \eq{rho} and \rref{modcomparison}. Conversely choose $\eta=1/j,c=j$ in \eq{mod}. Having obtained the height coefficient $K_j$ and the threshold, select increasing powers $n_j$ in the prescribed set above that threshold with $n_j\ge\lceil K_j\rceil$. The input is integral, so the output denominators divide}
+\[
+            2^{p\lceil K_j\rceil n_j}\le2^{p n_j^2}.
+\]
+\bi{取 $h_{n_j}=pn_j^2$，$d_{n_j}=jn_j$，而 $\log m_{n_j}/n_j\le1/j$，即满足要求。}{Take $h_{n_j}=pn_j^2$ and $d_{n_j}=jn_j$ and use $\log m_{n_j}/n_j\le1/j$.}
+\end{pf}
+
+\bi{因为 $X^n$ 与 $G_n$ 都是整数张量，控制 $L_n$ 的分母与控制输出 $A_n$ 的分母等价。若 $Y=0$ 而 $X\ne0$，取非零整数坐标 $x$。最终 $1\le |x|^n<2^{d_n-1}$，不可能满足 \eq{sparse}。若 $X=0$，零限制即可。对二进有理代表可同乘固定的二次幂清除分母，精度指数只改变 $O(n)$。}{Since $X^n$ and $G_n$ are integral, the denominator conditions on $L_n$ and the output $A_n$ are equivalent. If $Y=0$ and $X\ne0$ choose a nonzero integer entry $x$. Eventually $1\le |x|^n<2^{d_n-1}$, ruling out \eq{sparse}. If $X=0$ the zero map suffices. For dyadic representatives clear denominators by a common fixed power of two, changing the precision exponent by only $O(n)$.}
+
+\cor{softheight}{次指数增长的高度}{Subexponential growth of height}
+\bi{设 \eq{sparse} 的误差界与 $d_n/n\to\infty$ 成立，且 $\log m_n=o(n)$。若有 $H_n$ 满足 $\log(2+H_n)=o(n)$，使所有局部系数均为分母整除 $2^{H_n}$ 的二进有理数，或所有局部系数均为绝对值至多 $2^{H_n}$ 的实数，则 $X\modle Y$。}{Suppose the two error bounds of \eq{sparse} hold with $d_n/n\to\infty$ and $\log m_n=o(n)$. Let $H_n$ satisfy $\log(2+H_n)=o(n)$. If all local coefficients are dyadic with denominators dividing $2^{H_n}$, or all are real with magnitudes at most $2^{H_n}$, then $X\modle Y$.}
+\begin{pf}
+\bi{第一种情形取 $h_n=pH_n$ 即可。第二种情形令 $b_n=\min\{\lfloor d_n/2\rfloor,n^2\}$，将系数舍入到}{In the first case take $h_n=pH_n$. In the second put $b_n=\min\{\lfloor d_n/2\rfloor,n^2\}$ and round the entries to}
+\[
+              b_n+(p-1)(\lceil H_n\rceil+1)+Cn
+\]
+\bi{位二进小数。取 $C$ 充分大，由 \rref{heightone} 的逐因子替换估计，新增误差至多为 $2^{-b_n}$。合计仍有 $b_n-1$ 位精度，且 $b_n/n\to\infty$。输出分母指数至多为保留位数的 $p$ 倍，其对数仍为 $o(n)$，应用 \rref{sparsecriterion}。}{binary places. For large enough $C$ the telescoping estimate of \rref{heightone} bounds the added error by $2^{-b_n}$. We still have $b_n-1$ bits of precision with $b_n/n\to\infty$. The denominator exponent of the output is at most $p$ times the number of retained places, so its logarithm is still $o(n)$. Apply \rref{sparsecriterion}.}
+\end{pf}
+
+\exmp{bothsharp}{两项损失同时达到等号}{Simultaneous sharpness of both terms}
+\bi{取 $Y=1,X=I_{ab}$，$a,b\ge2$ 为整数。将 $X^n$ 看成 $a^n$ 个 $I_{b^n}$ 的直和。每块用秩一矩阵 $P_{ij}=M^{i-j}$ 逼近，其中 $M=2^{n^2}$，块外取零。严格下三角部分被 $2^{n^2}$ 整除，严格上三角部分的绝对值至多为 $2^{-n^2}$。因此可取}{Take $Y=1,X=I_{ab}$ for integers $a,b\ge2$. Regard $X^n$ as a direct sum of $a^n$ copies of $I_{b^n}$. Approximate each block by the rank-one matrix $P_{ij}=M^{i-j}$ with $M=2^{n^2}$, setting all other entries to zero. The strictly lower triangular entries are divisible by $2^{n^2}$ and the strictly upper ones are bounded by $2^{-n^2}$. We can take}
+\[
+ m_n=a^n,\qquad d_n=n^2,\qquad h_n=n^2(b^n-1).
+\]
+\bi{在两点上谱点就是矩阵秩，故 \eq{rho} 两端分别为 $\log(ab)$ 和 $\log a+\log b$。若 $a=1$，只剩分母项。若 $b=1$，则逼近精确，只剩重数项。}{On two sites the spectral point is matrix rank. The sides of \eq{rho} are $\log(ab)$ and $\log a+\log b$. With $a=1$ only the denominator term remains. With $b=1$ the construction is exact and only the multiplicity term remains.}
+
+\exercises{precision}
+\task{fixedeta}{\bi{固定 $\eta_0>0$，在 \rref{mod} 中只检验此重数率。对于由 $I_s$ 近似产生 $I_r$，证明 $r\le 2^{\eta_0}s$ 是必要条件，严格不等式是充分条件。证明对每个 $\eta_0>0$，这种关系都不传递。}{Fix $\eta_0>0$ and test just this multiplicity rate in \rref{mod}. For producing $I_r$ from $I_s$ show that $r\le 2^{\eta_0}s$ is necessary and strict inequality is sufficient. Show that the relation is not transitive for any $\eta_0>0$.}}{\bi{沿 \rref{sparsecriterion} 的对角选取保持 $\eta_0$ 不变，得 $\rho\le\eta_0,\sigma=0$，应用 \eq{rho}。严格不等式时取 $\lceil(r/s)^n\rceil$ 份即可。令 $q=2^{\eta_0}$，取有理数 $\sqrt q<a/b<q$。依次从 $I_{b^2}$ 得 $I_{ab}$ 和 $I_{a^2}$，但首末两者的直接比较违反必要条件。}{Keep $\eta_0$ fixed in the diagonal selection of \rref{sparsecriterion}, giving $\rho\le\eta_0,\sigma=0$. Apply \eq{rho}. For strict inequality use $\lceil(r/s)^n\rceil$ copies. Set $q=2^{\eta_0}$ and choose a rational $\sqrt q<a/b<q$. One can pass from $I_{b^2}$ to $I_{ab}$ and then to $I_{a^2}$, but the direct comparison violates necessity.}}
+\task{liminfrecord}{\bi{将 \eq{rho} 的右端改进为 $\liminf_n n^{-1}\log(m_n(2+h_n))$，并举例说明可以严格改进。}{Improve the right side of \eq{rho} to $\liminf_n n^{-1}\log(m_n(2+h_n))$ and show that this can be a strict improvement.}}{\bi{先使两项之和沿子列收敛到下极限，再取子列使两项各自收敛，应用 \rref{sparsebound}。取 $X=I_2,Y=1$，偶数次幂用 $2^n$ 个单位精确产生，奇数次幂取 \rref{bothsharp} 中 $a=1,b=2$ 的构造。两项上极限各为一，和却趋于一。}{Choose a subsequence realizing the lower limit of the sum and a further one on which the terms converge separately. Apply \rref{sparsebound}. Take $X=I_2,Y=1$. On even powers use $2^n$ units exactly. On odd powers take $a=1,b=2$ in \rref{bothsharp}. Each upper limit is one but the sum tends to one.}}

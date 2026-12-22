@@ -1,0 +1,384 @@
+\ch{codes}{有限 Abel 群码与 Gaussian 切割公式}{Abelian group codes and the Gaussian cut formula}
+
+\bi{判断一个十进制整数能否被 $7$ 整除，逐位读入时只须记住前缀的余数 $s$。读到下一位 $a$，新的余数就是 $10s+a\bmod 7$。两个前缀可以共用一个状态，是因为它们允许的后缀完全相同。对有限群的子群码，这些后缀组成陪集，状态数恰好等于相应的平坦秩。}{To test divisibility by $7$ as we read a decimal integer, it suffices to remember the remainder $s$ of the prefix. The next digit $a$ changes the remainder to $10s+a\bmod 7$. Two prefixes may share a state because they admit exactly the same suffixes. For a subgroup code the possible suffixes form a coset, and the number of states is precisely the corresponding flattening rank.}
+
+\sct{state}{状态群与码张量的平坦秩}{State groups and the flattening rank of a code}
+\defin{code}{子群码}{Subgroup code}
+\bi{取有限 Abel 群 $A_j$，$j\in J$。称子群 $C\le\prod_j A_j$ 为码，其元素为码字。在任意域上作张量}{Take finite abelian groups $A_j$ for $j\in J$. Call a subgroup $C\le\prod_j A_j$ a code and its elements codewords. Over any field form the tensor}
+\[
+            T_C=\sum_{c\in C}\bt_{j\in J}e_{c_j}.
+\]
+\bi{群只给基向量编号。码字的加法与系数的加法是两回事。将 $C$ 平移只会重排各处的基。}{The groups label basis vectors. Adding words and adding coefficients are separate operations. Translating $C$ merely permutes the local bases.}
+
+\prop{staterank}{平坦秩的群指数公式}{A group-index formula for cut rank}
+\bi{设 $S\sqcup S'=J$，$\pi_S$ 表示坐标投影。任意域上都有}{For $S\sqcup S'=J$, let $\pi_S$ denote coordinate projection. Over every field,}
+\begin{equation}\label{eq:states}
+ r_C(S):=\rk (T_C)_{S\mid S'}
+    =\frac{|\pi_S C|\,|\pi_{S'} C|}{|C|}.
+\end{equation}
+\begin{pf}
+\bi{把一行记为前半字 $u\in\pi_SC$，其可接的后半字为 $F(u)$。若 $(u,v)\in C$，则 $F(u)=v+K$，其中 $K=\{w:(0,w)\in C\}$。于是两行的支集或相等，或不交。重排后，每个非零块全是一，贡献秩一。块数是 $|\pi_{S'}C|/|K|$，而 $|K|=|C|/|\pi_SC|$。}{Index a row by a first part $u\in\pi_SC$ and call its allowable continuations $F(u)$. If $(u,v)\in C$ then $F(u)=v+K$, where $K=\{w:(0,w)\in C\}$. Row supports are equal or disjoint. After reordering, each nonzero block is all ones and contributes rank one. There are $|\pi_{S'}C|/|K|$ blocks and $|K|=|C|/|\pi_SC|$.}
+\end{pf}
+
+\begin{diagram}{偶校验码切成两对位。相同的行只须一个状态，两个状态的名称可取“偶”和“奇”。}{An even parity code split in two pairs. Equal rows use a single state, here even or odd.}
+\begin{scope}[scale=.54]
+\fill[faint](0,2) rectangle (2,4);\fill[brick!11](2,0)rectangle(4,2);
+\foreach \k/\v in {0/00,1/11,2/01,3/10}{
+ \node[slate] at (\k+.5,4.5){$\v$};\node[slate] at (-.55,3.5-\k){$\v$};}
+\foreach \i in {0,...,3}\foreach \j in {0,...,3}{
+ \pgfmathtruncatemacro{\val}{((\i<2)==(\j<2))?1:0}
+ \node at (\i+.5,3.5-\j){$\val$};}
+\draw[ink!60](0,0) rectangle (4,4);
+\end{scope}
+\draw[->,thick,ink!70](2.8,1.08)--(3.76,1.08);
+\foreach \x/\c in {4.55/sea,7.35/brick}{
+ \fill[\c] (\x,1.08)circle(2.3pt);
+ \foreach \y in {.44,1.72}{
+ \draw[\c,thick](\x-.76,\y)--(\x,1.08)--(\x+.76,\y);
+ \fill[ink](\x-.76,\y)circle(1.4pt);\fill[ink](\x+.76,\y)circle(1.4pt);}
+}
+\node[sea] at (4.55,2.1){$\{00,11\}$};\node[brick] at (7.35,2.1){$\{01,10\}$};
+\node at (5.95,1.08){$\oplus$};
+\end{diagram}
+
+\bi{这也说明状态应当记什么。两个前缀可共用一个状态，恰好当它们允许同一组后缀。读入下一符号后，新状态只依赖旧状态与所读符号。}{This tells us what a state remembers. Two prefixes may share a state precisely when they allow the same suffixes. The old state and the next symbol determine the new state.}
+
+\sct{line}{直线上码张量的谱值}{Spectral values of codes on a line}
+\thm{line}{直线上的切割求和公式}{The cut sum on a line}
+\bi{设 $x_1\le\cdots\le x_m$ 在一条直线上，$S_i=\{1,\ldots,i\}$。任意包含这条直线的 Euclidean 谱系统都给出}{Let $x_1\le\cdots\le x_m$ lie on a line, with $S_i=\{1,\ldots,i\}$. Every Euclidean spectral system containing this line gives}
+\begin{equation}\label{eq:line}
+            H(T_C;x)=\sum_{i=1}^{m-1}(x_{i+1}-x_i)\log r_C(S_i).
+\end{equation}
+\begin{pf}
+\para{状态分解给出的上界}{Upper bound by state decomposition}
+\bi{在相邻两点间放一条维数 $r_C(S_i)$ 的线，指标是上述状态。每一点收到左右状态 $s,t$，输出所有能令 $s$ 变到 $t$ 的符号所对应的基向量之和。两端补上唯一的初态与终态。每个合法字恰有一条路径，非法字没有路径。展开收缩，便是 $T_C$，给出上界。}{Put a wire of dimension $r_C(S_i)$ between neighbors, labeled by the state just described. For incoming and outgoing states $s,t$ output the sum of basis vectors for symbols taking $s$ to $t$. Supply unique initial and final states. Each legal word has exactly one path and an illegal word has none. Expanding the contraction gives $T_C$ and the upper bound.}
+
+\para{陪集分解给出的下界}{Lower bound by coset decomposition}
+\bi{令 $f(S)=\log|\pi_S C|$。从左向右读，经过前缀 $S_{j-1}$ 后，第 $j$ 个符号的可能值是子群 $\pi_j(\ker(\pi_{S_{j-1}}|_C))$ 的一个陪集。给每个陪集中的元素依次编号，可用的号码总数为}{Put $f(S)=\log|\pi_S C|$. Reading from the left, after a prefix on $S_{j-1}$ the possible symbols at $j$ form one coset of $\pi_j(\ker(\pi_{S_{j-1}}|_C))$. Number the elements within each coset. The number of choices is}
+\[
+                  m_j=\frac{|\pi_{S_j}C|}{|\pi_{S_{j-1}}C|}.
+\]
+\bi{各陪集互不相交，故只看第 $j$ 个符号就能确定它在本陪集内的编号。反过来，只知道编号还不够，必须先由前缀确定陪集，再由编号选出符号。逐步解码可知，各编号独立取遍其值域，编号的任一前段都唯一确定相应的码字前缀。}{Since distinct cosets are disjoint, symbol $j$ alone determines its number within its coset. Decoding is asymmetric. First use the prefix to identify the coset and then use the number to select a symbol in it. Induction shows that the numbers vary independently over their ranges and that each initial string of numbers determines the corresponding word prefix.}
+
+\bi{每个符号都可以在原地分别算出两种编号，一种按从左到右的次序，另一种按相反的次序。把第一组送到左端，把第二组送到右端。两端各自解码后删去原有指标，所得正是两端共享的 $|C|$ 维对角张量。穿过第 $i$ 个间隔向左传递的编号共有 $f(J)-f(S_i)$ 比特，向右共有 $f(J)-f(J\setminus S_i)$ 比特。因此}{Compute two numbers locally from each symbol, one for left-to-right reading and one for the reverse order. Send the first set to the left endpoint and the second to the right. Decode independently at both ends and delete the old indices. This leaves a diagonal of dimension $|C|$ shared by the endpoints. Across gap $i$, the numbers travelling left carry $f(J)-f(S_i)$ bits in all, and those travelling right carry $f(J)-f(J\setminus S_i)$. Thus}
+\[
+\begin{aligned}
+ (x_m-x_1) f(J)&\le H(T_C;x)\\
+ &\quad +\sum_{i<m}(x_{i+1}-x_i)
+       \big(2f(J)-f(S_i)-f(J\setminus S_i)\big).
+\end{aligned}
+\]
+\bi{移项再用 \eq{states}，就得到同一个下界。}{Rearrange and use \eq{states} to obtain the matching lower bound.}
+\end{pf}
+
+
+\exmp{digits}{模二约化的双向状态分解}{State decompositions for reduction modulo two}
+\bi{取 $C=\{(c\bmod2,c):c\in\Z/4\Z\}$。按此顺序可用 $c\bmod2,\lfloor c/2\rfloor$ 作编号，各有两个值。反过来读，第一步便已知道 $c$，两次编号的取值数为 $4,1$。若两点距离为一，则向左传一比特，向右无须传递。两端共享的四维对角张量的值为二，故原张量的值至少为一。另一方面，状态数恰为二，故一也是上界。}{Take $C=\{(c\bmod2,c):c\in\Z/4\Z\}$. In the given order use $c\bmod2,\lfloor c/2\rfloor$ as the two numbers, with two values each. Reading backwards gives $c$ at the first step, so the alphabet sizes are $4,1$. At unit distance one bit travels left and none right. The four-dimensional diagonal at the endpoints has value two, giving a lower bound of one on the original value. The two states give a matching upper bound.}
+
+\sct{meanwidth}{平均宽度与可读指标}{Mean width and readable labels}
+\bi{在直线上，\eq{line} 可写成阶梯函数 $t\mapsto\log r_C(\{j:x_j>t\})$ 的积分。投影到各条直线并取平均，给出了高维公式的候选值。要证明这个平均值确为原配置的谱值，需要在同一个张量中同时实现各种读序。本节先计算复制一个指标所引起的变化。}{On a line, \eq{line} integrates the step function $t\mapsto\log r_C(\{j:x_j>t\})$. Projecting onto lines and averaging suggests a formula in higher dimensions. To identify that average with the value of the original placement, we need to realize many reading orders within a single tensor. We begin by calculating the effect of copying a label.}
+
+\inputthm{widthinput}{高维对角张量的谱值}{Diagonals in higher dimensions}
+\bi{对整个 $\R^k$ 上的任意相容谱系统，设 $g\sim N(0,I_k)$，$w_K(g)=\max_{x\in K}g\cdot x-\min_{x\in K}g\cdot x$，则}{For any compatible system on the whole of $\R^k$ let $g\sim N(0,I_k)$ and $w_K(g)=\max_{x\in K}g\cdot x-\min_{x\in K}g\cdot x$. Then}
+\begin{equation}\label{eq:higherwidth}
+ \delta(S)=\D(S)=\frac{\sqrt{2\pi}}2\,\E_g w_{\conv S}(g)
+     =\sqrt{2\pi}\,\E_g \max_{x\in S}g\cdot x .
+\end{equation}
+\bi{这里引用 \citeppr{eu}{25}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 5.3}。最后一个等号来自 $g$ 与 $-g$ 同分布。取均匀单位向量 $u$，由 Gaussian 向量的方向与长度独立，亦可写成}{This is \citeppr{eu}{25}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 5.3}. The last equality uses the symmetry of $g$ and $-g$. With $u$ uniform on the unit sphere, independence of direction and length gives the equivalent expression}
+\[
+          \D(S)=\frac{\E w_{\conv S}(u)}{\E |u\cdot e|}\qquad(\nr e=1).
+\]
+\bi{分母使线段的值等于其长度。平面上分母为 $2/\pi$，已由 \rref{plane} 与 \eq{width} 证明了这个情形。记 $h_K(g)=\max_{x\in K}g\cdot x$，则 $h_{K+L}=h_K+h_L$。故 $\D$ 对凸体的 Minkowski 和可加。}{The denominator normalizes a segment by its length. It is $2/\pi$ in the plane, the case proved in \rref{plane} and \eq{width}. For the support function $h_K(g)=\max_{x\in K}g\cdot x$ we have $h_{K+L}=h_K+h_L$. Thus $\D$ is additive under Minkowski sums of convex bodies.}
+
+\defin{readable}{可读指标}{Readable label}
+\bi{在非空点集 $P$ 的每一点，将局部空间分为 $q$ 个子空间的直和。若 $T$ 只有在这些点的分量指标全相等时才有非零项，就说这个共同指标在 $P$ 上可读。记第 $i$ 块为 $T_i$，保留所有点的原有坐标。将指标也复制到 $B$ 上，所得张量记作 $T^+_B$。}{At every site in a nonempty set $P$ split the local space into a direct sum of $q$ subspaces. If $T$ has support only where the block indices at these sites agree, the common index is \emph{readable} on $P$. Write $i$ for block $T_i$, retaining the original coordinates at every site. Denote by $T^+_B$ the tensor obtained by copying the index also to $B$.}
+
+\prop{readcopy}{复制估计与分块下界}{Copying bound and block lower bound}
+\bi{设 $p$ 是非零块上的概率向量，记 $h(p)=-\sum_{p_i>0}p_i\log p_i$。在任意谱空间中，}{For any probability vector $p=(p_i)$ on the nonzero blocks put $h(p)=-\sum_{p_i>0}p_i\log p_i$. In any spectral space,}
+\begin{align}
+ H(T^+_B)&\le H(T)+(\delta(P\cup B)-\delta(P))\log q,\label{eq:readinc}\\
+ H(T)&\ge\delta(P)h(p)+\sum_{p_i>0}p_iH(T_i).\label{eq:readlow}
+\end{align}
+\begin{pf}
+\bi{先只加一个点 $z$。在 \rref{copy} 的构造中，把 $h$ 换成 $T$ 的可读指标，每一步只用各点读到的 $h$ 选择相应的映射，同一块内其余坐标保持不动。对 $T^n$ 这样做，指标有 $q^n$ 个取值。所用辅助对角张量位于 $P\cup\{z\}$，维数至多 $2|P|q^n+1$，输出除 $(T^+_{\{z\}})^n$ 外还包括 $P$ 上独立的 $q^n$ 维对角张量。因此}{Add one site $z$. In the proof of \rref{copy} use the readable index of $T$ for $h$. Every map there is selected by the local value of $h$ and leaves the other coordinates of its block unchanged. Apply this construction to $T^n$ with $q^n$ labels. The auxiliary diagonal on $P\cup\{z\}$ has dimension at most $2|P|q^n+1$. Besides $(T^+_{\{z\}})^n$, the output contains an independent diagonal of dimension $q^n$ on $P$. Hence}
+\[
+ nH(T^+_{\{z\}})+n\delta(P)\log q
+      \le nH(T)+\delta(P\cup\{z\})\log(2|P|q^n+1).
+\]
+\bi{除以 $n$ 后取极限，再逐个添入 $B$ 的点，增量相加得到 \eq{readinc}。}{Divide by $n$, pass to the limit, and add the sites of $B$ one at a time. The increments telescope to \eq{readinc}.}
+
+\bi{为证 \eq{readlow}，先设 $n_i=np_i$ 为整数。在 $T^n$ 中只保留第 $i$ 种块恰好出现 $n_i$ 次的序列，共有 $M=n!/\prod n_i!$ 个。这样的筛选在 $P$ 的一点即可完成。各序列对应的张量 $U_\sigma$ 只差各点的因子排列，故有相同的值 $L=\sum_i n_i H(T_i)$。}{For \eq{readlow} first suppose $n_i=np_i$ are integers. In $T^n$ retain the sequences with block $i$ occurring exactly $n_i$ times. There are $M=n!/\prod n_i!$ of them, and projection at one site of $P$ suffices. Their tensors $U_\sigma$ differ only by local permutations of factors and therefore have common value $L=\sum_i n_i H(T_i)$.}
+
+\bi{令 $S$ 为所有点。把序列指标从 $P$ 复制到 $S$ 后，所得就是在 $S$ 上的直和，其值由 \eq{tag} 为 $L+\delta(S)\log M$，单点情形也显然成立。由 \eq{readinc}，复制前的值至少为 $L+\delta(P)\log M$。于是 $nH(T)\ge L+\delta(P)\log M$。令 $n$ 沿公分母的倍数增大，由阶乘估计 $n^{-1}\log M\to h(p)$ 得结论。任意分布再由有理数逼近。}{Let $S$ be the set of all sites. Copy the sequence index from $P$ to $S$. This produces a direct sum on $S$ with value $L+\delta(S)\log M$ by \eq{tag}, also immediate for one site. By \eq{readinc} the value before copying is at least $L+\delta(P)\log M$. Thus $nH(T)\ge L+\delta(P)\log M$. Let $n$ tend to infinity through multiples of the common denominator. The factorial estimate $n^{-1}\log M\to h(p)$ gives the assertion, and rational approximation covers arbitrary distributions.}
+\end{pf}
+\bi{这两个估计见 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Corollary 4.1}。这里的分块下界也可直接用来估计群码中一个坐标的贡献。}{Both estimates appear in \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Corollary 4.1}. The second gives a direct way to estimate the contribution of a single coordinate of a code.}
+
+\sct{extrusion}{群码在平移点集上的复制}{Copies of a code on translated sets}
+\bi{记 $H_C(x)=H(T_C;x)$。对有限非空集 $V\subset\R^k$，在每个 $x_j+u$（$u\in V$）处放同一码字的第 $j$ 个符号 $c_j$，所得张量记为 $T_C^V(x)$。所有平移副本共用一个码字，求和仍只有 $|C|$ 项。以下论证改写自 \citeppr{atg}{93}{\textit{Arithmetic tensor geometry}, Appendix A.1}。}{Write $H_C(x)=H(T_C;x)$. For a nonempty finite set $V\subset\R^k$ put symbol $c_j$ of coordinate $j$ at each $x_j+u$ with $u\in V$. Denote the resulting tensor by $T_C^V(x)$. All translates carry the same word, so the sum still has only $|C|$ terms. The argument follows \citeppr{atg}{93}{\textit{Arithmetic tensor geometry}, Appendix A.1}.}
+
+\lemma{extrude}{沿线段的复制公式}{Copying along a segment}
+\bi{对任意 $v\in\R^k$，}{For every $v\in\R^k$,}
+\[
+             H(T_C^{\{0,v\}}(x))=H_C(x)+\nr v\log|C|.
+\]
+\begin{pf}
+\bi{记左端为 $E$，令 $m=|C|$。先将每个符号在原处复制一次，值仍为 $H_C(x)$。所有位置分解为原位置表 $X$ 与位移表 $Y$ 之和，后一表各分量为 $0$ 或 $v$。利用}{Denote the left side by $E$ and put $m=|C|$. Duplicating each symbol at its own site leaves the value $H_C(x)$ unchanged. Write the list of positions as the sum of the repeated initial list $X$ and a displacement list $Y$ whose entries are $0$ or $v$. Use}
+\[
+ X+Y=(1-1/b)\frac b{b-1}X+\frac1b(bY),\qquad b>1 .
+\]
+\bi{在 $bY$ 处，整个码字只放在两个点 $0,bv$，值为 $b\nr v\log m$。用 \eq{joint} 再令 $b\to\infty$，由连续性得到上界。}{At $bY$ a whole word is shared by just two sites $0,bv$, giving value $b\nr v\log m$. Apply \eq{joint} and let $b\to\infty$. Continuity gives the upper bound.}
+
+\prstep{差分与端点矩阵。}{Differences and the endpoint matrix.}
+\bi{以下设 $v\ne0$。取 $n$ 份独立的双层张量，依次平移 $iv$，$0\le i<n$，对应的码字为 $c_i$。在第 $i$ 个内层的每个坐标上，输出相邻两份的符号之差，即 $d_i=c_i-c_{i-1}$ 的相应坐标。将首尾两层分别移到 $0,nv$，由 \eq{transport} 谱值至多增加 $2\sum_j\nr{x_j}\log|A_j|$，与 $n$ 无关。变换}{Assume $v\ne0$. Take $n$ independent copies of the two-layer tensor, translated by $iv$ for $0\le i<n$, with respective words $c_i$. At each coordinate of interior layer $i$ output the difference of the two adjacent symbols, a coordinate of $d_i=c_i-c_{i-1}$. Gather the outer layers at $0,nv$. By \eq{transport} this adds at most $2\sum_j\nr{x_j}\log|A_j|$, independently of $n$. The map}
+\[
+       (c_0,\ldots,c_{n-1})\longmapsto(c_0,d_1,\ldots,d_{n-1})
+\]
+\bi{是 $C^n$ 的双射。给定诸 $d_i$，两个端点上的矩阵为 $P_{\sum_i d_i}$，其中 $P_a e_c=e_{c+a}$。}{is a bijection of $C^n$. For fixed $d_i$ the matrix at the ends is $P_{\sum_i d_i}$, where $P_a e_c=e_{c+a}$.}
+\begin{diagram}{三个独立码字经局部相减后，两个内层保留独立差分。}{With three independent words, local subtraction leaves independent differences at the inner layers.}
+\foreach \x/\k in {0/0,2.65/1,5.3/2}{
+\draw[thick,sea](\x,.87)--node[above]{$c_{\k}$}(\x+2.65,.87);
+\fill[sea](\x,.87) circle(2pt);\fill[sea](\x+2.65,.87) circle(2pt);}
+\foreach \x/\k in {2.65/1,5.3/2}{\draw[->,slate](\x,.70)--(\x,.06);\node[below] at (\x,0){$d_{\k}$};}
+\node at (0,-.18){$c_0$};\node at (7.95,-.18){$c_0+d_1+d_2$};
+\end{diagram}
+
+\prstep{同时三角化。}{Simultaneous triangularization.}
+\bi{正特征下这些平移矩阵未必能同时对角化。由 \rref{strict} 可将当前有限点集的谱点延拓到代数闭包。矩阵 $P_a$ 两两交换，故可同时上三角化。事实上依次取不变的特征子空间可得公共特征向量，再对商空间归纳。用 $\diag(t^{m-1},\ldots,t,1)$ 共轭，矩阵元 $(i,j)$ 乘以 $t^{j-i}$。取常数项便留下对角线，由 \sectref{interpolation} 的张量幂插值，谱值不增。}{In positive characteristic the translation matrices need not be simultaneously diagonalizable. Use \rref{strict} to extend the spectral point on our finite set to an algebraic closure. The $P_a$ commute, so they admit simultaneous upper triangular form. Indeed, successively restricting to invariant eigenspaces gives a common eigenvector. Induct on the quotient. Conjugation by $\diag(t^{m-1},\ldots,t,1)$ multiplies entry $(i,j)$ by $t^{j-i}$. Taking the constant term retains just the diagonal, without increasing the spectral value by the interpolation argument of \sectref{interpolation} applied to tensor powers.}
+
+\bi{因 $P_aP_b=P_{a+b}$，第 $\ell$ 个对角元是一个特征 $\chi_\ell(a)$。不同的 $\ell$ 允许给出相同特征，故仍有 $m$ 个对角位置。两端现在共用 $\ell$，但每一项多了系数 $\prod_i\chi_\ell(d_i)$。}{Since $P_aP_b=P_{a+b}$, diagonal entry $\ell$ is a character $\chi_\ell(a)$. Distinct $\ell$ can give the same character, so there are still $m$ diagonal positions. The endpoints now share $\ell$, with the extra coefficient $\prod_i\chi_\ell(d_i)$.}
+
+\prstep{消去特征。}{Removing the characters.}
+\bi{把 $\ell$ 复制到内层的各点。这些点与端点都在 $[0,nv]+\conv(\{0\}\cup\{x_j\})$ 内。由 \eq{readinc} 和平均宽度的可加性，增加量至多为 $\D(\{0\}\cup\{x_j\})\log m$。每个 $\chi_\ell$ 都延拓到 $\prod_j A_j$。事实上，若新生成元 $a$ 在已有子群的商中阶为 $h$，只须取 $\chi_\ell(ha)$ 的任一 $h$ 次根作为它的值。关系 $ha$ 保证定义与表示无关。}{Copy $\ell$ to the interior sites. All sites lie in $[0,nv]+\conv(\{0\}\cup\{x_j\})$. By \eq{readinc} and additivity of mean width the increase is at most $\D(\{0\}\cup\{x_j\})\log m$. Each $\chi_\ell$ extends to $\prod_j A_j$. Indeed, if a new generator $a$ has order $h$ modulo the current subgroup, take any $h$-th root of $\chi_\ell(ha)$ as its value. The relation on $ha$ makes the extension well defined.}
+
+\bi{延拓后的特征是各坐标特征的乘积。各处已知 $\ell$，可以分别乘以相应坐标特征的倒数，再删去临时复制的指标。于是两端留下一个 $m$ 维对角张量，内层留下 $n-1$ 个相互独立的原码张量。它们都定义在原域上，故}{The extended character factors into coordinate characters. Each site knows $\ell$, so multiply by the inverse coordinate character locally, then delete the temporary labels. This leaves a diagonal of size $m$ between the ends and $n-1$ independent original code tensors inside. These are defined over the original field. Consequently}
+\[
+ n\nr v\log m+(n-1)H_C(x)\le nE+O(1).
+\]
+\bi{除以 $n$ 后取极限，得所需下界。}{Division by $n$ and passage to the limit prove the lower bound.}
+\end{pf}
+
+\cor{zono}{线段的 Minkowski 和}{Minkowski sums of segments}
+\bi{设 $Z$ 为有限条线段的 Minkowski 和，$V$ 为其顶点集。则}{If $Z$ is the Minkowski sum of finitely many segments with vertex set $V$, then}
+\begin{equation}\label{eq:zono}
+                H(T_C^V(x))=H_C(x)+\D(Z)\log|C|.
+\end{equation}
+\begin{pf}
+\bi{平移后设 $Z=\sum_r[0,v_r]$。复制坐标后仍是具有 $|C|$ 个码字的子群码。反复用 \rref{extrude}，所得副本位于所有端点之和，增加量为 $\sum_r\nr{v_r}\log|C|$。这些和的凸包为 $Z$。删去非顶点的副本不增加谱值，由 \eq{readinc} 也可无增量地恢复。}{Translate so that $Z=\sum_r[0,v_r]$. Duplicating coordinates leaves a subgroup code of size $|C|$. Iteration of \rref{extrude} gives copies at all sums of endpoints, increasing the value by $\sum_r\nr{v_r}\log|C|$. Their convex hull is $Z$. Deleting nonvertex copies does not increase the value, and \eq{readinc} restores them at no increase.}
+\end{pf}
+
+\sct{gaussian}{投影次序与 Gaussian 切割公式}{Projection orders and the Gaussian cut formula}
+\bi{设 $u_j=g\cdot x_j$，按 $u_j$ 递减的顺序读取码字，平手按事先固定的顺序处理。记 $S_j(g)$ 为排在 $j$ 之前的坐标集。沿用 $f(S)=\log|\pi_SC|$，令}{Put $u_j=g\cdot x_j$ and read in descending order of $u_j$, breaking ties in a fixed order. Let $S_j(g)$ be the coordinates preceding $j$. With $f(S)=\log|\pi_SC|$ as before, put}
+\[
+     a_j(g)=f(S_j(g)\cup\{j\})-f(S_j(g)),\qquad L=f(J).
+\]
+\bi{由 \sectref{line}，第 $j$ 个符号可独自给出一个有 $2^{a_j(g)}$ 种取值的编号，各编号依次确定原码字，且 $\sum_j a_j(g)=L$。}{By \sectref{line}, symbol $j$ alone determines a digit with $2^{a_j(g)}$ possible values. The digits in sequence recover the original word, and $\sum_j a_j(g)=L$.}
+
+\prop{projo}{按投影次序求谱值}{Evaluation in projection order}
+\bi{在整个 $\R^k$ 上的任意相容谱系统中，}{In every compatible system on all of $\R^k$,}
+\begin{equation}\label{eq:projo}
+                  H_C(x)=\sqrt{2\pi}\,\E_g\sum_j a_j(g)u_j .
+\end{equation}
+\begin{pf}
+\prstep{将各种次序分配给顶点。}{Assigning orders to vertices.}
+\bi{取超平面 $g\cdot(x_i-x_j)=0$（$x_i\ne x_j$），再添上各坐标超平面。它们将方向空间分为若干开锥，每个锥内次序固定。为每个超平面选一个法向量 $n$，作 $Z=\sum_n[-n,n]$。在任一开锥中，每条线段使投影最大的端点唯一，端点之和便是使 $g\cdot z$ 最大的顶点 $v$。不同开锥至少改变一条线段的极大端点，故对应不同顶点。记相应的锥为 $\Gamma_v$，顶点集为 $V$。}{Take the hyperplanes $g\cdot(x_i-x_j)=0$ for $x_i\ne x_j$, adding the coordinate hyperplanes. They divide direction space into open cones, on each of which the order is constant. Choose a normal $n$ for each hyperplane and form $Z=\sum_n[-n,n]$. Inside any cone there is a unique maximizing endpoint of each segment. Their sum is the vertex $v$ maximizing $g\cdot z$. A different cone changes at least one maximizing endpoint, giving a strictly smaller projection in the first cone. Write $\Gamma_v$ for the cone corresponding to a vertex, and $V$ for the vertex set.}
+
+\bi{因 $0$ 是内点，可将 $Z$ 放大到 $h_Z(g)>\max_j|u_j|$ 对 $g\ne0$ 恒成立。固定 $p$ 和非空有限集 $Q$。若一个指标在 $p+tV$ 上可读，将它复制到 $(t+1)v+Q$ 时，每比特的增量由 \eq{readinc} 控制，至多为}{Since $0$ is interior, dilate $Z$ until $h_Z(g)>\max_j|u_j|$ for all $g\ne0$. Fix $p$ and a nonempty finite set $Q$. A label readable on $p+tV$ may be copied to $(t+1)v+Q$. By \eq{readinc} the increase per bit is at most}
+\[
+ B_{v,t}(p,Q)=\D((p+tV)\cup((t+1)v+Q))-\D(p+tV).
+\]
+\bi{由 \eq{higherwidth}，上式除以 $\sqrt{2\pi}$ 后是下式的期望}{By \eq{higherwidth}, this difference divided by $\sqrt{2\pi}$ is the expectation of}
+\[
+     [\,t(g\cdot v-h_Z(g))+g\cdot(v-p)+h_Q(g)\,]_+ ,
+     \qquad [s]_+=\max(s,0).
+\]
+\bi{在 $\Gamma_v$ 中，$t$ 的系数为零。在其余开锥内，系数严格为负。被积式不超过 $\nr g\max_{q\in Q}\nr{v-p+q}$，锥的边界为零测集。故由控制收敛定理，}{On $\Gamma_v$ the coefficient of $t$ is zero. In every other open cone it is strictly negative. The integrand is bounded by $\nr g\max_{q\in Q}\nr{v-p+q}$, and the walls have measure zero. Dominated convergence gives}
+\begin{equation}\label{eq:chamberlimit}
+ \lim_{t\to\infty} B_{v,t}(p,Q)=
+ \sqrt{2\pi}\,\E\big[\I_{\Gamma_v}(g)(h_Z(g)-g\cdot p+h_Q(g))_+\big].
+\end{equation}
+
+\prstep{向顶点集中。}{Gathering at the vertices.}
+\bi{从 $T_C^{tV}(x)$ 出发。对每个顶点 $v$，用它的次序在 $x_j+tV$ 处算出第 $j$ 个编号，再复制到 $(t+1)v$。记 $a_j$ 在 $\Gamma_v$ 上的常值为 $a_j^v$。每个顶点都能恢复整个码字。删去临时指标，得到全体新顶点上的 $|C|$ 维对角张量。由 \eq{zono} 及复制估计，}{Start with $T_C^{tV}(x)$. For each vertex $v$ use its order to compute digit $j$ at $x_j+tV$ and copy it to $(t+1)v$. Write $a_j^v$ for the constant value of $a_j$ in $\Gamma_v$. Each vertex can recover the whole word. Deleting temporary indices leaves a diagonal of size $|C|$ on all the new vertices. By \eq{zono} and the copying bound,}
+\[
+ (t+1)\D(Z)L\le H_C(x)+t\D(Z)L
+          +\sum_{v,j}a_j^v B_{v,t}(x_j,\{0\}).
+\]
+\bi{在 \eq{chamberlimit} 中，正部内的式子为 $h_Z(g)-u_j>0$。求和并取极限，最后一项趋于 $\D(Z)L-\sqrt{2\pi}\E\sum_j a_j(g)u_j$，这给出了 \eq{projo} 的下界。}{In \eq{chamberlimit} the positive part is taken of $h_Z(g)-u_j>0$. Summing and passing to the limit gives $\D(Z)L-\sqrt{2\pi}\E\sum_j a_j(g)u_j$ for the last term. This proves the lower bound in \eq{projo}.}
+
+\prstep{从顶点分发。}{Distributing from the vertices.}
+\bi{反过来，在 $tV$ 上从一个共享码字出发。固定顶点 $v$，记 $Q_{vj}$ 为该次序中从第 $j$ 个坐标起至末尾的全部位置，将这个坐标的编号复制到 $(t+1)v+Q_{vj}$。于是每个新位置都收到解码所需的整个前缀，可以恢复自己的符号。再次用 \eq{zono}，}{Conversely start with a common word on $tV$. Fix a vertex $v$. Let $Q_{vj}$ consist of all positions starting at coordinate $j$ in this order. Copy that digit to $(t+1)v+Q_{vj}$. Each new site receives the entire prefix required to decode its own symbol. Applying \eq{zono} again gives}
+\[
+ H_C(x)+(t+1)\D(Z)L\le t\D(Z)L
+             +\sum_{v,j}a_j^v B_{v,t}(0,Q_{vj}).
+\]
+\bi{在 $\Gamma_v$ 上有 $h_{Q_{vj}}(g)=u_j$，这次出现的是 $h_Z(g)+u_j$。消去两边相同的宽度项，就得到反向不等式。}{On $\Gamma_v$ we have $h_{Q_{vj}}(g)=u_j$. This time the integrand is $h_Z(g)+u_j$. Cancelling the width terms gives the reverse inequality.}
+\end{pf}
+
+\thm{gaussian}{Gaussian 切割公式}{Gaussian cut formula}
+\bi{对任意域上的子群码及其陪集，任意整个 $\R^k$ 上的相容谱系统都给出}{For a subgroup code or its translate, over any field and for every compatible spectral system on all of $\R^k$,}
+\begin{equation}\label{eq:gaussian}
+   H(T_C;x)=\frac{\sqrt{2\pi}}2\,\E_g
+        \int_{\R}\log r_C(\{j:g\cdot x_j>t\})\,dt,\qquad
+        g\sim N(0,I_k).
+\end{equation}
+\begin{pf}
+\bi{记 $S_t=\{j:u_j>t\}$。超过每一阈值的编号长度之和是 $f(S_t)$，故}{Put $S_t=\{j:u_j>t\}$. The sum of the digit lengths above any threshold is $f(S_t)$, whence}
+\[
+  \sum_j a_j(g)u_j=L\min_j u_j+\int_{\min u_j}^{\max u_j}f(S_t)\,dt .
+\]
+\bi{换 $g$ 为 $-g$，并在积分中换 $t$ 为 $-t$。除有限个阈值外，$S_t$ 变成补集。两式相加，极小值的两项合为 $-L(\max u_j-\min u_j)$。由 \eq{states}，总和正是 $\log r_C(S_t)$ 在实轴上的积分。取期望，利用对称性和 \eq{projo} 即得。陪集情形只差局部置换。}{Replace $g$ by $-g$ and change $t$ to $-t$ in the integral. Apart from finitely many thresholds, $S_t$ becomes its complement. Adding the two identities combines the minimum terms into $-L(\max u_j-\min u_j)$. By \eq{states} the sum is the integral of $\log r_C(S_t)$ over the line. Take expectations and use symmetry and \eq{projo}. Translation of the code merely permutes local bases.}
+\end{pf}
+\bi{这是 \citeppr{atg}{92}{\textit{Arithmetic tensor geometry}, Theorem A.1}。平面上写 $g=Ru_\theta$，其中 $\E R=\sqrt{\pi/2}$。改换积分变量吸收 $R$，再对方向平均，就得到 \sectref{cutintegral} 中的 $H(T_C)=C(T_C)$。}{This proves \citeppr{atg}{92}{\textit{Arithmetic tensor geometry}, Theorem A.1}. In the plane write $g=Ru_\theta$, where $\E R=\sqrt{\pi/2}$. Absorb $R$ by changing the threshold variable and average over directions. This yields $H(T_C)=C(T_C)$ in the notation of \sectref{cutintegral}.}
+
+\sct{mds}{正方形上的四坐标线性码}{A four-coordinate linear code on a square}
+\bi{把下列码的四个坐标按顺序放在单位正方形的顶点 $A,B,C,D$。}{Place the four coordinates of the following code in order at the vertices $A,B,C,D$ of a unit square.}
+\[
+          C_0=\{(a,b,a+b,a+2b):a,b\in\F_3\}.
+\]
+\bi{任何两个坐标都唯一决定 $(a,b)$，因为相应的两列系数在 $\F_3$ 上线性无关。故沿任意次序切开，三个秩依次为 $3,9,3$。设在方向 $g$ 上四个投影为 $s_1\le s_2\le s_3\le s_4$，则内积分除以 $\log3$ 后为}{Any pair determines $(a,b)$ since the corresponding coefficient columns are independent over $\F_3$. The three ranks in every order are $3,9,3$. For projections $s_1\le s_2\le s_3\le s_4$ along $g$, the inner integral divided by $\log3$ is}
+\[
+  (s_2-s_1)+2(s_3-s_2)+(s_4-s_3)
+    =s_4+s_3-s_2-s_1 .
+\]
+\bi{把中心放在原点，两对对角点互为相反数，右边等于 $|g\cdot(1,1)|+|g\cdot(1,-1)|$。因此}{Center the square at the origin. Opposite vertices are negatives of one another, so the last expression is $|g\cdot(1,1)|+|g\cdot(1,-1)|$. Thus}
+\[
+             H(T_{C_0})=2\sqrt2\log3=H(D_{AC}(3)\ten D_{BD}(3)).
+\]
+\begin{diagram}{直线能分开相邻的两对顶点。若要将两对对角点分开，两条凸包线段会相交。}{A line separates adjacent pairs. For opposite pairs the two convex hulls meet.}
+\foreach \i in {0,1}{
+ \begin{scope}[shift={(\i*5.8,0)}]
+ \draw[ink!55] (0,0)rectangle (2.25,2.25);
+ \node[below left] at (0,0){$A$};\node[below right] at (2.25,0){$B$};
+ \node[above right] at (2.25,2.25){$C$};\node[above left] at (0,2.25){$D$};
+ \ifnum\i=0
+   \draw[brick,very thick](0,0)--(2.25,0);\draw[sea,very thick](0,2.25)--(2.25,2.25);
+   \draw[ink,dashed,thick](-.65,.9)--(2.9,1.4);
+ \else
+   \draw[sea,very thick](0,0)--(2.25,2.25);\draw[brick,very thick](0,2.25)--(2.25,0);
+   \draw[fill=white,ink] (1.125,1.125)circle(2.2pt);
+ \fi
+ \foreach \p in {(0,0),(2.25,0),(0,2.25),(2.25,2.25)}\fill[ink]\p circle(1.6pt);
+ \end{scope}}
+\end{diagram}
+\bi{这两个张量在直线能分出的所有二分上有相同的平坦秩。按 $AC\mid BD$ 作矩阵化，则分别得到秩 $9$ 与秩 $1$。由于两条对角线相交，这个二分不能由直线严格分离，因而不出现在切割积分中。}{The flattening ranks agree across every cut induced by a line. Across $AC\mid BD$ the ranks are $9$ and $1$. Since the diagonals intersect, no line strictly separates this partition, so it does not enter the cut integral.}
+
+\para{特征二中的偶校验码}{The parity code in characteristic two}
+\bi{第三章的 $T$ 是偶校验码的表，三个平坦秩都是 $2$。它和一个公共比特在每种 Euclidean 放置下谱值相同。在特征二中 $T$ 又与 $W$ 等价。若三点不全重合，相容系统在该三点给出的归一化谱点因而满足 $\varphi(W)=2$。但第 \ref{ch:spectrum} 章证明了 $\widetilde Q(W)<2$。由定理 \sref{minspec}，在一个固定域上，所有 Euclidean 放置也可能漏掉判别次秩所需的谱点。}{The tensor $T$ of Chapter 3 is the even parity code. All three nontrivial ranks are $2$. Its spectral value in every Euclidean placement equals that of a common bit. In characteristic two, $T$ is equivalent to $W$. For three sites not all coincident, the induced normalized spectral point therefore satisfies $\varphi(W)=2$. Yet Chapter \ref{ch:spectrum} proved $\widetilde Q(W)<2$. By Theorem \sref{minspec}, even all Euclidean placements over a fixed field can miss spectral points needed to detect subrank.}
+
+
+\sct{repeatcode}{重复坐标与四点加法张量}{Repeated coordinates and a four-site addition tensor}
+\bi{在 $\Z/d\Z$ 中的加法关系 $k=i+j$ 上，任意两个坐标都能自由取值。所以在标准基中，任两点都没有共同可读的非常值指标。若 $X^d-1$ 有 $d$ 个不同的根，\rref{fourier} 又给出一组基，使同一张量的三个点都能读出一个共同指标。由此可见，读出指标的方式取决于基的选择。}{On the addition relation $k=i+j$ in $\Z/d\Z$ any pair of coordinates can vary freely. Thus in the standard bases no two sites can read a common nonconstant label. If $X^d-1$ has $d$ distinct roots, \rref{fourier} gives bases in which all three sites can read the same label. Readability depends on the choice of bases.}
+
+\bi{现在把第一个坐标重复一次，取 $d>1$，令}{Repeat the first coordinate, taking $d>1$, and put}
+\[
+             Q_d=\sum_{i,j\in\Z/d\Z} e_i\ten e_j\ten e_{i+j}\ten e_i.
+\]
+\bi{在 $AB\mid CD$ 下，映射 $(i,j)\mapsto(i+j,i)$ 是双射，所得矩阵的秩为 $d^2$。所以 $Q_d$ 不可能与 $D_{ABCD}(d)$ 等价。即使 Fourier 变换存在，也只会给出}{Across $AB\mid CD$ the map $(i,j)\mapsto(i+j,i)$ is bijective, giving rank $d^2$. Thus $Q_d$ cannot be equivalent to $D_{ABCD}(d)$. Even when the Fourier transform exists it only gives}
+\[
+       \sum_{i,j}\zeta^{ui+vj-w(i+j)+si}=d^2\I_{u+s=w}\I_{v=w}.
+\]
+\bi{第四个频率与第一个频率相加，才得到第三个频率。}{The first and fourth frequencies add up to the third.}
+
+\prop{qgeom}{两线段的交与谱值}{Two segments and the spectral value}
+\bi{在任意平面配置中，有}{In any planar placement,}
+\begin{equation}\label{eq:fourcode}
+ \frac{H(Q_d)}{\log d}
+ =AD+\D(ABC)+\D(BCD)-\D(ABCD)\ \ge\ AD+BC .
+\end{equation}
+\bi{等号成立当且仅当线段 $AD,BC$ 相交。}{Equality holds precisely when the segments $AD,BC$ meet.}
+\begin{pf}
+\bi{先由可读性证明不等式。在 $A,D$ 上可以读出 $i$。把它复制到 $B,C$，再在 $C$ 处将 $(i,i+j)$ 换成 $(i,j)$，所得张量与 $D_{ABCD}(d)\ten D_{BC}(d)$ 等价。由 \eq{readinc}，}{The bound follows directly from readability. The sites $A,D$ can read $i$. Copy this index to $B,C$ and at $C$ replace $(i,i+j)$ by $(i,j)$. The result is equivalent to $D_{ABCD}(d)\ten D_{BC}(d)$. Thus \eq{readinc} gives}
+\[
+ (\D(ABCD)+BC)\log d\le H(Q_d)+(\D(ABCD)-AD)\log d .
+\]
+\bi{若 $O\in AD\cap BC$，从 $O$ 向四个顶点各取一条维数 $d$ 的边，在 $O$ 处用系数等于 $Q_d$ 各坐标的线性泛函收缩，便有反向不等式。}{If $O\in AD\cap BC$, join $O$ to the vertices by four edges of dimension $d$. At $O$ contract with the linear form whose coefficients are the entries of $Q_d$. This gives the reverse inequality.}
+
+\bi{为得到等式和必要性，记 $\epsilon_I$ 为直线分离 $I$ 的指示函数。四个单点二分的秩均为 $d$。三个二对二的二分中，$AD\mid BC$ 的秩为 $d$，其余两个为 $d^2$，都可由 \eq{states} 直接计算。因此}{For the formula and the converse, let $\epsilon_I$ indicate separation of $I$ by a line. All singleton cuts have rank $d$. Of the balanced cuts, $AD\mid BC$ has rank $d$ and the other two have rank $d^2$, by \eq{states}. Consequently}
+\[
+ \frac{\log r}{\log d}=\epsilon_{ABCD}+\epsilon_{AD}\epsilon_{BC}
+      =\epsilon_{AD}+\epsilon_{ABC}+\epsilon_{BCD}-\epsilon_{ABCD}.
+\]
+\bi{第二个等号也可以直接验证。分离 $A,D$ 而不分离 $B,C$ 时，单独分出的是 $A$ 或 $D$。由 \eq{gaussian} 积分即得 \eq{fourcode}。}{To see the second equality directly, a cut separating $A,D$ but not $B,C$ must isolate $A$ or $D$. Integration by \eq{gaussian} now gives \eq{fourcode}.}
+
+\bi{令 $I_\theta,J_\theta$ 为两线段在 $u_\theta$ 方向的投影区间。对任意两个闭区间，凸包长度加交集长度等于两区间长度之和再加它们的距离。对第一个等式沿平移参数积分，得到}{Let $I_\theta,J_\theta$ be the projection intervals of the segments in direction $u_\theta$. The length of the hull of two intervals plus the length of their intersection equals the sum of their lengths plus their distance. Integrating the first expression over the offsets gives}
+\[
+ \frac{H(Q_d)}{\log d}=AD+BC+
+       \frac12\int_0^\pi\operatorname{dist}(I_\theta,J_\theta)\,d\theta .
+\]
+\bi{若两线段不相交，沿最近点的连线方向投影，两区间之间有严格正的距离。由连续性，积分严格为正。}{For disjoint segments, projection along the line joining a closest pair gives intervals a positive distance apart. Continuity makes the integral strictly positive.}
+\end{pf}
+
+\exmp{movesegment}{固定凸包内的变化}{Moving a site inside a fixed hull}
+\bi{在单位正方形中，$AD,BC$ 为对角线时，\eq{fourcode} 左端为 $2\sqrt2$，为对边时却是 $1+\sqrt2$。再固定不共线的 $A,B,C$，使 $D$ 沿 $AC$ 由 $A$ 移向 $C$。此时 $\D(ABCD)=\D(ABC)$，从而}{On a unit square the left side of \eq{fourcode} is $2\sqrt2$ when $AD,BC$ are the diagonals, but $1+\sqrt2$ when they are opposite sides. Now fix noncollinear $A,B,C$ and slide $D$ along $AC$ from $A$ to $C$. Since $\D(ABCD)=\D(ABC)$,}
+\[
+ \frac{H(Q_d)}{\log d}=\D(ABC)+\tfrac12(AD+BD-AB).
+\]
+\begin{diagram}{从左到右，平坦秩和凸包都不变，谱值严格递增。}{From left to right the flattening ranks and the hull are fixed, while the spectral value increases strictly.}
+\foreach \i/\f in {0/.15,1/.48,2/.84}{
+ \begin{scope}[shift={({3.65*\i},0)}]
+ \coordinate(A) at (0,0);\coordinate(B) at (.79,1.71);\coordinate(C) at (2.91,0);\coordinate(D) at ($(A)!\f!(C)$);
+ \draw[slate,fill=faint] (A)--(B)--(C)--cycle;
+ \draw[thick,sea] (A)--(D)--(B);
+ \foreach \x/\p in {A/below,B/above,C/below}{\fill[ink](\x)circle(1.7pt)node[\p]{$\x$};}
+ \fill[brick](D)circle(2.2pt)node[below]{$D$};
+ \end{scope}}
+\end{diagram}
+\bi{若 $D_1$ 先于 $D_2$，则 $BD_1<BD_2+D_1D_2$，而 $AD_2=AD_1+D_1D_2$，故右端严格增加。矩阵化所用的各个矩阵都未改变，变化的是分离相应点集的直线测度。}{If $D_1$ precedes $D_2$ then $BD_1<BD_2+D_1D_2$ and $AD_2=AD_1+D_1D_2$, proving strict increase. All the flattening matrices stay fixed. What varies is the measure of the lines realizing each cut.}
+
+\cor{mdscopy}{由任意两组坐标恢复的群码}{Codes admitting recovery from any two groups}
+\bi{设 $S$ 分为 $m\ge3$ 个非空组 $X_\nu$。一个有 $d^2$ 个码字的子群码在同组内重复同一个取遍 $d$ 个值的坐标，且任意两组可唯一确定码字。那么}{Partition $S$ into $m\ge3$ nonempty groups $X_\nu$. Suppose a subgroup code has $d^2$ words. Each group repeats a single coordinate taking all $d$ values, and any two groups determine the word. Then}
+\[
+ H(T_C)=\left(\sum_{\nu=1}^{m}\D(S\setminus X_\nu)-(m-2)\D(S)\right)\log d .
+\]
+\begin{pf}
+\bi{在非平凡二分中，只与一个组相交的一侧有 $d$ 个可能的投影值，其余情形有 $d^2$ 个。两侧不能都只与一个组相交。由 \eq{states}，若某一侧包含于单组，则平坦秩为 $d$，否则为 $d^2$。从 $S$ 中删除 $X_\nu$ 后，原二分退化为平凡二分恰好当一侧原来包含于 $X_\nu$。所以}{On each nontrivial cut a side meeting just one group has $d$ possible projections and otherwise $d^2$. Both sides cannot meet just one group each. By \eq{states} the rank is $d$ when one side lies in a single group, and $d^2$ otherwise. Removing $X_\nu$ from $S$ makes the cut trivial precisely when one side lay inside $X_\nu$. Thus}
+\[
+ \log r=\bigg(\sum_\nu\epsilon_{S\setminus X_\nu}-(m-2)\epsilon_S\bigg)\log d .
+\]
+\bi{平凡二分时两边同为零。代入 \eq{gaussian} 即得。}{Both sides vanish on a trivial cut. Substitute into \eq{gaussian}.}
+\end{pf}
+\bi{当 $d$ 为素数时，线性形式 $j$ 及 $i+aj$（$a\in\F_d$）给出 $d+1$ 组。合数情形需保证所选参数的两两之差在 $\Z/d\Z$ 中可逆。}{For prime $d$ the forms $j$ and $i+aj$ with $a\in\F_d$ give $d+1$ groups. For composite modulus the chosen parameters must have pairwise differences invertible in $\Z/d\Z$.}
+
+\exmp{fox}{Fox 着色的局部关系}{The local relation for Fox colorings}
+\bi{链环图的一个交叉处，设下穿弧的颜色为 $a,c$，上穿弧为 $b$，着色条件是 $\Z/n\Z$ 中的 $a+c=2b$。见 \href{https://doi.org/10.1007/978-3-662-57265-8_15}{Aigner 与 Ziegler 第 15 章}。把三个颜色分别放在 $A,B,C$，则}{At a crossing in a link diagram write $a,c$ for the colors on the underpassing arcs and $b$ for the color on the overpassing arc. The condition is $a+c=2b$ in $\Z/n\Z$. See \href{https://doi.org/10.1007/978-3-662-57265-8_15}{Aigner and Ziegler, Chapter 15}. Place the colors at $A,B,C$. Then}
+\[
+ T=\sum_{a,b} e_a\ten e_b\ten e_{2b-a},\qquad
+ H(T)=AC\log n+\frac{AB+BC-AC}2\log\frac n{\gcd(2,n)}.
+\]
+\bi{以 $A$ 或 $C$ 为行指标，秩均为 $n$。以 $B$ 为行指标时，$b,b'$ 两行相同当且仅当 $2b=2b'$，其余各行支集不交，故秩为 $n/\gcd(2,n)$。乘以 \rref{heron} 中的三个分离权重并求和，即得公式。在单位正三角形上，$n=2,3,4$ 的值依次为 $1,\tfrac32\log3,\tfrac52$。这里计算的是单个交叉的谱值。具有 Reidemeister 不变性的是整幅图的着色数。}{The flattenings at $A$ and $C$ each have rank $n$. In the flattening at $B$ the rows $b,b'$ coincide exactly when $2b=2b'$ and are disjoint otherwise, giving rank $n/\gcd(2,n)$. Multiply by the three separation weights from \rref{heron} and sum. On a unit equilateral triangle the values for $n=2,3,4$ are $1,\tfrac32\log3,\tfrac52$. This calculation concerns a single crossing. Reidemeister invariance pertains to the number of colorings of the whole diagram.}
+
+\sct{digitscrt}{同余张量的素幂分解与网络维数}{Prime-power digits and network dimensions}
+\bi{令 $m_1,\ldots,m_s$ 为正整数，$M=\lcm_i m_i$。数 $x\bmod M$ 的所有余数组成一个子群码。按素数幂分解 $M$，再把 $x\bmod p^{v_p(M)}$ 写成 $p$ 进制。第 $h$ 位从最低位起计为第一位，恰好出现在 $I_{p,h}=\{j:p^h\mid m_j\}$ 中。}{Take positive integers $m_1,\ldots,m_s$ and $M=\lcm_i m_i$. The words of remainders of $x\bmod M$ form a subgroup code. Split $M$ into prime powers and write $x\bmod p^{v_p(M)}$ in base $p$. Counting from the least significant digit as digit one, digit $h$ appears exactly at $I_{p,h}=\{j:p^h\mid m_j\}$.}
+\begin{equation}\label{eq:crtprice}
+        T_C\simeq \bt_{p\mid M}\ \bt_{h=1}^{v_p(M)}D_{I_{p,h}}(p),
+        \qquad H(T_C)=\sum_{p,h}\D(I_{p,h})\log p.
+\end{equation}
+\bi{这里只需重排基。逐位拆分不必保持加法，进位不会引起困难。若保留原数，就把它所在的点添入每个 $I_{p,h}$。}{Only permutations of bases are required. Digit splitting need not preserve addition, so carries cause no difficulty. If we keep the original integer, add its site to each $I_{p,h}$.}
+
+\bi{把 \chref{crt} 中的四个指标放在单位正方形上。原数在 $A$，模 $6,10,15$ 的余数依次在 $B,C,D$。于是}{Place the four indices of \chref{crt} at the vertices of a unit square. Put the original integer at $A$ and the residues modulo $6,10,15$ at $B,C,D$ in order. Then}
+\begin{equation}\label{eq:fourcrt}
+ Y=D_{ABC}(2)\ten D_{ABD}(3)\ten D_{ACD}(5),\qquad
+ H(Y)=(1+1/\sqrt2)\log30.
+\end{equation}
+\bi{若只用正方形四边上的独立指标构造 $Y$，四个维数的乘积最小是多少？由 \eq{fourcrt} 得下界 $30^{1+1/\sqrt2}$。同时考察两个二分，可以求出精确值。}{To construct $Y$ from independent indices on the four sides of the square, how small can the product of the four dimensions be? Formula \eq{fourcrt} gives the lower bound $30^{1+1/\sqrt2}$. Two bipartitions together yield the exact answer.}
+
+\prop{900}{四边形网络的最小维数积}{Optimal dimension product on a four-cycle}
+\bi{在任意域上最小值都是 $900$。}{The minimum is $900$ over every field.}
+\begin{pf}
+\bi{沿 $AB\mid CD$ 和 $AD\mid BC$ 切开，三组共享指标每次都跨越切口。故 $d_{BC}d_{DA}\ge30$，$d_{AB}d_{CD}\ge30$。相乘即得下界。用路径 $A B C$ 传二值指标，$B A D$ 传三值指标，$A D C$ 传五值指标。各路径在中点令两个指标相等。沿 $AB,BC,CD,DA$ 的维数为 $6,2,5,15$，乘积恰为 $900$。}{At both $AB\mid CD$ and $AD\mid BC$ all three shared labels cross the cut. Hence $d_{BC}d_{DA}\ge30$ and $d_{AB}d_{CD}\ge30$. Multiply for the lower bound. Route the binary label along $A B C$, the ternary label along $B A D$ and the five-valued label along $A D C$. Equate the two incident labels at each middle vertex. The dimensions along $AB,BC,CD,DA$ are $6,2,5,15$, with product $900$.}
+\end{pf}
+\bi{这里同一组边维数必须同时满足两个不等式。若把不同网络的输出相加，两个平坦秩的最大值可能来自不同的加数。类似的困难也会在模运算中出现。}{One set of edge dimensions has to satisfy both inequalities. For a sum of outputs of different networks the two largest flattening ranks can come from different summands. A related difficulty arises in modular arithmetic.}
+
+\para{同余条件下的提升问题}{Lifts with prescribed residues}
+\bi{以二元加法张量 $T$ 为例。将它的每个整数坐标加上任意偶数，所得提升 $Z$ 在模二后给出同一码。对给定的三个位置，可以问}{Consider the binary addition tensor $T$. Adding arbitrary even integers to its entries gives a lift $Z$ of the same residue tensor. For three fixed sites one can ask for}
+\[
+          \inf_{Z\in(\Z^2)^{\ten3},\ Z\equiv T\bmod2}\Pow_{\C}(Z).
+\]
+\bi{取 $Z=T$ 给出上界 $\D(ABC)$。复数域上的 Fourier 分解含有分母二，不能把分解逐项约化来证明下界。这个问题把我们从域上的线性限制引向整系数的同余限制。我们在 \chref{residue} 中将求出这个下确界。}{Taking $Z=T$ gives the upper bound $\D(ABC)$. The complex Fourier decomposition has a denominator two, so termwise reduction cannot prove a lower bound. This question leads from linear restriction over a field to congruence conditions on integral tensors. We shall evaluate the infimum in \chref{residue}.}
+
+\exercises{codes}
+\task{fourline}{\bi{将 $C_0$ 的四点按任意次序放到 $0,1,2,3$。与两条对角线的积比较。}{Place the sites of $C_0$ in any order at $0,1,2,3$. Compare with the two diagonal wires.}}{\bi{码的谱值总是 $4\log3$。若两对对角点各自相邻，两个对角张量乘积的谱值为 $2\log3$。其余情形线长总和为 $4$，谱值相同。}{The code always has value $4\log3$. If each opposite pair occupies adjacent positions the product of the wires has value $2\log3$. Otherwise their total length is $4$ and the values agree.}}
+\task{primepower}{\bi{在 $0,1,3$ 分别记录模 $4,6,12$ 的余数，求谱值。}{Record residues modulo $4,6,12$ at $0,1,3$ respectively. Find the spectral value.}}{\bi{二进制第一位出现在三点，第二位在首尾，三进制位在后两点。答案为 $3+3+2\log3$。}{The first binary digit is at all three sites, the second at both extremes, and the ternary digit at the last two. The spectral value is $3+3+2\log3$.}}
+\task{rhombusbound}{\bi{将正方形改为单位边长的菱形，$AC=2u,BD=2v$。优化 \eq{fourcrt} 的谱下界。}{Replace the square by a unit rhombus with $AC=2u,BD=2v$. Optimize the spectral lower bound of \eq{fourcrt}.}}{\bi{$u^2+v^2=1$。谱值为 $\log30+u\log10+v\log3$，由 Cauchy--Schwarz 得最大值 $\log30+\sqrt{(\log10)^2+(\log3)^2}$，在 $(u,v)$ 与 $(\log10,\log3)$ 同向时取到。}{$u^2+v^2=1$. The spectral value is $\log30+u\log10+v\log3$. Cauchy--Schwarz gives the maximum $\log30+\sqrt{(\log10)^2+(\log3)^2}$ when $(u,v)$ is proportional to $(\log10,\log3)$.}}
+
+\task{oddsquare}{\bi{将 $C_0$ 中的 $\F_3$ 改成任意奇素域 $\F_p$，求单位正方形上的谱值。再考察 $p=2$。}{Replace $\F_3$ in $C_0$ by any odd prime field $\F_p$. Find the spectral value on the unit square. What happens for $p=2$?}}{\bi{奇素数时任意两列仍独立，故得 $2\sqrt2\log p$。在 $\F_2$ 上第四坐标等于第一坐标。用 \eq{fourcode} 得 $1+\sqrt2$。}{For odd primes any two columns remain independent, giving $2\sqrt2\log p$. Over $\F_2$ the fourth coordinate repeats the first. Apply \eq{fourcode} to obtain $1+\sqrt2$.}}

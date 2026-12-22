@@ -1,0 +1,165 @@
+\ch{places}{有理函数域的地方与除子}{Places and divisors of a rational function field}
+
+\bi{在 $\F_5$ 中将各个元素代入两个多项式，得到}{Evaluate two polynomials at all elements of $\F_5$.}
+\[
+ \begin{array}{c|rrrrr}
+ t&0&1&2&3&4\\ \hline
+ t^2+2&2&3&1&1&3\\
+ t^5-t&0&0&0&0&0
+ \end{array}
+\]
+\bi{看第一行，似乎一个零点也没有。看第二行，又仿佛得到了零多项式。将系数域扩大一步，这两个印象便都要修正。}{The first row shows no zeros at all. The second looks just like the zero polynomial. What happens to these two rows if we enlarge the field?}
+
+\bi{令 $\theta$ 是 $t$ 在 $\F_5[t]/(t^2+2)$ 中的像。每个元素唯一地写成 $a+b\theta$，其中 $a,b\in\F_5$。由于 $\theta^2=3$，}{Let $\theta$ be the image of $t$ in $\F_5[t]/(t^2+2)$. Each element is uniquely $a+b\theta$ with $a,b\in\F_5$. Since $\theta^2=3$,}
+\[
+             (a+b\theta)(a-b\theta)=a^2-3b^2 .
+\]
+\bi{右端只有在 $a=b=0$ 时才为零，否则 $3$ 是模 $5$ 的平方。因此非零元都有逆，所得商环是 $25$ 元域。不但 $t^2+2$ 在其中有两个根 $\theta,-\theta$，而且 $\theta^5=-\theta$，故 $\theta^5-\theta=3\theta\ne0$。}{The product vanishes only for $a=b=0$, since otherwise $3$ would be a square modulo $5$. Thus nonzero elements have inverses and the quotient is a field with $25$ elements. The polynomial $t^2+2$ now has the two roots $\theta,-\theta$. Moreover $\theta^5=-\theta$, so $\theta^5-\theta=3\theta\ne0$.}
+
+\bi{域自同构 $a+b\theta\mapsto a-b\theta$ 交换这两个根。相对于基域而言，这一对共轭根合起来构成一个次数为二的闭点。为说明这个说法，以下取任意有限域 $k=\F_q$，记 $K=k(t)$。}{The automorphism $a+b\theta\mapsto a-b\theta$ interchanges the two roots. Over the ground field we regard this pair of conjugates as one closed point of degree two. To explain this terminology let $k=\F_q$ be any finite field and put $K=k(t)$.}
+
+\sct{placesline}{不可约多项式与有限地方}{Irreducible polynomials and finite places}
+\lemma{polbezout}{多项式除法与 Bézout 等式}{Polynomial division and Bézout's identity}
+\bi{对 $A,B\in k[t]$，$B\ne0$，存在唯一的 $Q,R\in k[t]$ 满足 $A=BQ+R$ 且 $R=0$ 或 $\deg R<\deg B$。首一最大公因式可写成 $UA+VB$。}{Given $A,B\in k[t]$ with $B\ne0$, there are unique $Q,R\in k[t]$ such that $A=BQ+R$ with $R=0$ or $\deg R<\deg B$. The monic greatest common divisor has the form $UA+VB$.}
+\begin{pf}
+\bi{用 $B$ 的适当单项式倍数消去 $A$ 的最高次项，反复操作，次数严格下降。两份余式之差若非零，则既是 $B$ 的倍数，次数又小于 $\deg B$，矛盾。因 $A,B$ 与 $B,R$ 的公因式相同，最后一个非零余式首一化后即为所求最大公因式。逐步回代得到线性组合。}{Subtract a suitable monomial multiple of $B$ to cancel the leading term of $A$. Repetition strictly lowers the degree. The difference of two remainders could only be a multiple of $B$ of degree less than $\deg B$, hence zero. The pairs $A,B$ and $B,R$ have the same common divisors. The last nonzero remainder, made monic, is their greatest common divisor. Back substitution gives the linear combination.}
+\end{pf}
+\bi{例如在 $\F_5[t]$ 中，由 $t^2+2=(t-1)(t+1)+3$ 及 $3^{-1}=2$ 得}{For instance, in $\F_5[t]$ use $t^2+2=(t-1)(t+1)+3$ and $3^{-1}=2$ to write}
+\[
+              1=2(t^2+2)-2(t-1)(t+1).
+\]
+\bi{于是 $t-1$ 模 $t^2+2$ 的逆为 $-2(t+1)$，而 $t^2+2$ 模 $t-1$ 的逆为 $2$。}{Thus the inverse of $t-1$ modulo $t^2+2$ is $-2(t+1)$, and the inverse of $t^2+2$ modulo $t-1$ is $2$.}
+
+\prop{ratfactor}{有理函数的唯一分解}{Unique factorization of rational functions}
+\bi{每个 $f\in K^\times$ 唯一地写成}{Every $f\in K^\times$ has a unique expression}
+\begin{equation}\label{eq:ratfactor}
+          f=c\prod_P P^{m_P},\qquad c\in k^\times,\quad m_P\in\Z ,
+\end{equation}
+\bi{其中 $P$ 遍历首一不可约多项式，且只有有限多个 $m_P$ 非零。}{where $P$ runs over monic irreducibles and all but finitely many $m_P$ vanish.}
+\begin{pf}
+\bi{若 $P\nmid A$，则 \rref{polbezout} 给出 $UP+VA=1$，所以 $A$ 模 $P$ 可逆。因而 $P\mid AB$ 蕴含 $P\mid B$。对次数归纳可将多项式写成常数与首一不可约多项式的积，由刚证的素性逐个约去因子即得唯一性。分子分母分解后将指数相减。若 $A/B=C/D$，则 $AD=BC$，两边的因子分解说明指数差与常数都相同。}{If $P\nmid A$ then \rref{polbezout} gives $UP+VA=1$, so $A$ is invertible modulo $P$. Hence $P\mid AB$ implies $P\mid B$. Induction on degree factors a polynomial into a constant and monic irreducibles. Their primality gives uniqueness by cancellation. Subtract denominator exponents from numerator exponents. If $A/B=C/D$, factor both sides of $AD=BC$ to see that both the differences and the constant agree.}
+\end{pf}
+
+\defin{finiteplace}{有限地方与剩余域}{Finite places and residue fields}
+\bi{与 $P$ 对应的有限地方是离散赋值 $v_P(f)=m_P$，约定 $v_P(0)=+\infty$。称 $v_P(f)\ge0$ 的函数在 $P$ 处正则，令}{The finite place attached to $P$ is the discrete valuation $v_P(f)=m_P$, with $v_P(0)=+\infty$. Functions with $v_P(f)\ge0$ are regular at $P$. Set}
+\[
+          \oh_P=\{f:v_P(f)\ge0\},\qquad
+          \mi_P=\{f:v_P(f)>0\}.
+\]
+\bi{乘积的阶相加。将和的两项中较低的幂提出，余下两项的分母均可取为模 $P$ 非零，故}{Orders add in a product. After factoring out the smaller power in a sum, both remaining denominators can be taken nonzero modulo $P$. Thus}
+\[
+              v_P(f+g)\ge\min\{v_P(f),v_P(g)\},
+\]
+\bi{且两阶不同时取等号，因为提出公因子后恰有一项的剩余非零。}{with equality for unequal orders, when exactly one of the two residues after factoring is nonzero.}
+
+\bi{正则函数 $A/B$ 约分后 $P\nmid B$，故可令}{For a regular function $A/B$ in lowest terms, $P\nmid B$, so put}
+\[
+        f(P)=\bar A\bar B^{-1}\in k(P)=k[t]/(P).
+\]
+\bi{交叉相乘可知取值与表示无关。约化映射是满射，核恰为 $\mi_P$，于是 $\oh_P/\mi_P\simeq k(P)$，称为该点的剩余域。若 $d=\deg P$，以 $\theta$ 记 $t$ 的像，则 $1,\theta,\ldots,\theta^{d-1}$ 是一组基，剩余域有 $q^d$ 个元素。称 $d$ 为闭点的次数。一次点 $P=t-a$ 的取值就是通常的代入 $t=a$。}{Cross multiplication shows that the value is well defined. Reduction is onto with kernel $\mi_P$, so $\oh_P/\mi_P\simeq k(P)$ is the residue field of the point. If $d=\deg P$ and $\theta$ is the image of $t$, a basis is $1,\theta,\ldots,\theta^{d-1}$ and the field has $q^d$ elements. We call $d$ the degree of the closed point. Evaluation at a degree-one point $P=t-a$ is ordinary substitution of $t=a$.}
+
+\sct{lineinfty}{射影直线与无穷远处}{The projective line and the place at infinity}
+\bi{在任一扩域 $L/k$ 上，$\PP^1(L)$ 的点是齐次坐标 $[X:Y]$，即非零向量在同时乘以非零标量下的等价类。若 $Y\ne0$，取 $t=X/Y$。若 $X\ne0$，取 $s=Y/X$。在交集上 $ts=1$。}{Over any extension $L/k$ a point of $\PP^1(L)$ is given by homogeneous coordinates $[X:Y]$, a nonzero vector up to multiplication by a common nonzero scalar. For $Y\ne0$ use $t=X/Y$, and for $X\ne0$ use $s=Y/X$. On the overlap $ts=1$.}
+\begin{diagram}{两个坐标系由取倒数粘合。无穷远点在第二张图中是原点。}{Reciprocation glues the two charts. Infinity is the origin of the second chart.}
+ \foreach \a/\b/\c in {0/0/-,1/1/1,2/2/3,3/3/2,4/4/4,5/-/0}{
+  \ifnum\a<5 \node[draw=sea,minimum size=5.6mm,inner sep=1pt] at (1.4*\a,1.65) {$\b$};\fi
+  \ifnum\a>0 \node[draw=brick,minimum size=5.6mm,inner sep=1pt] at (1.4*\a,0) {$\c$};\fi
+  \ifnum\a>0 \ifnum\a<5 \draw[slate,<->](1.4*\a,.36)--(1.4*\a,1.28);\fi\fi}
+ \node[left] at(-.64,1.65){$t$}; \node[left] at(-.64,0){$s$};
+ \node[slate] at(0,0){$[0:1]$};\node[slate] at(7,1.65){$[1:0]$};
+\end{diagram}
+\bi{有限点 $a$ 写作 $[a:1]$，无穷远点为 $[1:0]$。例如图中 $\PP^1(\F_5)$ 共有 $5+5-4=6$ 个有理点。若 $f=A/B$，分子分母的次数为 $a,b$，首项系数为 $a_0,b_0$，则}{A finite point $a$ is $[a:1]$, and infinity is $[1:0]$. Thus $\PP^1(\F_5)$ in the figure has $5+5-4=6$ rational points. If $f=A/B$ has numerator and denominator of degrees $a,b$ and leading coefficients $a_0,b_0$, then}
+\[
+     f(1/s)=s^{b-a}\frac{a_0+a_1s+\cdots+a_as^a}
+                                {b_0+b_1s+\cdots+b_bs^b}.
+\]
+\bi{右端分式在 $s=0$ 处是单位。因此 $v_\infty(f)=\deg B-\deg A$。当 $a=b$ 时，$f(\infty)=a_0/b_0$，当 $a<b$ 时取值为零，当 $a>b$ 时有极点。无穷远处的剩余域仍为 $k$，次数为一。}{The fraction on the right is a unit at $s=0$. Thus $v_\infty(f)=\deg B-\deg A$. For $a=b$ we have $f(\infty)=a_0/b_0$. For $a<b$ the value is zero, and for $a>b$ there is a pole. The residue field at infinity is $k$ and the degree is one.}
+
+\thm{placesclass}{有理函数域的地方分类}{Classification of places of the rational function field}
+\bi{若离散赋值 $v$ 满足 $v(K^\times)=\Z$，则它是 $v_\infty$ 或者某个唯一的 $v_P$。}{A discrete valuation $v$ with $v(K^\times)=\Z$ is either $v_\infty$ or a unique $v_P$.}
+\begin{pf}
+\bi{由 $c^{q-1}=1$ 知非零常数的赋值为零。若 $v(f)<v(g)$ 则 $v(f+g)=v(f)$，否则对 $f=(f+g)-g$ 应用赋值不等式即得矛盾。}{Since $c^{q-1}=1$, every nonzero constant has valuation zero. When $v(f)<v(g)$ we have $v(f+g)=v(f)$, as otherwise applying the valuation inequality to $f=(f+g)-g$ gives a contradiction.}
+
+\bi{若 $v(t)<0$，则多项式最高次项的赋值严格最小，故 $v(A)=(\deg A)v(t)$。所有分式的赋值都是 $v(t)$ 的整数倍，规范化迫使 $v(t)=-1$。}{If $v(t)<0$, the leading term has strictly smallest valuation in any nonzero polynomial. Thus $v(A)=(\deg A)v(t)$. Values on all fractions are multiples of $v(t)$, so normalization forces $v(t)=-1$.}
+
+\bi{若 $v(t)\ge0$，所有多项式的赋值非负。由 \eq{ratfactor} 必有一个 $P$ 满足 $v(P)>0$。若另有 $Q$ 也有正赋值，Bézout 等式 $UP+VQ=1$ 左端的赋值为正，矛盾。故 $v(f)=m_Pv(P)$，规范化给出 $v(P)=1$。}{If $v(t)\ge0$, all polynomials have nonnegative valuation. By \eq{ratfactor} some $P$ must have $v(P)>0$. Another such $Q$ would give positive valuation on the left in the Bézout identity $UP+VQ=1$, a contradiction. Thus $v(f)=m_Pv(P)$ and normalization gives $v(P)=1$.}
+\end{pf}
+
+\sct{frobclosed}{Frobenius 轨道与剩余域的范数}{Frobenius orbits and residue field norms}
+\bi{在 $k$ 的有限扩域上，$\phi(z)=z^q$ 保持加法和乘法。因 $(x-y)^q=0$ 蕴含 $x=y$，这个映射是单射，因而也是双射。它的不动元恰为 $k$，因为 $X^q-X$ 至多有 $q$ 个不同根。在章首的例子中 $(a+b\theta)^5=a-b\theta$。}{On a finite extension of $k$ the map $\phi(z)=z^q$ preserves addition and multiplication. Since $(x-y)^q=0$ implies $x=y$, the map is injective and hence bijective. Its fixed field is exactly $k$, as $X^q-X$ has at most $q$ distinct roots. In the opening example $(a+b\theta)^5=a-b\theta$.}
+
+\thm{frobclosed}{闭点的次数与轨道长度}{Degree of a closed point and length of its orbit}
+\bi{设 $P$ 首一不可约，$d=\deg P$，$\theta=t\bmod P$。则 $P$ 的根两两不同，恰为}{Let $P$ be monic irreducible, $d=\deg P$ and $\theta=t\bmod P$. The roots of $P$ are distinct and are precisely}
+\[
+       \theta,\ \theta^q,\ \ldots,\ \theta^{q^{d-1}}.
+\]
+\begin{pf}
+\bi{因 $P(\theta^q)=P(\theta)^q=0$，轨道由根组成，设其长度为 $l\le d$。多项式 $Q(X)=\prod_{j=0}^{l-1}(X-\theta^{q^j})$ 的系数在 $\phi$ 下不变，因为各因子循环置换。于是 $Q\in k[X]$。又 $Q(\theta)=0$，故极小多项式 $P$ 整除 $Q$。这迫使 $l=d$ 且 $Q=P$。}{Since $P(\theta^q)=P(\theta)^q=0$, the orbit consists of roots and has length $l\le d$. The polynomial $Q(X)=\prod_{j=0}^{l-1}(X-\theta^{q^j})$ has coefficients fixed by $\phi$ because its factors are cyclically permuted. Thus $Q\in k[X]$. Since $Q(\theta)=0$, the minimal polynomial $P$ divides $Q$. Hence $l=d$ and $Q=P$.}
+\end{pf}
+\bi{于是有限闭点在代数闭包上分解成同一轨道内的几何点 $[\theta^{q^j}:1]$。反之，任一代数元素的首一极小多项式必不可约，所以每条轨道也给出一个闭点。需要同时分解有限个多项式时，可依次取不可约因子的商域，添入一个根就去掉一个一次因子。过程有限，所得扩域仍有限。参见 \citeppr{finite}{9}{Keith Conrad, \textit{Finite Fields}, pp.~9--11}。}{Thus over an algebraic closure a finite closed point splits into the geometric points $[\theta^{q^j}:1]$ in a single orbit. Conversely, the monic minimal polynomial of any algebraic element is irreducible, so every orbit gives a closed point. To split finitely many polynomials at once, adjoin a root of an irreducible factor at each step and remove the resulting linear factor. The process terminates and the extension remains finite. See \citeppr{finite}{9}{Keith Conrad, \textit{Finite Fields}, pp.~9--11}.}
+
+\defin{resnorm}{剩余域范数}{Residue field norm}
+\bi{若 $\deg P=d$，对 $z\in k(P)$ 定义}{For $\deg P=d$ and $z\in k(P)$ define}
+\begin{equation}\label{eq:resnorm}
+       N_P(z)=\prod_{j=0}^{d-1}z^{q^j}
+                  = z^{(q^d-1)/(q-1)},\qquad N_\infty=\id_k .
+\end{equation}
+\bi{因 $\phi^d$ 固定 $\theta$，它固定整个 $k(P)$。对乘积施行 $\phi$ 只会置换因子，故范数在 $k$ 中。范数保持乘法。若 $z\in k$，即使它的轨道只有一个元素，仍有 $N_P(z)=z^d$。}{Since $\phi^d$ fixes $\theta$, it fixes all of $k(P)$. Applying $\phi$ to the product merely permutes the factors, so the norm lies in $k$. It is multiplicative. For $z\in k$ we have $N_P(z)=z^d$ even though the orbit has length one.}
+
+\bi{对 $P=t^2+2$ 和 $k=\F_5$，有 $N_P(\theta)=2,\ N_P(1+\theta)=3,\ N_P(2)=4$。在基 $1,\theta$ 下，乘以 $a+b\theta$ 的矩阵为}{For $P=t^2+2$ over $k=\F_5$ the norms are $N_P(\theta)=2,\ N_P(1+\theta)=3,\ N_P(2)=4$. In the basis $1,\theta$ the matrix of multiplication by $a+b\theta$ is}
+\[
+      [m_{a+b\theta}]=\begin{pmatrix}a&3b\\ b&a\end{pmatrix},
+              \qquad\det[m_{a+b\theta}]=a^2-3b^2 .
+\]
+
+\prop{normdet}{范数的行列式表示}{Norm as a determinant}
+\bi{把乘以 $z$ 看成 $k(P)$ 上的 $k$ 线性映射 $m_z$，则 $\det m_z=N_P(z)$。}{Regard multiplication by $z$ as a $k$-linear map $m_z$ on $k(P)$. Then $\det m_z=N_P(z)$.}
+\begin{pf}
+\bi{写 $z=H(\theta)$。以幂基表示时，矩阵的列是 $H(X)X^i$ 除以 $P(X)$ 的余式。把系数扩张到包含所有根的域 $L$，同一个矩阵表示在 $L[X]/(P)$ 上乘以 $H$。取值映射}{Write $z=H(\theta)$. In the power basis the matrix columns are the remainders of $H(X)X^i$ on division by $P(X)$. Extend scalars to a splitting field $L$. The same matrix represents multiplication by $H$ on $L[X]/(P)$. Evaluation gives}
+\[
+     A\longmapsto \big(A(\theta),A(\theta^q),\ldots,A(\theta^{q^{d-1}})\big).
+\]
+\bi{这是同构，因为次数小于 $d$ 的非零多项式不可能有 $d$ 个根，且两边维数相同。在这些坐标下乘法映射为对角矩阵，对角元为 $z,z^q,\ldots,z^{q^{d-1}}$。取行列式即得。}{This is an isomorphism. A nonzero polynomial of degree less than $d$ cannot have $d$ roots and the dimensions agree. In these coordinates multiplication is diagonal with entries $z,z^q,\ldots,z^{q^{d-1}}$. Take determinants.}
+\end{pf}
+\bi{这一证明也解释了为什么同一元素作标量乘法时，范数要计入扩张次数。一般的行列式定义见 \citeppr{norm}{1}{Keith Conrad, \textit{Trace and Norm}}。}{The proof also explains the extension degree in the norm of a scalar. For the general determinant definition see \citeppr{norm}{1}{Keith Conrad, \textit{Trace and Norm}}.}
+
+\sct{linediv}{主除子与函数在除子上的取值}{Principal divisors and evaluation on a divisor}
+\defin{linediv}{除子与次数}{Divisors and degree}
+\bi{射影直线上的除子是闭点的有限整数线性组合，支集为系数非零的点集。定义}{A divisor on the projective line is a finite integral combination of closed points. Its support consists of the points with nonzero coefficient. Write}
+\[
+    D=\sum_x n_x[x],\qquad \deg D=\sum_x n_x\deg x,
+        \qquad \divi f=\sum_x v_x(f)[x]\quad(f\in K^\times).
+\]
+\bi{称 $\divi f$ 为 $f$ 的主除子。各和都包括无穷远点，一次点 $t-a$ 简记为 $[a]$。}{We call $\divi f$ the principal divisor of $f$. All sums include infinity. Write $[a]$ for the point given by $t-a$.}
+
+\thm{principal}{射影直线上的零次除子}{Degree-zero divisors on the projective line}
+\bi{射影直线上的主除子恰为零次除子。给出同一主除子的两个函数只相差一个非零常数因子。}{The principal divisors on the projective line are precisely the divisors of degree zero. Two functions with the same divisor differ by a nonzero constant factor.}
+\begin{pf}
+\bi{由 \eq{ratfactor}，$v_\infty(f)=-\sum_P m_P\deg P$，其中只对有限点求和。故 $\deg\divi f=0$。反之给定零次除子 $D$，取 $f=\prod_P P^{n_P}$。有限处的阶已指定，无穷远处的阶自动等于 $n_\infty$。若 $\divi f=\divi g$，则 $f/g$ 在所有有限点的阶为零，故为常数。}{By \eq{ratfactor}, $v_\infty(f)=-\sum_P m_P\deg P$ with the sum over finite points only. Thus $\deg\divi f=0$. Conversely, given a degree-zero divisor $D$ take $f=\prod_P P^{n_P}$. The orders at finite places are prescribed, and the order at infinity is automatically $n_\infty$. If $\divi f=\divi g$ then $f/g$ has order zero at every finite place, so is constant.}
+\end{pf}
+\bi{令 $|f|_x=q^{-(\deg x)v_x(f)}$，即得乘积公式}{With $|f|_x=q^{-(\deg x)v_x(f)}$ we obtain the product formula}
+\[
+                \prod_x|f|_x=q^{-\deg\divi f}=1 .
+\]
+\bi{例如在 $\F_5(t)$ 上取}{For example in $\F_5(t)$ take}
+\[
+       f(t)=\frac{t^2+2}{t-1},\qquad
+            \divi f=[t^2+2]-[1]-[\infty].
+\]
+\bi{若忽略闭点次数，系数和为 $-1$。计入次数才是 $2-1-1=0$。二次点在分裂域中给出两个几何点，在范数中给出两个共轭因子，在次数公式中也有相同的权重。}{Ignoring degrees would give coefficient sum $-1$. With degrees we have $2-1-1=0$. The quadratic point accounts for two geometric points over a splitting field and two conjugate factors in the norm. Its weight in the degree formula is the same two.}
+
+\bi{若 $D$ 的支集与 $\divi g$ 的支集不交，每个 $n_x\ne0$ 的点都给出 $g(x)\in k(x)^\times$。我们把这些值先取范数，再相乘，定义}{When $D$ and $\divi g$ have disjoint supports, each point with $n_x\ne0$ gives $g(x)\in k(x)^\times$. Take norms before multiplying these values, and define}
+\begin{equation}\label{eq:diveval}
+                   g(D)=\prod_{n_x\ne0}N_x(g(x))^{n_x}.
+\end{equation}
+\bi{负重数表示取倒数。这个配对将函数的乘法和除子的加法都变成乘法，特别地 $c(D)=c^{\deg D}$。}{Negative multiplicities give reciprocals. Both multiplication of functions and addition of divisors become multiplication of values. In particular $c(D)=c^{\deg D}$.}
+
+\bi{仍用上面的 $f$，取 $g=(t-2)/(t-3)$。则 $g(\infty)=1$，$g(1)=3$，在二次点 $P=t^2+2$ 处有}{Keep the same $f$ and take $g=(t-2)/(t-3)$. We have $g(\infty)=1$ and $g(1)=3$. At the quadratic point $P=t^2+2$,}
+\[
+      N_P(g(P))=\frac{2^2-3}{3^2-3}=1\quad\text{\bi{于}{in} }\F_5 .
+\]
+\bi{所以 $g(\divi f)=1/3=2$。另一方面 $\divi g=[2]-[3]$，而 $f(2)=1,f(3)=3$，故 $f(\divi g)=2$。下一章将证明这个对称性，并处理两个支集相交的情形。}{Thus $g(\divi f)=1/3=2$. On the other hand $\divi g=[2]-[3]$ and $f(2)=1,f(3)=3$, so $f(\divi g)=2$. The next chapter will prove this symmetry and deal with intersecting supports.}
+
+\exercises{places}
+\task{countpts}{\bi{以 $a_d$ 记 $\F_q[t]$ 中首一不可约 $d$ 次多项式的数目。证明 $\sum_{d\mid n} d a_d=q^n$，求 $\PP^1$ 在 $\F_5$ 上前三种次数的闭点数目。}{Let $a_d$ count monic irreducibles in $\F_q[t]$ of degree $d$. Prove $\sum_{d\mid n} d a_d=q^n$ and count the closed points of the first three degrees on $\PP^1$ over $\F_5$.}}{\bi{$X^{q^n}-X$ 的导数为 $-1$，所以在分裂域有 $q^n$ 个不同根，恰为轨道长度整除 $n$ 的元素。由 \rref{frobclosed} 按轨道求和。取 $q=5$ 得 $a_1=5,a_2=10,a_3=40$，再计入无穷远点，答案为 $6,10,40$。}{The derivative of $X^{q^n}-X$ is $-1$, so there are $q^n$ distinct roots in a splitting field, exactly the elements of orbit length dividing $n$. Sum by orbits using \rref{frobclosed}. For $q=5$ this gives $a_1=5,a_2=10,a_3=40$. Including infinity yields $6,10,40$.}}
+\task{evaldiv}{\bi{在 $\F_5(t)$ 中令 $P=t^2+2$，$D=2[P]-[1]-3[\infty]$。求所有 $\divi f=D$ 的函数。对 $g=(t-2)/(t-3)$ 验证 $g(D)=f(\divi g)$。}{In $\F_5(t)$ let $P=t^2+2$ and $D=2[P]-[1]-3[\infty]$. Find all functions with $\divi f=D$. For $g=(t-2)/(t-3)$ check $g(D)=f(\divi g)$.}}{\bi{因 $\deg D=0$，全部解为 $f=cP^2/(t-1)$，其中 $c\ne0$ 为常数。由正文的范数计算，$g(D)=1/3=2$。因 $P(2)=P(3)=1$，故 $f(2)=c,f(3)=c/2$，比为 $2$。}{Since $\deg D=0$, all solutions are $f=cP^2/(t-1)$ for constant $c\ne0$. The norm calculation in the text gives $g(D)=1/3=2$. As $P(2)=P(3)=1$ we get $f(2)=c,f(3)=c/2$ with ratio $2$.}}

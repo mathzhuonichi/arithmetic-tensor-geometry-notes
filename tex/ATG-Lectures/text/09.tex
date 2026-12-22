@@ -1,0 +1,225 @@
+\ch{modular}{模渐近限制与模谱}{Modular asymptotic restriction and its spectrum}
+
+\bi{设 $Y=D_{ABC}(8)$，只改动它的一个坐标，令}{Take $Y=D_{ABC}(8)$ and vary a single entry by setting}
+\[
+ E=e_1\ten e_0\ten e_0,\qquad s=256+\tfrac1{16},\qquad Z=Y+sE .
+\]
+\bi{在分解 $Y=Z-256E-E/16$ 中，一个误差被 $2^8$ 整除，另一个的绝对值不超过 $2^{-4}$。现在想用 $Z^n$ 逼近 $Y^n$，要求整除模数为 $2^{4n}$，逐项绝对误差至多为 $2^{-4n}$。前两份取坐标 $(1,0,0)$，其余取 $(0,0,0)$。目标值为零，而 $Z^n$ 的相应坐标是}{In $Y=Z-256E-E/16$ one error is divisible by $2^8$ and the other has absolute value at most $2^{-4}$. Suppose we try to approximate $Y^n$ by $Z^n$, with modulus $2^{4n}$ and entrywise tolerance $2^{-4n}$. Select $(1,0,0)$ in the first two copies and $(0,0,0)$ in the others. The target entry is zero. The entry of $Z^n$ is}
+\[
+              s^2=256^2+32+\frac1{256}.
+\]
+\bi{对 $n\ge2$，这个数与 $2^{4n}\Z$ 的距离至少是 $32+1/256$。交叉项中的分母抵消了部分整除因子。}{For $n\ge2$ this number lies at distance at least $32+1/256$ from $2^{4n}\Z$. In the cross terms a denominator has cancelled part of the divisibility.}
+
+\bi{另一方面，令 $N=e_1 e_0\topm$。因为 $N^2=0$，两个相反的行变换给出}{Yet if $N=e_1 e_0\topm$ then $N^2=0$, and inverse row operations give}
+\begin{equation}\label{eq:shear}
+ ((I-sN)\ten I\ten I)Z=Y,\qquad ((I+sN)\ten I\ten I)Y=Z.
+\end{equation}
+\bi{所以在每一幂次上都有精确的双向限制。对给定的近似逐项取幂会失败，即使存在更好的局部映射使误差恒为零。}{We have exact restrictions in both directions at every power. Taking powers of a particular approximation may fail even when other choices of local maps give zero error throughout.}
+
+\sct{modorder}{二进有理数的高度与逼近精度}{Dyadic height and precision}
+\defin{dyadheight}{二进高度}{Dyadic height}
+\bi{称 $\Z[1/2]$ 的元素为二进有理数。记 $t$ 的最简正分母为 $\den(t)$，令}{A dyadic rational is an element of $\Z[1/2]$. For $t$ with reduced positive denominator $\den(t)$, set}
+\[
+        \hgt(t)=\log\max\{1,|t|,\den(t)\}.
+\]
+\bi{矩阵的高度取各项高度的最大值。例如 $\hgt(7/8)=3$，$\hgt(32)=5$。\eq{shear} 中两个行变换的 $n$ 次张量幂的非零项均为 $\pm s^j$，$0\le j\le n$。因 $|s|<2^9$、$\den(s)=16$，其高度至多为 $9n$。}{The height of a matrix is the maximum height of its entries. For instance $\hgt(7/8)=3$ and $\hgt(32)=5$. The nonzero entries of the $n$-th tensor powers of the two operations in \eq{shear} are $\pm s^j$ with $0\le j\le n$. Since $|s|<2^9$ and $\den(s)=16$, their heights are at most $9n$.}
+
+\bi{若 $X=P+G+L$，其中 $G$ 逐项属于 $2^q\Z$，$\mx L\le2^{-q}$，线性算子 $U$ 的分母整除 $2^h$，每行绝对值和至多为 $2^k$，则}{Suppose $X=P+G+L$, where $G$ has entries in $2^q\Z$ and $\mx L\le2^{-q}$. If a linear operator $U$ has denominators dividing $2^h$ and absolute row sums at most $2^k$, then}
+\begin{equation}\label{eq:transporterror}
+           (UG)_i\in2^{q-h}\Z,\qquad \mx{UL}\le 2^{k-q}.
+\end{equation}
+\bi{例如把两个坐标分别乘 $1/4$ 和 $4$，原误差 $8$ 与 $1/8$ 变成 $2$ 和 $1/2$。两者到 $8\Z$ 的距离都大于 $1/8$。若初始精度为五位，经过同一变换就至少保留三位。}{For instance, multiplying two coordinates by $1/4$ and $4$ takes the errors $8$ and $1/8$ to $2$ and $1/2$. Both distances to $8\Z$ exceed $1/8$. Starting with five bits of precision would leave at least three after this operation.}
+
+\exmp{precisionloss}{单位矩阵的秩一逼近}{Rank-one approximation of an identity matrix}
+\bi{置 $N=2^n$，$M=2^{cn}$，其中 $c$ 为正整数。考虑外积 $P_{ij}=M^iM^{-j}$，$0\le i,j<N$。取 $n=2,c=1$，得到}{Set $N=2^n$ and $M=2^{cn}$ for a positive integer $c$. Consider the outer product $P_{ij}=M^iM^{-j}$ for $0\le i,j<N$. For $n=2,c=1$ this is}
+\[
+ \begin{pmatrix}
+  1&1/4&1/16&1/64\\4&1&1/4&1/16\\16&4&1&1/4\\64&16&4&1
+ \end{pmatrix}.
+\]
+\bi{一般地，严格下三角部分被 $M$ 整除，严格上三角部分逐项至多为 $1/M$。减去这两部分，余下 $I_N$。然而两个角的值为 $2^{\pm cn(N-1)}$。两个高度至多为 $Kn$ 的向量的外积，绝对值与分母均至多为 $2^{2Kn}$，固定 $K$ 时不可能产生这两个角。}{In general the strictly lower triangular entries are divisible by $M$ and the strictly upper triangular entries are at most $1/M$. Removing both parts leaves $I_N$. The two extreme entries are $2^{\pm cn(N-1)}$, however. The outer product of two vectors of height at most $Kn$ has entries with magnitudes and denominators at most $2^{2Kn}$. For fixed $K$ it cannot produce these corners.}
+
+\defin{mod}{模渐近限制}{Modular asymptotic restriction}
+\bi{设 $S$ 为至少含两点的有限集，$X,Y$ 为带指定基的二进有理张量。若对每个 $\eta>0$ 和每个正整数 $c$，存在 $K,n_0$，使对所有 $n\ge n_0$，均有正整数 $m_n\le2^{\eta n}$ 和高度至多为 $Kn$ 的二进有理局部映射 $A_{s,n}$ 满足}{Let $S$ be a finite set of at least two sites and $X,Y$ dyadic tensors in specified bases. For every $\eta>0$ and every positive integer $c$ require constants $K,n_0$ such that for every $n\ge n_0$ there are a positive integer $m_n\le2^{\eta n}$ and dyadic local maps $A_{s,n}$ of height at most $Kn$ with}
+\begin{equation}\label{eq:mod}
+\begin{aligned}
+ X^n&=P_n+G_n+L_n,\qquad
+ P_n=\Big(\bt_{s\in S}A_{s,n}\Big)(D_S(m_n)\ten Y^n),\\
+ (G_n)_i&\in2^{cn}\Z,\qquad \mx{L_n}\le2^{-cn}.
+\end{aligned}
+\end{equation}
+\bi{就称 $X$ 是 $Y$ 的模渐近限制，记 $X\modle Y$，也称模比较。这里 $G_n$ 为整除误差，$L_n$ 为范数误差。见 \citeppr{atg}{12}{\textit{Arithmetic tensor geometry}, Definition 5.1}。}{When this holds we say $X$ is a modular asymptotic restriction of $Y$, writing $X\modle Y$. We also call this modular comparison. The terms $G_n$ and $L_n$ are the divisible and norm errors. See \citeppr{atg}{12}{\textit{Arithmetic tensor geometry}, Definition 5.1}.}
+
+\bi{下文简记 $m\cdot Y=D_S(m)\ten Y$。应注意 $m\cdot Y^n$ 只用一个直和指标，而 $(m\cdot Y)^n$ 用了 $n$ 个，重数为 $m^n$。两者每份增加的对数维数分别为 $(\log m)/n$ 和 $\log m$。}{Write $m\cdot Y=D_S(m)\ten Y$. The tensor $m\cdot Y^n$ uses one summand index, whereas $(m\cdot Y)^n$ uses $n$, with total multiplicity $m^n$. The increases in logarithmic dimension per copy are $(\log m)/n$ and $\log m$ respectively.}
+
+\exmp{modbinary}{二元加法与模二约化}{Binary addition and reduction modulo two}
+\bi{对 \chref{addition} 中的 $T,D$，取 $F=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$。直接求和得}{For $T,D$ in \chref{addition}, put $F=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$. Direct summation gives}
+\[
+           (F\ten F\ten F)T=4D,\qquad (F\ten F\ten F)D=2T .
+\]
+\bi{在第 $n$ 次幂上，只须在一个因子上另乘 $4^{-n}$ 或 $2^{-n}$。于是两方向都只需一个直和分量，高度至多为 $2n$，误差为零。尽管有 $T\modle D\modle T$，这两个张量在 $\F_2$ 上仍不等价，因为上述分母不能模二约化。}{At power $n$ multiply one factor additionally by $4^{-n}$ or $2^{-n}$. Each direction needs one summand, height at most $2n$ and zero error. Despite $T\modle D\modle T$ the tensors are inequivalent over $\F_2$. The denominators above do not admit reduction modulo two.}
+
+\sct{modrank}{复合映射与行列式估计}{Composition and a determinant estimate}
+\prop{trans}{有理限制与模比较的传递性}{Rational restrictions and transitivity}
+\bi{二进有理张量间的精确有理限制蕴含模比较。模比较具有传递性，因而可以清除分母，将定义推广到有理张量的等价类。}{Exact rational restriction between dyadic tensors implies modular comparison. Modular comparison is transitive, so clearing denominators extends it to equivalence classes of rational tensors.}
+\begin{pf}
+\bi{若 $X\le_{\Q} Y$，取实现限制的固定映射的 $n$ 次张量幂，将各项舍入到 $hn$ 位二进小数。设点数为 $p$，输入和映射的各项绝对值、每个输出的求和项数均不超过 $2^{Bn}$。在每个乘积中逐个替换映射系数，输出误差至多为}{If $X\le_{\Q} Y$, take the $n$-th powers of fixed maps realizing the restriction. Round their entries to $hn$ binary places. Let $p$ be the number of sites and bound the magnitudes of input and map entries and the number of summands per output by $2^{Bn}$. Replacing one coefficient at a time in each product bounds the error by}
+\[
+                   2^{2Bn}\,p\,2^{-hn}(2^{Bn}+1)^{p-1}.
+\]
+\bi{取充分大的固定 $h$ 即可，且 $G_n=0$。例如从 $3I_2$ 取得 $I_2$，把 $3^{-n}$ 舍入到 $(c+2)n$ 位便够，因为 $3^n2^{-(c+2)n}<2^{-cn}$。}{A sufficiently large fixed $h$ works, with $G_n=0$. For instance, to obtain $I_2$ from $3I_2$ round $3^{-n}$ to $(c+2)n$ places, since $3^n2^{-(c+2)n}<2^{-cn}$.}
+
+\bi{设 $X\modle Y\modle Z$。给定 $\eta,c$，先对外层 $X\modle Y$ 取参数 $\eta/2,c+1$。若 $Y$ 有 $b$ 个坐标，高度界为 $Kn$，则一个输出至多合并 $2^{\eta n/2}b^n$ 项，系数为 $p$ 个局部系数的乘积。因此存在固定整数 $C$，使公共分母整除 $2^{Cn}$，每行绝对值和不超过 $2^{Cn}$。}{Suppose $X\modle Y\modle Z$. Given $\eta,c$, first choose the outer comparison $X\modle Y$ with parameters $\eta/2,c+1$. If $Y$ has $b$ entries and the height bound is $Kn$, each output combines at most $2^{\eta n/2}b^n$ terms with coefficients formed from $p$ local entries. Thus for a fixed integer $C$, the common denominator divides $2^{Cn}$ and the absolute row sums are at most $2^{Cn}$.}
+
+\bi{此时再对内层 $Y\modle Z$ 取参数 $\eta/2,c+1+C$，代入每个 $Y^n$ 块。由 \eq{transporterror}，内层整除误差经外层映射后仍被 $2^{(c+1)n}$ 整除。范数误差之和不超过 $2\cdot2^{-(c+1)n}\le2^{-cn}$。重数相乘。复合矩阵每项至多是指数多项的和，共同分母仍是至多 $2^{O(n)}$ 的二次幂。高度因而仍为 $O(n)$。}{Now take parameters $\eta/2,c+1+C$ for the inner comparison $Y\modle Z$ and substitute in each $Y^n$ block. By \eq{transporterror} the inner divisible error remains a multiple of $2^{(c+1)n}$ after the outer map. The two norm errors together are at most $2\cdot2^{-(c+1)n}\le2^{-cn}$. Multiplicities multiply. Each entry of a composite map is a sum of at most exponentially many terms with a common power-of-two denominator at most $2^{O(n)}$. Its height is still $O(n)$.}
+
+\bi{最后，清除分母的不同选择给出互为有理限制的整数张量，由传递性知比较结果与选择无关。}{Finally any two integral representatives obtained by clearing denominators restrict rationally to one another. Transitivity makes the choice immaterial.}
+\end{pf}
+
+\thm{modrank}{平坦秩的模单调性}{Modular monotonicity of flattening rank}
+\bi{若 $X\modle Y$，则每个非平凡二分 $\pi$ 都满足 $r_\pi(X)\le r_\pi(Y)$，秩在 $\Q$ 上计算。}{If $X\modle Y$ then for every nontrivial bipartition $\pi$ we have $r_\pi(X)\le r_\pi(Y)$, with ranks taken over $\Q$.}
+\begin{pf}
+\bi{取整数代表，反设 $r=r_\pi(X)>s=r_\pi(Y)$。选 $X$ 的相应矩阵中的可逆 $r$ 阶子矩阵 $A$。在 \eq{mod} 的各项中保留 $A^{\ten n}$ 所在的行列，以撇号表示，得}{Choose integral representatives and suppose $r=r_\pi(X)>s=r_\pi(Y)$. In the flattening of $X$ select an invertible $r$ by $r$ submatrix $A$. Retain the rows and columns of $A^{\ten n}$ in every term of \eq{mod}, using primes for the retained matrices. Thus}
+\[
+          M_n=A^{\ten n}-G'_n=P'_n+L'_n,\qquad N=r^n .
+\]
+\bi{取 $\eta>0$ 使 $2^\eta s<r$。局部映射和取子矩阵都不增秩，因而}{Choose $\eta>0$ so that $2^\eta s<r$. Neither local maps nor passage to a submatrix increase rank, giving}
+\[
+         r_n=\rk P'_n\le(2^\eta s)^n,\qquad r_n/N\longrightarrow0.
+\]
+\bi{写 $|\det A|=2^u b$，$b$ 奇。取 $c>\max\{u,1+\log r\}$。由伴随矩阵公式，$b^n(A^{-1})^{\ten n}M_n$ 是整数矩阵，模二同余于单位矩阵。故 $|\det M_n|\ge1$。这一步用到了整除误差。}{Write $|\det A|=2^u b$ with $b$ odd. Choose $c>\max\{u,1+\log r\}$. By the adjugate formula $b^n(A^{-1})^{\ten n}M_n$ is integral and congruent to the identity modulo two. Thus $|\det M_n|\ge1$. Here we have used the divisible error.}
+
+\bi{再用范数误差。在 $\ker P'_n$ 中取一组标准正交基，补成 $\R^N$ 的标准正交基。前 $N-r_n$ 个向量的像长至多为 $\fn{L'_n}\le N2^{-cn}\le2^{-n}$。由高度界，$P'_n$ 的各项和矩阵维数都是至多指数增长，故其余向量的像长至多为 $2^{Cn}$，其中 $C$ 与 $n$ 无关。Hadamard 不等式给出}{For the norm error, take an orthonormal basis of $\ker P'_n$ and complete it in $\R^N$. The images of the first $N-r_n$ vectors have length at most $\fn{L'_n}\le N2^{-cn}\le2^{-n}$. By the height bound both the entries of $P'_n$ and its dimensions grow at most exponentially. The remaining image lengths are bounded by $2^{Cn}$ for $C$ independent of $n$. Hadamard’s inequality gives}
+\[
+             1\le|\det M_n|\le 2^{-n(N-r_n)+Cnr_n}.
+\]
+\bi{因 $r_n/N\to0$，右端最终小于一。}{Since $r_n/N\to0$ the right side is eventually less than one.}
+\end{pf}
+\bi{在 $I_2\modle1$ 的假设下，取 $\eta=1/2,c=2$，上面的证明给出 $N=2^n$、$r_n\le2^{n/2}$。因而 \rref{precisionloss} 的秩一构造无法通过改选高度线性有界的映射来补救，即使允许这么多直和分量也是如此。}{Under the hypothesis $I_2\modle1$ take $\eta=1/2,c=2$. The proof gives $N=2^n$ and $r_n\le2^{n/2}$. Even allowing that many summands, one cannot repair the rank-one construction of \rref{precisionloss} by choosing maps of linearly bounded height.}
+
+\sct{modspec}{模谱比较定理}{The modular spectral comparison theorem}
+\lemma{modops}{模比较与半环运算}{Modular comparison and the semiring operations}
+\bi{若 $X\modle Y$，则 $X\ten Z\modle Y\ten Z$ 且 $X\oplus Z\modle Y\oplus Z$。合并若干点或添入一维因子也保持模比较。}{If $X\modle Y$, then $X\ten Z\modle Y\ten Z$ and $X\oplus Z\modle Y\oplus Z$. Grouping sites and inserting trivial factors preserve modular comparison.}
+\begin{pf}
+\bi{同乘 $Z$ 时可先取整数代表。$Z^n$ 的最大项至多为 $2^{Bn}$，将精度率预先增加 $B$ 即可。合并点时取相应映射的张量积，并限制到各直和指标相同的子空间。新增点的各分量基向量都映到 $1$。这些操作保持高度的线性界。若只剩一点，非零向量间可作任意限制，零输入的情形由 \rref{modrank} 处理。}{For multiplication by $Z$ choose integral representatives. The largest entry of $Z^n$ is bounded by $2^{Bn}$, so increase the precision rate in advance by $B$. In grouping sites take the tensor product of their maps and restrict to equal summand indices. At a new site map each block basis vector to $1$. These operations preserve linear height bounds. At a single remaining site any nonzero vector restricts to any vector, and \rref{modrank} handles zero input.}
+
+\bi{直和需要多一步。若 $Y=0$，则 $X=0$。否则取 $Y$ 为本原整数张量，$X,Z$ 为整数张量。由 Bézout 等式，有限份 $Y$ 的直和可经整系数限制给出单位。每份提取一个坐标，在一点乘相应的整数系数，再相加即可。例如三个坐标 $6,10,15$ 满足 $6+10-15=1$。逐项产生 $X$，得固定正整数 $R$ 使}{Direct sums require another step. If $Y=0$ then $X=0$. Otherwise choose a primitive integral representative of $Y$ and integral representatives of $X,Z$. By Bézout’s identity finitely many copies of $Y$ in direct sum restrict integrally to the unit. Extract one entry from each, multiply by its integer coefficient at one site and add. For example the entries $6,10,15$ give $6+10-15=1$. Producing each term of $X$ this way gives a fixed positive integer $R$ with}
+\begin{equation}\label{eq:integralR}
+                         X\le_{\Z}R\cdot Y .
+\end{equation}
+
+\bi{将 $(Y\oplus Z)^n$ 按长度为 $n$ 的二元字分块。设一字含 $j$ 个 $Y$。取 $0<\theta<1$ 使 $\theta\log R\le\eta$。若 $j<\theta n$，逐份应用 \eq{integralR}，重数至多为 $R^{\theta n}$。若 $j\ge\theta n$，对 $Y^j$ 应用 \eq{mod}，重数至多为 $2^{\eta j}$，精度率 $c'$ 取到满足}{Expand $(Y\oplus Z)^n$ in blocks indexed by binary words of length $n$. Suppose a word contains $j$ copies of $Y$. Choose $0<\theta<1$ with $\theta\log R\le\eta$. If $j<\theta n$, use \eq{integralR} on each copy, with multiplicity at most $R^{\theta n}$. If $j\ge\theta n$, use \eq{mod} on $Y^j$ with multiplicity at most $2^{\eta j}$ and precision rate $c'$ chosen so that}
+\[
+                c'\theta\ge c+\log\max\{1,\mx Z\}.
+\]
+\bi{这就足以控制与 $Z^{n-j}$ 相乘后的两类误差。每个点都可读出整个二元字，各块补齐重数后可用分块对角映射。因此总重数只取各块的最大值，毋须对 $2^n$ 个字求和。}{This controls both errors after multiplication by $Z^{n-j}$. Every site can read the entire binary word. After padding to equal multiplicity we can use block diagonal maps. Hence the required multiplicity is the maximum over the blocks, with no sum over $2^n$ words.}
+\end{pf}
+
+\defin{modpoint}{模谱点}{Modular spectral point}
+\bi{有理张量的普通谱点 $\varphi$ 若满足 $X\modle Y\Rightarrow\varphi(X)\le\varphi(Y)$，称为模谱点。所有这样的点组成模谱。它是乘积空间 $\prod_T[0,R_{\Q}(T)]$ 中的闭集，因而紧。每个平坦秩都是模谱点。反之，先模二再求秩连有理等价类上的函数都不能给出。例如 $I_2$ 与 $2I_2$ 有理等价，约化秩分别为二与零。}{An ordinary spectral point $\varphi$ on rational tensors is a \emph{modular spectral point} if $X\modle Y\Rightarrow\varphi(X)\le\varphi(Y)$. These points form the modular spectrum, a closed and hence compact subset of $\prod_T[0,R_{\Q}(T)]$. Every flattening rank belongs to this spectrum. By contrast, taking rank after reduction modulo two is not even defined on rational equivalence classes. For example $I_2$ and $2I_2$ are rationally equivalent and have reduced ranks two and zero.}
+
+\thm{modcomparison}{模比较的谱判据}{Spectral criterion for modular comparison}
+\bi{在固定的至少两个点上，有理张量 $X,Y$ 满足}{For rational tensors $X,Y$ on a fixed set of at least two sites,}
+\[
+ X\modle Y\quad\Longleftrightarrow\quad
+ \varphi(X)\le\varphi(Y)\quad
+ \text{\bi{对每个模谱点成立}{for every modular spectral point}}.
+\]
+\begin{pf}
+\bi{只须证充分性。零张量由 \rref{modrank} 处理。对非零张量，使用 Strassen 的预序半环渐近谱定理。这里的半环由有理张量的等价类组成，\rref{modops} 保证运算与预序相容。投影给出 $X\modle X\oplus Y$，平坦秩保证各个单位直和服从自然数的通常次序。每个非零张量都能限制到单位，又是有限个单位直和的限制。这些正是所用的有界性与归一化条件。由该定理，存在 $K_j$ 满足}{Only sufficiency requires proof. Use \rref{modrank} for zero tensors. Otherwise apply Strassen’s asymptotic spectrum theorem for preordered semirings. Here the elements are rational tensor classes, and \rref{modops} gives compatibility of the operations with the preorder. Projection gives $X\modle X\oplus Y$. Flattening ranks ensure the usual order on sums of units. Every nonzero tensor restricts to the unit and is a restriction of a finite sum of units. These verify the required boundedness and normalization conditions. The theorem supplies integers $K_j$ with}
+\[
+                 X^j\modle K_j\cdot Y^j,\qquad \log K_j=o(j).
+\]
+\bi{这里用到的是该定理的一般形式，见 \citeppr{atg}{13}{\textit{Arithmetic tensor geometry}, Lemma 5.3} 中的应用。还要把外层的 $K_j$ 计入定义所允许的重数。}{This is the general form of the theorem, as used in \citeppr{atg}{13}{\textit{Arithmetic tensor geometry}, Lemma 5.3}. We must still absorb the outer multiplicity $K_j$ into the one allowed in the definition.}
+
+\bi{固定 $\eta,c$，先固定 $j$ 使 $\log K_j<\eta j/3$，再写 $n=jt+r$，$0\le r<j$。在上式的模比较中取幂次 $t$，重数率 $\eta j/3$，精度率 $cj+1$。余下的 $r$ 份用 \eq{integralR}，总重数至多为}{Given $\eta,c$, first fix $j$ so that $\log K_j<\eta j/3$. Then write $n=jt+r$ with $0\le r<j$. Use the modular comparison above at power $t$ with multiplicity rate $\eta j/3$ and precision rate $cj+1$. Apply \eq{integralR} to the remaining $r$ copies. The total multiplicity is at most}
+\[
+            K_j^t2^{\eta jt/3}R^j\le 2^{2\eta jt/3}R^j\le2^{\eta n}
+\]
+\bi{其中最后一步对充分大的 $n$ 成立。精度指数 $(cj+1)t$ 与 $cn$ 之差趋于正无穷，足以抵消与 $X^r$ 相乘的有界损失。高度为 $O_j(t)+O_j(1)=O(n)$。}{for all sufficiently large $n$. The difference between $(cj+1)t$ and $cn$ tends to positive infinity, covering the bounded loss on multiplication by $X^r$. The height is $O_j(t)+O_j(1)=O(n)$.}
+\end{pf}
+
+\cor{evenbase}{偶数底的充分条件}{An even-base criterion}
+\bi{设 $D\ge2$ 为偶整数。在整数代表上，把 \eq{mod} 的两种精度换为 $D^{cn},D^{-cn}$，允许局部映射的分母整除 $D^{Kn}$ 且绝对值至多为 $D^{Kn}$。若这些条件对每个 $\eta,c$ 成立，则 $X\modle Y$。}{Fix an even integer $D\ge2$. With integral representatives replace the two scales in \eq{mod} by $D^{cn},D^{-cn}$, allowing denominators dividing $D^{Kn}$ and magnitudes at most $D^{Kn}$ in the local maps. If these conditions hold for every $\eta,c$, then $X\modle Y$.}
+\begin{pf}
+\bi{以底 $D$ 取精度率 $c+1$。因 $2^{cn}\mid D^{(c+1)n}$，整除误差可原样保留。由 \rref{trans} 中的舍入估计，用 $O(n)$ 位二进小数将新增误差控制在 $2^{-(c+1)n}$ 以内即可。}{Use base $D$ at rate $c+1$. Keep the divisible error since $2^{cn}\mid D^{(c+1)n}$. By the rounding estimate in \rref{trans}, $O(n)$ binary places suffice to bound the new absolute error by $2^{-(c+1)n}$.}
+\end{pf}
+
+\sct{modspace}{模谱空间与线段上的插点}{Modular spectral spaces and subdivision of a segment}
+\defin{modspace}{模谱空间}{Modular spectral space}
+\bi{若一个谱空间在每个正直径有限集 $I$ 上的归一化谱点 $2^{H/\delta(I)}$ 都是模谱点，就称它为模谱空间。若其底空间为整个 $\R^k$，则称为 $k$ 维模谱平坦空间。由 \rref{rescale} 和 \rref{modops}，单个模谱点在度量商上给出这样的相容系统。}{A spectral space is \emph{modular} if on every finite set $I$ of positive diameter the normalized point $2^{H/\delta(I)}$ is modular. If the underlying space is all of $\R^k$ we speak of a $k$-dimensional modular spectral flat. By \rref{rescale} and \rref{modops} a single modular point gives a compatible system on its metric quotient.}
+
+\exmp{norm458}{二点与三点的归一化}{Normalization on two and three sites}
+\bi{在平面上取 $AB=4,AC=3,BC=5$，将 \eq{shear} 中的 $Y,Z$ 在 $C$ 处用全一向量收缩，得到 $I_8,I_8+sN$。两者在任意相容系统中都有谱值 $4\log 8=12$。但同一个 $D_{AB}(8)$ 在二点、三点的谱点上的值分别是}{Place $AB=4,AC=3,BC=5$ in the plane. Contract $Y,Z$ at $C$ in \eq{shear} with the all-ones vector to obtain $I_8,I_8+sN$. Both have spectral value $4\log 8=12$ in every compatible system. Yet the two-site and three-site spectral points evaluate the same $D_{AB}(8)$ as}
+\[
+        \varphi_{AB}(D_{AB}(8))=2^{12/4}=8,\qquad
+        \varphi_{ABC}(D_{AB}(8))=2^{12/6}=4 .
+\]
+\bi{在所有三点上取八个单位的直和得到的则是 $D_{ABC}(8)$，谱值为 $18$。}{A direct sum of eight units taken at all three sites gives $D_{ABC}(8)$, of spectral value $18$.}
+
+\lemma{insertpoint}{线段上的插点}{Inserting a point on a segment}
+\bi{设有限集上有尺度为一的模谱泛函 $H=\log\varphi$，两点 $a,b$ 间距离为 $d>0$。给定 $0\le\rho\le1$，可添入一点 $p$，使}{Suppose a finite set carries the scale-one modular functional $H=\log\varphi$ and the sites $a,b$ are at distance $d>0$. For $0\le\rho\le1$ one can adjoin a point $p$ with}
+\[
+                    d(a,p)=\rho d,\qquad d(p,b)=(1-\rho)d
+\]
+\bi{而保持所有原有张量的谱值。取度量商时 $p$ 可能与旧点重合。}{preserving all old spectral values. In the metric quotient $p$ may coincide with an old point.}
+\begin{pf}
+\bi{在添了一维因子的旧张量上指定原谱点的值，另在 $D_{ap}(2)$ 和 $D_{bp}(2)$ 上分别指定 $2^{\rho d}$ 与 $2^{(1-\rho)d}$。记这些指定值为 $f$，并将其按形式乘积相乘。证明分两步，先把不能同时取到指定值的假设化成一个模比较，再从这个比较中消去新点。}{Prescribe the old spectral point on tensors padded with a trivial factor and the values $2^{\rho d}$ and $2^{(1-\rho)d}$ on $D_{ap}(2)$ and $D_{bp}(2)$ respectively. Denote these prescriptions by $f$ and multiply them on formal products. We turn a failure to realize them simultaneously into a modular comparison, then eliminate the new site from that comparison.}
+
+\prstep{有限个检验张量。}{Finitely many test tensors.}
+\bi{反设没有这样的谱点。模谱紧，故可选有限个非零张量 $Q_1,\ldots,Q_s$ 和 $\sigma>0$，使每个模谱点 $\psi$ 至少对一个 $j$ 满足}{Suppose no such point exists. Compactness of the modular spectrum provides finitely many nonzero tensors $Q_1,\ldots,Q_s$ and $\sigma>0$ such that for each modular point $\psi$ there is some $j$ with}
+\[
+           \max\{\psi(Q_j)/f(Q_j),\,f(Q_j)/\psi(Q_j)\}\ge1+\sigma.
+\]
+\bi{事实上，对每个点取一个严格违背指定值的开邻域，取有限子覆盖，再缩小统一的偏差常数即可。取旧张量的整数代表，将两条新边也各列一次。取 $e$ 使 $(1+\sigma)^e>8s$，置 $T=\bt_j Q_j^e$。分别将一个指数改为零或 $2e$，得 $2s$ 个张量 $T_i$。由有理数的稠密性，取正整数 $L,L_i$ 使}{Indeed take an open neighborhood witnessing strict discrepancy at each point and pass to a finite subcover with a common positive margin. Use integral representatives of the old tensors and include each new edge once. Choose $e$ with $(1+\sigma)^e>8s$ and put $T=\bt_j Q_j^e$. Changing a single exponent to zero or to $2e$ yields $2s$ tensors $T_i$. By rational approximation choose positive integers $L,L_i$ such that}
+\[
+             \frac1{8s}<\frac{L_i f(T_i)}{L f(T)}<\frac1{4s}.
+\]
+\bi{若 $\psi(Q_j)$ 偏大就加倍指数，偏小就删去该因子。必有某个 $i$ 使 $\psi(T_i)/f(T_i)>8s\,\psi(T)/f(T)$，故 $L_i\psi(T_i)>L\psi(T)$。由 \rref{modcomparison} 得}{Double the exponent if $\psi(Q_j)$ is too large and delete the factor if it is too small. Some $i$ then satisfies $\psi(T_i)/f(T_i)>8s\,\psi(T)/f(T)$, so $L_i\psi(T_i)>L\psi(T)$. By \rref{modcomparison},}
+\[
+                 L\cdot T\modle\bigoplus_i L_i\cdot T_i .
+\]
+
+\prstep{消去新点。}{Eliminating the new site.}
+\bi{将每个含 $u$ 条 $ap$ 边和 $v$ 条 $bp$ 边的乘积中的这些边换成 $\lceil\rho u+(1-\rho)v\rceil$ 条 $ab$ 边，用撇号表示替换后的张量。目标里 $u=v=e$，在 $p$ 处逐对收缩再对直和指标求和，第 $n$ 次幂上恰好得到 $(L\cdot T')^n$。收缩的系数是零或一，合并的项数至多为指数级。因此整除性不变，范数误差只需事先提高一个固定的精度率。}{In each product replace the $u$ edges of type $ap$ and $v$ of type $bp$ by $\lceil\rho u+(1-\rho)v\rceil$ edges of type $ab$. Use primes for the resulting tensors. On the target side $u=v=e$. Contract pairs at $p$ and sum over the summand index. On the $n$-th power the result is exactly $(L\cdot T')^n$. This contraction has zero-one coefficients and combines at most exponentially many entries. It preserves divisibility and requires only a fixed increase in the precision rate for the norm error.}
+
+\bi{在输入端将收缩泛函与 $p$ 处的局部映射复合。固定一个直和分量序列，设其中两种边共有 $u_*,v_*$ 条。复合后的系数构成一个 $2^{u_*}\times 2^{v_*}$ 矩阵。将较小的一组指标复制到另一端，便可在那里按两个指标乘以这个矩阵的相应系数。所需边数满足}{On the input side compose the contraction with the map at $p$. Fix a word of summand choices, with total edge counts $u_*,v_*$. The coefficients form a $2^{u_*}\times 2^{v_*}$ matrix. Copy the smaller index to the opposite endpoint and multiply there by the indicated matrix entry, now available as a function of both indices. There are enough edges, since}
+\[
+       \min(u_*,v_*)\le\rho u_*+(1-\rho)v_*
+          \le\sum_{\text{\bi{各因子}{factors}}}\lceil\rho u+(1-\rho)v\rceil .
+\]
+\bi{所得映射的系数是至多指数多个乘积的和，每个乘积只有固定个数的原映射系数，高度仍为 $O(n)$。所以}{The new coefficients are sums of at most exponentially many products, each involving a bounded number of original coefficients. The height remains $O(n)$. Therefore}
+\[
+                    L\cdot T'\modle\bigoplus_i L_i\cdot T_i'.
+\]
+\bi{由 $d\le1$，取整至多使各项的谱点值乘二。目标无取整误差。因此}{Since $d\le1$, rounding multiplies each spectral point value by at most two, and the target has no rounding error. Thus}
+\[
+         Lf(T)=L\varphi(T')\le\sum_i L_i\varphi(T_i')
+              \le2\sum_i L_i f(T_i)<Lf(T),
+\]
+\bi{矛盾。}{a contradiction.}
+\end{pf}
+\bi{这就是 \citeppr{atg}{14}{\textit{Arithmetic tensor geometry}, Lemma 5.5} 的插点论证。它保留了全部旧张量的谱值，仅保留原有距离不足以完成证明。}{This is the insertion argument of \citeppr{atg}{14}{\textit{Arithmetic tensor geometry}, Lemma 5.5}. Preserving the old distances alone would give a weaker conclusion than preserving the values of all old tensors.}
+
+\inputthm{modflat}{模谱平坦空间的存在性}{Existence of modular flats}
+\bi{每个正整数 $k$ 都有一个以整个 $\R^k$ 为底空间、诱导通常距离的模谱系统。见 \citeppr{atg}{16}{\textit{Arithmetic tensor geometry}, Theorem 5.8}。}{For every positive integer $k$ there exists a modular spectral system on all of $\R^k$ inducing its usual distance. See \citeppr{atg}{16}{\textit{Arithmetic tensor geometry}, Theorem 5.8}.}
+
+\bi{说明一下这个引用在后面证明中的作用。反复插入中点并取完备化，可以补出测地线。沿一条线段的中点逐次放大，再取极限，得到整条直线。要得到平面，还须同时实现正方形的四条边与两条对角线。原文的 \citeppr{atg}{15}{Lemma 5.6 与 Proposition 5.7} 把高一维空间不存在的假设化为一个定量条件，即单位立方体各顶点间的距离矩阵与所有可实现的距离矩阵之间有一致的正间隔。此后的维数归纳在已经得到的维数中证明比较下界，再由间隔构造与之矛盾的限制。这里直接引用存在定理。以下各比较证明只用指定维数的平坦空间。}{To locate this input in the argument, repeated midpoint insertion and completion give geodesics. Rescaling a segment about its midpoint and taking a limit gives a whole line. A plane also requires that the four sides and two diagonals of a square be realized simultaneously. The paper’s \citeppr{atg}{15}{Lemma 5.6 and Proposition 5.7} turn nonexistence in the next dimension into a uniform positive gap between the distance matrix of the vertices of a unit cube and those of all realizable configurations. The induction proves a comparison bound in an available dimension and uses the gap to construct a restriction contradicting that bound. We invoke the existence theorem here. Each comparison argument below needs only the flat of the specified dimension.}
+
+\cor{modlittle}{三点对角张量的模限制障碍}{A modular obstruction for a three-site diagonal}
+\bi{在 \rref{little} 的记号下，$D_{ABC}(32)\not\modle U_{32}$。}{In the notation of \rref{little}, $D_{ABC}(32)\not\modle U_{32}$.}
+\begin{pf}
+\bi{在模谱平面上取单位正三角形。\rref{plane} 给出 $\delta(ABC)=3/2$。由 \eq{little} 对应的普通和估计，模谱点 $\varphi=2^{2H/3}$ 满足}{Take a unit equilateral triangle in a modular plane. By \rref{plane}, $\delta(ABC)=3/2$. The ordinary sum estimate of \eq{little} gives, for the modular point $\varphi=2^{2H/3}$,}
+\[
+               \varphi(U_{32})\le 3\cdot31^{2/3}<32=\varphi(D_{ABC}(32)).
+\]
+\bi{应用 \rref{modcomparison}。}{Apply \rref{modcomparison}.}
+\end{pf}
+
+\bi{这是对所有充分大幂次的一种限制。若手头只有某些幂次上的近似，甚至仅有一个等式 $Y=Z+G+L$，该怎样应用模谱？本章开头的例子已经说明，逐项取幂通常给不出足够的精度。}{The obstruction concerns approximations at all sufficiently large powers. How can we use it when approximations are known only at scattered powers, or just a single identity $Y=Z+G+L$ is given? As the opening example shows, taking powers of the individual terms may destroy precision.}
+
+\exercises{modular}
+\task{shearbits}{\bi{将 \eq{shear} 中的 $s$ 换成任意非零二进有理数 $t$，给出两向限制的共同高度界。}{Replace $s$ in \eq{shear} by any nonzero dyadic rational $t$. Give a height bound valid in both directions.}}{\bi{取 $K=\lceil\log\max(1,|t|,\den(t))\rceil$。各非零项为 $\pm t^j$，其中 $0\le j\le n$，故高度至多 $Kn$。}{Take $K=\lceil\log\max(1,|t|,\den(t))\rceil$. The nonzero entries have the form $\pm t^j$ for $0\le j\le n$ and hence height at most $Kn$.}}
+\task{shearother}{\bi{在 $D_{ABC}(8)$ 的 $(1,1,0)$ 坐标加上 $t\ne0$。能否只在第一个因子上作线性变换恢复原张量？}{Add $t\ne0$ to entry $(1,1,0)$ of $D_{ABC}(8)$. Can a map on the first factor alone restore the original tensor?}}{\bi{不能。以第一指标为行指标，各 $(j,j)$ 列仍为标准基向量，故变换只能是恒等。它不能消去 $(1,0)$ 列的 $te_1$。}{No. With the first index for rows, the $(j,j)$ columns are still the standard basis, forcing the map to be the identity. It cannot eliminate $te_1$ in column $(1,0)$.}}
+\task{hadratio}{\bi{若 $M=P+L$ 是 $N$ 阶矩阵，$|\det M|\ge1$，$\nr M_{\op}\le 2^{Cn}$，$\nr L_{\op}\le 2^{-\alpha n}$，$\alpha>0$，证明 $\rk P/N\ge\alpha/(C+\alpha)$。}{Suppose $M=P+L$ has size $N$, $|\det M|\ge1$, $\nr M_{\op}\le 2^{Cn}$ and $\nr L_{\op}\le 2^{-\alpha n}$ for $\alpha>0$. Prove $\rk P/N\ge\alpha/(C+\alpha)$.}}{\bi{令 $r=\rk P$。将 $\ker P$ 的标准正交基补全，Hadamard 不等式给出 $1\le2^{Cnr-\alpha n(N-r)}$。}{Set $r=\rk P$. Extend an orthonormal basis of $\ker P$ and use Hadamard’s inequality to obtain $1\le2^{Cnr-\alpha n(N-r)}$.}}
+\task{segphi}{\bi{设 $d(a,b)=d(a,p)+d(p,b)=d>0$，$\rho=d(a,p)/d$。求 $D_{ap}(u)\ten D_{pb}(v)\ten D_{ab}(w)$ 的归一化谱点值。何时能用单个平坦秩实现该距离？}{Suppose $d(a,b)=d(a,p)+d(p,b)=d>0$ and $\rho=d(a,p)/d$. Evaluate the normalized spectral point on $D_{ap}(u)\ten D_{pb}(v)\ten D_{ab}(w)$. When can a single flattening rank induce the distances?}}{\bi{由 \xref{lineequal}，归一化尺度是 $d$，谱点值为 $u^\rho v^{1-\rho}w$。单个二分同侧距离为零，故恰好在 $\rho=0,1$ 时可行。若三点互异且距离非退化，两者都不可能。}{By \xref{lineequal} the scale is $d$ and the value $u^\rho v^{1-\rho}w$. A single cut gives zero distance within a side, so this works precisely for $\rho=0,1$. Both are excluded for three distinct points in a metric space.}}

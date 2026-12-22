@@ -1,0 +1,274 @@
+\ch{cover}{幂覆盖的射线类群与 Artin 映射}{Ray classes and the Artin map for a power cover}
+
+\bi{在 $\F_5$ 上考虑 $y^4=t$。只数有理点时，$t=1$ 上方有四个点，$t=2,3,4$ 上方一个也没有。后面三个纤维究竟有何不同？在代数闭包中取 $\gamma^4=2$。因每个非零常数都是四次单位根，全部的根是 $\gamma,2\gamma,3\gamma,4\gamma$。五次幂将 $\gamma$ 送到 $2\gamma$，并且固定各个常数。}{Consider $y^4=t$ over $\F_5$. Counting rational points gives four points over $t=1$ and none over $t=2,3,4$. How do the last three fibers differ? Choose $\gamma^4=2$ in an algebraic closure. Every nonzero constant is a fourth root of unity, so the roots are $\gamma,2\gamma,3\gamma,4\gamma$. Taking fifth powers sends $\gamma$ to $2\gamma$ and fixes the constants.}
+
+\begin{diagram}{在每个纤维中选一个根，以它的倍数给其余根编号。箭头表示五次幂。}{Choose one root in each fiber and label its multiples by their coefficients. Arrows denote fifth powers.}
+\foreach \xo/\a in {0/2,4.2/3,8.4/4}{
+\begin{scope}[xshift=\xo cm]
+ \foreach \x/\y/\i in {0/1.62/1,1.75/1.62/2,1.75/0/4,0/0/3}
+   \node[draw=sea,circle,fill=faint,inner sep=3pt](n\i) at (\x,\y){$\i$};
+ \ifnum\a=2
+   \draw[->,thick,sea](n1)--(n2);\draw[->,thick,sea](n2)--(n4);
+   \draw[->,thick,sea](n4)--(n3);\draw[->,thick,sea](n3)--(n1);
+ \fi
+ \ifnum\a=3
+   \draw[->,thick,brick](n2)--(n1);\draw[->,thick,brick](n4)--(n2);
+   \draw[->,thick,brick](n3)--(n4);\draw[->,thick,brick](n1)--(n3);
+ \fi
+ \ifnum\a=4
+   \draw[<->,thick,ink](n1)--(n4);\draw[<->,thick,ink](n2)--(n3);
+ \fi
+ \node at (.875,-.68){$t=\a$};
+\end{scope}}
+\end{diagram}
+\bi{在 $t=2,3$ 的两个纤维上，Frobenius 都是四阶循环，转向相反。在 $t=4$ 处，乘以 $-1$ 给出两个对换。要知道各纤维的分解型，算出乘子的阶就够了。要知道具体的自同构，还得算出乘子本身。}{On the fibers at $t=2,3$ Frobenius gives four-cycles in opposite directions. At $t=4$ multiplication by $-1$ gives two transpositions. The order of the multiplier suffices for the splitting type. To identify the automorphism we need the multiplier itself.}
+
+\sct{rayline}{射影直线上两点的射线类群}{Ray classes at two points of the projective line}
+\bi{取 $k=\F_q,\ K=k(t)$。有效除子 $\mathfrak n=\sum_x m_x[x]$ 的各个系数均非负。以它为模，$h\equiv1\pmod{\mathfrak n}$ 是指每个 $m_x>0$ 处都有 $v_x(h-1)\ge m_x$。本章取}{Let $k=\F_q,\ K=k(t)$. An effective divisor $\mathfrak n=\sum_x m_x[x]$ has nonnegative coefficients. The congruence $h\equiv1\pmod{\mathfrak n}$ means that $v_x(h-1)\ge m_x$ at every point with $m_x>0$. Our modulus will be}
+\[
+                  \mathfrak m=[0]+[\infty].
+\]
+\bi{因此模条件就是 $h$ 在两点正则且 $h(0)=h(\infty)=1$。}{Thus the congruence asks that $h$ be regular at both points with $h(0)=h(\infty)=1$.}
+
+\defin{raygroup}{射线类群及其零次子群}{Ray class group and its degree-zero subgroup}
+\bi{记 $\mathcal D_{\mathfrak m}$ 为支集避开 $0,\infty$ 的除子群，$\mathcal D_{\mathfrak m}^0$ 为其中次数为零的子群。令}{Let $\mathcal D_{\mathfrak m}$ be the group of divisors supported away from $0,\infty$ and $\mathcal D_{\mathfrak m}^0$ its degree-zero subgroup. Set}
+\[
+ \begin{aligned}
+     \mathcal R_{\mathfrak m}
+       &=\{\divi h:h(0)=h(\infty)=1\},\\
+     \Cl_{\mathfrak m}
+       &=\mathcal D_{\mathfrak m}/\mathcal R_{\mathfrak m},
+       &\quad\Cl_{\mathfrak m}^0
+       &=\mathcal D_{\mathfrak m}^0/\mathcal R_{\mathfrak m}.
+ \end{aligned}
+\]
+\bi{满足模条件的函数对乘法和取逆封闭。由 \rref{principal}，$\mathcal R_{\mathfrak m}$ 确是零次除子群的子群。}{The congruence is preserved under products and inverses. By \rref{principal}, $\mathcal R_{\mathfrak m}$ is indeed a subgroup of the degree-zero divisors.}
+
+\prop{rayline}{射线类的两个坐标}{Two coordinates for a ray class}
+\bi{置 $\lambda(D)=t(D)$。以下映射均为同构。}{Put $\lambda(D)=t(D)$. The following maps are isomorphisms.}
+\begin{equation}\label{eq:rayline}
+ \begin{aligned}
+   \Cl_{\mathfrak m}^0&\longrightarrow k^\times,
+                   &D&\longmapsto\lambda(D),\\
+   \Cl_{\mathfrak m}&\longrightarrow\Z\times k^\times,
+                   &D&\longmapsto(\deg D,\lambda(D)).
+ \end{aligned}
+\end{equation}
+\begin{pf}
+\bi{设 $D$ 的次数为零。由 \rref{principal}，$D=\divi h$，且 $h$ 在 $0,\infty$ 两处为单位。由 \eq{tdiv}，}{For $D$ of degree zero write $D=\divi h$ by \rref{principal}. Then $h$ is a unit at $0,\infty$. By \eq{tdiv},}
+\[
+                 \lambda(D)=h(0)/h(\infty).
+\]
+\bi{右端不随 $h$ 乘常数而改变。它等于一时，将 $h$ 除以 $h(\infty)$，便得到满足模条件的函数。反之显然。故核为 $\mathcal R_{\mathfrak m}$，且 $[a]-[1]$ 映到 $a$，给出满射。}{The ratio is unaffected by scaling $h$. When it equals one, divide $h$ by $h(\infty)$ to obtain a function satisfying the congruence. The converse is immediate. Thus the kernel is $\mathcal R_{\mathfrak m}$ and surjectivity follows since $[a]-[1]$ maps to $a$.}
+
+\bi{一般地，减去 $(\deg D)[1]$ 并不改变 $\lambda$，却把次数化为零。于是后一映射的核也已确定。除子 $[a]-[1]+d[1]$ 映到 $(d,a)$，故为满射。}{In general subtracting $(\deg D)[1]$ leaves $\lambda$ unchanged and reduces the degree to zero. This determines the kernel of the second map as well. The divisor $[a]-[1]+d[1]$ maps to $(d,a)$, proving surjectivity.}
+\end{pf}
+
+\bi{点 $[1]$ 本身满足 $\lambda([1])=1$，但次数为一，故不是主除子。稍后我们将看到，除去这个无限循环分量相当于指定 $1$ 完全分裂。}{The divisor $[1]$ itself satisfies $\lambda([1])=1$, but has degree one and is therefore not principal. Removing this infinite cyclic component will amount to prescribing complete splitting at $1$.}
+
+\exmp{rayquad}{二次闭点的射线类}{The ray class of a quadratic point}
+\bi{在 $\F_5$ 上取 $P=t^2+2$。因 $N_P(t\bmod P)=2$，$[P]-2[1]$ 与 $[2]-[1]$ 同类。其差就是}{Over $\F_5$ take $P=t^2+2$. Since $N_P(t\bmod P)=2$, the classes of $[P]-2[1]$ and $[2]-[1]$ agree. Their difference is the divisor of}
+\[
+                      h=\frac{t^2+2}{(t-1)(t-2)}
+\]
+\bi{的主除子。分子分母在零点同取值 $2$，在无穷远处同次且首项系数相同。同样，函数 $(t-a)(t-b)/((t-ab)(t-1))$ 直接给出}{The numerator and denominator both take value $2$ at zero and have the same degree and leading coefficient at infinity. Likewise the function $(t-a)(t-b)/((t-ab)(t-1))$ exhibits the relation}
+\[
+              [a]+[b]-[ab]-[1]\in\mathcal R_{\mathfrak m}.
+\]
+
+\sct{powercover}{幂覆盖的 Galois 群与分歧}{Galois group and ramification of a power cover}
+\bi{取正整数 $m\mid q-1$。令 $L=k(y)$，以 $t=y^m$ 把 $K$ 嵌入 $L$。几何上对应的映射为}{Fix a positive integer $m\mid q-1$. Take $L=k(y)$ and embed $K$ in $L$ by $t=y^m$. The corresponding geometric map is}
+\[
+       \PP^1_y\longrightarrow\PP^1_t,\qquad
+                     [Y_0:Y_1]\longmapsto[Y_0^m:Y_1^m].
+\]
+\bi{两个齐次坐标同乘非零标量，像的两坐标同乘它的 $m$ 次幂，故映射有定义。}{A common rescaling of the homogeneous coordinates rescales the image by the $m$th power of the same scalar, so the map is well defined.}
+
+\prop{powergal}{幂覆盖的自同构和常数域}{Automorphisms and the constant field}
+\bi{扩张 $L/K$ 是次数为 $m$ 的 Galois 扩张，常数域为 $k$，且}{The extension $L/K$ is Galois of degree $m$ with constant field $k$ and}
+\[
+       \Gal(L/K)=\{\sigma_c:c\in\mu_m\},\qquad
+          \sigma_c(h(y))=h(cy),\qquad \mu_m=\{c\in k^\times:c^m=1\}.
+\]
+\begin{pf}
+\bi{有限域的乘法群是循环群。事实上，设该群的指数为 $e$，即各元素阶的最小公倍数。对 $e$ 的每个素数幂因子 $\ell^a\parallel e$，选一个阶含该因子的元素，取适当的幂便得阶恰为 $\ell^a$ 的元素。因群交换，将这些元素相乘就得到阶为 $e$ 的元素。另一方面，所有元素都是 $X^e-1$ 的根，故群的阶不超过 $e$。于是群为循环群，$\#\mu_m=m$。}{The multiplicative group of a finite field is cyclic. Let $e$ be its exponent, the least common multiple of the element orders. For each prime power $\ell^a\parallel e$ exactly dividing $e$, take an appropriate power of an element whose order is divisible by that prime power. The result has order $\ell^a$. The product of these elements has order $e$ by commutativity and coprimality. All elements are roots of $X^e-1$, so the group has at most $e$ elements. This proves cyclicity and gives $\#\mu_m=m$.}
+
+\bi{若 $1,y,\ldots,y^{m-1}$ 有 $K$ 线性关系，清去分母便有 $\sum_{j=0}^{m-1}A_j(y^m)y^j=0$。第 $j$ 项中的幂次都模 $m$ 余 $j$，不能与别项相消，故各 $A_j=0$。这些向量的张成空间由 $y^m=t$ 知对乘法封闭。乘以其中非零元是单射，因有限维也是满射，故逆元也在其中。它们于是构成 $L$ 的一组基。}{Suppose the powers $1,y,\ldots,y^{m-1}$ satisfy a linear relation over $K$. Clearing denominators gives $\sum_{j=0}^{m-1}A_j(y^m)y^j=0$. Every power in term $j$ is congruent to $j$ modulo $m$ and cannot cancel a power from another term. Thus $A_j=0$ for each index. The relation $y^m=t$ makes the span closed under multiplication. Multiplication by any nonzero member is injective and hence surjective in finite dimension, giving its inverse in the span. We have a basis of $L$.}
+
+\bi{多项式 $X^m-t$ 的根恰为 $cy$，其中 $c\in\mu_m$。它们各不相同，代换 $y\mapsto cy$ 给出全部自同构。也可以看出不动域恰为 $K$。若 $\sum_j a_jy^j$ 不变且 $a_j\ne0$，则对每个 $c\in\mu_m$ 有 $c^j=1$，由根数界只能有 $j=0$。}{The roots of $X^m-t$ are the distinct $cy$ for $c\in\mu_m$. Substitution $y\mapsto cy$ gives all the automorphisms. One can also read off the fixed field $K$. If $\sum_j a_jy^j$ is fixed and $a_j\ne0$, then $c^j=1$ for every $c\in\mu_m$. The root bound forces $j=0$.}
+
+\bi{若 $z\in L^\times$ 在 $k$ 上代数，$k(z)$ 为有限域，故 $z$ 的某次幂为一。于是它在每个点的阶都为零，由 \eq{ratfactor} 得 $z\in k^\times$。}{For $z\in L^\times$ algebraic over $k$, the field $k(z)$ is finite, so a power of $z$ equals one. All its orders vanish and $z\in k^\times$ by \eq{ratfactor}.}
+\end{pf}
+
+\prop{powerram}{分歧与完全分裂}{Ramification and complete splitting}
+\bi{点 $0,\infty$ 各有唯一原像，分歧指数为 $m$。其余各点未分歧，点 $1$ 完全分裂。}{The points $0,\infty$ each have a single preimage of ramification index $m$. All other points are unramified, and $1$ splits completely.}
+\begin{pf}
+\bi{对 $Q\mid P$，分歧指数 $e(Q/P)=v_Q(\pi_P)$ 是下方局部参数在上方的阶。下方单位仍为单位，所以 $v_Q(h)=e(Q/P)v_P(h)$。在两端分别使用 $t=y^m$ 和 $1/t=(1/y)^m$ 即得前一断言。}{For $Q\mid P$ the ramification index $e(Q/P)=v_Q(\pi_P)$ is the order upstairs of a local parameter downstairs. Units remain units, so $v_Q(h)=e(Q/P)v_P(h)$. At the two ends use $t=y^m$ and $1/t=(1/y)^m$ respectively.}
+
+\bi{若有限点 $P\ne t$，则 $P(y^m)$ 的每个根 $\beta$ 非零，$m\beta^{m-1}P'(\beta^m)\ne0$，因为 $m$ 与特征互素且 $P$ 可分。故每个因子只出现一次。最后 $y^m-1$ 已在 $k$ 上分解为 $m$ 个不同的一次因子。}{At a finite point $P\ne t$ every root $\beta$ of $P(y^m)$ is nonzero and $m\beta^{m-1}P'(\beta^m)\ne0$ since $m$ is prime to the characteristic and $P$ is separable. Hence every factor occurs once. Finally $y^m-1$ splits over $k$ into $m$ distinct linear factors.}
+\end{pf}
+
+
+\sct{powartin}{闭点上的 Frobenius 与 Artin 映射}{Frobenius at a closed point and the Artin map}
+\bi{令 $P\ne t$ 为次数 $d$ 的有限点。在代数闭包中取 $P$ 的根 $\alpha$，再取 $\beta^m=\alpha$。这个纤维是 $\{\zeta\beta:\zeta\in\mu_m\}$。群 $\mu_m$ 作用自由且传递，因为把一个根送到另一个根的乘子只能是两根之比。}{Let $P\ne t$ be a finite point of degree $d$. Choose a root $\alpha$ of $P$ in an algebraic closure and then choose $\beta^m=\alpha$. The fiber is $\{\zeta\beta:\zeta\in\mu_m\}$. The group $\mu_m$ acts freely and transitively, since the quotient of any two roots is the unique multiplier taking one to the other.}
+
+\prop{powerfrob}{幂覆盖上的算术 Frobenius}{Arithmetic Frobenius on a power cover}
+\bi{记 $c_P=N_P(t\bmod P)=(-1)^d P(0)$。在 $P$ 处的算术 Frobenius 为 $\sigma_{\zeta_P}$，其乘子是}{Write $c_P=N_P(t\bmod P)=(-1)^d P(0)$. Arithmetic Frobenius at $P$ is $\sigma_{\zeta_P}$ with multiplier}
+\begin{equation}\label{eq:powfrob}
+          \frac{\beta^{q^d}}{\beta}=\alpha^{(q^d-1)/m}
+             =N_P(\alpha)^{(q-1)/m}
+             =\big((-1)^dP(0)\big)^{(q-1)/m}.
+\end{equation}
+\bi{这里 $\zeta_P=c_P^{(q-1)/m}$。几何 Frobenius 是它的逆。}{Thus $\zeta_P=c_P^{(q-1)/m}$. Geometric Frobenius is the inverse.}
+\begin{pf}
+\bi{在 $k(P)$ 的扩域上，相对算术 Frobenius 是 $q^d$ 次幂。因 $m\mid q-1$，将 $\beta^{q^d-1}$ 写成 $\alpha^{(q^d-1)/m}$，再用 \eq{resnorm} 即得 \eq{powfrob}。最后的等式是首一多项式全部根的乘积公式。将 $\beta$ 换成另一个根，或将 $\alpha$ 换成共轭元，比值均不变。}{Arithmetic Frobenius relative to $k(P)$ acts on extensions by raising to the $q^d$th power. Since $m\mid q-1$ we can write $\beta^{q^d-1}$ as $\alpha^{(q^d-1)/m}$ and use \eq{resnorm} to obtain \eq{powfrob}. The last equality multiplies the roots of a monic polynomial. Changing $\beta$ to another root or $\alpha$ to a conjugate leaves the ratio unchanged.}
+
+\bi{还要核对域自同构在剩余域上的作用。若 $Q$ 是 $\beta$ 对应的闭点，则 $\zeta_P\beta=\beta^{q^d}$ 仍是 $Q$ 的根，所以 $\sigma_{\zeta_P}$ 保持此地方。对在该处正则的函数 $h$，有}{To check the induced residue action, let $Q$ be the closed point of $\beta$. Since $\zeta_P\beta=\beta^{q^d}$ is still a root of $Q$, the automorphism $\sigma_{\zeta_P}$ preserves this place. For any function $h$ regular there,}
+\[
+          (\sigma_{\zeta_P}h)(\beta)
+               =h(\zeta_P\beta)=h(\beta)^{q^d}.
+\]
+\bi{反过来，取 $h=y$ 便唯一确定乘子，因为 $\beta\ne0$。}{Conversely $h=y$ determines the multiplier uniquely since $\beta\ne0$.}
+\end{pf}
+
+\cor{powerorbit}{幂覆盖的分解型}{Splitting type of a power cover}
+\bi{若 $r=\ord(\zeta_P)$，则 $P(y^m)$ 分解为 $m/r$ 个互异首一不可约因子，每个次数为 $dr$。每个 $Q\mid P$ 的剩余次数 $[k(Q):k(P)]$ 都是 $r$。特别地，$P$ 完全分裂当且仅当 $c_P$ 是 $k^\times$ 中的 $m$ 次幂。}{If $r=\ord(\zeta_P)$ then $P(y^m)$ has $m/r$ distinct monic irreducible factors of degree $dr$. For every $Q\mid P$ the residue degree $[k(Q):k(P)]$ equals $r$. In particular $P$ splits completely if and only if $c_P$ is an $m$th power in $k^\times$.}
+\begin{pf}
+\bi{若 $\beta^{q^j}=\beta$，则 $\alpha^{q^j}=\alpha$，所以 $d\mid j$。每迭代 $d$ 次，$\beta$ 就乘以 $\zeta_P$，故首次返回恰需 $dr$ 次。由 \rref{frobclosed} 得因子次数，根的总数为 $dm$。剩余次数由塔式公式得到。最后用 $k^\times$ 的循环性。}{If $\beta^{q^j}=\beta$ then $\alpha^{q^j}=\alpha$, so $d\mid j$. Each block of $d$ iterations multiplies $\beta$ by $\zeta_P$. Thus the first return takes $dr$ steps. Apply \rref{frobclosed} to the $dm$ roots and use the tower law for residue degrees. The last assertion follows from cyclicity of $k^\times$.}
+\end{pf}
+
+\exmp{quarticcover}{四次覆盖上的分解型}{Splitting in a quartic cover}
+\bi{当 $q=5,m=4$ 时，$\zeta_P=c_P$。对 $P=t-a$，它就是 $a$。对 $P=t^2+2$，它等于 $2$，阶为四。}{For $q=5,m=4$ we have $\zeta_P=c_P$. It equals $a$ for $P=t-a$. For $P=t^2+2$ it is $2$, of order four.}
+\[
+ \begin{array}{c|c|c|c}
+ P&\zeta_P&r&\text{\bi{因子次数}{factor degrees}}\\ \hline
+ t-1&1&1&1,1,1,1\\
+ t-2&2&4&4\\
+ t-3&3&4&4\\
+ t-4&4&2&2,2\\
+ t^2+2&2&4&8
+ \end{array}
+\]
+\bi{最后一行是八次不可约多项式 $y^8+2$。与第二行相比，返回同一个几何基点要先作两次五次幂。若改取 $q=13,m=4$，则 $[2]$ 上的乘子为 $2^3=8$，平方为 $-1$，而 $[3]$ 上为 $3^3=1$，所以后者有四个有理点。}{The last row gives the irreducible polynomial $y^8+2$. Unlike the second row, here we need two fifth powers just to return to the same geometric base point. For $q=13,m=4$ the multiplier over $[2]$ is $2^3=8$, with square $-1$. Over $[3]$ it is $3^3=1$, giving four rational points.}
+
+\defin{powartin}{Artin 映射}{Artin map}
+\bi{因 Galois 群交换，可将未分歧点的算术 Frobenius 乘法延拓为除子群的同态}{Since the Galois group is abelian, arithmetic Frobenius at the unramified points extends multiplicatively to a homomorphism on divisors,}
+\[
+    \Art_{L/K}:\mathcal D_{\mathfrak m}\longrightarrow\Gal(L/K),
+       \qquad \sum_P n_P[P]\longmapsto\prod_P\Frob_P^{\,n_P}.
+\]
+
+\thm{powerartin}{幂覆盖的显式互反律}{Explicit reciprocity for a power cover}
+\bi{在 \eq{rayline} 的坐标下，Artin 映射由下式给出。}{In the coordinates of \eq{rayline} the Artin map is}
+\begin{equation}\label{eq:powerartin}
+ \Z\times k^\times\longrightarrow\mu_m,\qquad
+        (d,a)\longmapsto a^{(q-1)/m},\qquad
+        \ker\Art=\Z\times(k^\times)^m .
+\end{equation}
+\bi{取 $m=q-1$，则 $\Cl_{\mathfrak m}^0\simeq\Gal(L/K)$，且在全部除子群上的核为 $\mathcal R_{\mathfrak m}+\Z[1]$。}{For $m=q-1$ we obtain $\Cl_{\mathfrak m}^0\simeq\Gal(L/K)$ and the kernel on the full group of divisors is $\mathcal R_{\mathfrak m}+\Z[1]$.}
+\begin{pf}
+\bi{由 \eq{powfrob}，在每个 $[P]$ 上乘子就是 $\lambda([P])^{(q-1)/m}$。相乘即知一般除子 $D$ 的乘子。若 $D=\divi h$ 且 $h\equiv1\pmod{\mathfrak m}$，则 \eq{tdiv} 给出 $\lambda(D)=1$，故映射通过射线类群分解。}{By \eq{powfrob} the multiplier at $[P]$ is $\lambda([P])^{(q-1)/m}$. Multiplication gives the multiplier of any divisor $D$. For $D=\divi h$ with $h\equiv1\pmod{\mathfrak m}$, equation \eq{tdiv} gives $\lambda(D)=1$. Thus the map factors through the ray class group.}
+
+\bi{在循环群 $k^\times$ 中，取 $(q-1)/m$ 次幂的像为 $\mu_m$，核为 $m$ 次幂子群。这就证明了 \eq{powerartin}。当 $m=q-1$ 时，$[a]-[1]$ 映到 $\sigma_a$，零次子群上的核平凡。任意次数的核中元素减去 $(\deg D)[1]$ 便回到零次情形。}{On the cyclic group $k^\times$ the $(q-1)/m$-power map has image $\mu_m$ and kernel the group of $m$th powers, proving \eq{powerartin}. For $m=q-1$ the class of $[a]-[1]$ maps to $\sigma_a$ and the kernel on the degree-zero subgroup is trivial. Subtract $(\deg D)[1]$ from any divisor in the kernel to reduce to degree zero.}
+\end{pf}
+
+\bi{群的同构类型并不能决定这个同构。比如在 $\F_5$ 的四次覆盖中，$2\mapsto\sigma_2$ 和 $2\mapsto\sigma_3$ 都给出群同构。计算剩余域上的作用才确定算术 Frobenius 对应前者。}{The abstract groups do not specify the isomorphism. In the quartic cover over $\F_5$, either $2\mapsto\sigma_2$ or $2\mapsto\sigma_3$ extends to an isomorphism. The residue field action singles out the first as arithmetic Frobenius.}
+
+\sct{normgroup}{除子范数与 Artin 映射的核}{Divisor norms and the Artin kernel}
+\bi{在 $t$ 直线与 $y$ 直线上都去掉 $0,\infty$，分别记上节的射线类群为 $C_t,C_y$。对 $P$ 上方的闭点 $Q$，定义除子范数}{Remove $0,\infty$ on each line and write $C_t,C_y$ for the two ray class groups of the previous section. For a closed point $Q$ above $P$ define the divisor norm by}
+\[
+      N_{y/t}[Q]=[k(Q):k(P)]\,[P].
+\]
+\bi{例如 $q=13,m=4$ 时，$[2]$ 上方只有一个次数四的闭点。这个点的范数是 $4[2]$。出现的重数来自剩余次数。}{For instance when $q=13,m=4$ there is a unique closed point over $[2]$, of degree four. Its norm is $4[2]$. The multiplicity is the residue degree.}
+
+\prop{raynorm}{幂覆盖的范数群}{The norm group of a power cover}
+\bi{用命题 \sref{rayline} 的坐标，$N_{y/t}:C_y\to C_t$ 为 $(n,b)\mapsto(n,b^m)$。因此下列序列正合。}{In the coordinates of Proposition \sref{rayline}, $N_{y/t}:C_y\to C_t$ sends $(n,b)$ to $(n,b^m)$. In particular the sequence}
+\[
+            C_y\xrightarrow{\ N_{y/t}\ } C_t
+              \xrightarrow{\ \mathrm{Art}\ } \mu_m\longrightarrow1
+\]
+\bi{}{\noindent is exact.}
+\begin{pf}
+\bi{次数恒等式 $\deg Q=[k(Q):k(P)]\deg P$ 给出第一个坐标。由有限域范数的传递性，第二坐标满足}{The first coordinate follows from $\deg Q=[k(Q):k(P)]\deg P$. For the second, transitivity of finite field norms gives}
+\[
+ \begin{aligned}
+ t\bigl(N_{y/t}[Q]\bigr)
+    &=N_{k(P)/k}\bigl(t(P)\bigr)^{[k(Q):k(P)]}\\
+    &=N_{k(Q)/k}\bigl(y(Q)^m\bigr)=y([Q])^m.
+ \end{aligned}
+\]
+\bi{故范数保持射线等价，且像为 $\Z\times(k^\times)^m$。这是刚算出的核。群 $k^\times$ 循环且 $m\mid q-1$，故 $(q-1)/m$ 次幂映射满射到 $\mu_m$。}{Thus the norm respects ray equivalence and has image $\Z\times(k^\times)^m$, the kernel just computed. Cyclicity of $k^\times$ and $m\mid q-1$ imply surjectivity of the $(q-1)/m$ power map onto $\mu_m$.}
+
+\end{pf}
+
+\bi{若在除子群上写这个等式，记 $\mathcal D'$ 为上方避开 $0,\infty$ 的除子群，便是}{On the divisor groups, writing $\mathcal D'$ for divisors upstairs away from $0,\infty$, this says}
+\[
+           \ker\Art_{L/K}=\mathcal R_{\mathfrak m}+N_{y/t}\mathcal D'.
+\]
+\bi{例如 \rref{quarticcover} 中八次点的范数是 $4[t^2+2]$。系数取剩余次数 $4$，误取绝对次数 $8$ 会使范数的次数变成 $16$。}{For instance the degree-eight point in \rref{quarticcover} has norm $4[t^2+2]$. The coefficient is the residue degree $4$. Using the absolute degree $8$ would give a divisor of degree $16$.}
+
+\sct{powersplit}{指定分裂点的射线类域}{A ray class field with a prescribed split point}
+\bi{以下取 $q>2$，$m=q-1$。对有限 Abel 扩张，若分歧点都在有效除子 $\mathfrak m$ 的支集内，且射线主除子都在 Artin 映射的核中，就称 $\mathfrak m$ 为该扩张的一个模。参见 \citeppr{artin}{4}{Hess and Massierer, Definition 2.5}。由 \rref{powerram} 和 \rref{powerartin}，$[0]+[\infty]$ 是本例的一个模，且因两点都分歧，已不能再小。}{Now take $q>2$ and $m=q-1$. An effective divisor $\mathfrak m$ is a modulus for a finite abelian extension if its support contains every ramified point and the Artin map kills all principal ray divisors modulo $\mathfrak m$. See \citeppr{artin}{4}{Hess and Massierer, Definition 2.5}. By \rref{powerram} and \rref{powerartin}, $[0]+[\infty]$ is a modulus here. Both points ramify, so no smaller modulus suffices.}
+
+\bi{我们已直接算出这一个扩张的次数、分歧、剩余域作用和核。要将它同别的扩张比较，只需下面的一般结果。}{We have computed the degree, ramification, residue action and kernel for this particular extension. To compare it with other extensions we use the following general facts.}
+
+\inputthm{arthess}{函数域的 Artin 满射与限制}{Artin surjectivity and restriction over function fields}
+\bi{有限 Abel 函数域扩张 $E/K$ 若以 $\mathfrak m$ 为模，则 Artin 映射给出满射 $\Cl_{\mathfrak m}\to\Gal(E/K)$。两个具有同一模的有限 Abel 扩张的合成域仍以它为模，Frobenius 限制到各子域就是相应的 Frobenius。见 \citeppr{artin}{5}{Hess and Massierer, Theorem 2.6 and Corollary 2.7} 及 \citeppr{artin}{7}{Theorem 3.3}。}{For a finite abelian extension $E/K$ of global function fields with modulus $\mathfrak m$ the Artin map induces a surjection $\Cl_{\mathfrak m}\to\Gal(E/K)$. Two finite abelian extensions with a common modulus have compositum with the same modulus. Frobenius restricts to the corresponding Frobenius in either subfield. See \citeppr{artin}{5}{Hess and Massierer, Theorem 2.6 and Corollary 2.7} and \citeppr{artin}{7}{Theorem 3.3}.}
+
+\cor{powermax}{指定一点完全分裂时的极大性}{Maximality with one split point}
+\bi{在固定的代数闭包中，$L=k(y),\ y^{q-1}=t$ 是所有以 $[0]+[\infty]$ 为模且使 $[1]$ 完全分裂的有限 Abel 扩张中最大的一个。}{Inside a fixed algebraic closure, $L=k(y),\ y^{q-1}=t$ is the largest finite abelian extension with modulus $[0]+[\infty]$ in which $[1]$ splits completely.}
+\begin{pf}
+\bi{若 $E$ 是另一个这样的扩张，则 $EL$ 仍有同一模。点 $[1]$ 的 Frobenius 限制到 $E,L$ 均为恒等，故在 $EL$ 上也为恒等。由 \rref{arthess} 和 \eq{rayline}，}{For any other such $E$ the compositum $EL$ has the same modulus. Frobenius at $[1]$ restricts to the identity on both $E,L$, hence is the identity on $EL$. By \rref{arthess} and \eq{rayline},}
+\[
+             [EL:K]\le\#(\Cl_{\mathfrak m}/\langle[1]\rangle)=q-1=[L:K].
+\]
+\bi{因此 $EL=L$，即 $E\subseteq L$。}{Thus $EL=L$, or $E\subseteq L$.}
+\end{pf}
+
+\bi{关于指定分裂条件的一般情形，见 \citeppr{auer}{5}{Roland Auer, Proposition 1.3}。若省去完全分裂的要求，常数扩张 $\F_{q^s}(t)/\F_q(t)$ 的次数可以任意大。点 $P$ 的 Frobenius 在常数上为 $z\mapsto z^{q^{\deg P}}$，只依赖于 $\deg P\bmod s$。这解释了 \eq{rayline} 中整数分量的作用。例如把 $\F_5$ 扩大为 $\F_{25}$，一次点交换 $\theta,-\theta$，二次点的作用已是恒等。}{For the general splitting condition see \citeppr{auer}{5}{Roland Auer, Proposition 1.3}. Without it the constant extensions $\F_{q^s}(t)/\F_q(t)$ have unbounded degree. Frobenius at $P$ acts on constants by $z\mapsto z^{q^{\deg P}}$ and only depends on $\deg P\bmod s$. This explains the integer component in \eq{rayline}. For instance, on enlarging $\F_5$ to $\F_{25}$, a point of degree one interchanges $\theta,-\theta$, whereas a point of degree two acts trivially.}
+
+\para{二次子扩张}{The quadratic subextension}
+\bi{若 $q$ 为奇数，置 $w=y^{(q-1)/2}$。因 $v_0(t)=1$，$w^2=t$ 给出二次扩张。在这个子域上，$\sigma_c(w)=\chi_k(c)w$。由 \rref{polyrecip} 证明中的范数计算，}{For odd $q$ put $w=y^{(q-1)/2}$. Since $v_0(t)=1$, the equation $w^2=t$ defines a quadratic extension. On this subfield $\sigma_c(w)=\chi_k(c)w$. By the norm calculation in the proof of \rref{polyrecip},}
+\[
+                  \chi_k(c_P)=\chi_{k(P)}(t\bmod P).
+\]
+\bi{正号表示 $P$ 在二次子域中完全分裂，负号表示两个根在二次剩余域扩张中互为共轭。例如 $q=5$ 时，$\sigma_2,\sigma_3$ 在原扩张中互逆，但都将 $w$ 送到 $-w$。$\sigma_4$ 交换每对相反根，却在这个子域上恒等。}{A positive sign means that $P$ splits completely in the quadratic subfield. A negative sign makes the two roots conjugate in a quadratic residue extension. For $q=5$, the automorphisms $\sigma_2,\sigma_3$ are inverse upstairs, but both send $w$ to $-w$. The automorphism $\sigma_4$ exchanges opposite roots yet fixes the quadratic subfield.}
+
+\sct{powermarked}{纤维上的乘法置换与秩距离}{Multiplication on the fiber and rank distance}
+\bi{仍取 $n=m=q-1$。自同构 $\sigma_c$ 固定常数，但它作用在函数上，改变取值的点。若 $\operatorname{ev}_a$ 表示在 $y=a$ 处取值，则}{Keep $n=m=q-1$. The automorphism $\sigma_c$ fixes the constants, but its action on functions changes the point of evaluation. Writing $\operatorname{ev}_a$ for evaluation at $y=a$, we have}
+\[
+              \operatorname{ev}_a\circ\sigma_c=\operatorname{ev}_{ca}.
+\]
+\bi{按这个约定，在 $t=1$ 上方的根集 $k^\times$ 上取置换 $a\mapsto ca$，记二元置换矩阵为 $P_c$。这里不计零。若如上一章那样添入固定点零，定义域和核的维数各增加一，差映射的秩不变，渐近最小值则增加一。}{Accordingly use the permutation $a\mapsto ca$ on the roots $k^\times$ above $t=1$, with binary permutation matrix $P_c$. Adjoining zero as a fixed point, as in the previous chapter, would add one to each of the domain and kernel dimensions. The rank of the difference would be unchanged and the asymptotic minimum would increase by one.}
+
+\prop{multorder}{乘子的阶与带标号的比较}{Orders of multipliers and labeled comparisons}
+\bi{给定同一根集上的参照乘子 $b$，令 $C_b(c)=\cmin(B(P_c-P_b))$。则}{Given a reference multiplier $b$ on the same root set, put $C_b(c)=\cmin(B(P_c-P_b))$. Then}
+\begin{equation}\label{eq:multrank}
+    C_b(c)=n+\tfrac12(n-n/r),\qquad r=\ord_{k^\times}(c/b).
+\end{equation}
+\bi{当 $b=c$ 时唯一地取最小值 $n$。否则 $C_b(c)\ge n+n/4$。}{The unique minimum $n$ occurs for $b=c$. Otherwise $C_b(c)\ge n+n/4$.}
+\begin{pf}
+\bi{左乘 $P_b^{-1}$ 不改变秩，所得矩阵为 $P_{c/b}-I$。对 $a\ne0$，等式 $(c/b)^ja=a$ 恰当 $r\mid j$ 成立。因此共有 $n/r$ 个循环，核的维数就是 $n/r$。用 \eq{optbinary} 即得公式。若 $c\ne b$ 则 $r\ge2$。}{Left multiplication by $P_b^{-1}$ preserves rank and gives $P_{c/b}-I$. For $a\ne0$ we have $(c/b)^ja=a$ precisely when $r\mid j$. There are $n/r$ cycles and hence kernel dimension $n/r$. Apply \eq{optbinary}. For $c\ne b$ we have $r\ge2$.}
+\end{pf}
+
+\bi{取 $q=5$。行指标是 $c$，列指标是 $b$，得到}{Take $q=5$. Index rows by $c$ and columns by $b$.}
+\[
+  \begin{array}{c|rrrr}
+        c\backslash b&1&2&3&4\\ \hline
+        1&4&11/2&11/2&5\\
+        2&11/2&4&5&11/2\\
+        3&11/2&5&4&11/2\\
+        4&5&11/2&11/2&4
+  \end{array}
+\]
+\bi{第一列是与恒等置换的比较，能确定阶，却不能区分 $2,3$。其二倍的奇偶性又只保留二次特征。保留全部列和列标就可以由最小值的位置确定乘子。若只看每行四个数的无序集合，则每行仍相同，因为 $b\mapsto c/b$ 是双射。}{The first column compares with the identity. It determines the order but cannot distinguish $2,3$. The parity of twice the value retains only the quadratic character. Keeping all columns with their labels recovers the multiplier from the position of the minimum. Without the labels every row gives the same multiset, since $b\mapsto c/b$ is bijective.}
+
+\bi{取 $D_2=[2]-[1],\ D_3=[3]-[1]$。由函数 $(t-2)(t-3)/(t-1)^2$ 可知 $D_2+D_3$ 是射线主除子。可是 $(t-2)^2/(t-1)^2$ 在零和无穷远处的值分别为 $4,1$，故 $2D_2$ 不是射线主除子。若两次作用各自构造差映射再作直和，两个例子的值都是 $11$。除子相加则对应同一个纤维上作用的复合，结果分别为恒等和乘以 $4$，对应的值为 $4,5$。}{Put $D_2=[2]-[1],\ D_3=[3]-[1]$. The function $(t-2)(t-3)/(t-1)^2$ shows that $D_2+D_3$ is a principal ray divisor. But $(t-2)^2/(t-1)^2$ takes values $4,1$ at zero and infinity, so $2D_2$ is not a principal ray divisor. Taking direct sums of the two difference maps gives $11$ in both examples. Addition of divisors composes the actions on a single fiber. The results are the identity and multiplication by $4$, with respective values $4,5$.}
+
+\bi{下一章把底域换成有理数域。与这里一样，算术 Frobenius 的作用将由一个有限群中的乘子描述。}{In the next chapter the base field will be the rationals. Again a multiplier in a finite group will describe arithmetic Frobenius.}
+
+\exercises{cover}
+\task{poworbit}{\bi{在末例 $q=13,m=4$ 中，求 $[4]$ 上的轨道数与各轨道长度。}{For $q=13,m=4$ determine the orbit sizes over $[4]$.}}{\bi{乘子 $4^3\equiv-1\bmod13$，故有两个长度为二的轨道。}{The multiplier $4^3$ is $-1$ modulo thirteen, giving two orbits of length two.}}
+
+\task{powpoly}{\bi{在 $\F_5$ 上取 $P=t^2+t+1$，证明它不可约，求 $[P]-2[1]$ 的射线类并写出相应的函数。求 $P(y^4)$ 的不可约因子的次数。}{Over $\F_5$ prove $P=t^2+t+1$ irreducible. Determine the ray class of $[P]-2[1]$ and exhibit a corresponding function. Find the degrees of the irreducible factors of $P(y^4)$.}}{\bi{判别式为 $-3=2$，是非平方。$c_P=1$，故该零次除子的类平凡。函数 $(t^2+t+1)/(t-1)^2$ 在两端取值均为一。由 \rref{powerorbit} 得四个互异的二次因子。}{The discriminant $-3=2$ is a nonsquare. Since $c_P=1$, the degree-zero class is trivial. The function $(t^2+t+1)/(t-1)^2$ has value one at both ends. By \rref{powerorbit} there are four distinct quadratic factors.}}
+\task{powfield}{\bi{对 $s\mid n=q-1$，置 $w=y^{n/s}$。求 $K(w)/K$ 的次数、任意次数除子上的 Artin 核，以及 $\ord c_P=r$ 时的剩余次数。}{For $s\mid n=q-1$ let $w=y^{n/s}$. Determine the degree of $K(w)/K$, its Artin kernel on divisors of arbitrary degree and the residue degree when $\ord c_P=r$.}}{\bi{由 $w^s=t$ 及 \rref{powergal} 知次数为 $s$。因 $\sigma_c(w)=c^{n/s}w$，核由 $\lambda(D)^{n/s}=1$ 刻画，整数次数任意。点 $P$ 的剩余次数为 $c_P^{n/s}$ 的阶，即 $r/\gcd(r,n/s)$。}{Use $w^s=t$ and \rref{powergal} to get degree $s$. Since $\sigma_c(w)=c^{n/s}w$, the kernel is defined by $\lambda(D)^{n/s}=1$ with no degree constraint. At $P$ the residue degree is the order of $c_P^{n/s}$, namely $r/\gcd(r,n/s)$.}}

@@ -1,0 +1,122 @@
+\ch{metric}{张量谱的延拓与 Euclidean 距离}{Extension of spectra and Euclidean distance}
+
+\bi{在任意两点 $x,y$ 之间放一个矩阵。由于同秩矩阵互为限制，谱点在这里能分辨的只有秩。若以对数计量，剩下的自由只是一个比例因子。让这个因子随 $x,y$ 改变，会得到什么样的距离？反过来，给定所有点对的距离，多点张量的值又有多少自由？}{Place a matrix at two sites $x,y$. Matrices of the same rank restrict to one another, so all a spectral point can see here is rank. On a logarithmic scale there remains just one constant of proportionality. What kind of distance results when that constant varies with $x,y$? Conversely, how much freedom do the pairwise distances leave for the values of tensors on several sites?}
+
+\sct{space}{谱点诱导的距离与谱空间}{Induced distances and spectral spaces}
+\bi{固定有限点集 $S$ 和其上的谱点 $\varphi$。取尺度 $a>0$，令}{Fix a spectral point $\varphi$ on a finite set $S$ and choose a scale $a>0$. Put}
+\[
+ H(T)=a\log\varphi(T),\qquad
+ \delta(I)=H(D_I(2)),\qquad d(x,y)=\delta(\{x,y\}).
+\]
+\bi{这里 $\varnothing\ne I\subseteq S$，其余各点配一维因子。称 $H$ 为尺度 $a$ 的\term{谱泛函}{spectral functional}，$H(T)$ 为相应的对数谱值。规定 $H(0)=-\infty$。尺度为零时，非零张量的值均为零。对张量积，谱值相加。由定义 $\delta(\{x\})=0$，$\delta(S)=a$。}{Here $\varnothing\ne I\subseteq S$, with one-dimensional factors at all remaining sites. We call $H$ a \emph{spectral functional} of scale $a$ and $H(T)$ the corresponding logarithmic spectral value. Set $H(0)=-\infty$. At scale zero all nonzero tensors have value zero. Values add on tensor products. By definition $\delta(\{x\})=0$ and $\delta(S)=a$.}
+
+\prop{wiremetric}{二点距离与位置变化估计}{Distances and changes of position}
+\bi{有 $H(D_I(q))=\delta(I)\log q$，而 $d$ 是伪距离。令 $x_i$ 为张量 $T\ne0$ 的第 $i$ 个指标所在的点，$q_i$ 为其维数，则}{For each $I$ we have $H(D_I(q))=\delta(I)\log q$, and $d$ is a pseudometric. If the $i$th index of $T\ne0$ has dimension $q_i$ and sits at $x_i$, then}
+\begin{equation}\label{eq:transport}
+ \abs{H(T;x)-H(T;y)}\le \sum_i d(x_i,y_i)\log q_i .
+\end{equation}
+\begin{pf}
+\bi{令 $l=\lfloor n\log q\rfloor$。将}{Put $l=\lfloor n\log q\rfloor$. Apply $H$ to}
+\[
+       D_I(2^l)\le D_I(q^n)\le D_I(2^{l+1})
+\]
+\bi{两边取 $H$，除以 $n$，再令 $n\to\infty$。这就证明了第一个等式。在公共端点收缩给出 $D_{xz}(2)\le D_{xy}(2)\ten D_{yz}(2)$，故三角不等式成立。最后，利用 \rref{move} 逐个移动指标，得到}{and divide by $n$. As $n\to\infty$ this proves the first assertion. Contracting at the common endpoint gives $D_{xz}(2)\le D_{xy}(2)\ten D_{yz}(2)$, hence the triangle inequality. Finally, moving the indices one at a time by \rref{move} gives}
+\[
+ H(T;y)\le H(T;x)+\sum_i d(x_i,y_i)\log q_i.
+\]
+\bi{交换 $x,y$ 即得 \eq{transport}。}{Interchange $x,y$ to obtain \eq{transport}.}
+\end{pf}
+\bi{距离为零的点可以合并。一个共享指标可以限制到任意两个端点。反过来，在一棵连接各点的树上，令每个顶点的各入射指标相等，便得到所有顶点共享的指标。因此}{Sites at distance zero may be identified. A shared label restricts to any two of its endpoints. Conversely, in a tree joining the sites, equating all incident labels at each vertex produces a common label. Hence}
+\begin{equation}\label{eq:tree}
+         \operatorname{diam} I\le\delta(I)\le\sum_{xy\text{ \bi{为树边}{in the tree}}}d(x,y).
+\end{equation}
+
+\prop{rescale}{限制到子集时的归一化}{Normalization on a subset}
+\bi{设 $\varphi$ 为 $S$ 上的谱点，$\varnothing\ne P\subseteq S$，$b=\log\varphi(D_P(2))$。将 $P$ 上的张量 $T$ 在其余各点补上一维因子，记作 $\widetilde T$。若 $b>0$，则}{Let $\varphi$ be a spectral point on $S$, let $\varnothing\ne P\subseteq S$ and put $b=\log\varphi(D_P(2))$. Extend a tensor $T$ on $P$ by trivial factors, writing $\widetilde T$ for the result. If $b>0$, then}
+\[
+                    g(T)=\varphi(\widetilde T)^{1/b}
+\]
+\bi{是 $P$ 上的谱点。若 $b=0$，则对所有非零 $T$ 有 $\varphi(\widetilde T)=1$。}{is a spectral point on $P$. If $b=0$, then $\varphi(\widetilde T)=1$ for every nonzero $T$.}
+\begin{pf}
+\bi{由 \rref{wiremetric} 有 $\varphi(D_P(m))=m^b$。若 $b=0$，由 $1\le T\le D_P(R(T))$ 即得结论。若 $b>0$，则 $g$ 满足归一化条件、单调性和乘性。可加性要略加小心。在 $P$ 上先取直和后补一维因子，与先补因子后在 $S$ 上取直和，所得的分量指标分布在不同的点集上。普通和却没有这个问题，故}{By \rref{wiremetric}, $\varphi(D_P(m))=m^b$. When $b=0$ use $1\le T\le D_P(R(T))$. For $b>0$, the function $g$ has the required normalization, monotonicity and multiplicativity. Additivity calls for some care. Taking a direct sum on $P$ before padding and taking it on $S$ after padding attach the summand index to different sets of sites. Ordinary addition is unaffected, so}
+\[
+ g(T+U)\le\big(\varphi(\widetilde T)+\varphi(\widetilde U)\big)^{1/b}
+             \le 2^{1/b}\max\{g(T),g(U)\}.
+\]
+\bi{应用 \rref{boundedadd} 即可。}{Now apply \rref{boundedadd}.}
+\end{pf}
+\bi{由此可见，单个谱点在取距离商后，已经确定了每个子集上的相容谱泛函。更难的是添入新点时能否保持相容性。}{Thus a single spectral point already determines compatible functionals on all subsets of its metric quotient. It is extension to \emph{new} sites that presents a difficulty.}
+
+\defin{space}{谱空间}{Spectral space}
+\bi{设 $(X,d)$ 是度量空间。在每个正直径的有限子集 $S$ 上给定一个谱泛函 $H_S$，要求 $H_S(D_{xy}(2))=d(x,y)$，且在增添一维因子时原有的值不变。在单点上规定非零张量的值为零。称 $X$ 连同这样一族相容的谱泛函为谱空间。若多个指标位于同一点，则先合并这些指标。}{Let $(X,d)$ be a metric space. Assign a spectral functional $H_S$ to each finite subset $S$ of positive diameter, requiring $H_S(D_{xy}(2))=d(x,y)$ and invariance under insertion of trivial factors. Give nonzero tensors on a singleton value zero. A \emph{spectral space} is $X$ equipped with such a compatible family. Group indices at coincident sites before evaluation.}
+
+\bi{取直和时必须指明哪些点带有分量指标。若这些点组成 $S$ 且 $\delta(S)>0$，谱点的直和可加性给出}{To form a direct sum one must specify which sites carry the summand index. If they form a set $S$ with $\delta(S)>0$, additivity gives}
+\begin{equation}\label{eq:tag}
+ H\Big(\bigoplus_{j=1}^m T_j\Big)
+     =\delta(S)\log\sum_{j=1}^m 2^{H(T_j)/\delta(S)}.
+\end{equation}
+\bi{把各个分量映回同一个空间，对同型张量的普通和便有下列估计。它对单点也成立。}{Map all summands to their common output spaces. For an ordinary sum of tensors of the same format we obtain the following bound, also valid at a single site.}
+\begin{equation}\label{eq:sum}
+ H\Big(\sum_{j=1}^m T_j\Big)\le\max_j H(T_j)+\delta(S)\log m .
+\end{equation}
+\bi{即使每一项用的辅助点不同，先收缩掉所有辅助指标再求和，\eq{sum} 中也只需计入输出点。这个次序在 \chref{applications} 中会用到。}{Different summands can involve different auxiliary sites. By contracting out the auxiliary indices before adding, we need count only the output sites in \eq{sum}. We shall use this order of operations in \chref{applications}.}
+
+\sct{flats}{Euclidean 谱空间与联合凸性}{Euclidean spectral spaces and joint convexity}
+\bi{若 $A,B,C$ 是单位正三角形的顶点，\eq{tree} 只给出 $1\le\delta(ABC)\le2$。希望由边长确定三点的谱值，必须考虑延拓问题。先在整个平面上取一个谱系统，再限制到这三点，比起直接在三个点上选一个谱点，所得的约束要强得多。}{For the vertices $A,B,C$ of a unit equilateral triangle, \eq{tree} gives only $1\le\delta(ABC)\le2$. The question of determining the three-site value from side lengths leads to an extension problem. Restricting a spectral system on the whole plane to the vertices imposes much stronger conditions than choosing a spectral point on those three sites alone.}
+
+\inputthm{flat}{相容谱的存在性与位置凸性}{Existence and convexity in the positions}
+\bi{在任意系数域上，每个 $\R^k$ 都有与通常距离相容的谱系统。对任一这样的系统，任意固定 $T\ne0$ 和 $0\le t\le1$，有}{Over any field each $\R^k$ admits a compatible system with its usual distances. For every such system, every fixed $T\ne0$ and $0\le t\le1$,}
+\begin{equation}\label{eq:joint}
+ H(T;(1-t)x+ty)\le(1-t)H(T;x)+tH(T;y).
+\end{equation}
+\bi{这里 $x,y$ 是整列位置，可有重合点。参见 \citeppr{eu}{2}{\textit{Euclidean geometry in the asymptotic spectrum of tensors} 定理 1.1} 及 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry} 引理 3.2}。}{Here $x,y$ are lists of positions, with coincidences allowed. See \citeppr{eu}{2}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 1.1}, and \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Lemma 3.2}.}
+
+\cor{translated}{平移不变性}{Translation invariance}
+\bi{在整个 $\R^k$ 上，同时平移所有位置不改变 $H(T;x)$。}{On all of $\R^k$, simultaneous translation of the positions leaves $H(T;x)$ unchanged.}
+\begin{pf}
+\bi{沿固定方向平移，$H$ 是平移参数的凸函数。将全部指标先放在第一个点，再用 \eq{transport} 移到指定的相对位置，所得上界与平移参数无关。实轴上有上界的凸函数只能是常数。}{Translate along a fixed direction. Then $H$ is convex in the translation parameter. Placing all indices at the first site and moving them to their relative positions by \eq{transport} bounds this function independently of the parameter. A convex function bounded above on the whole line is constant.}
+\end{pf}
+
+
+
+\exmp{twoMidpoints}{四边形的两个中点}{Two midpoints in a quadrilateral}
+\bi{上引 \citeppr{atg}{9}{引理 3.2 的一般形式} 适用于任意谱空间。若每个 $z_i$ 到 $x_i,y_i$ 的距离依次为 $t d(x_i,y_i)$ 和 $(1-t)d(x_i,y_i)$，则 \eq{joint} 左端可写成 $H(T;z)$。所有指标必须取同一个 $t$。}{The \citeppr{atg}{9}{general form of Lemma 3.2} applies in every spectral space. If each $z_i$ lies at distances $t d(x_i,y_i)$ and $(1-t)d(x_i,y_i)$ from $x_i,y_i$ respectively, one may use $H(T;z)$ on the left of \eq{joint}. The fraction $t$ must be the same for all indices.}
+
+\bi{取边长为一、两条对角线长为二的四边形 $ABCD$，即四边圈的最短路度量。$B,D$ 都是 $A,C$ 的中点。将二元对角张量的两个因子从 $A$ 同时移到 $C$，分别以 $B,D$ 为中点，就有}{Give $ABCD$ the shortest-path metric of the four-cycle. Its sides have length one and its diagonals length two. Both $B,D$ are midpoints of $A,C$. Move both factors of a binary diagonal from $A$ to $C$, choosing $B,D$ as the two midpoints. Then}
+\[
+           d(B,D)\le\tfrac12 d(A,A)+\tfrac12 d(C,C)=0,
+\]
+\bi{与 $d(B,D)=2$ 矛盾。因此三角不等式不足以保证距离能由谱点实现。}{contradicting $d(B,D)=2$. The triangle inequality alone does not imply realizability by a spectral point.}
+
+\sct{sqcuts}{正方形距离的切割表示}{Cut representations of the square metric}
+\bi{在有限点集上给每个无序二分 $\pi$ 一个非负权 $w_\pi$，考虑}{Assign each unordered bipartition $\pi$ of a finite set a nonnegative weight $w_\pi$ and consider}
+\[
+              L(T)=\sum_\pi w_\pi\log r_T(\pi),\qquad T\ne0 .
+\]
+\bi{在 $D_{xy}(2)$ 上，$L$ 恰好是分开 $x,y$ 的二分的权重之和。对于三点，若 $x_A$ 是二分 $A\mid BC$ 的权重，则 $2x_A=d(A,B)+d(A,C)-d(B,C)$，其余两式由循环置换得到。三个权重的和等于半周长。到了四点，连权重的和都不一定唯一。}{On $D_{xy}(2)$ the value of $L$ is the total weight of bipartitions separating $x,y$. For three sites the weight $x_A$ of $A\mid BC$ is determined by $2x_A=d(A,B)+d(A,C)-d(B,C)$ and its cyclic variants. The sum of the three weights is the half-perimeter. With four sites even this sum can fail to be unique.}
+
+\exmp{squarecuts}{单位正方形}{The unit square}
+\bi{依次标记顶点 $A,B,C,D$。给每个单点二分赋权 $x$，给 $AB\mid CD$ 和 $AD\mid BC$ 各赋权 $y$，给 $AC\mid BD$ 赋权 $z$。对一条边及一条对角线分别求和，得到}{Label the vertices $A,B,C,D$ in cyclic order. Assign weight $x$ to each singleton cut, $y$ to $AB\mid CD$ and $AD\mid BC$, and $z$ to $AC\mid BD$. Summing first for an edge and then for a diagonal gives}
+\[
+ 2x+y+z=1,\qquad 2x+2y=\sqrt2.
+\]
+\begin{diagram}{三类二分。第三类的两个凸包在正方形中心相交。}{The three types of cut. In the third, the two convex hulls meet at the center.}
+\foreach \i/\c/\e/\f/\w in {0/brick/brick/brick/x,1/sea/brick/brick/y,2/brick/sea/brick/z}{
+ \begin{scope}[shift={({\i*3.35},0)}]
+ \draw[slate] (0,0) rectangle (1.55,1.55);
+ \ifnum\i=2\draw[sea,thick] (0,0)--(1.55,1.55);\draw[brick,thick](0,1.55)--(1.55,0);\else
+ \ifnum\i=0\draw[densely dashed] (-.25,.91)--(.91,-.25);\else\draw[densely dashed] (-.24,.775)--(1.79,.775);\fi\fi
+ \foreach \p/\a/\col/\q in {(0,0)/A/sea/left,(1.55,0)/B/\c/right,(1.55,1.55)/C/\e/right,(0,1.55)/D/\f/left}{\fill[\col] \p circle(2pt) node[\q=2pt]{$\a$};}
+ \node at (.775,-.44) {$\w$};
+ \end{scope}}
+\end{diagram}
+\bi{置 $a=1/\sqrt2$，则 $x=t,y=a-t,z=1-a-t$，其中 $0\le t\le1-a$。各点对的距离不变，而}{Put $a=1/\sqrt2$. Then $x=t,y=a-t,z=1-a-t$ for $0\le t\le1-a$. All pairwise distances are fixed, yet}
+\[
+ L(D_{ABCD}(2))=4x+2y+z=1+a+t
+\]
+\bi{从 $1+1/\sqrt2$ 变至 $2$。若只取直线能分出的二分，必有 $z=0$，才得到唯一的值 $2$。这里算出的各个 $L$ 都是平坦秩的对数加权和。\rref{indepaxiom} 表明，对这样的和取指数，一般不能保证直和可加性。}{varies from $1+1/\sqrt2$ to $2$. Requiring separation by a straight line forces $z=0$ and leaves the unique value $2$. These functions $L$ are weighted sums of logarithms of flattening ranks. By \rref{indepaxiom} exponentiating such a sum need not yield additivity on direct sums.}
+
+\exercises{metric}
+\task{lineequal}{\bi{若 $d(A,B)+d(B,C)=d(A,C)$，证明无需延拓就有 $H(D_{ABC}(q))=d(A,C)\log q$。}{If $d(A,B)+d(B,C)=d(A,C)$, show without any extension hypothesis that $H(D_{ABC}(q))=d(A,C)\log q$.}}{\bi{由 \eq{tree}，直径与路径 $ABC$ 的长度相等，故上下界重合。再用 \rref{wiremetric}。}{In \eq{tree} the diameter equals the length of the path $ABC$, so the two bounds coincide. Apply \rref{wiremetric}.}}
+\task{trianglemetric}{\bi{在单位正三角形上，设 $U=D_{AB}(2)$，$V=D_{AC}(2)$，$h=\delta(ABC)$。求 $H(U\oplus V)$ 及同型补零后 $H(U+V)$ 的一般上界。}{On a unit equilateral triangle set $U=D_{AB}(2)$, $V=D_{AC}(2)$ and $h=\delta(ABC)$. Find $H(U\oplus V)$ and a general upper bound for $H(U+V)$ after padding to a common format.}}{\bi{两项各值 $1$。由 \eq{tag}，直和的值为 $h\log(2\cdot 2^{1/h})=h+1$，由 \eq{sum} 这也是普通和的上界。}{Both values are $1$. By \eq{tag} the direct sum has value $h\log(2\cdot 2^{1/h})=h+1$, which bounds the ordinary sum by \eq{sum}.}}
+\task{expnorm}{\bi{说明 $v_2(q)$ 与 $q-1$ 为何不能代替对数作为二点对角张量的谱值。}{Why can neither $v_2(q)$ nor $q-1$ replace the logarithm in the value of a two-site diagonal?}}{\bi{二者在 $2$ 处均取 $1$。前者不单调，因为 $v_2(3)<v_2(2)$。后者不把乘法变成加法，例如 $4-1\ne2(2-1)$。}{Both take $1$ at $2$. The first fails monotonicity since $v_2(3)<v_2(2)$. The second fails additivity under multiplication, since $4-1\ne2(2-1)$.}}

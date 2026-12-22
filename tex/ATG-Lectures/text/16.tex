@@ -1,0 +1,137 @@
+\ch{boundary}{边界张量的高精度逼近}{High-precision approximation of boundary tensors}
+
+\bi{把 $T_N$ 的每个零系数改为 $2^{-N^2}$，所得张量一般就失去了原有的输入集。若再允许加上 $2^{N^2}$ 的整数倍，连系数的大小也难以辨认。我们希望仍能从 $T_N$ 的通量读出近似张量的一个谱下界。}{Replace every zero of $T_N$ by $2^{-N^2}$. In general the resulting tensor has lost its original input sets. Allowing multiples of $2^{N^2}$ as well can change even the scale of the entries. How much of the flux of $T_N$ survives as a spectral lower bound on its approximation?}
+
+\sct{identitymodel}{两点模型与单位矩阵}{The identity matrix on two sites}
+\bi{在 $x_0=(0,0),x_1=(1,0)$ 上放一个二点对角张量，维数为 $m=2^N$。总取投影较大的端口作输入，得}{Place a two-site diagonal of size $m=2^N$ at $x_0=(0,0),x_1=(1,0)$. Choosing the port of greater projection as input gives}
+\[
+                    F_N=\frac N2\int_{-\pi/2}^{\pi/2}\cos t\,\dd t=N.
+\]
+\bi{若每次都选另一个端口，投影仍是双射，通量却变成 $-N$。这两个点的距离是一，故矩阵的谱值就是秩的对数。要保住第一个下界，我们须研究 $I_m$ 附近的矩阵的秩。}{Choosing the other port each time still gives bijections, but the flux becomes $-N$. Since the sites are at unit distance, the spectral value of a matrix is the logarithm of its rank. To retain the first bound we must study ranks near $I_m$.}
+
+\prop{identitysmall}{可逆性的两种充分条件}{Two criteria for invertibility}
+\bi{实或复矩阵 $A=I_m+E$ 若满足 $\mx E<1/m$，则可逆。整数矩阵若满足 $A\equiv I_m\pmod2$，在实数域和复数域上也都可逆。}{A real or complex matrix $A=I_m+E$ is invertible if $\mx E<1/m$. An integer matrix with $A\equiv I_m\pmod2$ is also invertible over both fields.}
+\begin{pf}
+\bi{若 $Au=0$ 且 $u\ne0$，取 $|u_i|$ 最大的坐标，得到}{If $Au=0$ with $u\ne0$, choose a coordinate with maximal $|u_i|$. Then}
+\[
+                 |u_i|\le\sum_j|E_{ij}|\,|u_j|<m\cdot m^{-1}|u_i|,
+\]
+\bi{矛盾。第二种情形中 $\det A$ 为奇数。}{a contradiction. In the second case $\det A$ is odd.}
+\end{pf}
+\bi{严格不等式不能放宽。记 $\I$ 为全一列向量，则 $I_m-m^{-1}\I\I^*$ 消去 $\I$，最大逐项误差恰为 $1/m$。不过，该矩阵仍有秩 $m-1$，它的对数秩与 $N$ 之差趋于零。}{Strict inequality is necessary. For the all-ones column $\I$ the matrix $I_m-m^{-1}\I\I^*$ kills $\I$ with maximum entrywise error exactly $1/m$. Yet its rank is $m-1$ and its logarithmic rank differs from $N$ by a quantity tending to zero.}
+
+\sct{rankexponent}{近似秩的增长指数}{The exponent of approximate rank}
+\bi{平面上三个互成 $120^\circ$ 的单位向量，其 Gram 矩阵对角元为一，非对角元为 $-1/2$，秩只有二。\rref{normfixed} 用随机符号把这种构造推广到高维。下面求出这一方法能达到的最优指数。}{Three unit vectors at mutual angles of $120^\circ$ in the plane give a Gram matrix of rank two, with ones on the diagonal and $-1/2$ elsewhere. \rref{normfixed} used random signs to produce examples in high dimension. We now determine the sharp exponent.}
+
+\prop{approxrank}{单位矩阵的近似秩}{Approximate rank of the identity}
+\bi{固定 $\gamma>0$，令 $r_N$ 为满足 $\mx{A-I_{2^N}}\le2^{-\gamma N}$ 的实矩阵的最小秩，或满足同样条件的复矩阵的最小秩。两种情形都有}{Fix $\gamma>0$ and let $r_N$ be the minimum rank of a real matrix satisfying $\mx{A-I_{2^N}}\le2^{-\gamma N}$, or the corresponding minimum over complex matrices. In either case}
+\begin{equation}\label{eq:rankexp}
+            \lim_{N\to\infty}\frac{\log r_N}N=\min(1,2\gamma).
+\end{equation}
+\begin{pf}
+\prstep{下界。}{Lower bound.}
+\bi{令 $m=2^N$，$u=2^{-\gamma N}$，$P$ 为向 $A$ 的列空间的正交投影。若 $\rk A=r$，则 $PA=A$，$\fn P=\sqrt r$。由 Frobenius 内积的 Cauchy 不等式，}{Put $m=2^N$, $u=2^{-\gamma N}$, and let $P$ project orthogonally onto the column space of $A$. If $\rk A=r$, then $PA=A$ and $\fn P=\sqrt r$. The Cauchy inequality for the Frobenius inner product gives}
+\[
+       m(1-u)\le\operatorname{Re}\Tr A
+        \le|\Tr(P^*A)|\le\sqrt r\,\fn A.
+\]
+\bi{又 $\fn A^2\le m(1+u)^2+m(m-1)u^2$，故}{Also $\fn A^2\le m(1+u)^2+m(m-1)u^2$, so}
+\begin{equation}\label{eq:tracerank}
+                r\ge\frac{m(1-u)^2}{(1+u)^2+(m-1)u^2}.
+\end{equation}
+\bi{分母的增长指数是 $\max(0,1-2\gamma)$。}{The denominator has exponent $\max(0,1-2\gamma)$.}
+
+\prstep{上界。}{Upper bound.}
+\bi{取 $m$ 个独立随机向量，每个有 $q=\lceil4N/u^2\rceil$ 个坐标，独立等概率地取 $\pm q^{-1/2}$。两向量的内积与 $S/q$ 同分布，$S$ 为 $q$ 个独立均匀符号之和。对一个符号 $X$，}{Take $m$ independent random vectors, each with $q=\lceil4N/u^2\rceil$ independent coordinates uniformly drawn from $\pm q^{-1/2}$. The inner product of any pair is distributed as $S/q$, where $S$ is a sum of $q$ independent uniform signs. For one sign $X$,}
+\[
+ \E\er^{tX}=\sum_{j\ge0}\frac{t^{2j}}{(2j)!}
+      \le\sum_{j\ge0}\frac{(t^2/2)^j}{j!}=\er^{t^2/2}.
+\]
+\bi{用 Markov 不等式，$\Pr(S\ge qu)\le\exp(-tqu+qt^2/2)$。取 $t=u$，合并两尾并对所有无序对求和。有一对内积绝对值不小于 $u$ 的概率至多为}{Markov’s inequality gives $\Pr(S\ge qu)\le\exp(-tqu+qt^2/2)$. Set $t=u$, include both tails and sum over unordered pairs. The probability that some inner product has magnitude at least $u$ is at most}
+\[
+          m^2\exp(-qu^2/2)\le 2^{2N}\er^{-2N}<1.
+\]
+\bi{故可取到符合要求的实 Gram 矩阵，其秩至多为 $q$。单位矩阵本身给出另一个上界 $m$。取两者之小，即得所求。}{Some real Gram matrix therefore meets the error bound and has rank at most $q$. The identity gives a second upper bound of $m$. Take the smaller one.}
+\end{pf}
+\bi{取 $u=1/N$ 时，随机构造只需 $4N^3$ 维。取 $\gamma=1/4$ 时，最小对数秩的首项是 $N/2$。取 $\gamma=1/2$ 时首项已经是 $N$，仍未必满秩。}{With $u=1/N$ the random construction needs only $4N^3$ dimensions. At $\gamma=1/4$ the leading term of the minimum logarithmic rank is $N/2$. At $\gamma=1/2$ the leading term is already $N$, even though full rank is not guaranteed.}
+
+\sct{boundarydata}{方向分区与高精度条件}{Chambers and precision hypotheses}
+\defin{idealboundary}{边界数据}{Boundary data}
+\bi{固定非空有限集 $S_0\subset\R^k$ 和有限个过原点的超平面。它们在单位球面上划出的开区域称为方向区域。设 $T_N\ne0$，系数属于 $\{0,\pm1\}$。第 $j$ 个端口置于 $x_j\in S_0$，指标集为 $Q_j$，大小为 $d_j$，置 $r_j=\log d_j$。在每个方向区域上选定同一输入集 $I_g$，即要求}{Fix a finite nonempty set $S_0\subset\R^k$ and finitely many hyperplanes through the origin. The open regions they cut out on the unit sphere are the chambers. Let $T_N\ne0$ have entries in $\{0,\pm1\}$. Place port $j$ at $x_j\in S_0$ with label set $Q_j$ of size $d_j$, and put $r_j=\log d_j$. Choose a constant input set $I_g$ on each chamber, so that the projection}
+\[
+             p_{I_g}:\mathcal R_N=\supp T_N\ \longrightarrow\
+                     \prod_{j\in I_g}Q_j
+\]
+\bi{为双射。端口和输入集均可随 $N$ 改变。假定}{is bijective. Both ports and input sets may depend on $N$. Assume}
+\begin{equation}\label{eq:abn}
+        a_N=\log|\mathcal R_N|=\sum_{j\in I_g}r_j,\qquad
+        a_N\le b_N=\sum_j r_j=O(N).
+\end{equation}
+\bi{取旋转不变测度 $\sigma$，使 $\int\max_{x\in P}g\cdot x\,\dd\sigma(g)=\D(P)$。由 \eq{higherwidth}，可取均匀概率测度乘以 $2/\E|u\cdot e|$，其中 $u$ 为均匀单位向量，$e$ 为固定单位向量。定义}{Normalize the rotation-invariant measure $\sigma$ by $\int\max_{x\in P}g\cdot x\,\dd\sigma(g)=\D(P)$. By \eq{higherwidth} this amounts to multiplying uniform probability measure by $2/\E|u\cdot e|$, for $u$ a uniform unit vector and $e$ a fixed one. Define}
+\begin{equation}\label{eq:fluxN}
+        F_N=\int_{\mathbb S^{k-1}}\sum_{j\in I_g}r_j\,g\cdot x_j\,\dd\sigma(g).
+\end{equation}
+\bi{在平面上这就是 \eq{flux}。对共享指标，选投影最大的端口作唯一输入，通量为 $\D(P)\log d$。}{In the plane this is \eq{flux}. For a shared label take the port of greatest projection as sole input. The flux is $\D(P)\log d$.}
+
+\exmp{checkflux}{三元校验的通量}{Flux of a ternary check}
+\bi{把 $[i+j+k=0\bmod d]$ 放在 $x_1,x_2,x_3$ 三点。取投影最大的两个端口作输入，记 $s_i=g\cdot x_i$，得}{Place $[i+j+k=0\bmod d]$ at $x_1,x_2,x_3$. Use the two ports of greatest projection as inputs. Writing $s_i=g\cdot x_i$ gives}
+\[
+     F_N=(\log d)\int\left(\sum_i s_i-\min_i s_i\right)\dd\sigma(g)
+              =\D(\{x_1,x_2,x_3\})\log d.
+\]
+\bi{第一项由对称性积分为零，第二项令 $g\mapsto-g$ 即可。若在所有方向上都取前两个端口，所得通量为零。}{The sum integrates to zero by symmetry. Make the substitution $g\mapsto-g$ in the remaining term. Choosing the first two ports in every direction gives zero flux.}
+
+\defin{hpconditions}{两种高精度条件}{Two high-precision hypotheses}
+\bi{固定系数域 $F=\R$ 或 $\C$。对同一空间中的张量 $A_N$，考虑以下任一条件。}{Fix $F=\R$ or $\C$ as coefficient field. For a tensor $A_N$ in the same space, consider either of the following conditions.}
+\begin{enumerate}
+\item
+\bi{只有范数误差，$\mx{T_N-A_N}=2^{-\omega(N)}$。这表示对每个固定的 $c>0$，充分大的 $N$ 都有 $\mx{T_N-A_N}\le2^{-cN}$。}{A norm error alone, with $\mx{T_N-A_N}=2^{-\omega(N)}$. This means that for each fixed $c>0$ and all sufficiently large $N$ we have $\mx{T_N-A_N}\le2^{-cN}$.}
+\item
+\bi{固定一个偶整数 $D\ge2$。存在 $\lambda_N\to\infty$ 和非负整数 $h_N$，使}{For a fixed even integer $D\ge2$ there are $\lambda_N\to\infty$ and nonnegative integers $h_N$ with}
+\begin{equation}\label{eq:boundarymixed}
+ \begin{aligned}
+    T_N&=A_N+G_N+L_N,\qquad (G_N)_i\in D^{\lceil\lambda_N N\rceil}\Z,\\
+    \mx{L_N}&\le D^{-\lambda_N N},\qquad D^{h_N}(L_N)_i\in\Z,\qquad
+              \log(2+h_N)=o(N).
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+\bi{第一种条件允许 $2^{-N^2}$，不允许只给定 $2^{-100N}$ 的上界。第二种对 $G_N$ 的绝对值没有限制。分母指数可取 $N^2$，甚至 $\lceil 2^{\sqrt N}\rceil$。这里限制的是误差张量的公共分母。\rref{mod} 中的高度则指局部映射的高度。}{The first condition allows $2^{-N^2}$. A bound of $2^{-100N}$ alone would be insufficient. The second imposes no bound on the size of $G_N$. It allows denominator exponents $N^2$ and even $\lceil 2^{\sqrt N}\rceil$. The common denominator here belongs to the error tensor. The height in \rref{mod} belongs to the local maps.}
+
+\lemma{boundedint}{整数线性映射下的稳定性}{Stability under integral maps}
+\bi{设整数矩阵 $U_N$ 的绝对行和至多为 $2^{CN}$，$C$ 与 $N$ 无关。则 $U_N(T_N-A_N)$ 保持原有的高精度条件。}{Suppose the integer matrix $U_N$ has absolute row sums at most $2^{CN}$ with $C$ independent of $N$. Then $U_N(T_N-A_N)$ satisfies the same type of precision hypothesis.}
+\begin{pf}
+\bi{对纯范数误差，用 $c+C$ 代替 $c$。在 \eq{boundarymixed} 中，$U_NG_N$ 保留指定的整除因子，$D^{h_N}U_NL_N$ 仍是整数张量，且}{For a norm error alone use $c+C$ in place of $c$. In \eq{boundarymixed}, $U_NG_N$ retains the specified divisor, $D^{h_N}U_NL_N$ is still integral, and}
+\[
+          \mx{U_NL_N}\le D^{-(\lambda_N-C/\log D)N}.
+\]
+\bi{减小后的系数仍趋于无穷。}{The reduced coefficient still tends to infinity.}
+\end{pf}
+\bi{例如把 $2^{7N}$ 个同号误差相加，逐项上界 $2^{-5N}$ 不够，$2^{-8N}$ 则够了。上述引理允许在选定构造之后才确定 $C$，但不允许 $C$ 随 $N$ 任意增长。}{To sum $2^{7N}$ errors of one sign, an entrywise bound of $2^{-5N}$ will not suffice, while $2^{-8N}$ will. The lemma lets us choose $C$ after fixing the construction, but it does not allow $C$ to grow arbitrarily with $N$.}
+
+\counterex{denbad}{分母失控的秩一逼近}{Rank one with large denominators}
+\bi{将 \rref{precisionloss} 中的精度提高到 $N^2$。取 $m=2^N,Q=2^{N^2}$，令 $(A_N)_{ij}=Q^{i-j}$。这是一个外积。把 $I_m-A_N$ 的严格下三角部分取为 $G_N$，严格上三角部分取为 $L_N$。两项精度都可取 $\lambda_N=N$，但右上角的既约分母要求}{Raise the precision in \rref{precisionloss} to $N^2$. Set $m=2^N,Q=2^{N^2}$ and $(A_N)_{ij}=Q^{i-j}$. This is an outer product. In $I_m-A_N$ let $G_N$ be the strictly lower part and $L_N$ the strictly upper part. Both error rates allow $\lambda_N=N$, but the reduced denominator in the top right corner requires}
+\[
+              h_N\ge N^2(2^N-1),\qquad
+              \log(2+h_N)\ge N+2\log N+o(1).
+\]
+\bi{减去任何整数都不改变这个既约分母，故重新选择整除项无济于事。舍去分母条件就会把秩一矩阵与秩 $2^N$ 的矩阵等量齐观。}{Subtracting any integer leaves this reduced denominator unchanged. No choice of the divisible term can repair the failure. Without the denominator hypothesis a matrix of rank one could pass both precision tests for a matrix of rank $2^N$.}
+
+\sct{nonexpbound}{非扩张映射下的统一谱上界}{Uniform bounds under nonexpansive maps}
+\defin{uniformbound}{统一谱上界}{Uniform spectral bound}
+\bi{设张量 $A$ 的端口位于 $S_0$。若对 $F$ 上每个完备普通谱空间 $X$ 和每个非扩张映射 $f:S_0\to X$ 都有}{Let $A$ have ports at $S_0$. We say that $M\ge0$ is a uniform spectral bound if, for every complete ordinary spectral space $X$ over $F$ and every nonexpansive map $f:S_0\to X$,}
+\[
+                            H_X(A;f)\le M,
+\]
+\bi{则称 $M\ge0$ 为 $A$ 的统一谱上界。这里非扩张指 $d_X(f(x),f(y))\le\nr{x-y}$，同一点上的因子合并。}{where nonexpansiveness means $d_X(f(x),f(y))\le\nr{x-y}$ and factors with coinciding images are grouped.}
+
+\bi{平移不改变这一上界。对 $\lambda$-Lipschitz 映射，$\lambda>0$，可用上界 $\lambda M$。只需将目标空间的距离和谱泛函同时除以 $\lambda$。这里无须假定每个系统本身在缩放下不变。}{Translation preserves the bound. For a $\lambda$-Lipschitz map with $\lambda>0$ the bound becomes $\lambda M$. Divide both the metric and the spectral functional in the target by $\lambda$. This needs no scaling invariance of an individual system.}
+
+\bi{现在要证明的是，近似张量 $A_N$ 的任何统一谱上界 $M_N$ 都满足 $M_N\ge F_N-o(N)$。困难在于不同方向用到不同的输入集。逐个将张量矩阵化所得到的平坦秩下界，不能直接相加。}{Our aim is to show that any uniform spectral bound $M_N$ for the approximant $A_N$ satisfies $M_N\ge F_N-o(N)$. The input set varies with direction. Lower bounds on separate flattening ranks cannot simply be added.}
+
+\bi{再以 $i+j+k=0\bmod 5$ 为例。给二十五个解依次编号，三个观察点若分别读到同一个解的 $(j,k),(i,k),(i,j)$，就都能恢复它的编号。例如 $j=1,k=3$ 给出 $(1,1,3)$。这样便得到三处共享的同一个指标，可以用 \rref{terminalhp}。问题是如何把所需的坐标送到各处，只用一次原张量，并把增加的谱上界算清楚。}{Return to $i+j+k=0\bmod 5$. Number the twenty-five solutions. If three observers read $(j,k),(i,k),(i,j)$ of the same solution, respectively, each recovers its number. For instance $j=1,k=3$ gives $(1,1,3)$. This produces a single label shared by all three sites, to which \rref{terminalhp} applies. We need to deliver the required coordinates to each observer, use the original tensor only once, and bound the resulting increase in spectral value.}
+
+\exercises{boundary}
+\task{tracemin}{\bi{取 $m=2^N$，$0<\alpha<1$。若 $\mx{A-I_m}\le\alpha/\sqrt m$，证明 $\rk A\ge(1/(1+\alpha^2)-o(1))m$，并说明仍未必满秩。}{Let $m=2^N$ and $0<\alpha<1$. Under $\mx{A-I_m}\le\alpha/\sqrt m$ prove $\rk A\ge(1/(1+\alpha^2)-o(1))m$ and show that full rank can still fail.}}{\bi{在 \eq{tracerank} 中取 $u=\alpha/\sqrt m$，分母为 $1+\alpha^2+o(1)$。若 $m\ge\alpha^{-2}$，矩阵 $I_m-m^{-1}\I\I^*$ 符合误差界而秩为 $m-1$。}{Take $u=\alpha/\sqrt m$ in \eq{tracerank}. The denominator is $1+\alpha^2+o(1)$. For $m\ge\alpha^{-2}$ the matrix $I_m-m^{-1}\I\I^*$ satisfies the bound and has rank $m-1$.}}
+\task{intsmall}{\bi{在 \eq{boundarymixed} 中若 $D=2,h_N\le\lambda_N N-1$，证明 $L_N=0$。说明 \rref{boundedint} 中有界实矩阵未必保留整除性。}{In \eq{boundarymixed} suppose $D=2,h_N\le\lambda_N N-1$. Prove $L_N=0$. Show why bounded real matrices in \rref{boundedint} need not preserve divisibility.}}{\bi{非零系数绝对值至少为 $2^{-h_N}\ge 2^{1-\lambda_N N}$，与上界矛盾。取 $U_N=(1/3)$ 和 $G_N=2^{\lceil\lambda_N N\rceil}$，乘积不是整数。}{A nonzero entry has magnitude at least $2^{-h_N}\ge 2^{1-\lambda_N N}$, contradicting the bound. For $U_N=(1/3)$ and $G_N=2^{\lceil\lambda_N N\rceil}$ the product is nonintegral.}}
+\task{invariance}{\bi{只假设各方向的输入总权重相同，证明平移不改变通量。若直线上两个方向的权重分别为 $a_+,a_-$ 呢？}{Deduce translation invariance from constant input weight alone. What if the two directions on a line have weights $a_+,a_-$?}}{\bi{共同权重为 $a$ 时，平移 $z$ 引起的改变量为 $a\int z\cdot g\,\dd\sigma(g)=0$。直线上每个方向质量为一，改变量为 $z(a_+-a_-)$。}{With common weight $a$ a translation by $z$ adds $a\int z\cdot g\,\dd\sigma(g)=0$. On a line each direction has mass one and the change is $z(a_+-a_-)$.}}

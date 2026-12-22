@@ -1,0 +1,149 @@
+\ch{circle}{圆周上的系数估计与非正交误差}{Estimates on a circle for nonorthogonal errors}
+
+\bi{删去一个对角元，\rref{ortherror} 适用。若只把它减半，删去和留下的两部分就有非零内积。仍可利用这个内积，办法是在每一处给误差项乘上同一个参数。}{Erasing a diagonal entry gives the orthogonality in \rref{ortherror}. Halving the entry leaves a nonzero inner product between the part removed and the part retained. We can still use this inner product by multiplying the error at every position by the same parameter.}
+
+\sct{discparseval}{张量值多项式的离散 Parseval 等式}{Discrete Parseval identity for tensor polynomials}
+\bi{保留 \eq{BL} 的记号 $B=Y-L$。先让收缩中的两个位置可变，以 $[U,V]$ 表示两处取 $U,V$ 后的结果。双线性给出}{Retain the notation $B=Y-L$ of \eq{BL}. Begin with two variable positions in a contraction. Write $[U,V]$ for its value with $U,V$ in those positions. Bilinearity gives}
+\[
+        [B+zL,B+zL]=[B,B]+z\big([B,L]+[L,B]\big)+z^2[L,L].
+\]
+\bi{一次项的范数涉及两个张量的和。标量例子 $((1+z)/2)^2$ 和 $(1+z)(1-z)/4$ 展开时，四个乘积的系数绝对值都是 $1/4$，而一次项系数分别为 $1/2$ 和零。要保留这种抵消，应先将同次数项相加。}{The linear coefficient is the sum of two tensors. In the scalar examples $((1+z)/2)^2$ and $(1+z)(1-z)/4$ the four products have coefficients of absolute value $1/4$, yet the two linear coefficients are $1/2$ and zero. To retain this cancellation we group terms of equal degree before estimating norms.}
+
+\lemma{discparseval}{有限圆周平均}{A finite average on a circle}
+\bi{设 $V(z)=\sum_{j=0}^n z^jV_j$ 的系数属于同一有限维复内积空间。令 $\zeta=e^{2\pi\ii/(n+1)}$。对 $x>0$，}{Let $V(z)=\sum_{j=0}^n z^jV_j$ have coefficients in a finite-dimensional complex inner product space and put $\zeta=e^{2\pi\ii/(n+1)}$. For $x>0$,}
+\begin{equation}\label{eq:discparseval}
+    \frac1{n+1}\sum_{k=0}^n\nr{V(x\zeta^k)}^2
+       =\sum_{j=0}^n x^{2j}\nr{V_j}^2 .
+\end{equation}
+\begin{pf}
+\bi{第 $k$ 个范数平方中 $\langle V_i,V_j\rangle$ 的系数为 $x^{i+j}\zeta^{k(j-i)}$。有限几何级数给出}{In the $k$th squared norm the coefficient of $\langle V_i,V_j\rangle$ is $x^{i+j}\zeta^{k(j-i)}$. Summing a geometric progression gives}
+\[
+              \frac1{n+1}\sum_{k=0}^n\zeta^{k(j-i)}=\I_{i=j}
+                     \qquad (0\le i,j\le n).
+\]
+\end{pf}
+\bi{在二次的例子中，三个等分点给出 $\fn{V_0}^2+x^2\fn{V_1}^2+x^4\fn{V_2}^2$。只在 $1,-1$ 两点求值则无法区分零次和二次，例如 $1-z^2$ 在两点都消失。取半径 $x>1$ 会加大高次项的权重。}{For a quadratic, three equally spaced points give $\fn{V_0}^2+x^2\fn{V_1}^2+x^4\fn{V_2}^2$. Values only at $1,-1$ fail to separate degrees zero and two, since $1-z^2$ vanishes at both points. Taking radius $x>1$ emphasizes the high degrees.}
+
+\sct{circbound}{局部内积与圆周最大值}{The local inner product and the maximum on a circle}
+\bi{记}{Write}
+\[
+       \rho=\frac{\fn B}{\fn Y},\qquad
+       \varepsilon=\frac{\fn L}{\fn Y},\qquad
+       c=\frac{\langle B,L\rangle}{\fn Y^2}.
+\]
+\bi{由 $B+L=Y$ 知 $\rho^2+2\operatorname{Re}c+\varepsilon^2=1$。对实张量，两个范数就决定了 $c$。由于内积对第一变量共轭线性，}{Since $B+L=Y$ we have $\rho^2+2\operatorname{Re}c+\varepsilon^2=1$. For real tensors the two norms determine $c$. With our inner product conjugate-linear in its first argument,}
+\begin{equation}\label{eq:circnorm}
+ \begin{aligned}
+      \fn{B+zL}^2/\fn Y^2
+            &=\rho^2+2\operatorname{Re}(zc)+|z|^2\varepsilon^2,\\
+      M(x)^2:=\max_{|z|=x}\fn{B+zL}^2/\fn Y^2
+            &=\rho^2+2x|c|+x^2\varepsilon^2 .
+ \end{aligned}
+\end{equation}
+\bi{取 $M(x)\ge0$。若 $c\ne0$，最大值在 $z=x\bar c/|c|$ 处达到。例如 $Y=1,\ L=-1/2$ 时，$B=3/2$。在 $z=1$ 处绝对值为一，在 $z=-1$ 处增至二。}{Take $M(x)\ge0$. For $c\ne0$ the maximum occurs at $z=x\bar c/|c|$. For example, if $Y=1,\ L=-1/2$ then $B=3/2$. The absolute value is one at $z=1$ and rises to two at $z=-1$.}
+
+\prop{circthreshold}{圆周估计的截断比例}{Truncation from the circle bound}
+\bi{在 \rref{errorparams} 的条件下，定义}{In the setting of \rref{errorparams} define}
+\begin{equation}\label{eq:circ}
+       \alpha_\circ=\inf_{x>1}\frac{\log M(x)}{\log x},\qquad
+       \theta_\circ=1-\alpha_\circ-\beta .
+\end{equation}
+\bi{若 $\theta_\circ>0$，则 $Z\ne0$ 且}{If $\theta_\circ>0$, then $Z\ne0$ and}
+\begin{equation}\label{eq:circerror}
+       \theta_\circ(w-\Pow(Z))
+        \le\alpha_\circ K_L+\beta K_G
+                  +\D(S)\binh(\theta_\circ,\alpha_\circ,\beta).
+\end{equation}
+\begin{pf}
+\bi{由 $M(x)\ge M(1)\ge1$ 得 $\alpha_\circ\ge0$。若 $\varepsilon\ge1$，则 $M(x)\ge x$，与假设矛盾。因此 $\varepsilon<1$，同 \rref{arith} 的开头即知 $Z\ne0$。又 $|c|\le\rho\varepsilon$，故}{Since $M(x)\ge M(1)\ge1$, we have $\alpha_\circ\ge0$. If $\varepsilon\ge1$ then $M(x)\ge x$, contradicting the hypothesis. Thus $\varepsilon<1$ and the opening argument in \rref{arith} gives $Z\ne0$. Moreover $|c|\le\rho\varepsilon$, so}
+\begin{equation}\label{eq:circcmp}
+ \alpha_\circ\le
+       \inf_{x>1}\frac{\log(\rho+x\varepsilon)}{\log x}
+       \le\log(1+3\varepsilon).
+\end{equation}
+\bi{末步用了 $x=2,\ \rho\le1+\varepsilon$。由 \rref{monopsi}，在 \eq{main} 的适用范围内，\eq{circerror} 对谱值损失给出的上界至少同样好。}{The last step takes $x=2,\ \rho\le1+\varepsilon$. By \rref{monopsi}, wherever \eq{main} applies, \eq{circerror} gives at least as strong a bound on the loss.}
+
+\prstep{按次数分组。}{Grouping by degree.}
+\bi{取 $\ell>\alpha_\circ,\ u>\beta$，使 $\ell+u<1$。若 $G=0$ 则取 $u=0$。固定 $x>1$ 使 $\kappa=\ell\log x-\log M(x)>0$。再如 \chref{comparison} 中那样选定余量与辅助因子。}{Choose $\ell>\alpha_\circ,\ u>\beta$ with $\ell+u<1$, taking $u=0$ when $G=0$. Fix $x>1$ such that $\kappa=\ell\log x-\log M(x)>0$. Choose the margins and auxiliary factors as in \chref{comparison}.}
+
+\bi{在 \chref{random} 的网络中，各中心均用 $B+zL$，其余辅助因子和校验照旧。对所有 $z$ 使用同一组随机带符号置换，因而边界张量是多项式}{Use $B+zL$ at every center in the network of \chref{random}, leaving the auxiliary factors and checks in place. Use the same random signed permutations for every $z$. The boundary tensor is then a polynomial}
+\[
+               V(z)=\sum_{j=0}^n z^jV_j,\qquad V_j=\sum_{|J|=j}U_J .
+\]
+\bi{对固定 $z$ 用 \eq{gramstep}，复数系数时仍取 Hermitian 内积。单点指标用单端口校验，保持 $c$ 不变。得到}{At fixed $z$ use \eq{gramstep} with the Hermitian inner product. Use one-port checks for one-site labels to keep $c$ unchanged. This gives}
+\[
+             \E\fn{V(z)}^2
+             =2^{a_N}\left(\frac{\fn{B+zL}^2}{\fn Y^2}\right)^n.
+\]
+\bi{先对固定的置换和符号使用 \eq{discparseval}，再取期望，得}{Apply \eq{discparseval} for each fixed choice of signs and permutations, then take expectations to obtain}
+\begin{equation}\label{eq:weightparseval}
+   \sum_{j=0}^n x^{2j}\E\fn{V_j}^2
+     =\frac1{n+1}\sum_{k=0}^n\E\fn{V(x\zeta^k)}^2
+           \le 2^{a_N}M(x)^{2n}.
+\end{equation}
+\bi{回到 $z=1$，令 $E=\sum_{j>\ell n}V_j$。由 Cauchy--Schwarz 不等式，}{Returning to $z=1$, put $E=\sum_{j>\ell n}V_j$. By Cauchy--Schwarz,}
+\[
+       \E\fn E^2\le(n+1)\sum_{j>\ell n}\E\fn{V_j}^2
+              \le(n+1)2^{a_N-2\kappa n}.
+\]
+\bi{有一次实现满足 $\log\fn E\le-\kappa RN+(a_N+\log(n+1))/2$。由 $a_N=O(N)$ 及 $\log(n+1)=O(\log N)$，误差小于任意给定速率的 $2^{-c_0N}$，只要 $R$ 充分大。}{Some realization satisfies $\log\fn E\le-\kappa RN+(a_N+\log(n+1))/2$. As $a_N=O(N)$ and $\log(n+1)=O(\log N)$, this puts the error below $2^{-c_0N}$ for any prescribed positive rate once $R$ is sufficiently large.}
+
+\prstep{回到整数系数。}{Returning to integral coefficients.}
+\bi{复数 $x\zeta^k$ 只用于估计。系数 $V_j$ 由 $B,L$ 和整数映射直接给出，实系数的问题仍得到实张量。在算术情形，$D^bB,D^bL$ 都是整数张量，故 $D^{bn}E$ 为整数张量，且 $\log(2+bn)=O(\log N)$。}{The complex numbers $x\zeta^k$ enter only in the estimate. Each $V_j$ comes directly from $B,L$ and integral maps. Real data still give real tensors. In the arithmetic case both $D^bB,D^bL$ are integral, so $D^{bn}E$ is integral and $\log(2+bn)=O(\log N)$.}
+
+\bi{现在在保留项中展开 $B=Z+G$。若含 $i>un$ 个 $G$，则整除指数 $qi-b(n-i)>((q+b)u-b)n$，可用 \rref{divtail}。由 \rref{arith} 的局部熵估计与网格比较，令 $\ell\downarrow\alpha_\circ$，$u\downarrow\beta$ 即得结论。纯范数情形只有第一次截断。同样的论证还允许在 \eq{signedgap} 中用 $\alpha_\circ$ 替代 $\alpha$。}{Now expand $B=Z+G$ in the retained terms. With $i>un$ copies of $G$ the divisibility exponent satisfies $qi-b(n-i)>((q+b)u-b)n$, as needed in \rref{divtail}. Apply the local entropy and net arguments of \rref{arith} and let $\ell\downarrow\alpha_\circ$ and $u\downarrow\beta$. For norm error alone we use only the first truncation. The same argument allows $\alpha_\circ$ in place of $\alpha$ in \eq{signedgap}.}
+\end{pf}
+
+\sct{positiveinner}{非负内积与显式阈值}{An explicit threshold for nonnegative inner products}
+\cor{positiveinner}{非负实内积}{Nonnegative real inner product}
+\bi{若 $c$ 为非负实数，则}{For real $c$ with $c\ge0$,}
+\begin{equation}\label{eq:positiveinner}
+       \alpha_\circ=c+\varepsilon^2=\frac{\langle Y,L\rangle}{\fn Y^2}.
+\end{equation}
+\begin{pf}
+\bi{此时 $\rho^2,2c,\varepsilon^2$ 非负且和为一。用它们作权，对 $1,x,x^2$ 用算术几何平均不等式，得 $M(x)^2\ge x^{2c+2\varepsilon^2}$。另一方面，}{The numbers $\rho^2,2c,\varepsilon^2$ are nonnegative and add up to one. Using them as weights in the arithmetic-geometric mean inequality for $1,x,x^2$ gives $M(x)^2\ge x^{2c+2\varepsilon^2}$. On the other hand,}
+\[
+             M(1+s)^2=1+2(c+\varepsilon^2)s+\varepsilon^2s^2 .
+\]
+\bi{令 $s\downarrow0$，则 $\log M(1+s)/\log(1+s)\to c+\varepsilon^2$。最后用 $Y=B+L$。}{As $s\downarrow0$ we have $\log M(1+s)/\log(1+s)\to c+\varepsilon^2$. For the last equality use $Y=B+L$.}
+\end{pf}
+\bi{若 $c=0$，便得到 \rref{ortherror}。若 $Y$ 有 $d$ 个非零坐标，只在其中一处减去 $0\le t\le1$，则}{For $c=0$ this recovers \rref{ortherror}. If $Y$ has $d$ nonzero entries and we subtract $0\le t\le1$ at just one of them, then}
+\[
+      \varepsilon^2=t^2/d,\qquad c=t(1-t)/d,\qquad \alpha_\circ=t/d.
+\]
+\bi{若处处按同一比例删去，即 $L=tY$，则 $\alpha_\circ=t$。取 $G=0$ 且 $0<t<1$，此时 $Z=(1-t)Y$ 与 $Y$ 的谱值相同。按次数截断没有用到两个因子成比例这一条件，所以阈值虽为正，实际损失可以为零。}{If we remove the same proportion everywhere, $L=tY$, then $\alpha_\circ=t$. For $G=0$ and $0<t<1$, the tensor $Z=(1-t)Y$ has the same spectral value as $Y$. Truncation by degree makes no use of proportionality, so a positive threshold can accompany zero actual loss.}
+
+
+\ifdefined\ATGEnglish\Needspace{36\baselineskip}\fi
+\sct{circle16}{一个十六阶矩阵的四个秩下界}{Four rank bounds for a matrix of order sixteen}
+\bi{取相距为一的两个点，令}{At two sites a unit apart set}
+\[
+       Y=I_{16},\quad L=\tfrac12E_{11},\quad
+       G=16E_{12},\quad Z=Y-L-G.
+\]
+\bi{取 $D=2,\ b=1,\ q=4$，得 $\beta=1/5$。两误差矩阵均为秩一，故 $K_L=K_G=0$，$k_L=k_G=-4$。直接计算有}{Taking $D=2,\ b=1,\ q=4$ gives $\beta=1/5$. Both error matrices have rank one, so $K_L=K_G=0$ and $k_L=k_G=-4$. Direct calculation gives}
+\[
+              w=4,\qquad \rho^2=61/64,\qquad
+              \varepsilon=1/8,\qquad c=1/64.
+\]
+\bi{\eq{main} 取阈值 $\log(11/8)$。\eq{circcmp} 中的逐项估计只取半径四就给出 $\tfrac12\log((\sqrt{61}+4)/8)$，圆周估计给出 $1/32$。前三行均用 $4-\binh/\theta$ 估计对数秩。}{The threshold in \eq{main} is $\log(11/8)$. Just taking radius four in the termwise bound of \eq{circcmp} gives $\tfrac12\log((\sqrt{61}+4)/8)$. The circle estimate gives $1/32$. The first three rows bound log rank by $4-\binh/\theta$ from below.}
+\begin{ctable}{lccc}
+\toprule
+\bi{估计}{Estimate}&\bi{范数阈值}{Norm threshold}&$\log\rk Z\ \ge$&$\rk Z\ \ge$\\
+\midrule
+\eq{main}&$0.45943$&$-0.43124$&$1$\\
+\bi{逐项估计，$x=4$}{Termwise, $x=4$}&$0.28098$&$1.16761$&$3$\\
+\eq{circerror}&$0.03125$&$2.81326$&$8$\\
+\eq{circerror} \bi{与}{and} \eq{signedgap}&$0.03125$&$3.82347$&$15$\\
+\bottomrule
+\end{ctable}
+\bi{第三行向上取整前约为 $7.029$。第四行怎样算出？令 $a=1/16$，$z=1-x-y$，记 \eq{signedgap} 的商为 $f(x,y)$。微分得}{Before rounding, the third row gives about $7.029$. To obtain the fourth, let $a=1/16$, $z=1-x-y$ and denote the quotient in \eq{signedgap} by $f(x,y)$. Differentiation gives}
+\[
+      z^2 f_x=(1-y)\log(a/x)+y\log(a/y),\qquad
+      z^2 f_y=(1-x)\log(a/y)+x\log(a/x).
+\]
+\bi{在 $0<x\le1/32,\ 0<y\le1/5$ 上，第一式至少为 $4/5+(1/5)\log(5/16)>0$。故取 $x=1/32$。固定这个 $x$，第二式在 $y=a(a/x)^{x/(1-x)}=2^{1/31}/16$ 处由正变负，极大值约为 $0.17653$。于是秩至少为 $\lceil 2^{3.82347}\rceil=15$。矩阵本身上三角且对角元都非零，实际秩为 $16$。}{For $0<x\le1/32,\ 0<y\le1/5$ the first expression is at least $4/5+(1/5)\log(5/16)>0$. Hence take $x=1/32$. At this $x$ the second expression changes from positive to negative at $y=a(a/x)^{x/(1-x)}=2^{1/31}/16$. The maximum is about $0.17653$, so the rank is at least $\lceil 2^{3.82347}\rceil=15$. The matrix itself is upper triangular with nonzero diagonal and has rank $16$.}
+
+\exercises{circle}
+\task{weighteddrop}{\bi{固定 $x>1$，将 \rref{circthreshold} 证明中的因子 $n+1$ 换成只依赖 $x$ 的常数。}{Fix $x>1$ and replace the factor $n+1$ in the proof of \rref{circthreshold} by a constant depending only on $x$.}}{\bi{对 $\sum_{j>\ell n}x^{-j}(x^jV_j)$ 用 Cauchy--Schwarz。平方后第一因子 $\sum_{j>\ell n}x^{-2j}\le x^{-2\ell n}/(1-x^{-2})$，第二因子的期望由 \eq{weightparseval} 控制。所求常数为 $(1-x^{-2})^{-1}$。}{Apply Cauchy--Schwarz to $\sum_{j>\ell n}x^{-j}(x^jV_j)$. After squaring, the first factor satisfies $\sum_{j>\ell n}x^{-2j}\le x^{-2\ell n}/(1-x^{-2})$. Bound the expectation of the other by \eq{weightparseval}. The desired constant is $(1-x^{-2})^{-1}$.}}
+\task{circradius}{\bi{若 $\rho\varepsilon>0$，$M(1)>1$ 且 $\varepsilon<1$，证明 \eq{circ} 在唯一的有限半径 $x>1$ 达到，写出求半径的方程。}{If $\rho\varepsilon>0$, $M(1)>1$ and $\varepsilon<1$, show that the infimum in \eq{circ} is attained at a unique finite radius $x>1$. Give an equation for the radius.}}{\bi{置 $t=\ln x$，$g(t)=\ln M(e^t)$。$2g''(t)$ 是以 $\rho^2,2|c|e^t,\varepsilon^2 e^{2t}$ 为权的 $\{0,1,2\}$ 分布的方差，严格为正。故 $tg'-g$ 在正半轴严格递增，从 $-\ln M(1)<0$ 趋于 $-\ln\varepsilon>0$，后一极限用 $g=t+\ln\varepsilon+O(e^{-t})$，$g'=1+O(e^{-t})$。唯一零点使 $g/t$ 最小，方程为 $(x|c|+x^2\varepsilon^2)\ln x=M(x)^2\ln M(x)$。}{Set $t=\ln x$ and $g(t)=\ln M(e^t)$. Then $2g''(t)$ is the positive variance of the distribution on $\{0,1,2\}$ with weights $\rho^2,2|c|e^t,\varepsilon^2 e^{2t}$. Thus $tg'-g$ increases strictly on the positive axis from $-\ln M(1)<0$ to $-\ln\varepsilon>0$, the latter limit following from $g=t+\ln\varepsilon+O(e^{-t})$ and $g'=1+O(e^{-t})$. Its only zero minimizes $g/t$ and satisfies $(x|c|+x^2\varepsilon^2)\ln x=M(x)^2\ln M(x)$.}}

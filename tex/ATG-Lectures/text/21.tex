@@ -1,0 +1,134 @@
+\ch{random}{随机带符号置换与收缩的二阶矩}{Random signed permutations and second moments}
+
+\bi{在一个校验处，若有 $m$ 个内部指标组对同一边界系数各贡献 $u$，求和后该系数的模平方是 $m^2|u|^2$。若这 $m$ 项各有独立的随机符号，模平方的期望就只有 $m|u|^2$。格点网络中的求和项会共用许多指标，不能任意给每一项指定一个符号。可以独立选择的是各端口上的基变换。}{If $m$ interior assignments at a check each contribute $u$ to a boundary coefficient, its squared magnitude after summation is $m^2|u|^2$. With independent signs on the $m$ terms the expected squared magnitude would be only $m|u|^2$. In a lattice network the summands share many labels. We cannot give each summand its own sign. We can choose basis changes independently at the ports.}
+
+\sct{randomscale}{体积与边界的尺度}{Volume and boundary scales}
+\bi{取 \eq{Ystar} 的 $Y_*=Y\ten W$，其中 $W=P\ten P_0^{\ten2}$，$Y$ 为共享指标乘积。暂设每个指标有至少两个值，且在至少两点共享。加入辅助因子后有 $r$ 个不同地点。在 $\{1,\ldots,R\}^r$ 上取 $t$ 层，位置除以 $R$。置}{Use $Y_*=Y\ten W$ from \eq{Ystar}, where $W=P\ten P_0^{\ten2}$ and $Y$ is a product of shared labels. For now each label has at least two values and is shared at two or more sites. Including the auxiliary factors there are $r$ distinct sites. Take $t$ layers on $\{1,\ldots,R\}^r$ and divide all positions by $R$. Put}
+\begin{equation}\label{eq:scales}
+       t=R^3,\qquad n=tR^r,\qquad N=tR^{r-1},\qquad n=RN .
+\end{equation}
+\bi{每层每个中心都计入 $n$。例如三点共享一个指标，不加辅助因子，取 $R=2$。八层共六十四个中心、二百六十四个边界端口、一百七十六个输入，$N=32$。这时输入数还多于中心数。一般二者之比为}{Each center in each layer counts toward $n$. With one label shared by three sites, no auxiliary factors and $R=2$, the eight layers have sixty-four centers, two hundred and sixty-four boundary ports and one hundred and seventy-six inputs, with $N=32$. There are still more inputs than centers. In general their ratio is}
+\[
+           \frac{2(3R^2-1)t}{tR^3}=\frac6R-\frac2{R^3}\longrightarrow0.
+\]
+\bi{极限与层数无关。取多层是为了在下一章控制每个中心上各类因子出现次数的可能取法。}{The limit is independent of the number of layers. The layers will serve a different purpose in the next chapter, where we count the possible multiplicities at each center.}
+
+\bi{设 $T_N$ 为在每个端口作任意带符号的基置换后得到的理想边界张量。由 \rref{signorder}、\eq{face} 和 \rref{fluxvalue}，}{Let $T_N$ be the ideal boundary tensor after arbitrary signed basis permutations at the ports. By \rref{signorder}, \eq{face} and \rref{fluxvalue},}
+\begin{equation}\label{eq:idealN}
+   \fn{T_N}=2^{a_N/2},\qquad a_N\le b_N\le CN,\qquad F_N=Nw_*.
+\end{equation}
+\bi{最后一式在高维同样成立。事实上 \eq{widthpair} 只用到线性投影，按 \eq{fluxN} 的球面测度配对 $g,-g$，由 \eq{higherwidth} 得到相同的结论。}{The last identity holds in higher dimensions as well. Indeed \eq{widthpair} uses only linear projections. Pair $g,-g$ with the sphere measure of \eq{fluxN} and apply \eq{higherwidth}.}
+
+\sct{gram}{随机局部矩阵的 Gram 恒等式}{A Gram identity for random local matrices}
+\exmp{randcross}{符号与交叉项}{Signs and cross terms}
+\bi{取 $V=(1,1)$，$u=(1,1)\topm$。有 $\nr u^2=2$ 而 $\nr{Vu}^2=4$。给两列独立均匀符号 $\sigma_1,\sigma_2$，四种输出为 $2,0,0,-2$，平方平均为二。一般地，}{Take $V=(1,1)$ and $u=(1,1)\topm$. Then $\nr u^2=2$ but $\nr{Vu}^2=4$. Give the two columns independent uniform signs $\sigma_1,\sigma_2$. The four outputs $2,0,0,-2$ have mean square two. More generally}
+\[
+                 \E|\sigma_1u_1+\sigma_2u_2|^2=|u_1|^2+|u_2|^2.
+\]
+\bi{交叉项都含有均值为零的 $\sigma_1\sigma_2$。若两列共用同一符号，原来的交叉项便都保留。这里只用到两两乘积的均值为零。例如再取 $\sigma_3=\sigma_1\sigma_2$，三个符号虽不共同独立，仍可消去三列间的交叉项。}{Both cross terms contain $\sigma_1\sigma_2$, of mean zero. A common sign leaves both intact. Only pairwise orthogonality is used here. For instance adding $\sigma_3=\sigma_1\sigma_2$ gives three signs that are not jointly independent but still eliminate all cross terms between three columns.}
+
+\exmp{randcolumn}{置换与列范数}{Permutations and column norms}
+\bi{取 $V=(2,0)$。两列范数平方的均值为二。但无论怎样变号，第一基向量的输出范数平方都是四。再以相同概率交换或保留两列，期望才变为二。}{Take $V=(2,0)$. The mean squared column norm is two. Changing signs leaves the squared output norm for the first basis vector at four. Interchanging or retaining the columns with equal probabilities brings the expectation down to two.}
+
+\lemma{gramid}{局部 Gram 矩阵的期望}{Expected local Gram matrix}
+\bi{按给定的输入和输出将局部张量矩阵化，所得矩阵为 $V$，输入维数为 $d_{\rm in}$。每个端口独立取均匀随机置换，对每个基指标再取独立均匀符号，所有符号与置换相互独立。所得矩阵 $\widetilde V$ 满足}{Form the matrix $V$ of a local tensor with the given inputs and outputs, and write $d_{\rm in}$ for the input dimension. At each port take a uniform random permutation and one uniform sign per basis label, all mutually independent. The resulting matrix $\widetilde V$ satisfies}
+\begin{equation}\label{eq:gramid}
+             \E(\widetilde V^*\widetilde V)
+                    =\frac{\fn V^2}{d_{\rm in}}\id .
+\end{equation}
+\bi{若 $U$ 独立于这些变换，$I$ 为其他保留因子上的恒等映射，则}{If $U$ is independent of the changes of basis and $I$ denotes the identity on any remaining factors, then}
+\begin{equation}\label{eq:gramstep}
+       \E\big(\fn{(\widetilde V\ten I)U}^2\mid U\big)
+                    =\frac{\fn V^2}{d_{\rm in}}\fn U^2 .
+\end{equation}
+\begin{pf}
+\bi{输出端的带符号置换是酉变换。以 $\pi$ 表示输入置换的乘积，$\sigma(i)$ 为输入组 $i$ 对应的所有符号之积。固定置换，Gram 矩阵的第 $(i,j)$ 项为}{The signed permutation on the output is unitary. Denote the product input permutation by $\pi$ and the product of signs for tuple $i$ by $\sigma(i)$. Conditional on the permutations the $(i,j)$ entry of the Gram matrix is}
+\[
+                  \sigma(i)\sigma(j)\langle V_{\pi(i)},V_{\pi(j)}\rangle .
+\]
+\bi{若 $i\ne j$，至少一个端口的基指标不同，故期望为零。若 $i=j$，符号平方为一，$\pi(i)$ 在所有输入组上均匀，得 \eq{gramid}。条件于 $U$，将此式与 $I$ 取张量积，再左右乘以 $U^*,U$ 并取迹，即得 \eq{gramstep}。}{If $i\ne j$ the tuples differ at some port and the expectation vanishes. For $i=j$ the sign squares to one and $\pi(i)$ is uniform on all input tuples, proving \eq{gramid}. Conditional on $U$, tensor this identity with $I$, multiply on the left and right by $U^*,U$ respectively and take the trace to obtain \eq{gramstep}.}
+\end{pf}
+\bi{不能让输入依赖本步所选的符号。在 \rref{randcross} 中，若改用 $u=(\sigma_1,\sigma_2)\topm$，每次输出都等于二。因而一条内边两端的基变换也要分别独立选择。}{The input cannot depend on the signs chosen at this step. In \rref{randcross} the input $u=(\sigma_1,\sigma_2)\topm$ would always give two. For this reason we choose independent transformations even at opposite ends of one internal edge.}
+
+\sct{netsecond}{同一网络上的二阶矩}{Second moments on a common network}
+\bi{固定一个不在分界上的方向，采用 \rref{latticeorder} 的拓扑次序。在每一层、每一中心和每一校验的各端口上选取独立的随机变换。同一个端口在不同展开项中必须沿用同一个变换。譬如 $1=3+(-2)$，若只把第二项变号，右端就成了五。}{Fix one direction off the walls and take the topological order of \rref{latticeorder}. Choose independent transformations at every port of every center and check in every layer. Different terms of the expansion must use the same transformation at a given port. In $1=3+(-2)$, for instance, changing just the sign of the second summand would give five.}
+
+\bi{从 $Y=Z+L+G$ 出发，先只写成 $Y=L+B$，其中}{Starting from $Y=Z+L+G$, first expand only $Y=L+B$, with}
+\begin{equation}\label{eq:BL}
+      B=Y-L=Z+G,\qquad
+      \varepsilon=\frac{\fn L}{\fn Y},\qquad
+      \rho=\frac{\fn B}{\fn Y}\le1+\varepsilon.
+\end{equation}
+\bi{即使 $G$ 的范数很大，$B$ 仍有这个上界。理想中心或校验的矩阵每列恰有一个非零元，绝对值为一。附加 $W$ 时，输入维数与范数平方同时乘以 $\fn W^2$。因此 \eq{gramstep} 中的比值如下。}{The estimate on $B$ holds even if $G$ has large norm. Each column of an ideal center or check has exactly one nonzero entry of magnitude one. Appending $W$ multiplies both input dimension and squared norm by $\fn W^2$. The ratios in \eq{gramstep} are therefore as follows.}
+\begin{ctable}{ccccc}
+\toprule
+$V$&\bi{校验}{Check}&$Y\ten W$&$L\ten W$&$B\ten W$\\\midrule
+$\fn V^2/d_{\rm in}$&$1$&$1$&$\varepsilon^2$&$\rho^2$\\\bottomrule
+\end{ctable}
+\prop{netmoment}{给定误差位置时的二阶矩}{Second moment for prescribed error positions}
+\bi{将 $n$ 个中心副本编号。对 $J\subseteq\{1,\ldots,n\}$，在 $J$ 内用 $L$，在其余中心用 $B$，每处保留 $W$。记收缩结果为 $U_J$。当 $|J|=j$ 时，}{Number the $n$ center copies. Given $J\subseteq\{1,\ldots,n\}$ put $L$ on $J$ and $B$ on its complement, keeping $W$ everywhere. Write $U_J$ for the contraction. For $|J|=j$,}
+\begin{equation}\label{eq:secondmoment}
+                 \E\fn{U_J}^2=2^{a_N}\varepsilon^{2j}\rho^{2(n-j)}.
+\end{equation}
+\begin{pf}
+\bi{从全部边界输入上的恒等矩阵开始，其维数与 Frobenius 范数平方都是 $2^{a_N}$。按拓扑次序逐个应用局部矩阵，作用于当前节点的输入端口，对其余尚未收缩的端口取恒等映射。改变因子顺序只需基置换。}{Start with the identity matrix on the boundary inputs. Its dimension and squared Frobenius norm both equal $2^{a_N}$. Apply the local matrices in topological order, acting on the inputs of the current vertex and as the identity on the other open ports. Reordering factors is a basis permutation.}
+
+\bi{记执行 $m$ 步后的矩阵为 $U^{(m)}$，已用随机变量生成的 $\sigma$ 代数为 $\mathcal F_m$。下一节点的随机变换独立于 $\mathcal F_m$。由 \eq{gramstep}，}{Let $U^{(m)}$ be the matrix after $m$ steps and $\mathcal F_m$ the $\sigma$-algebra generated by the choices already made. The random transformation at the next vertex is independent of $\mathcal F_m$. By \eq{gramstep},}
+\[
+    \E\big(\fn{U^{(m+1)}}^2\mid\mathcal F_m\big)
+          =\frac{\fn{V_{m+1}}^2}{d_{{\rm in},m+1}}\fn{U^{(m)}}^2.
+\]
+\bi{逐次取期望，代入表中各比值。最后的矩阵就是将 $U_J$ 按边界输入和输出矩阵化的结果。}{Iterate expectations using the ratios in the table. The final matrix is the flattening of $U_J$ along the boundary inputs and outputs.}
+\end{pf}
+\bi{误差估计只用一个方向，因为改变矩阵化方式不改变 Frobenius 范数。另一方面，对选定的任意一组变换，\rref{signorder} 保证理想边界张量仍同时具有全部方向的输入集。}{Only one direction is needed for the estimate since every flattening has the same Frobenius norm. Meanwhile \rref{signorder} guarantees all directional input sets of the ideal boundary tensor simultaneously, for any fixed choice of transformations.}
+
+\sct{discard}{两次截断}{Two successive truncations}
+\prop{normtail}{范数误差的截断}{Truncating the norm error}
+\bi{令 $\alpha=\log(1+3\varepsilon)$。取 $\ell>\alpha$，$\kappa=\ell-\alpha$。存在一组确定的带符号基置换使}{Let $\alpha=\log(1+3\varepsilon)$. Take $\ell>\alpha$ and put $\kappa=\ell-\alpha$. There is a deterministic choice of signed basis permutations for which}
+\[
+    L_N^{\rm out}=\sum_{|J|>\ell n}U_J,\qquad
+    \fn{L_N^{\rm out}}\le2^{a_N/2-\kappa n}\le2^{(C/2-\kappa R)N}.
+\]
+\begin{pf}
+\bi{在平方可积的随机张量空间中用三角不等式，再由 \eq{secondmoment}，}{Apply the triangle inequality in the space of square-integrable random tensors, followed by \eq{secondmoment}. This gives}
+\[
+ \begin{aligned}
+     (\E\fn{L_N^{\rm out}}^2)^{1/2}
+         &\le\sum_{|J|>\ell n}(\E\fn{U_J}^2)^{1/2}\\
+         &=2^{a_N/2}\sum_{j>\ell n}\binom nj\varepsilon^j\rho^{n-j}.
+ \end{aligned}
+\]
+\bi{这一步无需各 $U_J$ 独立。事实上它们共用同一组变换。对 $j>\ell n$，乘以大于一的 $2^{j-\ell n}$，再补足二项式展开，得}{This does not require independence of the $U_J$. They use the same transformations. For $j>\ell n$ insert the factor $2^{j-\ell n}$, greater than one, and complete the binomial expansion to get}
+\begin{equation}\label{eq:tail}
+ \begin{aligned}
+   \sum_{j>\ell n}\binom nj\varepsilon^j\rho^{n-j}
+        &\le 2^{-\ell n}(\rho+2\varepsilon)^n\\
+        &\le \big[2^{-\ell}(1+3\varepsilon)\big]^n=2^{-\kappa n}.
+ \end{aligned}
+\end{equation}
+\bi{至少有一组变换使范数不超过均方根。此时用 \eq{idealN} 及 $n=RN$ 即得。}{Some choice gives norm at most the root mean square. Apply \eq{idealN} and $n=RN$.}
+\end{pf}
+\bi{从现在起固定这组变换。对任意 $c>0$，只要 $R>(c+C/2)/\kappa$，就有 $\mx{L_N^{\rm out}}\le2^{-cN}$。求二阶矩之前若对每个内部求和项都取绝对值，符号的作用就消失了。}{Fix this choice. For any $c>0$, once $R>(c+C/2)/\kappa$ we have $\mx{L_N^{\rm out}}\le2^{-cN}$. Taking absolute values of all interior summands before computing the second moment would lose the cancellation by signs.}
+
+\prop{divtail}{整除误差的截断}{Truncating the divisible error}
+\bi{设 $D\ge2$ 为固定偶整数，$b\ge0,q\ge1$ 为整数，$D^bZ$ 和 $D^{-q}G$ 均为整数张量。令}{Let $D\ge2$ be a fixed even integer and let $b\ge0,q\ge1$ be integers such that $D^bZ$ and $D^{-q}G$ are integral. Put}
+\[
+                \beta=\frac b{b+q},\qquad u>\beta,\qquad
+                \mu=(b+q)u-b>0.
+\]
+\bi{在第一次保留的项中展开 $B=Z+G$。再舍去含有超过 $un$ 份 $G$ 的项，记剩余收缩之和为 $A_N$。则 $A_N$ 相对于 $T_N$ 满足 \eq{boundarymixed}。}{Expand $B=Z+G$ in the terms retained at the first step. Discard those containing more than $un$ copies of $G$, and write $A_N$ for the remaining sum of contractions. Then $A_N$ approximates $T_N$ as in \eq{boundarymixed}.}
+\begin{pf}
+\bi{因 $L=Y-Z-G$，$L$ 和 $B$ 的分母都整除 $D^b$。辅助张量、校验和带符号的置换全是整数，故 $D^{bn}L_N^{\rm out}$ 逐项为整数。}{Since $L=Y-Z-G$, the denominators of $L$ and $B$ divide $D^b$. All auxiliary tensors, checks and signed permutations are integral, so $D^{bn}L_N^{\rm out}$ is integral.}
+
+\bi{一项若含 $j_G$ 份 $G$，净整除指数至少为 $qj_G-b(n-j_G)$。因此 $j_G>un$ 时，这个整数严格大于 $\mu n$。求和不破坏整除性，故第二次舍去的项之和 $G_N^{\rm out}$ 逐项被 $D^{\lceil\mu n\rceil}$ 整除。于是}{A term with $j_G$ copies of $G$ has net divisibility exponent at least $qj_G-b(n-j_G)$. If $j_G>un$ this integer exceeds $\mu n$. Summation preserves divisibility, so the second discarded sum $G_N^{\rm out}$ is entrywise divisible by $D^{\lceil\mu n\rceil}$. We obtain}
+\begin{equation}\label{eq:Tsplit}
+            T_N=A_N+G_N^{\rm out}+L_N^{\rm out}.
+\end{equation}
+\bi{取 $\lambda_N=\min\{(\kappa R-C/2)/\log D,\mu R\}$，则 $\lambda_N\to\infty$。又 $N=R^{r+2}$，$n=RN$，故 $h_N=bn$ 满足 $\log(2+h_N)=O(\log N)$。}{Take $\lambda_N=\min\{(\kappa R-C/2)/\log D,\mu R\}$, which gives $\lambda_N\to\infty$. Since $N=R^{r+2}$ and $n=RN$, the exponent $h_N=bn$ satisfies $\log(2+h_N)=O(\log N)$.}
+\end{pf}
+\bi{两次截断有先后之分。第一次只看 $L$ 和 $Y-L$，第二次才分出 $G$，此后只用它的整除性。若仅有范数误差，令 $B=Z$，第一次截断已经足够，完全不需要分母条件。}{Order matters. The first truncation sees only $L$ and $Y-L$. We separate $G$ only at the second stage, where we use just its divisibility. For a norm error alone set $B=Z$ and stop after the first truncation. No denominator hypothesis is then needed.}
+
+\exercises{random}
+\task{shiftgram}{\bi{在 \rref{gramid} 中把每个均匀置换换成独立均匀循环平移。证明结论不变。若两个二值端口共用一个随机平移，给出反例。}{Replace uniform permutations in \rref{gramid} by independent uniform cyclic shifts. Prove the conclusion and give a counterexample for a common shift on two binary ports.}}{\bi{独立平移把每个固定输入均匀送到整个指标积上。共用平移时，按 $00,01,10,11$ 排列各列，取 $V=(1,0,0,1)$。第一列总在 $00,11$ 中，范数平方恒为一，平均值却为 $1/2$。}{Independent shifts make each fixed tuple uniform on the full product. For a common shift order the columns as $00,01,10,11$ and take $V=(1,0,0,1)$. The first column stays among $00,11$, of squared norm one, while the average is $1/2$.}}
+\task{tailfactor}{\bi{在 \eq{tail} 中用 $x^{j-\ell n}$，$x>1$，只用 $\rho\le1+\varepsilon$。给出新的充分条件，在 $\varepsilon=1/16$ 时改进 $\alpha$。}{Use $x^{j-\ell n}$ with $x>1$ in \eq{tail} and only $\rho\le1+\varepsilon$. Give a sufficient condition and improve $\alpha$ for $\varepsilon=1/16$.}}{\bi{只须 $x^{-\ell}(1+(1+x)\varepsilon)<1$。取 $x=4$，新阈值为 $\log(21/16)/2<\log(19/16)$，因为 $21\cdot16<19^2$。}{It suffices that $x^{-\ell}(1+(1+x)\varepsilon)<1$. For $x=4$ the threshold becomes $\log(21/16)/2<\log(19/16)$ since $21\cdot16<19^2$.}}
+\task{tailopt}{\bi{若保留实际的 $\rho$，证明可取阈值 $\alpha_1=\inf_{x>1}\log(\rho+x\varepsilon)/\log x$，且 $0\le\alpha_1\le\alpha$。若 $\rho+\varepsilon=1$，求该下确界。}{Keeping the actual $\rho$, justify the threshold $\alpha_1=\inf_{x>1}\log(\rho+x\varepsilon)/\log x$ and show $0\le\alpha_1\le\alpha$. Evaluate it when $\rho+\varepsilon=1$.}}{\bi{任取 $\ell>\alpha_1$，存在固定 $x>1$ 使 $x^{-\ell}(\rho+x\varepsilon)<1$。三角不等式给出 $\rho+\varepsilon\ge1$，取 $x=2$ 得上界。等号情形下，由加权算术几何平均不等式，$1-\varepsilon+\varepsilon x\ge x^\varepsilon$，再令 $x\downarrow1$，得 $\alpha_1=\varepsilon$。}{For $\ell>\alpha_1$ some fixed $x>1$ gives $x^{-\ell}(\rho+x\varepsilon)<1$. The triangle inequality gives $\rho+\varepsilon\ge1$, and $x=2$ gives the upper bound. When the sum is one, weighted AM–GM gives $1-\varepsilon+\varepsilon x\ge x^\varepsilon$. Let $x\downarrow1$ to obtain $\alpha_1=\varepsilon$.}}

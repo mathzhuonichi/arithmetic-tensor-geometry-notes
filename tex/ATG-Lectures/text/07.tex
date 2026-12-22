@@ -1,0 +1,289 @@
+\ch{plane}{平面对角张量的半周长公式}{The half-perimeter formula for planar diagonals}
+
+\sct{copy}{共享指标的复制与次模性}{Copying a shared label and submodularity}
+\bi{用一条对角线把四边形分成两个三角形。把两个三角形的半周长相加，得到四边形的半周长再加上整条对角线的长度。要把三角形上的上界推广到多边形，所需的恰是允许减去这条对角线的一个不等式。}{Split a quadrilateral into two triangles along a diagonal. The sum of their half-perimeters exceeds that of the quadrilateral by the full length of the diagonal. To pass from a bound for triangles to one for polygons we need an inequality that allows us to subtract this length.}
+
+\prop{copy}{共享指标的次模性}{Submodularity for shared labels}
+\bi{若 $A\cap B\ne\varnothing$，则}{For $A\cap B\ne\varnothing$,}
+\begin{equation}\label{eq:submod}
+     \delta(A\cup B)+\delta(A\cap B)\le\delta(A)+\delta(B).
+\end{equation}
+\begin{pf}
+\bi{令 $I\subset A$ 非空，$z\notin A$。先证}{Let $\varnothing\ne I\subset A$, $z\notin A$. First prove}
+\[
+  \delta(A\cup\{z\})-\delta(A)\le\delta(I\cup\{z\})-\delta(I).
+\]
+\bi{设 $A$ 上已有一个取 $q$ 个值的共享指标 $h$。再给 $I\cup\{z\}$ 一个取 $L$ 个值的共享指标。我们要把 $h$ 复制到 $z$，同时在 $I$ 上保留另一个独立的 $q$ 值指标。关键是当 $I$ 固定时可以取 $L=O(q)$。若 $I$ 只有一点，这就是 \rref{move} 中保留原指标的构造。}{Suppose that the sites in $A$ share a $q$-valued label $h$. Give $I\cup\{z\}$ a second shared label of size $L$. We wish to copy $h$ to $z$ while keeping an independent $q$-valued label on $I$. The essential estimate is $L=O(q)$ for fixed $I$. For a singleton $I$ use the version of \rref{move} that keeps the original label.}
+
+\bi{写 $I=\{1,\dots,r\}$，$r\ge2$。在第 $j$ 点自由添上 $v_j$，在 $z$ 添上 $g$，所有这些指标及 $h$ 取 $0,\dots,q-1$。先要求它们作为整数满足}{Write $I=\{1,\dots,r\}$, $r\ge2$. Append a free index $v_j$ at site $j$ and $g$ at $z$. These indices and $h$ run from $0$ to $q-1$. Impose one equation over the integers,}
+\begin{equation}\label{eq:copy}
+              g=h+\sum_{j=2}^r v_j-(r-1)v_1 .
+\end{equation}
+\bi{为实现这个整数等式，在第一个点、其余各点 $j$ 和 $z$ 处分别乘以同一变量的单项式，次数依次取}{To impose this integer identity, multiply by monomials in a common variable. At the first site, each remaining site $j$ and the site $z$, respectively, take exponents}
+\[
+         q-1-h+(r-1)v_1,\qquad q-1-v_j,\qquad g .
+\]
+\bi{取总次数 $r(q-1)$ 的系数。总次数不超过 $2r(q-1)$，故由插值，只须让 $L=2r(q-1)+1$ 个共享选项各指定一次代入，权重放在第一点。由 \sref{strict} 可在无限扩域上计算。}{Extract degree $r(q-1)$. Total degree is at most $2r(q-1)$, so the $L=2r(q-1)+1$ choices of a shared label can specify the interpolation evaluations, with the weights at site one. By \sref{strict} we may work over an infinite extension.}
+
+\bi{接着取总权重为零的部分。第一个权重是 $(g-h)^2$。它看似涉及两点，但在 \eq{copy} 上等于}{Next keep terms of weight zero. The first weight is $(g-h)^2$. It appears to mix two sites, but on \eq{copy} it equals}
+\[
+     g^2-h^2-2\sum_{j=2}^r h v_j+2(r-1)h v_1 .
+\]
+\bi{这是局部权重之和，每个 $j$ 都知道 $h$。在 $g=h$ 的部分再用第二个权重}{This is a sum of local weights, since each $j$ knows $h$. On the part where $g=h$, use the second weight}
+\[
+  \sum_{j=2}^r v_j^2-(r-1)v_1^2=\sum_{j=2}^r(v_j-v_1)^2 .
+\]
+\bi{于是只留下各 $v_j$ 相等的项。在这两步中，局部权重 $w$ 表示乘以 $t^w$。局部的指数可以为负，因为支集上每项的总次数非负。取常数项不增加谱值。事实上，对 $n$ 次张量幂用 \sectref{interpolation} 的插值法，次数为 $O(n)$，由 \eq{sum}，谱值至多增加 $O(\log n)$。除以 $n$ 再取极限即得。这里的指数都是整数，论证与系数域的特征无关。}{Thus only terms with all $v_j$ equal remain. In both steps a local weight $w$ denotes multiplication by $t^w$. Negative exponents are harmless since the total degree on the support is nonnegative. Taking the constant term does not increase the spectral value. Indeed, interpolation as in \sectref{interpolation} on the $n$-th tensor power has degree $O(n)$, so \eq{sum} bounds the increase by $O(\log n)$. Divide by $n$ and take the limit. The argument with integral exponents works in every characteristic.}
+
+\bi{输出正是 $D_{A\cup\{z\}}(q)\ten D_I(q)$。比较两边的谱值，除以 $\log q$，令 $q\to\infty$，就得到所需的增量不等式。从 $I=A\cap B$ 开始，对两组同时逐个加入 $B\setminus A$ 的点，求和即得 \eq{submod}。此构造取自 \citeppr{eu}{23}{上述 Euclidean 几何论文命题 5.2}。}{The output is $D_{A\cup\{z\}}(q)\ten D_I(q)$. Compare spectral values, divide by $\log q$ and let $q\to\infty$ to get the increment inequality. Start with $I=A\cap B$, append the sites of $B\setminus A$ to both sets one by one and sum to obtain \eq{submod}. This construction follows \citeppr{eu}{23}{Proposition 5.2 of the Euclidean geometry paper}.}
+\end{pf}
+
+
+\sct{behrend}{Behrend 构造与三点谱上界}{Behrend’s construction and the three-site bound}
+\bi{在三角形的三条边上分别取独立的 $N$ 值指标 $i,j,k$。各顶点处的指标依次为 $(i,j),(j,k),(i,k)$。令三者相等，只能得到 $N$ 个对角项。若让 $i,j,k$ 构成等差数列，还可以独立选择首项与公差。困难在于每个顶点只能检验其中两个数。}{Give the edges of a triangle independent $N$-valued indices $i,j,k$. The three local indices are $(i,j),(j,k),(i,k)$. Setting all three numbers equal yields only $N$ diagonal terms. If we require $i,j,k$ to be in arithmetic progression, we can vary the starting point and the common difference independently. The difficulty is that each vertex can test only two of the numbers.}
+
+\prop{behrend}{三点半周长上界}{The three-site half-perimeter bound}
+\[
+        2\delta(\{a,b,c\})\le d(a,b)+d(b,c)+d(c,a).
+\]
+\begin{pf}
+\bi{需要 $B\subset\{1,\ldots,N/3\}$，满足 $u,v,w\in B$ 且 $u+v=2w$ 时必有 $u=v=w$，同时 $\log|B|/\log N\to1$。取 $N=3(2m)^m$。用 $2m$ 进制写 $m$ 位数，每位只用 $0,\ldots,m-1$。数字向量按长度平方分组，最大组至少有}{We need $B\subset\{1,\ldots,N/3\}$ in which $u+v=2w$ forces $u=v=w$, and $\log|B|/\log N\to1$. Take $N=3(2m)^m$. Use $m$ digits in base $2m$, each in $\{0,\ldots,m-1\}$. Group digit vectors by squared length. The largest group has size at least}
+\[
+                    \frac{m^m}{1+m(m-1)^2}.
+\]
+\bi{没有进位，等差关系逐位成立。球面上不同两点的中点在球内，故这一组没有非常值的三项等差数列。每个数加一即得 $B$。这就是 Behrend 构造。}{There are no carries, so the progression equation holds digit by digit. Distinct points of a sphere have their midpoint strictly inside it. Thus the group has no nonconstant three-term progression. Add one to each number to get $B$. This is Behrend's construction.}
+
+\begin{diagram}{每个顶点只检查自己看到的两个数。右图的球面保证两步步长相同。}{Each vertex tests just two labels. The sphere on the right forces equal steps.}
+\coordinate (a) at (0,0);\coordinate (b) at (3.6,0);\coordinate (c) at (1.8,1.88);
+\draw[thick,sea] (a)--node[below] {$j$}(b)--node[above right]{$k$}(c)--node[above left]{$i$}(a);
+\foreach \p in {a,b,c}\fill[ink] (\p) circle(1.8pt);
+\node[below] at (0,-.12){$j-i\in B$};\node[below] at (3.6,-.12){$k-j\in B$};
+\node[above] at (c){$k-i\in 2\cdot B$};
+\draw[ink!30] (5,-.35)--(5,2.2);
+\begin{scope}[shift={(7.9,.85)}]
+\draw[sea,thick] (0,0) circle (1.23);
+\draw[dashed,slate] (122:1.23)--(0,0)--(10:1.23);
+\draw[brick,thick] (122:1.23)--node[midway,below left=0pt]{$w$}(10:1.23);
+\fill[ink] (122:1.23) circle(1.8pt) node[above left]{$u$};
+\fill[ink] (10:1.23) circle(1.8pt) node[right]{$v$};
+\fill[brick] ($(122:1.23)!.5!(10:1.23)$) circle(1.7pt);
+\end{scope}
+\end{diagram}
+
+\bi{在三个顶点分别保留 $j-i\in B$、$k-j\in B$、$k-i\in2\cdot B=\{2b:b\in B\}$ 的坐标，另在第一个顶点要求 $1\le i\le N/3$。于是 $j-i=k-j=b\in B$。任意一对指标都能恢复整个三元组。反过来，每一对 $(i,b)$ 都给出一项，因为 $i+2b\le N$。重排各点的基后得到}{At the three vertices keep the coordinates satisfying $j-i\in B$, $k-j\in B$ and $k-i\in2\cdot B=\{2b:b\in B\}$ respectively. At the first require also $1\le i\le N/3$. Then $j-i=k-j=b\in B$. Any two indices determine the triple. Conversely every pair $(i,b)$ gives a term since $i+2b\le N$. Reordering the local bases gives}
+\[
+        D_{ABC}\big((N/3)|B|\big)\le D_{AB}(N)\ten D_{BC}(N)\ten D_{CA}(N).
+\]
+\bi{对数谱值的单调性给出}{By monotonicity,}
+\[
+ \delta(ABC)\log\big((N/3)|B|\big)\le (AB+BC+CA)\log N ,
+\]
+\bi{其中 $AB=d(A,B)$ 等。因 $\log|B|\ge m\log m-O(\log m)$ 而 $\log N=m\log m+O(m)$，除以 $\log N$ 后令 $m\to\infty$ 即可。}{where $AB=d(A,B)$ and similarly for the other sides. Since $\log|B|\ge m\log m-O(\log m)$ and $\log N=m\log m+O(m)$, divide by $\log N$ and let $m\to\infty$.}
+\end{pf}
+
+\bi{以任一顶点为行指标，所得矩阵的秩为 $N^2$。上述限制取出了 $N^{2-o(1)}$ 个对角项，因而在指数上已达上界。对于单位正三角形，三点共享指标的对数谱值上界由 $2$ 降至 $3/2$。}{Each singleton flattening has rank $N^2$. The restriction above extracts $N^{2-o(1)}$ diagonal terms, attaining the optimal exponent. For the unit equilateral triangle the bound on the value of the shared bit drops from $2$ to $3/2$.}
+
+
+\sct{trianglepowers}{矩阵乘法张量的渐近次秩}{Asymptotic subrank of matrix multiplication}
+\bi{现在可以解答 \sectref{five} 留下的问题。先考虑边上的取值数不一定相同的三角形，记}{We can now answer the question left in \sectref{five}. Allow the edge sizes to be different and write}
+\[
+           T_{a,b,c}=D_{AB}(a)\ten D_{AC}(b)\ten D_{BC}(c),
+           \qquad 1\le a\le b\le c .
+\]
+\thm{trianglepowers}{矩形矩阵乘法的渐近次秩}{Rectangular matrix multiplication}
+\bi{任意域上都有 $\widetilde Q(T_{a,b,c})=ab$。特别地，}{Over every field $\widetilde Q(T_{a,b,c})=ab$. In particular,}
+\[
+         Q(T_{2,3,5})=5,\qquad
+         \lim_{n\to\infty}Q(T_{2,3,5}^n)^{1/n}=6.
+\]
+\begin{pf}
+\bi{以 $A$ 为行指标，由平坦秩得到上界 $ab$。对下界，令 $N=a^n$，$m=\lfloor(b/a)^n\rfloor$。第二、三条边上各保留 $Nm$ 个值，分别写成一个 $N$ 值指标和一个 $m$ 值指标。于是}{Isolating $A$ gives the upper bound $ab$. For the reverse bound set $N=a^n$ and $m=\lfloor(b/a)^n\rfloor$. Keep $Nm$ values on each of the second and third edges, splitting them into an $N$-valued and an $m$-valued label. Thus}
+\[
+        T_{N,N,N}\ten D_{AC}(m)\ten D_{BC}(m)\le T_{a,b,c}^n .
+\]
+\bi{在 $C$ 处令两个额外的指标相等，就得到 $D_{ABC}(m)$。三条边的维数都为 $N$，由上一节的构造可得 $N^{2-o(1)}$ 个公共值。这里需要任意大的 $N$，可将边截短到最接近的较小构造尺寸，详见习题 \hyperref[ex:sphere]{\ref*{ex:sphere}}。因此当 $a>1$ 时，}{The two extra wires meet at $C$. Equating their labels there gives $D_{ABC}(m)$. The previous construction supplies $N^{2-o(1)}$ shared values from the three equal wires. For general large $N$ trim to the nearest smaller construction size, as in Exercise \hyperref[ex:sphere]{\ref*{ex:sphere}}. Thus for $a>1$,}
+\[
+ \liminf_{n\to\infty}Q(T_{a,b,c}^n)^{1/n}
+              \ge a^2\lim_{n\to\infty}m^{1/n}=a^2(b/a)=ab .
+\]
+\bi{$a=1$ 时仅用后两条边就足够。}{When $a=1$ the last two wires alone suffice.}
+\end{pf}
+
+\bi{注意，取极限并未断言任意一次都能取满。把 $T_{2,3,5}^n$ 第一处的指标重编为 $0\le u<2^n$，$0\le v<3^n$。用 $f_t(e_{(u,v)})=t^{3^nu+v}$ 重做 \sectref{five} 的收缩，$6^n$ 个不同的单项式给出的矩阵秩至多为 $5^n$。故任何 $n\ge1$ 都有 $Q(T_{2,3,5}^n)<6^n$。指数上的等号可以与每一步的严格不等号并存。}{The limit makes no assertion of exact saturation. At the first site of $T_{2,3,5}^n$ number the labels $0\le u<2^n$, $0\le v<3^n$. Repeat the contraction in \sectref{five} with $f_t(e_{(u,v)})=t^{3^nu+v}$. The $6^n$ distinct monomials give a matrix of rank at most $5^n$. Hence $Q(T_{2,3,5}^n)<6^n$ for every $n\ge1$. Equality of growth rates coexists with strict inequality at every finite step.}
+
+\sct{perimeter}{平面对角张量的半周长公式}{The half-perimeter formula in the plane}
+\thm{plane}{凸包半周长公式}{The half-perimeter formula}
+\bi{设 $S$ 是整个 Euclidean 谱平面中的非空有限点集，$K=\conv S$。约定线段的周长为长度的两倍，点的周长为零。则}{Let $S$ be a nonempty finite subset of a whole Euclidean spectral plane, $K=\conv S$. Count a segment twice in its perimeter and a point as zero. Then}
+\begin{equation}\label{eq:plane}
+                \delta(S)=\D(S):=\tfrac12\operatorname{per}(K).
+\end{equation}
+
+\begin{pf}
+\bi{在 $S$ 的任一点将指标复制一份，所得张量与原张量局部等价，故谱值不变。把副本的位置看作变量，由 \eq{joint}，这个变量在 $K$ 内时，谱值不超过它在各顶点处的值。反过来，删去副本总是一个限制。因此 $\delta(S)$ 只依赖于凸包，可记为 $\delta(K)$。}{Copy the label at any one site of $S$. This gives a locally equivalent tensor. Now vary the position of the copy. By \eq{joint} its value anywhere in $K$ is bounded by the common value at the vertices. Conversely we may always delete the copy. Thus $\delta(S)$ depends only on the convex hull and we may write $\delta(K)$.}
+
+\para{三角剖分给出的上界}{Upper bound by triangulation}
+\bi{从一个顶点引对角线作三角剖分。依次并入各三角形，由 \eq{submod} 可减去公共边的长度。由 \rref{behrend}，每条内边在相邻两个三角形中各计一半，又在合并时减去一次，恰好抵消。余下的是外周长的一半。}{Triangulate from one vertex. Adjoin the triangles in order, subtracting the length of the common edge by \eq{submod}. By \rref{behrend} each interior edge is counted with weight one half in each of its two triangles and subtracted once upon gluing. This leaves half the outer perimeter.}
+
+\begin{diagram}{左图的内边在求和时抵消。右图中逐层添入平移副本，谱值每次的增量不超过第一次的增量。}{Interior edges cancel on the left. On the right each added layer increases the value by at most the first increment.}
+\draw[sea,very thick,fill=faint] (0,0)--(2.35,-.17)--(3.45,1.03)--(1.82,2.08)--(.22,1.5)--cycle;
+\draw[brick,thick,dashed] (1.82,2.08)--(0,0)--(3.45,1.03);
+\foreach \p in {(0,0),(2.35,-.17),(3.45,1.03),(1.82,2.08),(.22,1.5)} \fill[ink]\p circle(1.6pt);
+\foreach \i in {0,1,2,3}{
+ \begin{scope}[shift={({5.25+1.22*\i},.14)}]
+ \draw[sea,thick,fill=faint] (0,0)--(.85,.36)--(.3,1.55)--cycle;
+ \foreach \p in {(0,0),(.85,.36),(.3,1.55)} \fill[ink]\p circle(1.4pt);
+ \node[below] at (.35,-.06){\ifnum\i=0 $K$\else\ifnum\i=1 $K+v$\else $K+\i v$\fi\fi};
+ \end{scope}}
+\draw[brick,->,thick] (5.55,1.96)--node[above] {$v$}(6.77,1.96);
+\end{diagram}
+
+\para{齐次情形与线段的 Minkowski 加法}{Homogeneity and addition of segments}
+\bi{暂设 $f=\delta$ 满足 $f(tK)=tf(K)$，$t>0$。写 $K+L=\{x+y:x\in K,y\in L\}$。若两组顶点为 $x_i,y_j$，给每一对 $(i,j)$ 配一个因子，第一次放在 $x_i$，第二次放在 $y_j$。中点组的凸包为 $(K+L)/2$。由联合凸性及齐次性，}{For the moment let $f=\delta$ satisfy $f(tK)=tf(K)$ for $t>0$. Write $K+L=\{x+y:x\in K,y\in L\}$. Given vertices $x_i,y_j$, take one leg for each pair $(i,j)$ and place it first at $x_i$, then at $y_j$. The midpoints have convex hull $(K+L)/2$. Joint convexity and homogeneity give}
+\begin{equation}\label{eq:mink}
+                    f(K+L)\le f(K)+f(L).
+\end{equation}
+
+\bi{当 $L=[0,v]$ 是一条线段时必取等号。设 $X$ 是 $K$ 的顶点集。在 $X$ 后面逐层添上 $X+jv$，每步把已有的点集与最后两层用 \eq{submod} 合并。交集至少含前一层。由平移不变性，}{Equality holds when $L=[0,v]$ is a segment. Starting with the vertex set $X$ of $K$, append $X+jv$ layer by layer. Apply \eq{submod} to the old set and the last two layers. Their intersection contains at least the preceding layer. Translation invariance gives}
+\[
+ m\nr v\le f(K+[0,mv])\le f(K)+m\big(f(K+[0,v])-f(K)\big).
+\]
+\bi{左边只用到相距 $m\nr v$ 的两点。除以 $m$ 取极限，得到与 \eq{mink} 相反的不等式。}{The left side uses just two points at distance $m\nr v$. Divide by $m$ and take the limit to reverse \eq{mink}.}
+
+\para{差体的线段分解}{The difference body as a sum of segments}
+\bi{沿边界依次写出有向边 $e_1,\ldots,e_s$。关键恒等式为}{List the directed boundary edges $e_1,\ldots,e_s$ in order. The key identity is}
+\begin{equation}\label{eq:diffbody}
+                K+(-K)=[0,e_1]+\cdots+[0,e_s].
+\end{equation}
+\bi{取任意单位向量 $u$，比较两边在方向 $u$ 上的最大投影坐标。左边是 $K$ 的投影长度。右边是沿边界走一周时投影的所有正增量之和。凸性保证投影沿一条边界链上升，沿另一条下降，故二者相同。凸多边形由各方向的支撑半平面确定，因而 \eq{diffbody} 成立。}{Compare maximum projected coordinates along a unit vector $u$. On the left we get the projection length of $K$. On the right we add all positive increments during one trip around the boundary. By convexity the projection rises on one chain and falls on the other, so the two agree. A convex polygon is determined by its supporting half-planes, proving \eq{diffbody}.}
+\[
+ \operatorname{per}(K)=\sum_i\nr{e_i}= f(K+(-K))
+     \le f(K)+f(-K)\le\operatorname{per}(K).
+\]
+\bi{故 $K$ 和 $-K$ 各自都达到了上界。我们并未假设 $f$ 在反射之下不变。}{Both $K$ and $-K$ must attain their individual upper bounds. We never assumed invariance under reflection.}
+
+\para{缩放极限与一般情形}{Scaling limits}
+\bi{由 \eq{joint} 和 $\delta(0K)=0$，比值 $\delta(tK)/t$ 随 $t>0$ 单调不减，且由上界知它有界。取 $t\downarrow0$ 及 $t\to\infty$ 的两个极限，得两个函数。它们由换元可知齐次，并继承凸性、平移不变性、单调性、次模性、线段值及上界。刚才的论证适用于两者，故两端均是半周长，中间只能相同。}{By \eq{joint} and $\delta(0K)=0$, the quotient $\delta(tK)/t$ is nondecreasing for $t>0$ and bounded by the upper bound. Its limits at zero and infinity define two functions. By a change of variable both are homogeneous. Both inherit convexity, translation invariance, monotonicity, submodularity, the values on segments and the upper bound. The preceding argument applies to both. Each endpoint is half the perimeter, so the quotient is constant.}
+\end{pf}
+
+
+\sct{extlimits}{三点谱的延拓障碍}{An obstruction to extending a three-site spectrum}
+\bi{取单位正三角形，令 $h=H(D_{ABC}(2))$。若谱泛函来自全平面，则 $h=3/2$。若只在三个点上给定谱泛函，\rref{behrend} 仍给出 $h\le3/2$。假如严格小于呢？设 $M_n=T_{n,n,n}$。三条边长度均为一，由 $M_n\le D_{ABC}(R(M_n))$ 可得}{On a unit equilateral triangle put $h=H(D_{ABC}(2))$. A functional extending to the plane has $h=3/2$. With just the three sites, \rref{behrend} still gives $h\le3/2$. What would strict inequality imply? Put $M_n=T_{n,n,n}$. Each edge has length one, so $M_n\le D_{ABC}(R(M_n))$ gives}
+\[
+       3\log n=H(M_n)\le h\log R(M_n),\qquad R(M_n)\ge n^{3/h}.
+\]
+\bi{只要 $h<3/2$，指数就严格大于二。这个延拓问题因而直接关系到矩阵乘法的秩下界。}{As soon as $h<3/2$ the exponent exceeds two. The extension problem thus bears directly on lower bounds for the rank of matrix multiplication.}
+
+\inputthm{mmobstruction}{三点谱点的存在性}{Existence of a three-site spectral point}
+\bi{预印本 \citeppr{mm}{43}{\textit{The matrix multiplication exponent}, Corollary 11.1} 给出如下存在结论。在任意域上存在一个三点谱点 $\varphi$，在尺度一时满足}{The following existence assertion is from the preprint \citeppr{mm}{43}{\textit{The matrix multiplication exponent}, Corollary 11.1}. Over any field there exists a three-site spectral point $\varphi$ whose values at scale one satisfy}
+\[
+ \log\varphi(D_{ABC}(2))=1,\qquad
+ \log\varphi(D_{ij}(2))=\tfrac34\quad (i\ne j).
+\]
+\bi{将尺度改成 $4/3$，三条边长都化为一，$h=4/3$。于是在每条边上，这个泛函都与全平面的泛函一致，因为矩阵的值只由秩和边长决定。三点对角张量的值却相差 $1/6$。代入上式也得到 $R(M_n)\ge n^{9/4}$。此处引用的是上述预印本的存在性结论，前面的半周长定理及其证明与此无关。}{With scale $4/3$ the three lengths become one and $h=4/3$. On each edge this functional agrees with the planar one, since the value of a matrix depends only on its rank and the edge length. On the three-site diagonal they differ by $1/6$. Substitution also yields $R(M_n)\ge n^{9/4}$. This deduction uses the existence assertion from the cited preprint. The half-perimeter theorem and its proof are independent of that assertion.}
+
+\para{稠密子集上的延拓}{Extension from a dense subset}
+\bi{事实上，上述谱点连三角形内的稠密点集也不能相容地延拓到。这里用到 \citeppr{atg}{10}{\textit{Arithmetic tensor geometry}, Theorem 4.2} 的凸区域形式，它断言对平面凸区域上的任意相容系统，区域内有限点集也满足 \eq{plane}。若已有稠密点集上的延拓，由 \eq{transport}，每个固定的非零张量都唯一地连续延拓到闭三角形。对一组位置同时取逼近，相同的位置使用同一个逼近点。于是限制不等式、张量积公式、正直径子集上的 \eq{tag} 和一维因子的相容性都保留到极限。单点上的值由 \eq{transport} 确定为零。因此得到整个三角形上的谱系统，与 $h=4/3$ 矛盾。}{In fact this point cannot extend even to a dense subset of the triangle containing its vertices. Here we use the convex-region form of \citeppr{atg}{10}{\textit{Arithmetic tensor geometry}, Theorem 4.2}, which asserts \eq{plane} for finite subsets of any convex planar region carrying a compatible system. Given a system on a dense subset, \eq{transport} gives a unique continuous extension for each fixed nonzero tensor to placements in the closed triangle. Approximate the positions simultaneously, using identical approximants at coincident positions. Restriction inequalities, the product identity, \eq{tag} on sets of positive diameter and compatibility under trivial factors pass to the limit. The singleton value is zero by \eq{transport}. This gives a system on the whole triangle, contradicting $h=4/3$.}
+
+\exmp{pythcost}{直角三角形上的二元加法张量}{Binary addition on a right triangle}
+\bi{把实二元加法张量 $T$ 放在边长为 $3,4,5$ 的三角形上。若只从三条边的独立指标构造它，边长 $\ell$、维数 $d$ 的一条边计 $\ell\log d$，最小总和是七。的确，每个顶点的平坦秩为二，故每点至少邻接一条维数不小于二的边。取最短的两条边，在公共端点输出两个二元指标模二的和，即达到七。另一方面，\rref{fourier} 给出 $T\sim D_{ABC}(2)$，故 $H(T)=6$。只用指定边作一次限制的最小权重，可能比对数谱值大。}{Place the real binary addition tensor $T$ at the vertices of a triangle with sides $3,4,5$. Construct it from independent edge indices alone, assigning an edge of length $\ell$ and dimension $d$ the weight $\ell\log d$. The least total weight is seven. Indeed every vertex has flattening rank two, so each must meet an edge of dimension at least two. Use the two shorter edges and output the sum of their binary labels modulo two at the common vertex. This attains seven. On the other hand \rref{fourier} gives $T\sim D_{ABC}(2)$, so $H(T)=6$. The minimum weight for a single restriction on prescribed edges can exceed the logarithmic spectral value.}
+
+\sct{cost}{Cauchy 投影公式与 Buffon 投针问题}{Cauchy’s projection formula and Buffon’s needle}
+\bi{令 $u_\theta=(\cos\theta,\sin\theta)$，$w_K(u)=\max_{x\in K}u\cdot x-\min_{x\in K}u\cdot x$。沿边界一周，投影总变差为 $2w_K(u)$。用 $\int_0^{2\pi}|u_\theta\cdot v|\,d\theta=4\nr v$ 得到 Cauchy 公式}{Put $u_\theta=(\cos\theta,\sin\theta)$ and $w_K(u)=\max_{x\in K}u\cdot x-\min_{x\in K}u\cdot x$. The total variation in one trip around the boundary is $2w_K(u)$. Since $\int_0^{2\pi}|u_\theta\cdot v|\,d\theta=4\nr v$, we get Cauchy's formula}
+\begin{equation}\label{eq:width}
+             \D(S)=\tfrac14\int_0^{2\pi}w_K(u_\theta)\,d\theta .
+\end{equation}
+\bi{投影长度还有一个概率解释。把方向由 $[0,2\pi)$ 改为 $[0,\pi)$，积分就减半。给定 $a>0$，取相互独立且均匀分布的 $\theta\in[0,\pi)$、$t\in[0,a)$，画出平行线族}{Projection length admits a probabilistic interpretation. Restricting the angles from $[0,2\pi)$ to $[0,\pi)$ halves the integral. For $a>0$ take independent uniform variables $\theta\in[0,\pi)$ and $t\in[0,a)$ and draw the family of parallel lines}
+\[
+       \ell_{\theta,t+ja}=\{x:x\cdot u_\theta=t+ja\},\qquad j\in\Z.
+\]
+\bi{若 $a>\operatorname{diam} S$，至多有一条直线将 $S$ 分开。给定 $\theta$，分离事件的概率为 $w_K(u_\theta)/a$。由 \eq{width}，平均概率为 $2\D(S)/(\pi a)$。}{If $a>\operatorname{diam} S$, at most one line separates $S$. Given $\theta$ the probability of separation is $w_K(u_\theta)/a$. By \eq{width} the average probability is $2\D(S)/(\pi a)$.}
+
+\prop{buffon}{Buffon 投针的期望交点数}{Expected number of crossings in Buffon’s problem}
+\bi{长为 $x$ 的线段与上述线族的交点个数的期望为 $2x/(\pi a)$，不要求 $x<a$。}{A segment of length $x$ has an expected $2x/(\pi a)$ crossings with the family. There is no assumption that $x<a$.}
+\begin{pf}
+\bi{也可直接用 \eq{width} 对线段积分。这里给出 Barbier 的几何证明。由平移和旋转不变性，期望 $f(x)$ 只依赖于长度。将一条线段分成两段，分点落在线上的概率为零，因此 $f(x+y)=f(x)+f(y)$。非负性蕴含单调性。先取有理数再取极限，得 $f(x)=cx$。于是折线的期望交点数按重数计算等于 $c$ 乘以折线的长度。}{We could integrate \eq{width} for a segment. Here is Barbier’s geometric argument. Translation and rotation invariance make the expectation $f(x)$ a function of length alone. Split a segment into two. The splitting point lies on a line with probability zero, so $f(x+y)=f(x)+f(y)$. Nonnegativity implies monotonicity. First on the rationals and then by approximation, $f(x)=cx$. A polygonal path therefore has an expected number of crossings, counted with multiplicity, equal to $c$ times its length.}
+
+\bi{直径为 $a$ 的圆几乎必与其中一条线相交，有两个交点。内接正多边形的交点数至多为二，外切正多边形的交点数至少为二。两种正多边形的周长都趋向 $\pi a$，故 $c\pi a=2$。}{A circle of diameter $a$ meets exactly one line almost surely, in two points. An inscribed regular polygon has at most two crossings, a circumscribed one at least two. Both perimeters tend to $\pi a$, so $c\pi a=2$.}
+\end{pf}
+\bi{对凸多边形，每次分离在边界上产生两个交点。这就从投针公式重新得到了分离概率。参见 \href{https://www.numdam.org/item/JMPA_1860_2_5__273_0.pdf\#page=4}{Barbier 的原文} 和 \href{https://doi.org/10.1007/978-3-662-57265-8_27}{Aigner 与 Ziegler 第 27 章}。}{For a convex polygon each separating line contributes two boundary crossings. This recovers the separation probability from the needle formula. See \href{https://www.numdam.org/item/JMPA_1860_2_5__273_0.pdf\#page=4}{Barbier’s paper} and \href{https://doi.org/10.1007/978-3-662-57265-8_27}{Aigner and Ziegler, Chapter 27}.}
+
+\exmp{heron}{三角形各顶点的分离概率}{Separation probabilities in a triangle}
+\bi{设 $a$ 大于三角形的直径，$s$ 为半周长。记 $E$ 为三点被分离的事件，$E_A$ 为只分出 $A$ 的事件。在 $E$ 中，$E_A$ 的补集恰好是 $B,C$ 被分开的情形。因此}{Let $a$ exceed the diameter of the triangle, of half-perimeter $s$. Write $E$ for separation of the vertices and $E_A$ for isolation of $A$. Within $E$ the complement of $E_A$ is precisely separation of $B,C$. Thus}
+\[
+     \Pr(E_A)=\frac{2(s-BC)}{\pi a},\qquad
+     \Pr(E_A\mid E)=\frac{s-BC}{s}.
+\]
+\bi{由同一点引向内切圆的两条切线等长，$s-BC$ 正是从 $A$ 出发的切线长。在 \href{https://beta.perseus.tufts.edu/urn\%3Acts\%3AgreekLit\%3Atlg0559.tlg006.1st1K-grc1\%3A1/}{Heron 的 \textit{Metrica} I.8} 所用的例子中，$BC=7,CA=8,AB=9$，三个条件概率为 $5/12,4/12,3/12$。}{The two tangents to the incircle from a given vertex have equal lengths, so $s-BC$ is the tangent length from $A$. In the example from \href{https://beta.perseus.tufts.edu/urn\%3Acts\%3AgreekLit\%3Atlg0559.tlg006.1st1K-grc1\%3A1/}{Heron’s \textit{Metrica} I.8}, $BC=7,CA=8,AB=9$, and the conditional probabilities are $5/12,4/12,3/12$.}
+\begin{diagram}{法向量平行于底边时，只有两个底角的顶点可以被单独分出。}{With the normal parallel to the base only the two base vertices can be isolated.}
+\coordinate (A) at (0,0);\coordinate (B) at (5.4,0);\coordinate (C) at (3.2,3.5777);
+\draw[ink,thick] (A) --node[below]{$9$}(B)--node[above right]{$7$}(C)--node[above left]{$8$}cycle;
+\draw[dashed,slate](C)--(3.2,0);
+\foreach \x in {1.42,4.35}{\draw[sea,thick] (\x,-.3)--(\x,3.48);}
+\foreach \a/\p in {A/left,B/right,C/above}\fill[ink] (\a) circle(1.65pt) node[\p=2pt]{$\a$};
+\draw[<->,brick] (0,-.58)--node[below]{$16/3$}(3.2,-.58);
+\draw[<->,brick] (3.2,-.58)--node[below]{$11/3$}(5.4,-.58);
+\draw[thick,->] (6.3,1.55)--node[above]{$u_\theta$}(7.9,1.55);
+\end{diagram}
+\bi{固定法向量平行于 $AB$，却会得到不同的比例。由 $x^2-(9-x)^2=8^2-7^2$ 得 $C$ 的投影坐标 $x=16/3$。三段可能的平移区间长度依次为 $16/3,11/3,0$。上面的概率同时对方向和平移取了平均。}{Fixing the normal parallel to $AB$ gives different proportions. The equation $x^2-(9-x)^2=8^2-7^2$ places the projection of $C$ at $x=16/3$. The three intervals of offsets have lengths $16/3,11/3,0$. The probabilities above average over both orientation and offset.}
+
+\sct{cutintegral}{对数平坦秩的积分}{Integrating logarithmic flattening ranks}
+\bi{对 $T\ne0$，设 $J(\theta,t)=\{x\in S:x\cdot u_\theta>t\}$，平凡二分的秩规定为一。定义}{For $T\ne0$ set $J(\theta,t)=\{x\in S:x\cdot u_\theta>t\}$, with rank one on the trivial cuts. Define}
+\[
+ C(T)=\frac12\int_0^\pi\int_{\R}\log r_T(J(\theta,t))\,dt\,d\theta.
+\]
+\bi{在上例的三角形上，$C(T)=5\log r_T(A)+4\log r_T(B)+3\log r_T(C)$。这给出 $C(D_{ABC}(2))=12$。若三个边各有一个独立的二元指标，则每种平坦秩为四，故积分为 $24$。}{On the preceding triangle $C(T)=5\log r_T(A)+4\log r_T(B)+3\log r_T(C)$. Thus $C(D_{ABC}(2))=12$. For three independent edge bits each flattening rank is four and the integral is $24$.}
+
+\prop{commonintegral}{对角张量乘积的积分公式}{The integral for products of diagonals}
+\bi{若 $Y=\bt_\nu D_{I_\nu}(d_\nu)$，则在任意平面谱系统中}{For $Y=\bt_\nu D_{I_\nu}(d_\nu)$, in every planar spectral system,}
+\[
+              C(Y)=\sum_\nu\D(I_\nu)\log d_\nu=H(Y).
+\]
+\begin{pf}
+\bi{由 \rref{cut}，每当一条直线分开 $I_\nu$ 时，$\log r_Y$ 中有一项 $\log d_\nu$。逐项积分，由 \eq{width} 得第一个等号。第二个等号由 \rref{plane} 和张量积公式得到。}{By \rref{cut} each line separating $I_\nu$ contributes a term $\log d_\nu$ to $\log r_Y$. Integrate term by term and use \eq{width} for the first equality. The second follows from \rref{plane} and additivity under tensor products.}
+\end{pf}
+\bi{如果将 $C$ 用于一般张量，仍有单调性与张量积公式。要检验它能否由谱点给出，只需考察直线上的三个点。}{For general tensors $C$ retains monotonicity and additivity on products. Three collinear sites suffice to test its compatibility with direct sums.}
+
+\exmp{wrongcut}{直和可加性的反例}{Failure of additivity on direct sums}
+\bi{把 $A,B,C$ 放在 $0,1,2$。令 $X=D_{AB}(d),\ Y=D_{BC}(d)$。由命题 \sref{wiremetric}，$H(X)=H(Y)=\log d$，$\D(ABC)=2$。直和在两个相邻位置之间的平坦秩却都是 $d+1$。}{Place $A,B,C$ at $0,1,2$. Take $X=D_{AB}(d),\ Y=D_{BC}(d)$. By \rref{wiremetric}, $H(X)=H(Y)=\log d$ and $\D(ABC)=2$. Both successive cuts of the direct sum have rank $d+1$.}
+\[
+ \underbrace{H(X\oplus Y)}_{\eq{tag}}=2+\log d
+   \quad<\quad\underbrace{2\log(d+1)}_{\bi{\text{逐段相加}}{\text{sum over gaps}}}
+           \qquad (d>1).
+\]
+\bi{差值 $\log((d+1)^2/(4d))$ 甚至随 $d$ 无界增大。在第一个二分中 $X$ 的秩较大，第二个二分中 $Y$ 的秩较大。先分别取最大值再积分，与对两个积分取最大值，结果可以相差任意大。}{The difference $\log((d+1)^2/(4d))$ grows without bound with $d$. On the first cut $X$ has larger rank and on the second $Y$ does. The integral of the pointwise maximum can exceed the maximum of the integrals by an arbitrarily large amount.}
+
+\defin{power}{Euclidean 谱值的上确界}{Supremum of Euclidean spectral values}
+\bi{对固定域、固定在 $\R^k$ 中的位置 $x$，定义 $\Pow(T;x)=\sup_H H(T;x)$，上确界取遍在整个 $\R^k$ 上与距离相容的普通谱系统。由 \eq{transport}，对非零张量此数有限。以后常省略 $x$。}{For a fixed field and positions $x$ in $\R^k$, put $\Pow(T;x)=\sup_H H(T;x)$ over ordinary compatible systems on the whole $\R^k$. By \eq{transport} it is finite for nonzero tensors. We often suppress $x$.}
+\[
+ \Pow(T^n)=n\Pow(T),\qquad \Pow(T\ten U)\le\Pow(T)+\Pow(U).
+\]
+\bi{第二式中两项的上确界未必由同一系统实现。和式上界 \eq{sum} 对 $\Pow$ 仍成立，因为 $\delta(S)$ 在平面上与 $H$ 无关。}{The two suprema on the right need not a priori be realized by the same system. Bound \eq{sum} still holds for $\Pow$ since $\delta(S)$ in the plane is independent of $H$.}
+
+\exmp{little}{平坦秩相同而谱值不同的张量}{Equal flattening ranks and distinct spectral values}
+\bi{在单位等边三角形上，比较 $D=D_{ABC}(d)$ 和下面的 Coppersmith--Winograd 小张量。记 $e_{ijk}=e_i\ten e_j\ten e_k$。}{On a unit equilateral triangle compare $D=D_{ABC}(d)$ with the following small Coppersmith--Winograd tensor. Write $e_{ijk}=e_i\ten e_j\ten e_k$.}
+\[
+                  U_d=\sum_{j=1}^{d-1}(e_{0jj}+e_{j0j}+e_{jj0}) .
+\]
+\bi{对任意非平凡二分，$U_d$ 的 $d$ 行非零且支集两两不交，各行都可选一个 $1$ 构成单位子式。因此两张量在每个域的每种平坦秩都为 $d$。不过，按零在哪一点，$U_d$ 是三条 $(d-1)$ 维线之和。故}{In each flattening the $d$ rows of $U_d$ are nonzero and disjointly supported, with a unit entry in each row giving an identity minor. Both tensors have rank $d$ at every cut over every field. Grouping by the site of the zero, however, writes $U_d$ as a sum of three wires of dimension $d-1$. Thus}
+\begin{equation}\label{eq:little}
+       \Pow(U_d)\le\log(d-1)+\tfrac32\log3,\qquad
+       \Pow(D)=\tfrac32\log d .
+\end{equation}
+\bi{当 $d=32$ 时，$27\cdot31^2<32^3$。因此 $D\lesssim U_{32}$ 不成立，尽管三个平坦秩完全相同。更强的是，将张量的每个坐标稍作扰动以后，仍有机会用这个严格不等式排除限制。\sectref{robustlittle} 会给出误差的明确范围。}{At $d=32$ we have $27\cdot31^2<32^3$. Thus $D\lesssim U_{32}$ fails even though the three flattening ranks agree. The strict inequality leaves room to perturb the entries. In \sectref{robustlittle} we shall determine an explicit range of admissible errors.}
+
+\cor{littleSmith}{Smith 不变因子不能决定谱值}{Smith invariants do not determine the spectral value}
+\bi{对每个 $d\ge25$，$U_d$ 与 $D$ 的各个对应矩阵化有相同的 Smith 不变因子，而任意相容的平面谱泛函都能区分这两个张量。}{For every $d\ge25$ the corresponding flattenings of $U_d$ and $D$ have the same Smith invariants, yet every compatible planar functional distinguishes the two tensors.}
+\begin{pf}
+\bi{以第一指标为行指标。在 $U_d$ 的第零行选列 $(1,1)$，第 $j>0$ 行选列 $(0,j)$，得到单位子矩阵。用整初等列变换消去其余列，得到 $I_d$ 补零列。对称性给出另外两种矩阵化。等价地，$k\le d$ 时全部 $k$ 阶子式生成单位理想，$k>d$ 时生成零理想。$D$ 也是如此。}{Use the first index for rows. In $U_d$ select column $(1,1)$ for row zero and column $(0,j)$ for row $j>0$. These columns give an identity submatrix. Integral column operations clear the others, leaving $I_d$ padded by zeros. The other two flattenings follow by symmetry. Equivalently the minors of size $k$ generate the unit ideal for $k\le d$ and the zero ideal for $k>d$. The same holds for $D$.}
+
+\bi{而 \eq{little} 中的严格不等式等价于 $27(d-1)^2<d^3$。在 $d=25$ 时为 $15552<15625$，且 $x^3/(x-1)^2$ 在 $x>3$ 时递增。}{Strict separation by \eq{little} amounts to $27(d-1)^2<d^3$. At $d=25$ this reads $15552<15625$, and $x^3/(x-1)^2$ increases for $x>3$.}
+\end{pf}
+\bi{这两个矩阵族模任意素数幂仍有相同的标准形。对二分 $A\mid BC$ 作列变换时，可以任意混合 $B,C$ 两个指标。张量限制却要求列变换分解为 $M_B\ten M_C$，而且各个二分必须使用同一组局部映射。这正是矩阵化所舍弃的信息。}{The normal forms still agree modulo every prime power. In the flattening $A\mid BC$ a column operation may mix the two indices $B,C$ freely. A tensor restriction requires the operation to factor as $M_B\ten M_C$, with the same local maps used across every bipartition. This is information lost by passing to matrices.}
+
+\exercises{plane}
+\task{near}{\bi{在单位正方形的三个顶点共享一个比特。加上第四个顶点，再加上中心，分别增加多少？}{Share a bit at three vertices of a unit square. How much is added by the fourth vertex and then by the center?}}{\bi{依次为 $2-(2+\sqrt2)/2=1-1/\sqrt2$ 和 $0$。中心在凸包内。}{The increments are $2-(2+\sqrt2)/2=1-1/\sqrt2$ and $0$. The center lies in the hull.}}
+\task{sphere}{\bi{用命题 \sref{behrend} 的构造把三条 $N$ 维线的次秩下界推广到所有充分大的 $N$。}{Extend the construction of \sref{behrend} to a subrank bound for three wires of every sufficiently large size $N$.}}{\bi{取最大 $m$ 使 $N_m=3(2m)^m\le N$，把每条线截短至 $N_m$。由 $\log N_{m+1}/\log N_m\to1$，仍得到 $N^{2-o(1)}$。}{Choose $m$ maximal with $N_m=3(2m)^m\le N$ and trim every wire to $N_m$. Since $\log N_{m+1}/\log N_m\to1$, this still gives $N^{2-o(1)}$.}}
+\task{extraleg}{\bi{若直和的分量指标从平面上的 $S$ 扩大到 $S\cup\{z\}$，两份相同非零张量的直和的谱值增加多少？}{If selector tags are extended from $S$ to $S\cup\{z\}$ in the plane, how much does the spectral value of a direct sum of two identical nonzero tensors increase?}}{\bi{两份的直和就是多出一个公共比特，故增加 $\D(S\cup\{z\})-\D(S)$。$z$ 落在原凸包内时这个数是零。}{Two copies in direct sum amount to adding a common bit, so the increase is $\D(S\cup\{z\})-\D(S)$. It vanishes if $z$ lies in the old hull.}}
+
+\task{allcuts}{\bi{任取 $a>0$，将平行线族中所有分离 $S$ 的直线所对应的对数平坦秩相加，证明其期望为 $2C(T)/(\pi a)$。}{For any $a>0$, sum the logarithmic flattening ranks for all the lines in the family separating $S$. Prove that the expectation is $2C(T)/(\pi a)$.}}{\bi{固定 $\theta$，将第 $j$ 项的积分变量改为 $t+ja$。区间 $[ja,(j+1)a)$ 分割实轴。再对方向平均。}{Fix $\theta$ and change the integration variable in term $j$ to $t+ja$. The intervals $[ja,(j+1)a)$ partition the real line. Now average over directions.}}
+\task{hulleq}{\bi{设 $\varnothing\ne I\subseteq J$。证明 $\D(I)=\D(J)$ 当且仅当凸包相同。比较直线上中点为 $B$ 的三点 $A,B,C$ 上的 $D_{AC}(2)$ 与 $D_{ABC}(2)$ 的限制关系。}{Let $\varnothing\ne I\subseteq J$. Show that $\D(I)=\D(J)$ exactly when the convex hulls agree. For three collinear sites $A,B,C$ with midpoint $B$, compare $D_{AC}(2)$ and $D_{ABC}(2)$ under restriction.}}{\bi{宽度之差非负连续，积分为零时恒为零。这一差是正反两个方向上支撑函数之差的和，两项都非负，故支撑函数相同。反向显然。两张量的谱值相同。删去 $B$ 的指标得到 $D_{AC}(2)$，反向则 $B$ 处的平坦秩须从一升为二。}{The width difference is continuous and nonnegative, so zero integral forces equality everywhere. It is the sum of two nonnegative differences of support functions in opposite directions. Thus the support functions agree. The converse is immediate. Both tensors have the same planar value. Deleting the index at $B$ gives $D_{AC}(2)$, but the reverse would raise the flattening rank at $B$ from one to two.}}

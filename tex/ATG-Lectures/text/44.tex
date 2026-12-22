@@ -1,0 +1,164 @@
+\ch{actions}{置换的秩距离与三点张量的谱下界}{Rank distance of permutations and spectral bounds at three sites}
+
+\bi{在本原五次单位根上，平方和立方都是四循环。我们知道这两个置换不同，因为它们把 $\zeta_5$ 分别送到 $\zeta_5^2$ 与 $\zeta_5^3$。若只保留循环长度，这个区别就消失了。把其中一个置换作为参照，另一个相对于它的作用是两个对换。}{Squaring and cubing are both four-cycles on the primitive fifth roots of unity. They differ because they send $\zeta_5$ to $\zeta_5^2$ and $\zeta_5^3$ respectively. The distinction disappears if we retain only cycle lengths. Use one permutation as a reference, however, and the relative action of the other is a pair of transpositions.}
+
+\bi{在 \chref{signs} 中，循环数决定一个三点张量的渐近最小值。现在固定张量幂次，还允许两种误差。多大的误差会使这个区别消失？}{In \chref{signs} the cycle count determined an asymptotic minimum for a three-site tensor. Now fix the tensor power and allow both kinds of error. How much error can we tolerate and still detect a difference?}
+
+\sct{rankdist}{相对置换的循环数、秩与符号}{Cycles, rank and sign of a relative permutation}
+\bi{在 $n$ 元集 $\Omega$ 上令 $P_\sigma e_i=e_{\sigma(i)}$，并在 $\F_2$ 上定义}{On an $n$-element set $\Omega$ let $P_\sigma e_i=e_{\sigma(i)}$ and define over $\F_2$}
+\[
+       f_{\sigma,\tau}=P_\sigma-P_\tau,\qquad
+       d(\sigma,\tau)=\rk_{\F_2} f_{\sigma,\tau}.
+\]
+\bi{秩的次可加性给出三角不等式，左右乘置换均不改变秩。这是置换群上的双不变距离。}{Subadditivity of rank gives the triangle inequality. Multiplying on either side by a permutation preserves rank, giving a bi-invariant distance.}
+
+\prop{cycrank}{循环数公式}{Cycle formula}
+\bi{记 $\rho=\tau^{-1}\sigma$，以 $c(\rho)$ 计所有循环，包括不动点。则}{Write $\rho=\tau^{-1}\sigma$ and count all cycles in $c(\rho)$, including fixed points. Then}
+\begin{equation}\label{eq:cycrank}
+        d(\sigma,\tau)=n-c(\rho),\qquad
+        \operatorname{sgn}(\rho)=(-1)^{d(\sigma,\tau)} .
+\end{equation}
+\begin{pf}
+\bi{左乘 $P_\tau^{-1}$ 得 $P_\rho-I$。其核由在每条循环上为常数的向量组成。长度 $s$ 的循环有符号 $(-1)^{s-1}$，逐个相乘即得第二式。符号在整数中取值。}{Left multiplication by $P_\tau^{-1}$ gives $P_\rho-I$. Its kernel consists of vectors constant on each cycle. A cycle of length $s$ has sign $(-1)^{s-1}$. Multiplying gives the second formula, with signs taken in the integers.}
+\end{pf}
+
+\bi{若群 $\Gamma$ 在 $\Omega$ 上正则作用，即任意两点间有唯一的群元素把前者送到后者，则任取基点可把 $\Omega$ 标记为 $\Gamma$。记左乘 $g$ 的置换为 $T_g$。若 $h^{-1}g$ 的阶为 $s$，每条循环都长 $s$，故}{Suppose $\Gamma$ acts regularly on $\Omega$, so a unique group element sends any given point to any other. A choice of base point identifies $\Omega$ with $\Gamma$. Write $T_g$ for left translation. If $h^{-1}g$ has order $s$, all cycles have length $s$, giving}
+\begin{equation}\label{eq:regular}
+ d(T_g,T_h)=n(1-1/s),\qquad
+       g\ne h\ \Longrightarrow\ d(T_g,T_h)\ge n/2 .
+\end{equation}
+
+\bi{对 $U_p$ 上的乘法置换，取 $\tau=\id$ 就回到 \rref{zolotarev}。这时距离的奇偶性给出 Legendre 符号。要得到数值下界，还须保留距离本身。}{For multiplication on $U_p$ take $\tau=\id$ to recover \rref{zolotarev}. The parity of the distance gives the Legendre symbol. A quantitative bound needs the distance itself.}
+\sct{permerror}{有限次张量幂的双误差下界}{Two-error bounds for finite tensor powers}
+\bi{令 $f:\F_2^n\to\F_2^n$ 为秩 $r$ 的线性映射。用 \rref{binmap} 的记号，在单位正三角形上取}{Let $f:\F_2^n\to\F_2^n$ be a linear map of rank $r$. In the notation of \rref{binmap} take the unit equilateral triangle and set}
+\[
+  B(f)=\sum_{x\in\F_2^n} e_x^{(A)}\ten e_x^{(B)}\ten e_{f(x)}^{(C)},
+       \qquad \Pow(B(f))=n+r/2 .
+\]
+\bi{等式由 \rref{binprice} 给出。以下 $\Pow$ 仍指复数域上平面谱泛函的谱值上确界，二元域只用来标记基向量。}{The equality follows from \rref{binprice}. Here $\Pow$ is still the supremum over complex planar spectral functionals evaluated at the tensor. The binary field supplies the basis labels.}
+\bi{取 $Y=B(f)^{\ten k}$，$k\ge1$。固定整数 $b\ge0$、$q\ge1$ 和实数 $e\ge0$，考虑所有分解}{Let $Y=B(f)^{\ten k}$ for $k\ge1$. Fix integers $b\ge0$, $q\ge1$ and a real number $e\ge0$. Consider all decompositions}
+\begin{equation}\label{eq:decompperm}
+       Y=Z+L+G,\qquad 2^bZ,\ 2^{-q}G\ \bi{\text{为整数张量}}{\text{integral}},
+                \qquad \fn L\le e\fn Y .
+\end{equation}
+\bi{置 $\delta=\log(1+3e)+b/(b+q)$，记 $h_2(u)=\mathsf h(u,1-u)$。}{Put $\delta=\log(1+3e)+b/(b+q)$ and $h_2(u)=\mathsf h(u,1-u)$.}
+
+\thm{distancebound}{含秩参数的谱下界}{A spectral bound in terms of rank}
+\bi{若 $0\le\delta\le1/4$，则每个 \eq{decompperm} 中的 $Z$ 都非零，且}{For $0\le\delta\le1/4$ every $Z$ in \eq{decompperm} is nonzero and}
+\begin{equation}\label{eq:permLB}
+\begin{aligned}
+ \Pow(Z)&\ge kn+\left(\frac12-\frac{\delta}{1-\delta}
+            \frac{\sqrt3-1}{2}\right)kr
+        -\frac{3\big(h_2(\delta)+\delta\big)}{2(1-\delta)}\\
+ &>kn+\frac38kr-\frac94 .
+\end{aligned}
+\end{equation}
+\begin{pf}
+\bi{对四个张量同时作 \rref{binprice} 中的基置换，再投影掉第三个位置上目标不用的坐标，以撇号表示结果。于是 $\fn{Y'}=\fn Y$，$\fn{L'}\le\fn L$，整性仍成立，且 $\Pow(Z)\ge\Pow(Z')$。新目标的三个维数为 $2^{kn},2^{kn},2^{kr}$，相应的谱值是 $w=kn+kr/2$。}{Apply the basis permutations in \rref{binprice} to all four tensors. Project away the unused target coordinates at the third site, denoting the results by primes. Then $\fn{Y'}=\fn Y$, $\fn{L'}\le\fn L$, integrality persists and $\Pow(Z)\ge\Pow(Z')$. The new target has dimensions $2^{kn},2^{kn},2^{kr}$ and spectral value $w=kn+kr/2$.}
+
+\bi{在 \eq{chi} 中取 $AB$ 的中点 $o$。两端的维数相同，故 $A,B$ 对距离加权和的贡献恰为 $kn$。于是}{Choose the midpoint $o$ of $AB$ in \eq{chi}. The dimensions at the two ends are equal, so $A,B$ contribute exactly $kn$ to the weighted sum of distances. Thus}
+\[
+  K_{L'},K_{G'}\le kn+\tfrac{\sqrt3}{2}kr-w
+                          =\tfrac{\sqrt3-1}{2}kr .
+\]
+\bi{由投影后的实际误差定义 \eq{params} 中的 $\alpha,\beta$，设 $u=\alpha+\beta\le\delta$。按后两项分组，}{Use the actual projected error in \eq{params} and let $u=\alpha+\beta\le\delta$. Grouping the last two terms gives}
+\[
+      \mathsf h(1-u,\alpha,\beta)
+       =h_2(u)+u h_2(\alpha/u)\le h_2(\delta)+\delta ,
+\]
+\bi{其中 $u=0$ 时第二项取零。由 \eq{main} 中 $\theta=1-u>0$，$Z'$ 非零。代入 $\D(\{A,B,C\})=3/2$，用 $1-u\ge1-\delta$ 即得第一行。再用 $h_2(1/4)+1/4=9/4-(3/4)\log3<9/8$ 和 $(4-\sqrt3)/6>3/8$ 得第二行。}{where the second term is zero for $u=0$. Since $\theta=1-u>0$ in \eq{main}, $Z'$ is nonzero. Substituting $\D(\{A,B,C\})=3/2$ and using $1-u\ge1-\delta$ gives the first line. The second follows from $h_2(1/4)+1/4=9/4-(3/4)\log3<9/8$ and $(4-\sqrt3)/6>3/8$.}
+\end{pf}
+
+\begin{diagram}{中点使前两点对距离和的贡献恰为 $kn$。右图是 $U_5$ 上的 $T_2^{-1}T_3$。}{The first two sites contribute $kn$ at the midpoint. At right is $T_2^{-1}T_3$ on $U_5$.}
+\begin{scope}[shift={(.38,0)}]
+ \draw[ink!40](0,0)--(1.7,2.944)--(3.4,0);
+ \draw[thick,sea](0,0)--(3.4,0)(1.7,0)--(1.7,2.944);
+ \fill[ink](0,0)circle(1.65pt)node[below]{$A$};
+ \fill[ink](3.4,0)circle(1.65pt)node[below]{$B$};
+ \fill[ink](1.7,2.944)circle(1.65pt)node[above]{$C$};
+ \fill[brick](1.7,0)circle(2.1pt)node[below]{$o$};
+ \node[above,sea] at (.9,0){$\tfrac12$};
+ \node[above,sea] at (2.5,0){$\tfrac12$};
+ \node[right,brick] at (1.7,1.25){$\tfrac{\sqrt3}2$};
+\end{scope}
+\foreach \y/\a/\b in {.6/2/3,2.35/1/4}{
+\node[draw=sea,circle,inner sep=3pt] (x\a) at (6.64,\y) {$\a$};
+\node[draw=sea,circle,inner sep=3pt] (x\b) at (9.32,\y) {$\b$};
+\draw[brick,thick,->] (x\a) to[bend left=24] (x\b);
+\draw[brick,thick,->] (x\b) to[bend left=24] (x\a);}
+\end{diagram}
+
+\ifdefined\ATGEnglish\else\Needspace{30\baselineskip}\fi
+\sct{marked}{正则作用的判别与算术应用}{Distinguishing regular actions in arithmetic examples}
+\thm{regtest}{正则作用的相等判据}{An equality test for regular actions}
+\bi{设 $f=f_{T_g,T_h}$，$\delta\le1/4$，$kn\ge11$。则 $g=h$ 当且仅当存在满足 \eq{decompperm} 的分解使得 $\Pow(Z)\le kn$。若 $\delta\le1/10$，则 $kn\ge5$ 已经足够。}{Let $f=f_{T_g,T_h}$ with $\delta\le1/4$ and $kn\ge11$. Then $g=h$ if and only if some decomposition \eq{decompperm} has $\Pow(Z)\le kn$. For $\delta\le1/10$ the condition $kn\ge5$ suffices.}
+\begin{pf}
+\bi{若相等，取 $Z=Y$，则 $\Pow(Z)=kn$。若不等，由 \eq{regular} 得 $kr\ge kn/2$，而 $kr$ 是整数，故 $kr\ge6$。代入 \eq{permLB} 第二行即得严格不等式。若 $\delta\le1/10$，则第一行中 $kr$ 的系数大于 $4/9$，又 $h_2(1/10)<1/2$，故常数项的绝对值小于 $1$。此时只需 $kr\ge3$。}{In case of equality take $Z=Y$, so $\Pow(Z)=kn$. Otherwise \eq{regular} gives $kr\ge kn/2$. Since $kr$ is an integer we have $kr\ge6$, and the second line of \eq{permLB} gives strict separation. For $\delta\le1/10$ the coefficient of $kr$ in the first line exceeds $4/9$, and $h_2(1/10)<1/2$ makes the absolute value of the constant term less than $1$. Now $kr\ge3$ suffices.}
+\end{pf}
+
+\exmp{comparefive}{本原五次单位根上的两个 Frobenius}{Two Frobenius actions on primitive fifth roots}
+\bi{在 $U_5$ 上比较乘三与乘二。因 $2^{-1}3\equiv4$，相对置换是 $(1\,4)(2\,3)$，故 $n=4,r=2$。取 $k=3,b=1,q=7,e=1/48$。由 $17^8<2\cdot16^8$ 得 $\delta<1/4$。每个允许的 $Z$ 均满足 $\Pow(Z)>12$，而 $\Pow(Y)=15$。若两次都取乘三，便有 $\Pow(Y)=12$。}{Compare multiplication by three and by two on $U_5$. Since $2^{-1}3\equiv4$, the relative permutation is $(1\,4)(2\,3)$ and $n=4,r=2$. Set $k=3,b=1,q=7,e=1/48$. From $17^8<2\cdot16^8$ we get $\delta<1/4$. Every admissible $Z$ satisfies $\Pow(Z)>12$, while $\Pow(Y)=15$. Comparing multiplication by three with itself gives $\Pow(Y)=12$.}
+
+\counterex{anyapprox}{单个近似张量的谱值}{The value of a single approximation}
+\bi{\rref{regtest} 要求存在一个满足上界的分解。若对每个候选只检查任取的一个分解，即使记录所有候选的数据也可能一无所获。令 $R e_x=e_{f(x)}$，取}{The existence of a decomposition meeting the bound is essential in \rref{regtest}. Choosing one arbitrary decomposition per candidate can give identical data for all candidates. Let $R e_x=e_{f(x)}$ and take}
+\[
+             Z=(B(f)+2^q B(\id))^{\ten k},\qquad G=Y-Z,\quad L=0 .
+\]
+\bi{展开可见整除条件成立。因 $\nr{Rv}_1\le\nr v_1$，$R+2^qI$ 可逆。在第三个因子上用其逆就把括号中的张量化为 $D_{ABC}(2^n)$，故不论 $f$ 是什么，都有 $\Pow(Z)=3kn/2$。}{Expansion gives the divisibility condition. Since $\nr{Rv}_1\le\nr v_1$, the map $R+2^q I$ is invertible. Its inverse on the third factor takes the tensor in parentheses to $D_{ABC}(2^n)$, so every $f$ gives $\Pow(Z)=3kn/2$.}
+
+\sct{perturbed}{观测置换的误差}{Errors in the observed permutation}
+
+\bi{若观察到的置换为 $\pi$，已知 $d(\pi,T_g)\le t$，则对 $h\ne g$，三角不等式给出 $d(\pi,T_h)\ge n/2-t$。故 $t<n/4$ 时最近的平移唯一。等号处则不然。在 $U_5$ 上，$(1\,4)$ 到恒等置换和到乘四的距离都为一。}{If the observed permutation $\pi$ satisfies $d(\pi,T_g)\le t$, then for $h\ne g$ the triangle inequality gives $d(\pi,T_h)\ge n/2-t$. Thus for $t<n/4$ the nearest translation is unique. A tie is possible at equality. On $U_5$ the transposition $(1\,4)$ has distance one both from the identity and from multiplication by four.}
+
+\prop{regperturb}{带误差的平移判据}{Identifying a translation with errors}
+\bi{若 $\delta\le1/4$，$d(\pi,T_g)\le t$，且 $k(3n-14t)\ge36$，则 $g$ 是唯一使 $Y=B(f_{\pi,T_h})^{\ten k}$ 有允许分解满足 $\Pow(Z)\le kn+kt/2$ 的 $h$。}{Suppose $\delta\le1/4$, $d(\pi,T_g)\le t$ and $k(3n-14t)\ge36$. Then $g$ is the unique $h$ for which $Y=B(f_{\pi,T_h})^{\ten k}$ admits a decomposition satisfying $\Pow(Z)\le kn+kt/2$.}
+\begin{pf}
+\bi{对 $h=g$ 取精确分解。若 $h\ne g$，则由 \eq{permLB}，}{For $h=g$ take the exact decomposition. For $h\ne g$, \eq{permLB} gives}
+\[
+ \Pow(Z)-kn-kt/2>
+    \frac{3k}{8}(n/2-t)-\frac94-\frac{kt}2
+       =\frac{k(3n-14t)-36}{16}\ge0 .
+\]
+\end{pf}
+\bi{例如在 $U_{13}$ 上，$n=12,t=2$ 时可取 $k=5$。这里及 \rref{regtest} 中的幂次都是充分条件。}{For example, on $U_{13}$ with $n=12,t=2$ we may take $k=5$. The powers here and in \rref{regtest} are sufficient bounds.}
+
+
+\sct{regularithmetic}{正则作用与 Artin 映射}{Regular actions and the Artin map}
+
+\bi{以下固定 $\delta\le1/4$ 且 $kn\ge11$。在每个例子中，先固定同一套标记。}{Fix $\delta\le1/4$ and $kn\ge11$. In each example we keep the labels fixed for both actions.}
+
+\para{分圆子域。}{Cyclotomic subfields.}
+\bi{设 $F=E_m^H$，$X=U_m/H$。由 \rref{subartin}，与 $m$ 互素的分式理想的正生成元 $a$ 给出平移 $T_{\bar aH}$。与 $T_{vH}$ 比较，有分解使 $\Pow(Z)\le kn$ 恰好等价于 $\bar a v^{-1}\in H$。取 $v=1$ 便得到 \rref{normq} 中核的判据。}{Let $F=E_m^H$ and $X=U_m/H$. By \rref{subartin} a fractional ideal prime to $m$ with positive generator $a$ gives translation $T_{\bar aH}$. Comparing with $T_{vH}$, a decomposition with $\Pow(Z)\le kn$ exists precisely when $\bar a v^{-1}\in H$. Taking $v=1$ tests membership in the kernel of \rref{normq}.}
+
+\para{幂覆盖。}{Power covers.}
+\bi{在 \sectref{powartin} 中取 $t=y^{p-1}$，纤维 $t=1$ 由 $\F_p^\times$ 正则作用。首一不可约多项式 $P\ne t$ 的乘数为 $(-1)^{\deg P}P(0)$。因此可在这条纤维上比较两个除子的 Artin 作用。}{In \sectref{powartin} take $t=y^{p-1}$. The fiber $t=1$ carries a regular action of $\F_p^\times$. A monic irreducible $P\ne t$ gives the multiplier $(-1)^{\deg P}P(0)$. Thus the fiber allows us to compare the Artin actions of two divisors.}
+
+\para{模曲线。}{Modular curves.}
+\bi{由 \eq{wpdet}，全级基变换 $M$ 在分支上只留下 $\det M$。单位阵与上三角初等矩阵无法由此分辨。对 \eq{cmfrob} 中的三个复乘点，改以一个非平凡理想类作参照，即可区分两个反向三循环，取 $k=4$ 就够了。}{By \eq{wpdet} the action of a change of basis $M$ on full level components retains only $\det M$. It cannot distinguish the identity from an upper triangular transvection. On the three CM points of \eq{cmfrob}, a nontrivial class as reference distinguishes the two opposite three-cycles. Here $k=4$ suffices.}
+
+\para{直积与商群。}{Products and quotients.}
+\bi{由 $U_{105}\simeq U_3\times U_5\times U_7$，可以分别用 $k=6,3,2$ 检验三个分量，每次的 $kn=12$。直接用四十八元群，单个因子的维数已达 $2^{48}$。但对商群，分别比较各分量有时会丢失信息。例如}{The isomorphism $U_{105}\simeq U_3\times U_5\times U_7$ permits separate tests with $k=6,3,2$, each having $kn=12$. Using the group of order forty-eight directly requires dimension $2^{48}$ per site. For a quotient, however, separate tests may lose information. Consider}
+\[
+        H=\{(a,b)\in U_3\times U_5:\chi_3(a)\chi_5(b)=1\}.
+\]
+\bi{两个投影都满，然而 $(1,2)\notin H$。这里必须保留两个特征的乘积。}{Both projections are onto, yet $(1,2)\notin H$. The product of the characters is essential.}
+
+\prop{raytest}{Artin 映射经射线类群分解的判据}{Factorization through a ray class group}
+\bi{设 $L/K$ 是有限 Abel 扩张，模 $\mi$ 包含所有分歧处，$\rho:I_{\mi}\to\Gal(L/K)$ 由算术 Frobenius 乘法延拓而得。令 Galois 群正则作用于自身，阶为 $n$。则 $\rho$ 经射线类群分解，当且仅当对每个射线主理想 $\mathfrak a\in P_{\mi,1}$，张量}{Let $L/K$ be a finite abelian extension, $\mi$ a modulus containing all ramified places, and $\rho:I_{\mi}\to\Gal(L/K)$ the multiplicative extension of arithmetic Frobenius. Let the group of order $n$ act regularly on itself. Then $\rho$ factors through the ray class group if and only if for each ray principal ideal $\mathfrak a\in P_{\mi,1}$ the tensor}
+\[
+                  B(P_{T_{\rho(\mathfrak a)}}-I)^{\ten k}
+\]
+\bi{有满足 $\Pow(Z)\le kn$ 的分解 \eq{decompperm}。}{admits a decomposition \eq{decompperm} with $\Pow(Z)\le kn$.}
+\begin{pf}
+\bi{由 \rref{regtest}，逐个理想的条件正是 $\rho(\mathfrak a)=1$。合起来就是 $P_{\mi,1}\subseteq\ker\rho$。}{By \rref{regtest} the condition on a single ideal says exactly $\rho(\mathfrak a)=1$. Together these conditions say $P_{\mi,1}\subseteq\ker\rho$.}
+\end{pf}
+
+\bi{回到开头提出的二次互反律。交换两个素数所产生的符号来自 \chref{qr} 的矩阵恒等式，也可由 \chref{hilbert} 的乘积公式求得。这里三点比较定理多给出了一条结论。即使允许同余误差与范数误差，两个不同的正则作用仍对每个近似张量强制给出 \eq{permLB} 的下界。若要用 \rref{raytest} 独立证明互反律的这一部分，仍须从生成元的局部条件构造满足上界的分解。先假定主理想的作用平凡再取精确分解，会循环论证。}{Return to quadratic reciprocity. The sign on interchanging two primes comes from the matrix identity in \chref{qr}, or from the product formula in \chref{hilbert}. The three-site comparison theorem adds a quantitative conclusion. Even with both congruence and norm errors, distinct regular actions force the lower bound \eq{permLB} on every admissible approximation. An independent proof of this part of reciprocity via \rref{raytest} would still have to construct the required decomposition from the local conditions on a generator. Assuming triviality on ray principal ideals and then taking the exact decomposition would be circular.}
+
+\exercises{actions}
+\task{cproper}{\bi{若 $\tau^{-1}\sigma$ 是一个换位，求 $d(\sigma,\tau)$。这如何说明正则性假设的作用？}{Compute $d(\sigma,\tau)$ for a transposition $\tau^{-1}\sigma$. Why does regularity matter?}}{\bi{共有 $n-1$ 条循环，故距离为一。一般作用中不同置换不必有与 $n$ 成正比的距离。}{There are $n-1$ cycles, hence distance one. Distinct permutations in general need not have distance proportional to $n$.}}
+\task{h10}{\bi{验证 $h_2(1/10)<1/2$，并说明 $b=1,q=31,e=1/64$ 适用第二个阈值。}{Verify $h_2(1/10)<1/2$ and the second threshold for $b=1,q=31,e=1/64$.}}{\bi{前者等价于 $10^{10}<2^5 9^9$。后者来自 $\log(67/64)+1/32<0.1$。}{The entropy inequality is $10^{10}<2^5 9^9$. The second assertion uses $\log(67/64)+1/32<0.1$.}}
+
+\task{cmfinal}{\bi{在 \chref{complex} 中取二上方的素理想。比较其在三个复乘点上的 Frobenius 与恒等作用。求 $r$ 与 $k=4$ 时的 $\Pow(Y)$。}{Take a prime above two in \chref{complex}. Compare its Frobenius on the three CM points with the identity. Find $r$ and compute $\Pow(Y)$ for $k=4$.}}{\bi{该理想类阶为三，故 $r=3-1=2$，$\Pow(Y)=4(3+2/2)=16$。在 $\delta\le1/4$ 时每个允许的 $Z$ 都满足 $\Pow(Z)>12$。}{The class has order three, so $r=3-1=2$ and $\Pow(Y)=4(3+2/2)=16$. For $\delta\le1/4$ every admissible $Z$ satisfies $\Pow(Z)>12$.}}
+\task{minpos}{\bi{若 $n>1$ 的最小素因子为 $\ell$，求正则作用的最小非零秩距离，并改进 $kn\ge11$ 这一充分条件。}{If the smallest prime factor of $n>1$ is $\ell$, find the minimum nonzero rank distance in the regular action and refine the sufficient bound $kn\ge11$.}}{\bi{由 Lagrange 定理和 Cauchy 定理，非单位元的最小阶为 $\ell$。故最小距离为 $n(1-1/\ell)$。只需 $kn(1-1/\ell)\ge6$，奇数阶时 $kn\ge9$ 即可。}{By the theorems of Lagrange and Cauchy the smallest nontrivial order is $\ell$. The minimum distance is $n(1-1/\ell)$. It suffices that $kn(1-1/\ell)\ge6$, hence $kn\ge9$ works for odd order.}}
+\task{prodtest}{\bi{设 $H\le\prod_i\Gamma_i$，各群有限，$H_i$ 为第 $i$ 个投影。何时逐分量判定成员关系总是正确？}{Let $H\le\prod_i\Gamma_i$ be a subgroup of a finite product of finite groups, with $H_i$ its $i$th projection. When does componentwise testing always detect membership?}}{\bi{检验接受的集合为 $\prod_i H_i$，包含 $H$。故充要条件是 $H=\prod_i H_i$，等价于 $|H|=\prod_i|H_i|$。}{The accepted set $\prod_i H_i$ contains $H$. Thus the necessary and sufficient condition is $H=\prod_i H_i$, equivalently $|H|=\prod_i|H_i|$.}}

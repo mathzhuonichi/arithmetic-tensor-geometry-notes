@@ -1,0 +1,189 @@
+\ch{gauss}{格点计数与二次 Gauss 和}{Lattice points and quadratic Gauss sums}
+
+\bi{\chref{qr}中，循环矩阵 $C$ 的平方在零和子空间上是数乘 $p^\ast=(-1)^{(p-1)/2}p$。若将循环矩阵同时对角化，这句话应当化为某个数的平方等于 $p^\ast$。这个数正是二次 Gauss 和。我们将算出它，并把所得的互反律证明与一个只涉及整数大小次序的证明作比较。}{In \chref{qr} the square of the circulant $C$ acts on vectors of sum zero by the scalar $p^\ast=(-1)^{(p-1)/2}p$. In a simultaneous eigenbasis for the circulants, this should say that a certain number has square $p^\ast$. That number is a quadratic Gauss sum. We shall calculate it and compare the resulting proof of reciprocity with one that uses only the ordering of integers.}
+
+\sct{gausslemma}{Gauss 引理与平方剩余}{Gauss's lemma and quadratic residues}
+\bi{为什么 $11$ 是模 $7$ 的平方，$7$ 却不是模 $11$ 的平方？前半句由 $11\equiv 2^2\pmod7$ 可知，后半句看下表。}{Why is $11$ a square modulo $7$ while $7$ fails to be a square modulo $11$? The first assertion follows from $11\equiv 2^2\pmod7$ and the second from the table.}
+\[
+ \begin{array}{c|rrrrr}
+       x&1&2&3&4&5\\ \hline
+       x^2\bmod 11&1&4&9&5&3
+ \end{array}
+\]
+\bi{换成 $7,29$ 时两个方程都有解，因为 $29\equiv1\pmod7$ 且 $6^2\equiv7\pmod{29}$。换成 $3,5$ 则都无解。要比较两个平方表，可以各自只保留一半的非零剩余类。}{For $7,29$ both congruences are soluble, since $29\equiv1\pmod7$ and $6^2\equiv7\pmod{29}$. For $3,5$ neither is soluble. To compare the two tables of squares, we need keep only half the nonzero residues in each.}
+
+\bi{设 $p$ 为奇素数，$h_p=(p-1)/2$，$\chi_p(a)=\Leg{a}{p}$。回忆 \eq{euler} 的证明。模 $p$ 乘以非零类是单射，因而也是满射，所以非零类都有逆元。由 $x^2-y^2=(x-y)(x+y)$，非零平方恰有两个平方根。它们组成的平方子群在 $\F_p^\times$ 中指数为二，$\chi_p$ 在这个子群上为 $1$，在另一个陪集上为 $-1$，并规定 $\chi_p(0)=0$。}{Let $p$ be an odd prime and put $h_p=(p-1)/2$ and $\chi_p(a)=\Leg{a}{p}$. Recall the argument for \eq{euler}. Multiplication by a nonzero class modulo $p$ is injective, hence surjective, so every such class is invertible. The factorization $x^2-y^2=(x-y)(x+y)$ shows that a nonzero square has exactly two roots. The squares form a subgroup of index two in $\F_p^\times$. The character $\chi_p$ is $1$ on that subgroup and $-1$ on its other coset, with $\chi_p(0)=0$.}
+
+\bi{例如模 $7$ 的非零平方为 $1,2,4$，乘以 $3$ 恰好得到另一个陪集。若模数改为 $15$，则 $3\cdot1=3\cdot6$，并且 $x^2=1$ 有 $1,4,11,14$ 四个解，分别对应模 $3$ 与模 $5$ 两处独立的符号选择。}{Modulo $7$ the nonzero squares $1,2,4$ are carried onto the other coset by multiplication by $3$. For contrast, modulo $15$ we have $3\cdot1=3\cdot6$ and $x^2=1$ has four solutions $1,4,11,14$, from the independent signs modulo $3$ and $5$.}
+
+\lemma{gausslemma}{Gauss 引理}{Gauss's lemma}
+\bi{设 $p\nmid a$。对 $1\le i\le h_p$，唯一地写成}{Suppose $p\nmid a$. For $1\le i\le h_p$ write uniquely}
+\[
+      ai\equiv s_i t_i\pmod p,\qquad s_i\in\{1,-1\},
+                    \qquad 1\le t_i\le h_p.
+\]
+\bi{则 $i\mapsto t_i$ 是置换，且 $\chi_p(a)=(-1)^N$，其中 $N=\#\{i:s_i=-1\}$。}{Then $i\mapsto t_i$ is a permutation and $\chi_p(a)=(-1)^N$, where $N=\#\{i:s_i=-1\}$.}
+\begin{pf}
+\bi{若 $t_i=t_j$，则 $i\equiv\pm j\pmod p$。因 $2\le i+j\le p-1$，故只能有 $i=j$。将各式相乘，}{If $t_i=t_j$ then $i\equiv\pm j\pmod p$. Since $2\le i+j\le p-1$, this forces $i=j$. Multiplying the congruences gives}
+\[
+        a^{h_p}h_p!\equiv\Big(\prod_i s_i\Big)h_p!\pmod p .
+\]
+\bi{约去 $h_p!$ 并用 \eq{euler} 即得。若用其他代表来表示 $\F_p^\times/\{\pm1\}$ 的各个陪集，只需约去那些代表的乘积。}{Cancel $h_p!$ and apply \eq{euler}. For any other choice of representatives of $\F_p^\times/\{\pm1\}$, we would simply cancel their product.}
+\end{pf}
+
+\bi{取 $p=11,a=7$。下表的末行有三个负号，所以 $\chi_{11}(7)=-1$。}{For $p=11,a=7$ the bottom row has three negative entries, giving $\chi_{11}(7)=-1$.}
+\[
+ \begin{array}{c|rrrrr}
+ i&1&2&3&4&5\\ \hline
+ 7i\bmod 11&7&3&10&6&2\\
+ s_it_i&-4&3&-1&-5&2
+ \end{array}
+\]
+
+\para{第二补充律的计数证明}{Counting proof of the second supplementary law}
+\bi{取 $a=2$。因为 $2i\le p-1$，负号恰在 $i>p/4$ 时出现。因此 $N=h_p-\lfloor p/4\rfloor$。写 $p=8k+r$，比较两行整数的奇偶性，}{For $a=2$ we have $2i\le p-1$, so a negative sign occurs precisely when $i>p/4$. Thus $N=h_p-\lfloor p/4\rfloor$. Write $p=8k+r$ and compare parities in the two rows}
+\[
+ \begin{array}{c|cccc}
+ r&1&3&5&7\\ \hline
+ N &2k&2k+1&2k+1&2k+2\\
+ (r^2-1)/8&0&1&3&6
+ \end{array}
+\]
+\bi{注意 $(p^2-1)/8=8k^2+2kr+(r^2-1)/8$，便又得到 \rref{supplement}。连同 \eq{euler} 中 $-1$ 的补充律，有}{Since $(p^2-1)/8=8k^2+2kr+(r^2-1)/8$, this proves \rref{supplement} again. With the supplementary law for $-1$ in \eq{euler} we have}
+\begin{equation}\label{eq:suppl}
+        \chi_p(-1)=(-1)^{(p-1)/2},\qquad
+        \chi_p(2)=(-1)^{(p^2-1)/8}.
+\end{equation}
+\bi{这两个指数将同时出现在\chref{hilbert}的二进公式中。}{Both exponents will occur in the dyadic formula of \chref{hilbert}.}
+
+\sct{eisenstein}{Eisenstein 取整和与矩形内的格点}{Eisenstein's floor sums and lattice points in a rectangle}
+\lemma{eisenstein}{Eisenstein 引理}{Eisenstein's lemma}
+\bi{若 $q$ 是与 $p$ 互素的正奇数，则}{If $q$ is a positive odd integer prime to $p$, then}
+\begin{equation}\label{eq:floorchar}
+    \chi_p(q)=(-1)^{M_{p,q}},\qquad
+    M_{p,q}=\sum_{i=1}^{h_p}\left\lfloor\frac{qi}{p}\right\rfloor .
+\end{equation}
+\begin{pf}
+\bi{取 $a=q$，写 $qi=pm_i+r_i$，其中 $1\le r_i<p$。按 \rref{gausslemma} 的记号，$r_i=t_i$ 或 $r_i=p-t_i$。后一种情形 $r_i-t_i$ 为奇数，故}{Put $a=q$ and write $qi=pm_i+r_i$ with $1\le r_i<p$. In the notation of \rref{gausslemma} we have $r_i=t_i$ or $r_i=p-t_i$. In the latter case $r_i-t_i$ is odd. Hence}
+\[
+       \sum_i r_i\equiv \sum_i t_i+N=\sum_i i+N\pmod2 .
+\]
+\bi{将除法等式求和，由 $p,q$ 都是奇数，得到 $\sum i\equiv M_{p,q}+\sum i+N\pmod2$。}{Sum the division identities. As $p,q$ are odd, $\sum i\equiv M_{p,q}+\sum i+N\pmod2$.}
+\end{pf}
+
+\bi{这只是同奇偶。例如 $M_{7,11}=1+3+4=8$，而 $N=2$。若 $p=3,q=2$，则取整和为零，唯一的剩余却超过半模数。}{The counts themselves can differ. For example $M_{7,11}=1+3+4=8$, while $N=2$. For $p=3,q=2$ even parity fails. The floor sum is zero but the only residue exceeds half the modulus.}
+
+\prop{rectangleqr}{互反律的格点恒等式}{The lattice-point identity for reciprocity}
+\bi{不同奇素数 $p,q$ 满足}{For distinct odd primes $p,q$,}
+\[
+                 M_{p,q}+M_{q,p}=h_p h_q .
+\]
+\begin{pf}
+\bi{考察矩形 $1\le i\le h_p,\ 1\le j\le h_q$ 里的格点。直线 $py=qx$ 不经过其中任何一点，否则 $p\mid i$。固定 $i$，直线下方恰有 $\lfloor qi/p\rfloor$ 个点，因为 $qi/p<q/2<h_q+1$。同理，固定 $j$ 时直线上方恰有 $\lfloor pj/q\rfloor$ 个点。两边的点合起来就是整个矩形的格点。}{Take the lattice points of the rectangle $1\le i\le h_p,\ 1\le j\le h_q$. None lies on $py=qx$, since that would imply $p\mid i$. In column $i$ exactly $\lfloor qi/p\rfloor$ lie below the line, as $qi/p<q/2<h_q+1$. Similarly row $j$ has $\lfloor pj/q\rfloor$ points above it. These two counts exhaust the rectangle.}
+\end{pf}
+\bi{以此式两边为 $-1$ 的指数，\eq{floorchar} 就给出 \rref{QR}。参见 \citeppr{reed}{11}{Reed College, Lecture 8, \S7}。}{Raising $-1$ to both sides and using \eq{floorchar} proves \rref{QR}. See \citeppr{reed}{11}{Reed College, Lecture 8, \S7}.}
+
+\begin{diagram}{直线下方按列计数，上方按行计数。两种符号分别由两边点数的奇偶性决定。}{Count by columns below the line and by rows above it. The parities on the two sides give the two signs.}
+\foreach \qq/\shift in {11/0,13/5.6}{
+ \begin{scope}[xshift=\shift cm,x=.63cm,y=.48cm]
+  \pgfmathtruncatemacro{\hh}{(\qq-1)/2}
+  \draw[slate,->](0,0)--(4.15,0) node[right]{$i$};
+  \draw[slate,->](0,0)--(0,\hh+1.04) node[above]{$j$};
+  \draw[ink!28,dashed](.54,.5)rectangle(3.5,\hh+.5);
+  \draw[brick,thick](0,0)--(3.5,\hh+.5);
+  \foreach \i in {1,...,3}{
+    \node[below] at(\i,0){$\i$};
+    \foreach \j in {1,...,\hh}{
+     \ifnum\numexpr7*\j\relax<\numexpr\qq*\i\relax
+     \fill[sea](\i,\j)circle(2pt);
+     \else \draw[sea,fill=white,line width=.7pt](\i,\j)circle(1.9pt);\fi}}
+  \foreach \j in {1,...,\hh} \node[left] at(0,\j){$\j$};
+  \node at(2,-1.44){$p=7,\ q=\qq$};
+ \end{scope}}
+\end{diagram}
+\bi{左图中实心点按列计数为 $1,3,4$，空心点由下至上按行计数为 $0,1,1,2,3$。于是 $M_{7,11}=8,\ M_{11,7}=7$，这两个数之和为 $15$。右图的总数为 $18$，因而两边同奇偶。}{On the left the filled points give $1,3,4$ by columns and the open points give $0,1,1,2,3$ by rows from the bottom up. Thus $M_{7,11}=8,\ M_{11,7}=7$, with sum $15$. On the right the total is $18$, so the two counts have the same parity.}
+
+\sct{gausssum}{Paley 矩阵的特征值与二次 Gauss 和}{Eigenvalues of the Paley matrix and quadratic Gauss sums}
+\bi{要在特征 $q$ 中按 \sectref{fourier} 的办法将模 $p$ 的卷积对角化，需要 $p$ 次单位根。素域未必够用。例如在 $\F_5$ 中，$\zeta^3=1$ 和 $\zeta^4=1$ 迫使 $\zeta=1$。我们在商环}{To diagonalize convolution modulo $p$ in characteristic $q$ as in \sectref{fourier}, we need $p$th roots of unity. The prime field need not suffice. In $\F_5$, for instance, $\zeta^3=1$ and $\zeta^4=1$ force $\zeta=1$. Work in the quotient ring}
+\[
+       R=\F_q[X]/(1+X+\cdots+X^{p-1}),\qquad
+       \zeta=X\bmod(1+X+\cdots+X^{p-1})
+\]
+\bi{中计算。因除式首一，每个元素都有次数小于 $p-1$ 的唯一代表，特别地 $\F_q\hookrightarrow R$。由定义关系及其与 $\zeta-1$ 的乘积得}{Since the divisor is monic, every class has a unique representative of degree less than $p-1$. In particular $\F_q\hookrightarrow R$. The defining relation and its product with $\zeta-1$ give}
+\[
+          \sum_{x=0}^{p-1}\zeta^x=0,\qquad \zeta^p=1 .
+\]
+\bi{这个环可能有零因子。下面每次约分都要检查被约去的元是否可逆。}{The ring may have zero divisors. We shall check invertibility whenever we cancel a factor.}
+
+\defin{gausssum}{二次 Gauss 和}{Quadratic Gauss sum}
+\bi{对 $t\in\F_p$，令}{For $t\in\F_p$ put}
+\[
+         G(t)=\sum_{x\in\F_p}\chi_p(x)\zeta^{tx},\qquad g=G(1).
+\]
+\bi{记 $F=(\zeta^{tx})_{t,x\in\F_p}$，把 $\chi_p$ 看成列向量。}{Write $F=(\zeta^{tx})_{t,x\in\F_p}$ and regard $\chi_p$ as a column vector.}
+
+\prop{gausssquare}{Gauss 和的平方}{The square of the Gauss sum}
+\bi{在 $R$ 中有 $F\chi_p=g\chi_p$ 及 $g^2=p^\ast$。特别地 $g$ 是单位。}{In $R$ we have $F\chi_p=g\chi_p$ and $g^2=p^\ast$. In particular, $g$ is a unit.}
+\begin{pf}
+\bi{平方与非平方各占非零元的一半，故 $G(0)=0$。若 $t\ne0$，代入 $u=tx$ 得}{Half of the nonzero elements are squares, so $G(0)=0$. For $t\ne0$ substitute $u=tx$ to get}
+\[
+          G(t)=\sum_u\chi_p(t^{-1}u)\zeta^u=\chi_p(t)g.
+\]
+\bi{再计算 Fourier 变换的平方。}{Now square the Fourier transform.}
+\[
+       (F^2)_{s,x}=\sum_t\zeta^{t(s+x)}
+         =\begin{cases}
+              p & s+x=0,\\
+              0 & s+x\ne0.
+           \end{cases}
+\]
+\bi{第二行中 $t(s+x)$ 取遍所有剩余类，因而无需除以 $\zeta^{s+x}-1$。所以 $F^2$ 是反射 $x\mapsto-x$ 对应矩阵的 $p$ 倍。取 $F^2\chi_p=g^2\chi_p$ 在 $s=1$ 处的分量，得到}{In the second line $t(s+x)$ runs over all residues, so no division by $\zeta^{s+x}-1$ is needed. Thus $F^2$ is $p$ times the permutation matrix of the reflection $x\mapsto-x$. Evaluate $F^2\chi_p=g^2\chi_p$ at $s=1$ to obtain}
+\[
+       g^2=p\chi_p(-1)=p^\ast,\qquad
+       g^{-1}=g/p^\ast ,
+\]
+\bi{其中 $p^\ast$ 非零且属于素域。}{since $p^\ast$ is a nonzero element of the prime field.}
+\end{pf}
+
+\bi{还可直接看出这个计算和 \eq{Csquare} 的关系。令 $f_t$ 的第 $i$ 个分量为 $\zeta^{-ti}$。对 $C=(\chi_p(i-j))$ 作代换 $x=i-j$，得}{We can now see the precise link with \eq{Csquare}. Let $f_t$ have $i$th coordinate $\zeta^{-ti}$. For $C=(\chi_p(i-j))$ the substitution $x=i-j$ gives}
+\[
+ (Cf_t)_i=\sum_j\chi_p(i-j)\zeta^{-tj}
+        =\zeta^{-ti}G(t).
+\]
+\bi{上面的反演公式保证 $f_t$ 构成 $R$ 上的一组基。常向量的特征值为零，其余为 $\chi_p(t)g$。因此 $C$ 在零和子空间上的平方正是 $p^\ast I$。}{The inversion formula above makes the $f_t$ a basis over $R$. The constant vector has eigenvalue zero. The others have eigenvalues $\chi_p(t)g$. Thus the square of $C$ on the subspace of sum zero is precisely $p^\ast I$.}
+
+\para{复数域上的计算}{The calculation over the complex numbers}
+\bi{改取复本原 $p$ 次单位根 $\zeta$，记 $\tau=\sum_x\chi_p(x)\zeta^x$。换 $x$ 为 $-x$ 得 $\overline\tau=\chi_p(-1)\tau$。在双重和里把两个指标写成 $tb,b$，因 $b=0$ 的项为零，得到}{Instead take a primitive complex $p$th root $\zeta$ and write $\tau=\sum_x\chi_p(x)\zeta^x$. Replacing $x$ by $-x$ gives $\overline\tau=\chi_p(-1)\tau$. In the double sum write the indices as $tb,b$. The terms with $b=0$ vanish, so}
+\[
+  \tau\overline\tau
+      =\sum_t\chi_p(t)\sum_{b\in\F_p^\times}\zeta^{(t-1)b}
+      =(p-1)-\sum_{t\ne1}\chi_p(t)=p.
+\]
+\bi{这就独立地算出 $\tau^2=p^\ast$。因 $1+X+\cdots+X^{p-1}$ 经代换 $X=Y+1$ 后满足素数 $p$ 的 Eisenstein 判据，它是 $\zeta$ 的极小多项式。所以 $\Z[\zeta]/q\Z[\zeta]$ 正是本节所用的 $R$。}{This gives a second calculation of $\tau^2=p^\ast$. After the substitution $X=Y+1$ the polynomial $1+X+\cdots+X^{p-1}$ satisfies Eisenstein's criterion at $p$. It is therefore the minimal polynomial of $\zeta$, so $\Z[\zeta]/q\Z[\zeta]$ is exactly the ring $R$ of this section.}
+
+
+\sct{gaussfrob}{Gauss 和上的 Frobenius}{Frobenius on Gauss sums}
+\bi{交换环 $R$ 的特征为 $q$，故 $(u+v)^q=u^q+v^q$。Frobenius 固定所有系数 $\chi_p(x)$，将 $\zeta$ 送到 $\zeta^q$。于是}{The commutative ring $R$ has characteristic $q$, so $(u+v)^q=u^q+v^q$. Frobenius fixes every coefficient $\chi_p(x)$ and sends $\zeta$ to $\zeta^q$. Hence}
+\[
+        g^q=\sum_x\chi_p(x)\zeta^{qx}=G(q)=\chi_p(q)g .
+\]
+\bi{由 \rref{gausssquare} 可约去 $g$。再在素域中应用 Euler 判别法，}{By \rref{gausssquare} we can cancel $g$. Euler's criterion in the prime field now gives}
+\[
+   \chi_p(q)=g^{q-1}=(p^\ast)^{h_q}
+       =\chi_q(p^\ast)=(-1)^{h_ph_q}\chi_q(p).
+\]
+\bi{由于 $q$ 是奇素数，两个符号在 $R$ 中相等就在整数中相等。这给出 \rref{QR} 的又一证明。在有限扩域内的版本见 \citeppr{finiteqr}{3}{\textit{Quadratic Reciprocity Law in Finite Fields}}。这里一次处理了分圆多项式的全部不可约因子。}{Since $q$ is odd, equality of the two signs in $R$ implies equality in the integers. This proves \rref{QR} again. For a version over a finite extension field see \citeppr{finiteqr}{3}{\textit{Quadratic Reciprocity Law in Finite Fields}}. Our calculation treats all factors of the cyclotomic polynomial at once.}
+
+\exmp{thirdroot}{三次单位根}{Cube roots of unity}
+\bi{取 $p=3,q=5$。因 $\zeta^2=-1-\zeta$，}{Take $p=3,q=5$. Since $\zeta^2=-1-\zeta$,}
+\[
+     g=\zeta-\zeta^2=1+2\zeta,\qquad
+     g^2=1+4\zeta+4\zeta^2=-3 .
+\]
+\bi{因而 $g^4=9=-1$ 于 $\F_5$。五次幂交换 $\zeta$ 与 $\zeta^2$，所以 $g^5=-g$，从而 $\chi_3(5)=-1$。又 $\chi_5(3)=-1$，互反律中的乘积等于 $1$。}{Thus $g^4=9=-1$ in $\F_5$. Taking fifth powers interchanges $\zeta$ and $\zeta^2$, so $g^5=-g$ and $\chi_3(5)=-1$. Also $\chi_5(3)=-1$, and the product in reciprocity is $1$.}
+
+\bi{在 $F^2$ 的计算中，两次变换的中间指标按同一个规则排列。若第二次变换前将指标任意重排，复合就成为 $FPF$，反射公式一般不再成立。下一章研究在改变各点基的过程中，置换符号究竟能保留多少。}{In the calculation of $F^2$ the intermediate indices are ordered in the same way in both transforms. An intervening permutation would give $FPF$, for which the reflection formula usually fails. The next chapter asks how much of a permutation sign survives independent changes of basis.}
+
+\exercises{gauss}
+\task{floorodd}{\bi{对任意与 $p$ 互素的正整数 $a$，求 $M_{p,a}-N$ 模 $2$ 的值，并由此重证第二补充律。}{For any positive integer $a$ prime to $p$ compute $M_{p,a}-N$ modulo $2$ and deduce the second supplementary law.}}{\bi{令 $S=h_p(h_p+1)/2$。将除法等式相加，得 $aS\equiv M_{p,a}+S+N\pmod2$。于是 $M_{p,a}-N\equiv(a-1)S\pmod2$。取 $a=2$ 时取整和为零，故 $N\equiv S=(p^2-1)/8\pmod2$。用 \rref{gausslemma} 即得。}{Let $S=h_p(h_p+1)/2$. Summing the division identities gives $aS\equiv M_{p,a}+S+N\pmod2$. Hence $M_{p,a}-N\equiv(a-1)S\pmod2$. For $a=2$ the floor sum vanishes, so $N\equiv S=(p^2-1)/8\pmod2$. Apply \rref{gausslemma}.}}
+\task{gausscorr}{\bi{在整数中计算 $C(s)=\sum_x\chi_p(x)\chi_p(x+s)$，再在 $R$ 中求 $\sum_s C(s)\zeta^s$。}{Evaluate $C(s)=\sum_x\chi_p(x)\chi_p(x+s)$ in the integers and $\sum_s C(s)\zeta^s$ in $R$.}}{\bi{$C(0)=p-1$。当 $s\ne0$ 时，略去 $x=-s$。代换 $t=x/(x+s)$ 的逆为 $x=st/(1-t)$，故 $C(s)=\sum_{t\ne1}\chi_p(t)=-1$。于是所求和为 $p$。换元 $y=x+s$ 还得到 $G(1)G(-1)=\chi_p(-1)g^2$，与 \rref{gausssquare} 一致。}{We have $C(0)=p-1$. For $s\ne0$ omit $x=-s$. The inverse of $t=x/(x+s)$ is $x=st/(1-t)$, so $C(s)=\sum_{t\ne1}\chi_p(t)=-1$. The transform is therefore $p$. The substitution $y=x+s$ also gives $G(1)G(-1)=\chi_p(-1)g^2$, in agreement with \rref{gausssquare}.}}
