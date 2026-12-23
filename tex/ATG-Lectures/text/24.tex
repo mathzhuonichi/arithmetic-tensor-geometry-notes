@@ -15,9 +15,13 @@
  U_{ijkl}=\sum_{a=1}^r A_a(i,j)B_a(k,l),\qquad
  V_{ijkl}=\sum_{b=1}^s C_b(i,l)D_b(j,k).
 \end{equation}
-\bi{$r,s\ge1$ 分别是 $U,V$ 沿 $ij\mid kl$ 和 $il\mid jk$ 的平坦秩上界。允许某一项为零。对和 $Z$ 规定如下的近似条件。}{The integers $r,s\ge1$ bound the flattening ranks of $U,V$ across $ij\mid kl$ and $il\mid jk$, respectively. Either summand may vanish. We impose the following approximation conditions on the sum $Z$.}
+\bi{这里 $r,s\ge1$，允许某一项为零。由 \eq{parts}，}{Here $r,s\ge1$ and either summand may vanish. By \eq{parts},}
+\[
+ \rk U_{ij\mid kl}\le r,\qquad \rk V_{il\mid jk}\le s.
+\]
+\bi{对和 $Z$ 规定如下的近似条件。}{We impose the following approximation conditions on the sum $Z$.}
 \begin{equation}\label{eq:tol}
-    Y=Z+L+G,\qquad 2Z,\ G/4\ \bi{\text{整}}{\text{integral}},\qquad
+    Y=Z+L+G,\qquad 2Z_i,\ G_i/4\in\Z\ \ (\forall i),\qquad
     \fn L\le d/16.
 \end{equation}
 \bi{$Y$ 恰有 $d^2$ 个一，故相对误差至多 $1/16$。若对所有充分大的 $n$ 都能做到 $\log r\le\rho n+o(n)$，$\log s\le\sigma n+o(n)$，称非负实数对 $(\rho,\sigma)$ 可行。}{There are $d^2$ ones in $Y$, so the relative error is at most $1/16$. Call a nonnegative pair $(\rho,\sigma)$ feasible if for every sufficiently large $n$ we can arrange $\log r\le\rho n+o(n)$ and $\log s\le\sigma n+o(n)$.}
@@ -113,12 +117,21 @@
 \sct{modes}{外代数中的生成函数}{Generating functions in the exterior algebra}
 \bi{在端点 $(2,0)$ 取 $U=Y,V=0$，另一端交换两者。为得到圆弧的其余部分，回忆 \eq{car} 的两个乘积。若把外乘与内乘写成矩阵，两个乘积中间求和的指标就给出两种配对。现在要使一个中间空间变小，同时容许另一个变大。我们采用 \citeppr{eu}{16}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}，定理 4.1} 的构造。}{For the endpoint $(2,0)$ take $U=Y,V=0$ and interchange the two summands at the other endpoint. To reach the rest of the arc, consider the two products in \eq{car}. Writing exterior multiplication and contraction as matrices, we obtain the two pairings by summing over the middle index in each product. We want to shrink one intermediate space while allowing the other to grow. The construction is from \citeppr{eu}{16}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 4.1}.}
 
-\bi{取以 $e_0,e_1,\ldots$ 为生成元的整数外代数。将按递增次序写成的基向量 $e_I$ 称为一个状态，$I$ 是非负整数的有限子集，包括空集。给状态赋予能量}{Work in the exterior algebra over $\Z$ on generators $e_0,e_1,\ldots$. A basis vector $e_I$ in increasing order will be called a state. Here $I$ ranges over all finite subsets of the nonnegative integers, including the empty set. Give a state the energy}
+\bi{取以 $e_0,e_1,\ldots$ 为生成元的整数外代数。对有限集 $I=\{i_1<\dots<i_m\}\subseteq\Z_{\ge0}$，称基向量 $e_I=e_{i_1}\wedge\cdots\wedge e_{i_m}$ 为状态，约定 $e_\varnothing=1$。令}{Work in the exterior algebra over $\Z$ on generators $e_0,e_1,\ldots$. For each finite $I=\{i_1<\dots<i_m\}\subseteq\Z_{\ge0}$ call the basis vector $e_I=e_{i_1}\wedge\cdots\wedge e_{i_m}$ a state, with $e_\varnothing=1$. Define the energy and state count by}
 \[
                 h(I)=\sum_{i\in I}(i+\tfrac12),\qquad
                 D(H)=\#\{I:h(I)\le H\}.
 \]
-\bi{令 $c_i$ 表示在左边乘 $e_i$，$a_i$ 表示带符号地删去 $e_i$。由 \rref{car}，}{Let $c_i$ be left multiplication by $e_i$ and let $a_i$ be signed deletion of $e_i$. By \rref{car},}
+\bi{外乘与内乘在基上定义为}{Define exterior multiplication and contraction on the basis by}
+\[
+ c_i e_I=e_i\wedge e_I,\qquad
+ a_i e_I=
+ \begin{cases}
+ (-1)^{k-1}e_{I\setminus\{i\}},&i=i_k,\\
+ 0,&i\notin I.
+ \end{cases}
+\]
+\bi{由 \rref{car}，}{By \rref{car},}
 \[
             a_i c_j+c_j a_i=\I_{i=j}\id,\quad
             c_ic_j+c_jc_i=a_ia_j+a_ja_i=0.
@@ -214,7 +227,7 @@ $[z^{-p-1-L+a}]F_I$&$-p-h'+a$&$E+H-p$\\
 \[
                       (BB\topm)_{ij}=\binom{i+j}{i}.
 \]
-\bi{固定 $m$，将 $\det B_{I,R}$ 按能量不超过 $H$ 的 $m$ 元子集排列成矩阵 $B^{[m]}$。下三角性表明，子式若非零，$R$ 的递增序列必逐项不超过 $I$ 的递增序列。因此 $h(R)\le h(I)$，Cauchy--Binet 展开中没有非零项因能量截断而遗漏。除去行的符号，$C$ 的这一块就是 $B^{[m]}(B^{[m]})\topm$。}{Fix $m$. Form the matrix $B^{[m]}$ of minors $\det B_{I,R}$ on $m$-element subsets of energy at most $H$. Lower triangularity implies that a nonzero minor requires the increasing list of $R$ to be bounded term by term by that of $I$. Thus $h(R)\le h(I)$, so the energy cutoff drops no nonzero term of the Cauchy--Binet expansion. Up to row signs this block of $C$ is $B^{[m]}(B^{[m]})\topm$.}
+\bi{固定 $m$，令 $\mathcal I_m=\{I:|I|=m,\ h(I)\le H\}$，$B^{[m]}=(\det B_{I,R})_{I,R\in\mathcal I_m}$。下三角性表明，子式若非零，$R$ 的递增序列必逐项不超过 $I$ 的递增序列。因此 $h(R)\le h(I)$，Cauchy--Binet 展开中没有非零项因能量截断而遗漏。除去行的符号，$C$ 的这一块就是 $B^{[m]}(B^{[m]})\topm$。}{Fix $m$. Let $\mathcal I_m=\{I:|I|=m,\ h(I)\le H\}$ and $B^{[m]}=(\det B_{I,R})_{I,R\in\mathcal I_m}$. Lower triangularity implies that a nonzero minor requires the increasing list of $R$ to be bounded term by term by that of $I$. Thus $h(R)\le h(I)$, so the energy cutoff drops no nonzero term of the Cauchy--Binet expansion. Up to row signs this block of $C$ is $B^{[m]}(B^{[m]})\topm$.}
 \bi{按字典序排列，$B^{[m]}$ 是对角线全为一的下三角矩阵。因此 $C^{-1}$ 为整数矩阵。把它作用在 $I$ 指标上，不改变任一分解的项数，就得到 $\I_{I=J}\I_{\alpha=\beta}$。}{In lexicographic order $B^{[m]}$ is unit lower triangular. Hence $C^{-1}$ is integral. Applying it at the $I$ index gives $\I_{I=J}\I_{\alpha=\beta}$ without increasing either number of terms.}
 \end{pf}
 

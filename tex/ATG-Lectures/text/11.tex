@@ -17,10 +17,14 @@
 \[
       0<1/\D(S)\le t_\varphi\le1/\min_{P\in\mathcal I}\D(P).
 \]
-\bi{由两点项可知，将各端点映至 $\log\varphi$ 确定的度量商，所得映射的 Lipschitz 常数至多为 $t_\varphi$。定义还同时考虑了所有较大的共享子集。}{The two-site terms show that the map taking each terminal to its image in the metric quotient of $\log\varphi$ has Lipschitz constant at most $t_\varphi$. The definition takes account of larger sets of readers as well.}
+\bi{取 $P=\{x,y\}$ 即得度量商映射的 Lipschitz 估计}{Taking $P=\{x,y\}$ gives the Lipschitz bound for the map to the metric quotient,}
+\[
+ d_\varphi(x,y):=\log\varphi(D_{xy}(2))\le t_\varphi\nr{x-y}\qquad(x\ne y).
+\]
+\bi{定义还同时考虑了所有较大的共享子集。}{The definition takes account of larger sets of readers as well.}
 
 \exmp{line013}{三个共线端点}{Three collinear terminals}
-\bi{仍取 $A=0,B=1,C=3$。记 $r_A,r_C$ 为以相应坐标作行指标的平坦秩。由 \rref{cut}，}{Return to $A=0,B=1,C=3$. Let $r_A,r_C$ be the flattening ranks using the indicated coordinate for rows. By \rref{cut},}
+\bi{仍取 $A=0,B=1,C=3$。记 $r_A(T)=r_T(\{A\})$，$r_C(T)=r_T(\{C\})$。由 \rref{cut}，}{Return to $A=0,B=1,C=3$. Put $r_A(T)=r_T(\{A\})$ and $r_C(T)=r_T(\{C\})$. By \rref{cut},}
 \begin{ctable}{cccc}
 \toprule
 $P$ & $\D(P)$ & $\log r_A(D_P(2))$ & $\log r_C(D_P(2))$\\
@@ -41,7 +45,7 @@ $ABC$ & 3 & 1 & 1\\
 \bi{则称非负实数 $c$ 是 $U$ 的端点谱上界。约定 $\log\varphi(0)=-\infty$。}{with the convention $\log\varphi(0)=-\infty$.}
 
 \prop{terminalcalc}{端点谱上界的运算}{Calculus of spectral bounds}
-\bi{$D_P(q)$ 有端点谱上界 $\D(P)\log q$。限制保持上界，张量积的上界可相加。若同型张量 $U_1,\ldots,U_l$ 的非平凡因子只在 $P$ 上，各自有上界 $c_i$，则其普通和有上界}{A spectral bound for $D_P(q)$ is $\D(P)\log q$. Restriction preserves a bound, and bounds add under tensor product. If tensors $U_1,\ldots,U_l$ of the same format have nontrivial factors only on $P$ and bounds $c_i$ respectively, their ordinary sum has bound}
+\bi{$D_P(q)$ 有端点谱上界 $\D(P)\log q$。限制保持上界，张量积的上界可相加。若 $U_1,\ldots,U_l\in\bt_{x\in P}V_x$，且 $U_i$ 有上界 $c_i$，则其普通和有上界}{A spectral bound for $D_P(q)$ is $\D(P)\log q$. Restriction preserves a bound, and bounds add under tensor product. If $U_1,\ldots,U_l\in\bt_{x\in P}V_x$ have bounds $c_i$ respectively, their ordinary sum has bound}
 \[
                        \max_i c_i+\D(P)\log l .
 \]
@@ -89,9 +93,9 @@ $ABC$ & 3 & 1 & 1\\
 
 \sct{hptheorem}{共享指标乘积的高精度下界}{A high-precision bound for products of shared labels}
 \thm{terminalhp}{固定端点上的高精度比较}{High-precision comparison at fixed terminals}
-\bi{设 $S\subset\R^k$ 为固定的有限端点集，所在维数有模谱平坦空间。设 $Y_m$ 是 $S$ 上共享指标的张量积，$w_m=w(Y_m)=O(m)$。设同型的 $F$ 张量 $A_m$ 有端点谱上界 $c_m$。允许 $m$ 只遍历一个无界的正整数序列。}{Let $S\subset\R^k$ be a fixed finite set of terminals in a dimension admitting a modular flat. Suppose $Y_m$ is a product of shared labels on $S$ with $w_m=w(Y_m)=O(m)$. Let $A_m$ be an $F$-tensor of the same format with terminal bound $c_m$. The parameter $m$ may range over any unbounded sequence of positive integers.}
+\bi{设 $S\subset\R^k$ 为固定的有限端点集，所在维数有模谱平坦空间。设 $Y_m=\bt_\nu D_{P_{m,\nu}}(q_{m,\nu})$，其中 $\varnothing\ne P_{m,\nu}\subseteq S$，$w_m=w(Y_m)=O(m)$。设 $A_m$ 有端点谱上界 $c_m$，其中 $A_m,Y_m\in\bt_{x\in S}F^{\prod_{\nu:x\in P_{m,\nu}}q_{m,\nu}}$。允许 $m$ 只遍历一个无界的正整数序列。}{Let $S\subset\R^k$ be a fixed finite set of terminals in a dimension admitting a modular flat. Let $Y_m=\bt_\nu D_{P_{m,\nu}}(q_{m,\nu})$ with $\varnothing\ne P_{m,\nu}\subseteq S$ and $w_m=w(Y_m)=O(m)$. Let $A_m$ have terminal bound $c_m$, where $A_m,Y_m\in\bt_{x\in S}F^{\prod_{\nu:x\in P_{m,\nu}}q_{m,\nu}}$. The parameter $m$ may range over any unbounded sequence of positive integers.}
 
-\bi{若 $\mx{Y_m-A_m}\le2^{-\lambda_m m}$，$\lambda_m\to\infty$，则 $c_m\ge w_m-o(m)$。若对某个固定偶整数 $D\ge2$ 有}{If $\mx{Y_m-A_m}\le2^{-\lambda_m m}$ with $\lambda_m\to\infty$, then $c_m\ge w_m-o(m)$. If instead for a fixed even integer $D\ge2$ we have}
+\bi{若 $\mx{Y_m-A_m}\le2^{-\lambda_m m}$，$\lambda_m\to\infty$，则 $c_m\ge w_m-o(m)$。若对某个固定的 $D\in2\Z_{>0}$ 有}{If $\mx{Y_m-A_m}\le2^{-\lambda_m m}$ with $\lambda_m\to\infty$, then $c_m\ge w_m-o(m)$. If instead for some fixed $D\in2\Z_{>0}$ we have}
 \[
  \begin{aligned}
      Y_m&=A_m+P_m+N_m,\qquad \lambda_m\to\infty,\\
@@ -110,7 +114,7 @@ $ABC$ & 3 & 1 & 1\\
 \[
              c_m/m+\ell_m\D(S)\le w_m/m-\epsilon.
 \]
-\bi{在每个单点指标上只保留一个坐标，目标的其余因子不变。对 $A_m$ 和误差取同一坐标，谱上界、两种精度及分母条件均保持。合并共享点集相同的指标，记 $P$ 上合并后的维数的对数为 $a_{m,P}$，缺项记零。则}{Keep one coordinate of each singleton label, leaving the other target factors unchanged. Applying the same coordinate selection to $A_m$ and the errors preserves the spectral bound, both precisions and the denominator condition. Combine labels shared on the same subset. Let $a_{m,P}$ be the logarithmic dimension of the resulting label on $P$, taking zero for an absent one. Thus}
+\bi{在每个单点指标上只保留一个坐标，目标的其余因子不变。对 $A_m$ 和误差取同一坐标，谱上界、两种精度及分母条件均保持。合并共享点集相同的指标，令 $a_{m,P}=\sum_{\nu:P_{m,\nu}=P}\log q_{m,\nu}$，空和为零。则}{Keep one coordinate of each singleton label, leaving the other target factors unchanged. Applying the same coordinate selection to $A_m$ and the errors preserves the spectral bound, both precisions and the denominator condition. Combine labels shared on the same subset. Set $a_{m,P}=\sum_{\nu:P_{m,\nu}=P}\log q_{m,\nu}$, taking empty sums as zero. Thus}
 \[
        w_m=\sum_{P\in\mathcal I}a_{m,P}\D(P),\qquad
                \sum_P a_{m,P}\le w_m/\min_P\D(P)=O(m).

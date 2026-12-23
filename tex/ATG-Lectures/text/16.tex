@@ -24,7 +24,11 @@
 \bi{平面上三个互成 $120^\circ$ 的单位向量，其 Gram 矩阵对角元为一，非对角元为 $-1/2$，秩只有二。\rref{normfixed} 用随机符号把这种构造推广到高维。下面求出这一方法能达到的最优指数。}{Three unit vectors at mutual angles of $120^\circ$ in the plane give a Gram matrix of rank two, with ones on the diagonal and $-1/2$ elsewhere. \rref{normfixed} used random signs to produce examples in high dimension. We now determine the sharp exponent.}
 
 \prop{approxrank}{单位矩阵的近似秩}{Approximate rank of the identity}
-\bi{固定 $\gamma>0$，令 $r_N$ 为满足 $\mx{A-I_{2^N}}\le2^{-\gamma N}$ 的实矩阵的最小秩，或满足同样条件的复矩阵的最小秩。两种情形都有}{Fix $\gamma>0$ and let $r_N$ be the minimum rank of a real matrix satisfying $\mx{A-I_{2^N}}\le2^{-\gamma N}$, or the corresponding minimum over complex matrices. In either case}
+\bi{固定 $\gamma>0$，取 $F=\R$ 或 $\C$。令}{Fix $\gamma>0$, take $F=\R$ or $\C$, and put}
+\[
+ r_N=\min\{\rk A:A\in F^{2^N\times 2^N},\ \mx{A-I_{2^N}}\le 2^{-\gamma N}\}.
+\]
+\bi{则}{Then}
 \begin{equation}\label{eq:rankexp}
             \lim_{N\to\infty}\frac{\log r_N}N=\min(1,2\gamma).
 \end{equation}
@@ -85,9 +89,12 @@
 \bi{固定系数域 $F=\R$ 或 $\C$。对同一空间中的张量 $A_N$，考虑以下任一条件。}{Fix $F=\R$ or $\C$ as coefficient field. For a tensor $A_N$ in the same space, consider either of the following conditions.}
 \begin{enumerate}
 \item
-\bi{只有范数误差，$\mx{T_N-A_N}=2^{-\omega(N)}$。这表示对每个固定的 $c>0$，充分大的 $N$ 都有 $\mx{T_N-A_N}\le2^{-cN}$。}{A norm error alone, with $\mx{T_N-A_N}=2^{-\omega(N)}$. This means that for each fixed $c>0$ and all sufficiently large $N$ we have $\mx{T_N-A_N}\le2^{-cN}$.}
+\bi{只有范数误差，$\mx{T_N-A_N}=2^{-\omega(N)}$，即}{A norm error alone, $\mx{T_N-A_N}=2^{-\omega(N)}$, meaning}
+\[
+ \forall c>0\ \exists N_0\ \forall N\ge N_0:\quad \mx{T_N-A_N}\le 2^{-cN}.
+\]
 \item
-\bi{固定一个偶整数 $D\ge2$。存在 $\lambda_N\to\infty$ 和非负整数 $h_N$，使}{For a fixed even integer $D\ge2$ there are $\lambda_N\to\infty$ and nonnegative integers $h_N$ with}
+\bi{固定 $D\in 2\Z_{>0}$。存在 $\lambda_N\to\infty$ 和 $h_N\in\Z_{\ge0}$，使}{Fix $D\in 2\Z_{>0}$. There are $\lambda_N\to\infty$ and $h_N\in\Z_{\ge0}$ with}
 \begin{equation}\label{eq:boundarymixed}
  \begin{aligned}
     T_N&=A_N+G_N+L_N,\qquad (G_N)_i\in D^{\lceil\lambda_N N\rceil}\Z,\\
@@ -99,7 +106,7 @@
 \bi{第一种条件允许 $2^{-N^2}$，不允许只给定 $2^{-100N}$ 的上界。第二种对 $G_N$ 的绝对值没有限制。分母指数可取 $N^2$，甚至 $\lceil 2^{\sqrt N}\rceil$。这里限制的是误差张量的公共分母。\rref{mod} 中的高度则指局部映射的高度。}{The first condition allows $2^{-N^2}$. A bound of $2^{-100N}$ alone would be insufficient. The second imposes no bound on the size of $G_N$. It allows denominator exponents $N^2$ and even $\lceil 2^{\sqrt N}\rceil$. The common denominator here belongs to the error tensor. The height in \rref{mod} belongs to the local maps.}
 
 \lemma{boundedint}{整数线性映射下的稳定性}{Stability under integral maps}
-\bi{设整数矩阵 $U_N$ 的绝对行和至多为 $2^{CN}$，$C$ 与 $N$ 无关。则 $U_N(T_N-A_N)$ 保持原有的高精度条件。}{Suppose the integer matrix $U_N$ has absolute row sums at most $2^{CN}$ with $C$ independent of $N$. Then $U_N(T_N-A_N)$ satisfies the same type of precision hypothesis.}
+\bi{设整数矩阵 $U_N$ 的行和满足 $\max_i\sum_j|(U_N)_{ij}|\le2^{CN}$，$C$ 与 $N$ 无关。则 $U_N(T_N-A_N)$ 保持原有的高精度条件。}{Suppose the integer matrix $U_N$ satisfies $\max_i\sum_j|(U_N)_{ij}|\le2^{CN}$ with $C$ independent of $N$. Then $U_N(T_N-A_N)$ satisfies the same type of precision hypothesis.}
 \begin{pf}
 \bi{对纯范数误差，用 $c+C$ 代替 $c$。在 \eq{boundarymixed} 中，$U_NG_N$ 保留指定的整除因子，$D^{h_N}U_NL_N$ 仍是整数张量，且}{For a norm error alone use $c+C$ in place of $c$. In \eq{boundarymixed}, $U_NG_N$ retains the specified divisor, $D^{h_N}U_NL_N$ is still integral, and}
 \[
@@ -110,7 +117,12 @@
 \bi{例如把 $2^{7N}$ 个同号误差相加，逐项上界 $2^{-5N}$ 不够，$2^{-8N}$ 则够了。上述引理允许在选定构造之后才确定 $C$，但不允许 $C$ 随 $N$ 任意增长。}{To sum $2^{7N}$ errors of one sign, an entrywise bound of $2^{-5N}$ will not suffice, while $2^{-8N}$ will. The lemma lets us choose $C$ after fixing the construction, but it does not allow $C$ to grow arbitrarily with $N$.}
 
 \counterex{denbad}{分母失控的秩一逼近}{Rank one with large denominators}
-\bi{将 \rref{precisionloss} 中的精度提高到 $N^2$。取 $m=2^N,Q=2^{N^2}$，令 $(A_N)_{ij}=Q^{i-j}$。这是一个外积。把 $I_m-A_N$ 的严格下三角部分取为 $G_N$，严格上三角部分取为 $L_N$。两项精度都可取 $\lambda_N=N$，但右上角的既约分母要求}{Raise the precision in \rref{precisionloss} to $N^2$. Set $m=2^N,Q=2^{N^2}$ and $(A_N)_{ij}=Q^{i-j}$. This is an outer product. In $I_m-A_N$ let $G_N$ be the strictly lower part and $L_N$ the strictly upper part. Both error rates allow $\lambda_N=N$, but the reduced denominator in the top right corner requires}
+\bi{将 \rref{precisionloss} 中的精度提高到 $N^2$。取 $m=2^N,Q=2^{N^2}$。令}{Raise the precision in \rref{precisionloss} to $N^2$. Put $m=2^N,Q=2^{N^2}$ and define}
+\[
+ (A_N)_{ij}=Q^{i-j},\quad (G_N)_{ij}=-[i>j]Q^{i-j},\quad
+ (L_N)_{ij}=-[i<j]Q^{i-j}.
+\]
+\bi{则 $I_m=A_N+G_N+L_N$，$A_N$ 为外积。两项精度都可取 $\lambda_N=N$，但右上角的既约分母要求}{Then $I_m=A_N+G_N+L_N$ and $A_N$ is an outer product. Both error rates allow $\lambda_N=N$, but the reduced denominator in the top right corner requires}
 \[
               h_N\ge N^2(2^N-1),\qquad
               \log(2+h_N)\ge N+2\log N+o(1).

@@ -1,6 +1,6 @@
 \ch{gauss}{格点计数与二次 Gauss 和}{Lattice points and quadratic Gauss sums}
 
-\bi{\chref{qr}中，循环矩阵 $C$ 的平方在零和子空间上是数乘 $p^\ast=(-1)^{(p-1)/2}p$。若将循环矩阵同时对角化，这句话应当化为某个数的平方等于 $p^\ast$。这个数正是二次 Gauss 和。我们将算出它，并把所得的互反律证明与一个只涉及整数大小次序的证明作比较。}{In \chref{qr} the square of the circulant $C$ acts on vectors of sum zero by the scalar $p^\ast=(-1)^{(p-1)/2}p$. In a simultaneous eigenbasis for the circulants, this should say that a certain number has square $p^\ast$. That number is a quadratic Gauss sum. We shall calculate it and compare the resulting proof of reciprocity with one that uses only the ordering of integers.}
+\bi{\hyperref[ch:guide]{\bi{引言}{the introduction}}中，循环矩阵 $C$ 的平方在零和子空间上是数乘 $p^\ast=(-1)^{(p-1)/2}p$。若将循环矩阵同时对角化，这句话应当化为某个数的平方等于 $p^\ast$。这个数正是二次 Gauss 和。我们将算出它，并把所得的互反律证明与一个只涉及整数大小次序的证明作比较。}{In \hyperref[ch:guide]{\bi{引言}{the introduction}} the square of the circulant $C$ acts on vectors of sum zero by the scalar $p^\ast=(-1)^{(p-1)/2}p$. In a simultaneous eigenbasis for the circulants, this should say that a certain number has square $p^\ast$. That number is a quadratic Gauss sum. We shall calculate it and compare the resulting proof of reciprocity with one that uses only the ordering of integers.}
 
 \sct{gausslemma}{Gauss 引理与平方剩余}{Gauss's lemma and quadratic residues}
 \bi{为什么 $11$ 是模 $7$ 的平方，$7$ 却不是模 $11$ 的平方？前半句由 $11\equiv 2^2\pmod7$ 可知，后半句看下表。}{Why is $11$ a square modulo $7$ while $7$ fails to be a square modulo $11$? The first assertion follows from $11\equiv 2^2\pmod7$ and the second from the table.}
@@ -49,7 +49,7 @@
  (r^2-1)/8&0&1&3&6
  \end{array}
 \]
-\bi{注意 $(p^2-1)/8=8k^2+2kr+(r^2-1)/8$，便又得到 \rref{supplement}。连同 \eq{euler} 中 $-1$ 的补充律，有}{Since $(p^2-1)/8=8k^2+2kr+(r^2-1)/8$, this proves \rref{supplement} again. With the supplementary law for $-1$ in \eq{euler} we have}
+\bi{注意 $(p^2-1)/8=8k^2+2kr+(r^2-1)/8$，便得到素数 $2$ 的补充律。连同 \eq{euler} 中 $-1$ 的补充律，有}{Since $(p^2-1)/8=8k^2+2kr+(r^2-1)/8$, this proves the supplementary law for two. With the supplementary law for $-1$ in \eq{euler} we have}
 \begin{equation}\label{eq:suppl}
         \chi_p(-1)=(-1)^{(p-1)/2},\qquad
         \chi_p(2)=(-1)^{(p^2-1)/8}.
@@ -81,7 +81,7 @@
 \begin{pf}
 \bi{考察矩形 $1\le i\le h_p,\ 1\le j\le h_q$ 里的格点。直线 $py=qx$ 不经过其中任何一点，否则 $p\mid i$。固定 $i$，直线下方恰有 $\lfloor qi/p\rfloor$ 个点，因为 $qi/p<q/2<h_q+1$。同理，固定 $j$ 时直线上方恰有 $\lfloor pj/q\rfloor$ 个点。两边的点合起来就是整个矩形的格点。}{Take the lattice points of the rectangle $1\le i\le h_p,\ 1\le j\le h_q$. None lies on $py=qx$, since that would imply $p\mid i$. In column $i$ exactly $\lfloor qi/p\rfloor$ lie below the line, as $qi/p<q/2<h_q+1$. Similarly row $j$ has $\lfloor pj/q\rfloor$ points above it. These two counts exhaust the rectangle.}
 \end{pf}
-\bi{以此式两边为 $-1$ 的指数，\eq{floorchar} 就给出 \rref{QR}。参见 \citeppr{reed}{11}{Reed College, Lecture 8, \S7}。}{Raising $-1$ to both sides and using \eq{floorchar} proves \rref{QR}. See \citeppr{reed}{11}{Reed College, Lecture 8, \S7}.}
+\bi{以此式两边为 $-1$ 的指数，\eq{floorchar} 就给出 \hyperref[ch:guide]{\bi{二次互反律}{quadratic reciprocity}}。参见 \citeppr{reed}{11}{Reed College, Lecture 8, \S7}。}{Raising $-1$ to both sides and using \eq{floorchar} proves \hyperref[ch:guide]{\bi{二次互反律}{quadratic reciprocity}}. See \citeppr{reed}{11}{Reed College, Lecture 8, \S7}.}
 
 \begin{diagram}{直线下方按列计数，上方按行计数。两种符号分别由两边点数的奇偶性决定。}{Count by columns below the line and by rows above it. The parities on the two sides give the two signs.}
 \foreach \qq/\shift in {11/0,13/5.6}{
@@ -137,7 +137,7 @@
               0 & s+x\ne0.
            \end{cases}
 \]
-\bi{第二行中 $t(s+x)$ 取遍所有剩余类，因而无需除以 $\zeta^{s+x}-1$。所以 $F^2$ 是反射 $x\mapsto-x$ 对应矩阵的 $p$ 倍。取 $F^2\chi_p=g^2\chi_p$ 在 $s=1$ 处的分量，得到}{In the second line $t(s+x)$ runs over all residues, so no division by $\zeta^{s+x}-1$ is needed. Thus $F^2$ is $p$ times the permutation matrix of the reflection $x\mapsto-x$. Evaluate $F^2\chi_p=g^2\chi_p$ at $s=1$ to obtain}
+\bi{第二行中 $t(s+x)$ 取遍所有剩余类，因而无需除以 $\zeta^{s+x}-1$。于是 $F^2=pP$，其中 $Pe_x=e_{-x}$。取 $F^2\chi_p=g^2\chi_p$ 在 $s=1$ 处的分量，得到}{In the second line $t(s+x)$ runs over all residues, so no division by $\zeta^{s+x}-1$ is needed. Thus $F^2=pP$ with $Pe_x=e_{-x}$. Evaluate $F^2\chi_p=g^2\chi_p$ at $s=1$ to obtain}
 \[
        g^2=p\chi_p(-1)=p^\ast,\qquad
        g^{-1}=g/p^\ast ,
@@ -145,12 +145,15 @@
 \bi{其中 $p^\ast$ 非零且属于素域。}{since $p^\ast$ is a nonzero element of the prime field.}
 \end{pf}
 
-\bi{还可直接看出这个计算和 \eq{Csquare} 的关系。令 $f_t$ 的第 $i$ 个分量为 $\zeta^{-ti}$。对 $C=(\chi_p(i-j))$ 作代换 $x=i-j$，得}{We can now see the precise link with \eq{Csquare}. Let $f_t$ have $i$th coordinate $\zeta^{-ti}$. For $C=(\chi_p(i-j))$ the substitution $x=i-j$ gives}
+\bi{还可直接看出这个计算和 \eq{Csquare} 的关系。令 $f_t=(\zeta^{-ti})_{i\in\F_p}$。对 $C=(\chi_p(i-j))$ 作代换 $x=i-j$，得}{We can now see the precise link with \eq{Csquare}. Put $f_t=(\zeta^{-ti})_{i\in\F_p}$. For $C=(\chi_p(i-j))$ the substitution $x=i-j$ gives}
 \[
  (Cf_t)_i=\sum_j\chi_p(i-j)\zeta^{-tj}
         =\zeta^{-ti}G(t).
 \]
-\bi{上面的反演公式保证 $f_t$ 构成 $R$ 上的一组基。常向量的特征值为零，其余为 $\chi_p(t)g$。因此 $C$ 在零和子空间上的平方正是 $p^\ast I$。}{The inversion formula above makes the $f_t$ a basis over $R$. The constant vector has eigenvalue zero. The others have eigenvalues $\chi_p(t)g$. Thus the square of $C$ on the subspace of sum zero is precisely $p^\ast I$.}
+\bi{由反演公式，$(f_t)_{t\in\F_p}$ 是 $R^p$ 的一组基。令 $W=\{v\in R^p:\sum_i v_i=0\}$，则}{By inversion, $(f_t)_{t\in\F_p}$ is a basis of $R^p$. For $W=\{v\in R^p:\sum_i v_i=0\}$ we obtain}
+\[
+ Cf_0=0,\qquad Cf_t=\chi_p(t)g f_t\quad(t\ne0),\qquad C^2|_W=p^\ast\id_W .
+\]
 
 \para{复数域上的计算}{The calculation over the complex numbers}
 \bi{改取复本原 $p$ 次单位根 $\zeta$，记 $\tau=\sum_x\chi_p(x)\zeta^x$。换 $x$ 为 $-x$ 得 $\overline\tau=\chi_p(-1)\tau$。在双重和里把两个指标写成 $tb,b$，因 $b=0$ 的项为零，得到}{Instead take a primitive complex $p$th root $\zeta$ and write $\tau=\sum_x\chi_p(x)\zeta^x$. Replacing $x$ by $-x$ gives $\overline\tau=\chi_p(-1)\tau$. In the double sum write the indices as $tb,b$. The terms with $b=0$ vanish, so}
@@ -172,7 +175,7 @@
    \chi_p(q)=g^{q-1}=(p^\ast)^{h_q}
        =\chi_q(p^\ast)=(-1)^{h_ph_q}\chi_q(p).
 \]
-\bi{由于 $q$ 是奇素数，两个符号在 $R$ 中相等就在整数中相等。这给出 \rref{QR} 的又一证明。在有限扩域内的版本见 \citeppr{finiteqr}{3}{\textit{Quadratic Reciprocity Law in Finite Fields}}。这里一次处理了分圆多项式的全部不可约因子。}{Since $q$ is odd, equality of the two signs in $R$ implies equality in the integers. This proves \rref{QR} again. For a version over a finite extension field see \citeppr{finiteqr}{3}{\textit{Quadratic Reciprocity Law in Finite Fields}}. Our calculation treats all factors of the cyclotomic polynomial at once.}
+\bi{由于 $q$ 是奇素数，两个符号在 $R$ 中相等就在整数中相等。这给出 \hyperref[ch:guide]{\bi{二次互反律}{quadratic reciprocity}} 的又一证明。在有限扩域内的版本见 \citeppr{finiteqr}{3}{\textit{Quadratic Reciprocity Law in Finite Fields}}。这里一次处理了分圆多项式的全部不可约因子。}{Since $q$ is odd, equality of the two signs in $R$ implies equality in the integers. This proves \hyperref[ch:guide]{\bi{二次互反律}{quadratic reciprocity}} again. For a version over a finite extension field see \citeppr{finiteqr}{3}{\textit{Quadratic Reciprocity Law in Finite Fields}}. Our calculation treats all factors of the cyclotomic polynomial at once.}
 
 \exmp{thirdroot}{三次单位根}{Cube roots of unity}
 \bi{取 $p=3,q=5$。因 $\zeta^2=-1-\zeta$，}{Take $p=3,q=5$. Since $\zeta^2=-1-\zeta$,}

@@ -9,7 +9,14 @@
 
 \sct{latin}{拉丁方及其指示张量}{Latin squares and their indicator tensors}
 \defin{latin}{拉丁方}{Latin square}
-\bi{三个集合 $X,Y,Z$ 各有 $d$ 个元素。若固定任一变量后，$L:X\times Y\to Z$ 都是另一变量到 $Z$ 的双射，则称 $L$ 是 $d$ 阶拉丁方。其图的指示张量是}{Let $X,Y,Z$ be sets of size $d$. A \term{拉丁方}{Latin square} is a map $L:X\times Y\to Z$ that is bijective in either variable when the other is fixed. Its graph has indicator tensor}
+\bi{设 $|X|=|Y|=|Z|=d$。映射 $L:X\times Y\to Z$ 是 $d$ 阶\term{拉丁方}{Latin square}，当且仅当}{Let $|X|=|Y|=|Z|=d$. A map $L:X\times Y\to Z$ is a \term{}{Latin square} of order $d$ if and only if}
+\[
+ \begin{aligned}
+ L(i,-)&:Y\xrightarrow{\sim}Z &&(i\in X),\\
+ L(-,j)&:X\xrightarrow{\sim}Z &&(j\in Y).
+ \end{aligned}
+\]
+\bi{其图的指示张量是}{Its graph has indicator tensor}
 \[
  T_L=\sum_{i,j} e_i\ten e_j\ten e_{L(i,j)}.
 \]
@@ -39,7 +46,7 @@
 \prop{fourier}{循环群加法张量的对角化判据}{Diagonalizing a cyclic group tensor}
 \bi{设 $G=\Z/m\Z$，$T_G=\sum_{a,b\in G}e_a\ten e_b\ten e_{a+b}$。在域 $K$ 上，$T_G$ 与 $D_{ABC}(m)$ 局部等价，当且仅当 $X^m-1$ 在 $K$ 上有 $m$ 个不同的根。}{For the cyclic group $G=\Z/m\Z$, put $T_G=\sum_{a,b\in G}e_a\ten e_b\ten e_{a+b}$. Over $K$, $T_G$ is locally equivalent to $D_{ABC}(m)$ if and only if $X^m-1$ has $m$ distinct roots in $K$.}
 \begin{pf}
-\bi{为了找出对角化所需的基，先考察秩一切片。若张量可对角化，则在第一个因子上取适当的一组对偶基收缩，可以得到 $m$ 个线性无关的秩一矩阵。事实上，沿对角张量的第一指标取切片，所得正是矩阵单位 $E_{ii}$，后两个因子的可逆变换保持秩和线性无关性。}{If the tensor can be diagonalized, contracting the first factor against a suitable dual basis gives $m$ independent matrices of rank one. Indeed, the first slices of the diagonal tensor are the matrix units $E_{ii}$, and invertible maps in the remaining factors preserve rank and independence.}
+\bi{为了找出对角化所需的基，先考察各切片的线性组合中秩为一的矩阵。若张量可对角化，则在第一个因子上取适当的一组对偶基收缩，可以得到 $m$ 个线性无关的秩一矩阵。事实上，固定对角张量的第一个下标，所得正是矩阵单位 $E_{ii}$，后两个因子的可逆变换保持秩和线性无关性。}{If the tensor can be diagonalized, contracting the first factor against a suitable dual basis gives $m$ independent matrices of rank one. Indeed, the first slices of the diagonal tensor are the matrix units $E_{ii}$, and invertible maps in the remaining factors preserve rank and independence.}
 
 \bi{以 $f=(f(a))_{a\in G}$ 收缩 $T_G$，得到矩阵 $M_{bc}=f(c-b)$。设它的秩为一。每行都是首行的循环移位，因而都非零。如果 $f(0)=0$，各行既然成比例，第零列便全为零，与 $f\ne0$ 矛盾。归一化使 $f(0)=1$，再把第零行、第零列所在的二阶子式置零，便得}{Contraction of $T_G$ against $f=(f(a))_{a\in G}$ gives the matrix $M_{bc}=f(c-b)$. Suppose its rank is one. Its rows are translates of a nonzero row, hence all nonzero. If $f(0)=0$, proportionality of the rows makes the entire zeroth column vanish, forcing $f=0$. Normalize $f(0)=1$. Vanishing of the minors through the upper left entry gives}
 \[
@@ -102,7 +109,7 @@
 \[
                            W=e_{001}+e_{010}+e_{100}.
 \]
-\bi{所以 $R_K(T)=3,\ Q_K(T)=1$。这个 $W$ 在任意域上都有秩三。事实上它的切片行列式为 $-x^2$，而三个平坦秩均为二。}{This proves $R_K(T)=3,\ Q_K(T)=1$ in characteristic two. The tensor $W$ has rank three over every field. Its pencil determinant is $-x^2$, while all its flattenings have rank two.}
+\bi{所以 $R_K(T)=3,\ Q_K(T)=1$。这个 $W$ 在任意域上都有秩三。事实上它的矩阵束的行列式为 $-x^2$，而三个平坦秩均为二。}{This proves $R_K(T)=3,\ Q_K(T)=1$ in characteristic two. The tensor $W$ has rank three over every field. Its pencil determinant is $-x^2$, while all its flattenings have rank two.}
 
 \sct{five}{矩阵乘法张量的次秩与收缩上界}{Subrank of a matrix multiplication tensor}
 \bi{现在试从 \eq{triangle} 的张量中提取对角张量。记这个矩阵乘法张量为 $T_{2,3,5}$。三个平坦秩为 $6,10,15$，所以次秩至多为 $6$。要排除等号，还得在第一个因子上选一个合适的线性泛函。}{How large a diagonal can we extract from the matrix multiplication tensor $T_{2,3,5}$ of \eq{triangle}? The flattening ranks $6,10,15$ give an upper bound of $6$. To rule out equality we shall use a carefully chosen linear form on the first factor.}
@@ -139,14 +146,18 @@
  \frac{(e_0+t e_1)^{\ten3}-e_0^{\ten3}}{t}
       =W+t(e_{011}+e_{101}+e_{110})+t^2e_{111}.
 \end{equation}
-\bi{令 $t\to0$，就逼近了秩三的 $W$。能被秩至多 $r$ 的张量任意逼近的最小 $r$ 叫作这里的\term{边界秩}{border rank}。矩阵化所得的二阶子式连续，故 $W$ 的边界秩恰为二。}{Letting $t\to0$ gives the rank-three tensor $W$. The smallest $r$ for which tensors of rank at most $r$ come arbitrarily close is the \term{}{border rank} in this topology. Continuity of the two by two minors of any flattening shows that the border rank of $W$ is exactly two.}
+\bi{令 $t\to0$，就逼近了秩三的 $W$。对实张量 $T$，在通常的欧氏拓扑下定义\term{边界秩}{border rank}为}{Letting $t\to0$ gives the rank-three tensor $W$. For a real tensor $T$ define the \term{}{border rank} in the Euclidean topology by}
+\[
+ \underline R_{\R}(T)=\min\{r:T\in\overline{\{U:R_{\R}(U)\le r\}}\}.
+\]
+\bi{矩阵化所得的二阶子式连续，故 $\underline R_{\R}(W)=2$。}{Continuity of the two by two minors of a flattening gives $\underline R_{\R}(W)=2$.}
 
 \bi{在 \eq{Wt} 中取 $t=2^{-b}$，误差随 $b$ 增大而减小，分母却越变越大。若给分母规定一个上界，误差还能有多小？下一章先讨论矩阵的情形。把 $t$ 留作不定元，\eq{Wt} 又给出一个插值公式，见 \chref{spectrum}。}{In \eq{Wt} take $t=2^{-b}$. The error decreases with $b$ but the denominators grow. How small can the error be for prescribed denominators? We begin with matrices in the next chapter. Keeping $t$ as an indeterminate in \eq{Wt} gives the interpolation formula of \chref{spectrum}.}
 
 \exercises{addition}
 \task{char}{\bi{把命题 \sref{fourier} 推广到任意有限 Abel 群。}{Extend Proposition \sref{fourier} to every finite abelian group.}}{\bi{用有限 Abel 群的循环分解。直积的加法表是各表的张量积，局部换基也可逐个相乘。}{Use the decomposition into cyclic groups. The addition table of a product is a tensor product of tables, as are the changes of basis.}}
 \task{Wdistance}{\bi{算出 \eq{Wt} 右侧与 $W$ 之差的 Frobenius 范数，并解释为何左侧两项不能分别有界。}{Compute the Frobenius error in \eq{Wt}. Why are the two displayed rank-one terms not separately bounded?}}{\bi{误差的四个基向量正交，故范数为 $\sqrt{3t^2+t^4}$。两项的 $000$ 坐标分别为 $\pm1/t$。}{The four error vectors are orthogonal, giving $\sqrt{3t^2+t^4}$. The two terms have $000$ entries $\pm1/t$.}}
-\task{diagpencil}{\bi{在实数域上找两个 $2\times2\times2$ 张量，复化后局部等价，而在实数域上不等价。}{Find two real $2\times2\times2$ tensors that become locally equivalent over $\C$ but are inequivalent over $\R$.}}{\bi{取 $D$ 及切片为 $I_2$ 和 $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 的张量。后者的行列式为 $x^2+y^2$，无实零方向。在复数域上对第二个切片作相似对角化，所得两项的第一点向量为 $(1,\pm i)$，互相独立。}{Take $D$ and the tensor with slices $I_2$ and $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Its pencil determinant $x^2+y^2$ has no real zero direction. Over $\C$ diagonalize the second slice by similarity. The first-site vectors $(1,\pm i)$ are independent.}}
+\task{diagpencil}{\bi{在实数域上找两个 $2\times2\times2$ 张量，复化后局部等价，而在实数域上不等价。}{Find two real $2\times2\times2$ tensors that become locally equivalent over $\C$ but are inequivalent over $\R$.}}{\bi{取 $D$ 及两个切片分别为 $I_2$ 和 $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 的张量。后者的行列式为 $x^2+y^2$，无实零方向。在复数域上对第二个切片作相似对角化，所得两项的第一点向量为 $(1,\pm i)$，互相独立。}{Take $D$ and the tensor with slices $I_2$ and $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Its pencil determinant $x^2+y^2$ has no real zero direction. Over $\C$ diagonalize the second slice by similarity. The first-site vectors $(1,\pm i)$ are independent.}}
 \task{fourr}{\bi{计算保留原数 $X$ 时 \eq{CRT} 的四阶张量秩。删去 $X$ 后，同一证法还能给出什么界？}{Find the rank of the four-way tensor for \eq{CRT} with $X$ retained. What bounds survive if $X$ is dropped?}}{\bi{逐项展开给出上界 $30$，以 $X$ 为行指标，平坦秩给出下界 $30$。删去 $X$ 后，原上界仍成立，但最大的平坦秩只有 $15$。}{Expanding gives an upper bound of $30$, attained by the flattening at $X$. Dropping $X$ preserves the upper bound but the largest flattening rank is now only $15$.}}
 \task{realcyclic}{\bi{求三阶循环群加法张量在 $\R$ 上的秩。}{Find the real rank of the addition tensor of the cyclic group of order three.}}{\bi{秩若为三，由 \rref{latinrank}，三项分解必在各处给出基，这与 \rref{fourier} 矛盾。另一方面，$\R[t]/(t^3-1)\simeq\R\times\C$。算 $(a+bi)(c+di)$ 只需三个实乘积 $ac,bd,(a+b)(c+d)$，另一个实分量用一次乘法，故秩为四。}{Rank three would give a basis at each site by \rref{latinrank}, contradicting \rref{fourier}. Conversely $\R[t]/(t^3-1)\simeq\R\times\C$. The complex product $(a+bi)(c+di)$ needs only $ac,bd,(a+b)(c+d)$. The other component takes one real product. The rank is four.}}
-\task{pencilF}{\bi{在 $\F_2$ 上不用群代数，直接用矩阵切片给出 $T$ 的最短分解。}{Give a shortest decomposition of $T$ over $\F_2$ directly from the slices, without group algebras.}}{\bi{两个切片为 $I$ 和交换矩阵 $P$，而 $I=E_{00}+E_{11}$，$P=I+J$，$J$ 为全一矩阵。将 $E_{00},E_{11},J$ 分别与 $e_0+e_1,e_0+e_1,e_1$ 配对即可。矩阵束判据排除秩二。}{The slices are $I=E_{00}+E_{11}$ and the swap matrix $P=I+J$, with $J$ all ones. Pair $E_{00},E_{11},J$ with $e_0+e_1,e_0+e_1,e_1$, respectively. The pencil criterion rules out rank two.}}
+\task{pencilF}{\bi{在 $\F_2$ 上不用群代数，直接用两个矩阵切片给出 $T$ 的最短分解。}{Give a shortest decomposition of $T$ over $\F_2$ directly from the slices, without group algebras.}}{\bi{两个切片分别为 $I$ 和交换矩阵 $P$，而 $I=E_{00}+E_{11}$，$P=I+J$，$J$ 为全一矩阵。将 $E_{00},E_{11},J$ 分别与 $e_0+e_1,e_0+e_1,e_1$ 配对即可。矩阵束判据排除秩二。}{The slices are $I=E_{00}+E_{11}$ and the swap matrix $P=I+J$, with $J$ all ones. Pair $E_{00},E_{11},J$ with $e_0+e_1,e_0+e_1,e_1$, respectively. The pencil criterion rules out rank two.}}

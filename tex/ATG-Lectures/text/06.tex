@@ -32,7 +32,7 @@
 \end{equation}
 
 \prop{rescale}{限制到子集时的归一化}{Normalization on a subset}
-\bi{设 $\varphi$ 为 $S$ 上的谱点，$\varnothing\ne P\subseteq S$，$b=\log\varphi(D_P(2))$。将 $P$ 上的张量 $T$ 在其余各点补上一维因子，记作 $\widetilde T$。若 $b>0$，则}{Let $\varphi$ be a spectral point on $S$, let $\varnothing\ne P\subseteq S$ and put $b=\log\varphi(D_P(2))$. Extend a tensor $T$ on $P$ by trivial factors, writing $\widetilde T$ for the result. If $b>0$, then}
+\bi{设 $\varphi$ 为 $S$ 上的谱点，$\varnothing\ne P\subseteq S$，$b=\log\varphi(D_P(2))$。对 $P$ 上的张量 $T$，令 $\widetilde T=T\ten\bigl(\bt_{x\in S\setminus P}1\bigr)$。若 $b>0$，则}{Let $\varphi$ be a spectral point on $S$, let $\varnothing\ne P\subseteq S$ and put $b=\log\varphi(D_P(2))$. For a tensor $T$ on $P$ put $\widetilde T=T\ten\bigl(\bt_{x\in S\setminus P}1\bigr)$. If $b>0$, then}
 \[
                     g(T)=\varphi(\widetilde T)^{1/b}
 \]
@@ -48,14 +48,21 @@
 \bi{由此可见，单个谱点在取距离商后，已经确定了每个子集上的相容谱泛函。更难的是添入新点时能否保持相容性。}{Thus a single spectral point already determines compatible functionals on all subsets of its metric quotient. It is extension to \emph{new} sites that presents a difficulty.}
 
 \defin{space}{谱空间}{Spectral space}
-\bi{设 $(X,d)$ 是度量空间。在每个正直径的有限子集 $S$ 上给定一个谱泛函 $H_S$，要求 $H_S(D_{xy}(2))=d(x,y)$，且在增添一维因子时原有的值不变。在单点上规定非零张量的值为零。称 $X$ 连同这样一族相容的谱泛函为谱空间。若多个指标位于同一点，则先合并这些指标。}{Let $(X,d)$ be a metric space. Assign a spectral functional $H_S$ to each finite subset $S$ of positive diameter, requiring $H_S(D_{xy}(2))=d(x,y)$ and invariance under insertion of trivial factors. Give nonzero tensors on a singleton value zero. A \emph{spectral space} is $X$ equipped with such a compatible family. Group indices at coincident sites before evaluation.}
+\bi{设 $(X,d)$ 为度量空间。在每个非空有限集 $S\subseteq X$ 上取谱泛函 $H_S$，单点时规定 $H_{\{x\}}(T)=0$（$T\ne0$）。要求}{Let $(X,d)$ be a metric space. Choose a spectral functional $H_S$ for each nonempty finite set $S\subseteq X$, setting $H_{\{x\}}(T)=0$ for $T\ne0$. Require}
+\[
+ \begin{aligned}
+ H_S(D_{xy}(2))&=d(x,y) &&(x,y\in S,\ x\ne y),\\
+ H_{S\cup\{z\}}(T\ten1)&=H_S(T) &&(z\in X\setminus S).
+ \end{aligned}
+\]
+\bi{第二式在 $z$ 处添入一维因子。称 $X$ 连同这样一族相容的谱泛函为谱空间。若多个指标位于同一点，则先合并这些指标。}{The second identity inserts a one-dimensional factor at $z$. A \emph{spectral space} is $X$ equipped with such a compatible family. Group indices at coincident sites before evaluation.}
 
 \bi{取直和时必须指明哪些点带有分量指标。若这些点组成 $S$ 且 $\delta(S)>0$，谱点的直和可加性给出}{To form a direct sum one must specify which sites carry the summand index. If they form a set $S$ with $\delta(S)>0$, additivity gives}
 \begin{equation}\label{eq:tag}
  H\Big(\bigoplus_{j=1}^m T_j\Big)
      =\delta(S)\log\sum_{j=1}^m 2^{H(T_j)/\delta(S)}.
 \end{equation}
-\bi{把各个分量映回同一个空间，对同型张量的普通和便有下列估计。它对单点也成立。}{Map all summands to their common output spaces. For an ordinary sum of tensors of the same format we obtain the following bound, also valid at a single site.}
+\bi{设 $T_1,\ldots,T_m\in\bt_{x\in S}V_x$。将直和的各块映回 $\bt_{x\in S}V_x$，得到下式。它对单点也成立。}{For $T_1,\ldots,T_m\in\bt_{x\in S}V_x$, map the blocks of the direct sum back to $\bt_{x\in S}V_x$. This gives the following bound, also valid at a single site.}
 \begin{equation}\label{eq:sum}
  H\Big(\sum_{j=1}^m T_j\Big)\le\max_j H(T_j)+\delta(S)\log m .
 \end{equation}
@@ -72,7 +79,10 @@
 \bi{这里 $x,y$ 是整列位置，可有重合点。参见 \citeppr{eu}{2}{\textit{Euclidean geometry in the asymptotic spectrum of tensors} 定理 1.1} 及 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry} 引理 3.2}。}{Here $x,y$ are lists of positions, with coincidences allowed. See \citeppr{eu}{2}{\textit{Euclidean geometry in the asymptotic spectrum of tensors}, Theorem 1.1}, and \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Lemma 3.2}.}
 
 \cor{translated}{平移不变性}{Translation invariance}
-\bi{在整个 $\R^k$ 上，同时平移所有位置不改变 $H(T;x)$。}{On all of $\R^k$, simultaneous translation of the positions leaves $H(T;x)$ unchanged.}
+\bi{在整个 $\R^k$ 上，对任意平移向量 $v\in\R^k$ 都有}{On the whole of $\R^k$, for every translation vector $v\in\R^k$,}
+\[
+ H(T;(x_i+v)_i)=H(T;(x_i)_i).
+\]
 \begin{pf}
 \bi{沿固定方向平移，$H$ 是平移参数的凸函数。将全部指标先放在第一个点，再用 \eq{transport} 移到指定的相对位置，所得上界与平移参数无关。实轴上有上界的凸函数只能是常数。}{Translate along a fixed direction. Then $H$ is convex in the translation parameter. Placing all indices at the first site and moving them to their relative positions by \eq{transport} bounds this function independently of the parameter. A convex function bounded above on the whole line is constant.}
 \end{pf}
@@ -118,5 +128,5 @@
 
 \exercises{metric}
 \task{lineequal}{\bi{若 $d(A,B)+d(B,C)=d(A,C)$，证明无需延拓就有 $H(D_{ABC}(q))=d(A,C)\log q$。}{If $d(A,B)+d(B,C)=d(A,C)$, show without any extension hypothesis that $H(D_{ABC}(q))=d(A,C)\log q$.}}{\bi{由 \eq{tree}，直径与路径 $ABC$ 的长度相等，故上下界重合。再用 \rref{wiremetric}。}{In \eq{tree} the diameter equals the length of the path $ABC$, so the two bounds coincide. Apply \rref{wiremetric}.}}
-\task{trianglemetric}{\bi{在单位正三角形上，设 $U=D_{AB}(2)$，$V=D_{AC}(2)$，$h=\delta(ABC)$。求 $H(U\oplus V)$ 及同型补零后 $H(U+V)$ 的一般上界。}{On a unit equilateral triangle set $U=D_{AB}(2)$, $V=D_{AC}(2)$ and $h=\delta(ABC)$. Find $H(U\oplus V)$ and a general upper bound for $H(U+V)$ after padding to a common format.}}{\bi{两项各值 $1$。由 \eq{tag}，直和的值为 $h\log(2\cdot 2^{1/h})=h+1$，由 \eq{sum} 这也是普通和的上界。}{Both values are $1$. By \eq{tag} the direct sum has value $h\log(2\cdot 2^{1/h})=h+1$, which bounds the ordinary sum by \eq{sum}.}}
+\task{trianglemetric}{\bi{在单位正三角形上，设 $U=D_{AB}(2)$，$V=D_{AC}(2)$，$h=\delta(ABC)$。求 $H(U\oplus V)$ 及将 $U,V$ 补零至 $(K^2)^{\ten3}$ 后 $H(U+V)$ 的一般上界。}{On a unit equilateral triangle set $U=D_{AB}(2)$, $V=D_{AC}(2)$ and $h=\delta(ABC)$. Find $H(U\oplus V)$ and a general upper bound for $H(U+V)$ after padding $U,V$ with zeros in $(K^2)^{\ten3}$.}}{\bi{两项各值 $1$。由 \eq{tag}，直和的值为 $h\log(2\cdot 2^{1/h})=h+1$，由 \eq{sum} 这也是普通和的上界。}{Both values are $1$. By \eq{tag} the direct sum has value $h\log(2\cdot 2^{1/h})=h+1$, which bounds the ordinary sum by \eq{sum}.}}
 \task{expnorm}{\bi{说明 $v_2(q)$ 与 $q-1$ 为何不能代替对数作为二点对角张量的谱值。}{Why can neither $v_2(q)$ nor $q-1$ replace the logarithm in the value of a two-site diagonal?}}{\bi{二者在 $2$ 处均取 $1$。前者不单调，因为 $v_2(3)<v_2(2)$。后者不把乘法变成加法，例如 $4-1\ne2(2-1)$。}{Both take $1$ at $2$. The first fails monotonicity since $v_2(3)<v_2(2)$. The second fails additivity under multiplication, since $4-1\ne2(2-1)$.}}

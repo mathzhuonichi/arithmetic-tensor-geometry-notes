@@ -66,6 +66,38 @@ def cut(support, left):
 
 
 class WorkedExamples(unittest.TestCase):
+    def test_adelic_orthogonality(self):
+        """Verify signed averaging, the row projection and the simultaneous rank bound."""
+        def norm_sq(a):
+            return sum(x*x for row in a for x in row)
+
+        x = [[1, 2, 3], [1, -1, 0], [0, 1, 1]]
+        y = [[-1, 2, 1], [3, 0, 1], [1, 0, 0]]
+        values = []
+        for perm in permutations(range(3)):
+            for signs in product((-1, 1), repeat=3):
+                sy = [[s*t for t in y[j]] for s, j in zip(signs, perm)]
+                values.append(norm_sq(mm(x, sy)))
+        self.assertEqual(3*sum(values), len(values)*norm_sq(x)*norm_sq(y))
+
+        for a in (paley(3)[1], [[1, 2], [2, 1]]):
+            n, m = len(a), norm_sq(a)//len(a)
+            for i, j in permutations(range(n), 2):
+                dot = sum(u*v for u, v in zip(a[i], a[j]))
+                scaled = [[m*v for v in row] for row in a]
+                projected = scaled.copy()
+                projected[i] = [m*u-dot*v for u, v in zip(a[i], a[j])]
+                self.assertEqual(det(projected), det(scaled))
+                self.assertEqual(norm_sq(scaled)-norm_sq(projected), m*dot**2)
+                self.assertEqual(dot == 0, n == 4)
+
+        a, b = paley(3)[1], paley(5)[1]
+        c = [[v*w for v in row for w in col] for row in a for col in b]
+        self.assertEqual([rank_mod(c, p) for p in (2, 3, 5)], [24, 12, 12])
+        self.assertEqual(abs(det(c)), 15**12)
+        self.assertEqual(mm(c, zip(*c)), [[15*int(i == j) for j in range(24)]
+                                         for i in range(24)])
+
     def test_reciprocity_and_supplement(self):
         primes = [p for p in range(3, 50) if all(p % i for i in range(2, p))]
         for p in primes:
@@ -462,8 +494,37 @@ class WorkedExamples(unittest.TestCase):
         self.assertEqual(v, (1283640625, 4996468750, -4501109375))
         self.assertEqual(horner_step(v, c), (0, 0, 0))
 
+    def test_simple_primes_of_diagonal_errors(self):
+        """Check the finite certificates and the cutoff, independently of the height input."""
+        self.assertEqual(1024 - 1, 3 * 11 * 31)
+        self.assertGreater((Fraction(5, 3) - Fraction(1, 12))**2, Fraction(5, 2))
+        self.assertGreater(2**250, (1173 * 1023)**12)
+        rows = {3: ((151, 132), (331, 133)),
+                11: ((89, 52), (683, 653)),
+                31: ((11, 1), (311, 175))}
+        for d, pairs in rows.items():
+            for q, residue in pairs:
+                self.assertTrue(all(q % j for j in range(2, int(sqrt(q)) + 1)))
+                self.assertEqual(pow(1024, d, q*q), 1 + q * residue)
+        for n in range(1, 50):
+            N = 32**n
+            self.assertEqual(N**3 - N, N * (1024**n - 1))
+            witnesses = [3, 11, 31]
+            for d, pairs in rows.items():
+                if n % d == 0:
+                    witnesses = [q for q, _ in pairs]
+                    self.assertGreater(min(witnesses), n // d)
+                    break
+            bound = 1
+            for q in witnesses:
+                self.assertEqual((N**3 - N) % q, 0)
+                self.assertNotEqual((N**3 - N) % (q*q), 0)
+                self.assertNotEqual(pow(2, q-1, q*q), 1)
+                bound *= q
+            self.assertGreaterEqual(bound, 1023)
+
     def test_three_site_obstruction(self):
-        """Verify the rounding margins in Section 23.3."""
+        """Verify the rounding margins for the three-site approximation theorem."""
         a, b = log2(67/64), 1/32
         z = 1-a-b
         s = 7.5-log2(31)-1.5*log2(3)

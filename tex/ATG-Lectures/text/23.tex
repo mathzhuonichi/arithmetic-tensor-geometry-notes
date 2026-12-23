@@ -10,20 +10,28 @@
 \[
           \det M_Z(x,y)=ax^2+bxy+cy^2\equiv xy\pmod2 .
 \]
-\bi{判别式 $b^2-4ac$ 是奇数，故在复射影直线上有两个不同的零点。取这两个方向的矩阵作新切片。它们都非零，否则行列式是线性式平方的倍数。将这两个秩一矩阵写成 $u_iv_i\topm$。若 $u_0,u_1$ 或 $v_0,v_1$ 相关，行列式就恒为零。用这两组向量作基，正好得到对角张量。}{The discriminant $b^2-4ac$ is odd, giving two distinct zeros on the complex projective line. Use the corresponding matrices as new slices. Neither is zero, for then the determinant would be a multiple of a square. Write these rank-one matrices as $u_iv_i\topm$. Dependence of either $u_0,u_1$ or $v_0,v_1$ would make the determinant identically zero. The two pairs of bases give the diagonal tensor.}
+\bi{判别式 $b^2-4ac$ 是奇数，故在复射影直线上有两个不同的零点。取这两个方向的矩阵作为换基后的两个切片。它们都非零，否则行列式是线性式平方的倍数。将这两个秩一矩阵写成 $u_iv_i\topm$。若 $u_0,u_1$ 或 $v_0,v_1$ 相关，行列式就恒为零。用这两组向量作基，正好得到对角张量。}{The discriminant $b^2-4ac$ is odd, giving two distinct zeros on the complex projective line. Use the corresponding matrices as new slices. Neither is zero, for then the determinant would be a multiple of a square. Write these rank-one matrices as $u_iv_i\topm$. Dependence of either $u_0,u_1$ or $v_0,v_1$ would make the determinant identically zero. The two pairs of bases give the diagonal tensor.}
 \end{pf}
-\bi{于是，在单位正三角形上，每个相容的复谱泛函在这些提升上的值都恰为 $3/2$。}{On the unit equilateral triangle every compatible complex spectral functional thus takes the value $3/2$ on every lift.}
+\bi{于是，在单位正三角形上，对每个相容的复谱泛函 $H$，}{Thus for every compatible complex spectral functional $H$ on the unit equilateral triangle,}
+\[
+ Z\equiv D_{ABC}(2)\pmod2\quad\Longrightarrow\quad H(Z)=H(D_{ABC}(2))=\tfrac32 .
+\]
 
 \exmp{lift333}{三元对角张量的非等价提升}{An inequivalent lift of a size-three diagonal}
-\bi{令 $Z=D_{ABC}(3)+2e_{012}$。沿第一个指标取切片，它们张成}{Set $Z=D_{ABC}(3)+2e_{012}$. Slicing along the first index gives the space}
+\bi{令 $Z=D_{ABC}(3)+2e_{012}$。固定第一个下标，所得的三个切片张成}{Set $Z=D_{ABC}(3)+2e_{012}$. Slicing along the first index gives the space}
 \[
               \Span\{E_{00}+2E_{12},E_{11},E_{22}\}.
 \]
-\bi{若第一项的系数为 $x\ne0$，取第 $0,1$ 行与第 $0,2$ 列，子式为 $2x^2$。故秩一切片只张成二维空间。对角张量的秩一切片却张成三维空间，二者不等价。尽管如此，\rref{parity} 仍给出 $\Pow(Z)\ge\tfrac32\log3$。}{For a nonzero coefficient $x\ne0$ of the first generator, rows $0,1$ and columns $0,2$ give minor $2x^2$. The rank-one slices span only two dimensions. Those of the diagonal span three, ruling out equivalence. Nevertheless \rref{parity} gives $\Pow(Z)\ge\tfrac32\log3$.}
+\bi{若第一项的系数为 $x\ne0$，取第 $0,1$ 行与第 $0,2$ 列，子式为 $2x^2$。故其中的秩一矩阵只张成二维空间。对角张量对应空间中的秩一矩阵却张成三维空间，二者不等价。尽管如此，\rref{parity} 仍给出 $\Pow(Z)\ge\tfrac32\log3$。}{For a nonzero coefficient $x\ne0$ of the first generator, rows $0,1$ and columns $0,2$ give minor $2x^2$. The rank-one slices span only two dimensions. Those of the diagonal span three, ruling out equivalence. Nevertheless \rref{parity} gives $\Pow(Z)\ge\tfrac32\log3$.}
 
 \sct{residuemin}{余数关系与四边形网络}{Residue relations and four-cycle networks}
 \prop{crtminimum}{同余类中的最小谱上确界}{The minimum over a congruence class}
-\bi{设 $M=\lcm(m_1,\ldots,m_s)$。将 $x\bmod M$ 放在 $A$，将 $x\bmod m_j$ 放在第 $j$ 个地点。设 $Y$ 为此关系的指示张量。记 $I_{p,h}=\{A\}\cup\{j:p^h\mid m_j\}$。则对任意给定的 Euclidean 位置，}{Put $M=\lcm(m_1,\ldots,m_s)$. Record $x\bmod M$ at $A$ and $x\bmod m_j$ at site $j$. Let $Y$ be the indicator tensor of this relation, and set $I_{p,h}=\{A\}\cup\{j:p^h\mid m_j\}$. For any fixed Euclidean placement,}
+\bi{取正整数 $m_1,\ldots,m_s$，令 $M=\lcm(m_1,\ldots,m_s)$。在 $A$ 记录原数，在第 $j$ 个地点记录它模 $m_j$ 的余数。定义}{For positive moduli $m_1,\ldots,m_s$ set $M=\lcm(m_1,\ldots,m_s)$. Record the input at $A$ and its residue modulo $m_j$ at site $j$. Define}
+\[
+ Y=\sum_{x=0}^{M-1} e_x\ten\bigotimes_{j=1}^s e_{x\bmod m_j},
+ \qquad I_{p,h}=\{A\}\cup\{j:p^h\mid m_j\}.
+\]
+\bi{则对任意给定的 Euclidean 位置，}{For any fixed Euclidean placement,}
 \begin{equation}\label{eq:crtmin}
        \min_{\substack{Z\ \text{\bi{整系数}{integral}}\\ Z\equiv Y\pmod2}}
               \Pow(Z)=\sum_{p\mid M}\sum_{h=1}^{\nu_p(M)}
@@ -36,7 +44,7 @@
 \exmp{crtbound}{四边形网络之和}{Sums of four-cycle networks}
 \bi{取模数 $6,10,15$，在单位正方形上按 \eq{fourcrt} 放置原数与三个余数。若整数张量 $Z\equiv Y\pmod2$ 来自四条边的独立指标，四个维数的乘积至少为 $30^{1+1/\sqrt2}>332$。这里可得精确值。沿 $AB\mid CD$ 和 $AD\mid BC$ 两个二分，$Y$ 都有三十阶单位子式。$Z$ 的相应子式为奇数。故 \rref{900} 的两个下界和构造原样适用，最小乘积仍为 $900$。}{Use moduli $6,10,15$ on the unit square as in \eq{fourcrt}. If an integral lift $Z\equiv Y\pmod2$ comes from independent labels on the four sides, their dimension product is at least $30^{1+1/\sqrt2}>332$. Here we can do better. Across both $AB\mid CD$ and $AD\mid BC$ the tensor $Y$ has an identity minor of size thirty. The corresponding minor of $Z$ has odd determinant. Both bounds and the construction of \rref{900} apply, giving minimum $900$.}
 
-\bi{现在设 $Z=\sum_{j=1}^m Z_j$，只要求总和整系数且满足同余条件。各项可用不同的边维数，令 $R$ 为它们的维数乘积的最大值。两个平坦秩的最大值可能来自不同的项，已不能把两个下界直接相乘。由 \eq{sum}，}{Now let $Z=\sum_{j=1}^m Z_j$ with integrality and congruence imposed only on the sum. The terms may use different side dimensions. Let $R$ be the largest dimension product. The two largest flattening ranks may come from different summands, so we cannot multiply the two bounds directly. By \eq{sum},}
+\bi{现在设 $Z=\sum_{j=1}^m Z_j$，只要求总和整系数且满足同余条件。记第 $j$ 项在边 $e$ 上的维数为 $d_{j,e}$，令 $R=\max_{1\le j\le m}\prod_{e\in\{AB,BC,CD,DA\}}d_{j,e}$。两个平坦秩的最大值可能来自不同的项，已不能把两个下界直接相乘。由 \eq{sum}，}{Now let $Z=\sum_{j=1}^m Z_j$ with integrality and congruence imposed only on the sum. For term $j$ write $d_{j,e}$ for the dimension on side $e$ and put $R=\max_{1\le j\le m}\prod_{e\in\{AB,BC,CD,DA\}}d_{j,e}$. The two largest flattening ranks may come from different summands, so we cannot multiply the two bounds directly. By \eq{sum},}
 \[
                (1+1/\sqrt2)\log30\le\Pow(Z)\le\log R+2\log m.
 \]
@@ -66,18 +74,31 @@
 \]
 
 \sct{robustlittle}{平坦秩相等的三点张量的近似分离}{Approximation at equal flattening ranks}
-\bi{现在回到引言中的两个张量。在 $n$ 次幂上，每个非平凡二分给出的平坦秩都是 $32^n$。若把二分一侧的两个指标合在一起，甚至存在使两个矩阵完全相同的可逆换基。我们要排除的是三个地点各自作线性映射的情形。}{Return to the two tensors of the introduction. On their $n$th powers every nontrivial flattening has rank $32^n$. If the two indices on one side of a cut could be treated jointly, invertible changes of basis would identify the two matrices exactly. We now exclude even an approximation by separate maps at the three sites.}
+\bi{回到 \rref{little} 中的两个张量。在 $n$ 次幂上，每个非平凡二分给出的平坦秩都是 $32^n$。若把二分一侧的两个指标合在一起，甚至存在使两个矩阵完全相同的可逆换基。我们要排除的是三个地点各自作线性映射的情形。}{Return to the two tensors of \rref{little}. On their $n$th powers every nontrivial flattening has rank $32^n$. If the two indices on one side of a cut could be treated jointly, invertible changes of basis would identify the two matrices exactly. We now exclude even an approximation by separate maps at the three sites.}
 
 \thm{littlebound}{三点张量的逼近障碍}{An obstruction to approximation at three sites}
-\bi{记 $D_*=D_{ABC}(32)$，$U_{32}$ 如 \rref{little}。对 $n\ge22$，没有一个局部限制 $Z\le_F U_{32}^n$ 同时满足}{Write $D_*=D_{ABC}(32)$ and take $U_{32}$ from \rref{little}. For $n\ge22$ no local restriction $Z\le_F U_{32}^n$ can satisfy}
+\bi{记 $D_*=D_{ABC}(32)$，$U_{32}$ 如 \rref{little}。对每个 $n\ge1$，没有一个局部限制 $Z\le_F U_{32}^n$ 同时满足}{Write $D_*=D_{ABC}(32)$ and take $U_{32}$ from \rref{little}. For $n\ge1$ no local restriction $Z\le_F U_{32}^n$ can satisfy}
 \begin{equation}\label{eq:u32approx}
  \begin{aligned}
-       D_*^n&= Z+L+G,\qquad 2Z,\ 2^{-31}G\ \text{\bi{逐项为整数}{integral entrywise}},\\
+       D_*^n&= Z+L+G,\qquad 2Z_i,\ 2^{-31}G_i\in\Z\ \ (\forall i),\\
        \fn L&\le\tfrac1{64}\fn{D_*^n}.
  \end{aligned}
 \end{equation}
 \begin{pf}
-\bi{取单位正三角形。由 \eq{little} 和单调性，}{Use a unit equilateral triangle. By \eq{little} and monotonicity,}
+\bi{由 \eq{u32approx}，$2L_i\in\Z$，所以 $L$ 的每个非零坐标的绝对值至少为 $1/2$。将所有非零坐标的第一下标收集为集合 $S$，在三个方向上同时删去 $S$。剩余边长 $m$ 满足}{By \eq{u32approx}, $2L_i\in\Z$, so every nonzero entry of $L$ has absolute value at least $1/2$. Collect the first indices of these entries in a set $S$ and delete $S$ in all three directions. The remaining side length satisfies}
+\[
+ m=32^n-|S|\ge32^n-4\fn L^2\ge\tfrac{1023}{1024}\,32^n>30^n.
+\]
+\bi{保留下来的子张量 $Z'$ 等于 $D_{ABC}(m)-G'$，故为整张量且模二等于 $D_{ABC}(m)$。在单位正三角形上，由 \rref{parity}、逐因子投影的单调性和 \eq{little}，}{The retained subtensor $Z'=D_{ABC}(m)-G'$ is integral and reduces to $D_{ABC}(m)$ modulo two. On the unit equilateral triangle, \rref{parity}, monotonicity under separate projections and \eq{little} give}
+\[
+ \tfrac32\log m\le\Pow(Z')\le\Pow(U_{32}^n)
+ \le n\bigl(\log31+\tfrac32\log3\bigr).
+\]
+\bi{因此 $m\le(3\cdot31^{2/3})^n<30^n$，矛盾。}{Thus $m\le(3\cdot31^{2/3})^n<30^n$, a contradiction.}
+\end{pf}
+
+\para{用双误差比较再算一次}{A second calculation using two-error comparison}
+\bi{现在只用 \rref{arith} 估计可排除的幂次。取单位正三角形。由 \eq{little} 和单调性，}{We now ask which powers can be excluded using \rref{arith}. On a unit equilateral triangle, \eq{little} and monotonicity give}
 \begin{equation}\label{eq:u32gap}
    w-\Pow(Z)\ge n\,s,\qquad
    s=\tfrac{15}2-\log31-\tfrac32\log3>0.1683.
@@ -93,8 +114,8 @@
                           \le\tfrac32\binh(z,a,b').
 \]
 \bi{这里 $a+b'<0.0974$，$\binh(z,a,b')<0.5487$。左边大于 $0.0388n$，右边小于 $0.8231$，故 $n\ge22$ 时不可能。}{Now $a+b'<0.0974$ and $\binh(z,a,b')<0.5487$. The left side exceeds $0.0388n$, while the right side is less than $0.8231$. This is impossible for $n\ge22$.}
-\end{pf}
-\bi{若只用 $\binh\le\log3$，把谱差和几何上界分别放宽为 $0.16n$ 和 $1.2n$，则得到 $0.024n<2.378$，仍能排除 $n\ge100$。保留实际熵值改善了充分条件。这里没有断言二十二是临界幂次。}{Using only $\binh\le\log3$ and relaxing the gap and geometric bound to $0.16n$ and $1.2n$ gives $0.024n<2.378$, enough to exclude $n\ge100$. Keeping the actual entropy sharpens the sufficient condition. The argument does not identify the least possible exponent.}
+
+\bi{若只用 $\binh\le\log3$，把谱差和几何上界分别放宽为 $0.16n$ 和 $1.2n$，则得到 $0.024n<2.378$，仍能排除 $n\ge100$。保留实际熵值改善了充分条件。这里的 $22$ 只反映这套估计的精度。}{Using only $\binh\le\log3$ and relaxing the gap and geometric bound to $0.16n$ and $1.2n$ gives $0.024n<2.378$, enough to exclude $n\ge100$. Keeping the actual entropy sharpens the sufficient condition. The threshold of $22$ reflects the precision of this estimate.}
 
 \bi{若 $G=0$，还可以去掉整性假设，给出随 $n$ 增大而趋近于一的相对误差下界。为此只需估计近似张量与目标的夹角。这个估计将在 \chref{variants} 证明。}{With $G=0$ we can drop integrality and get a relative error bound approaching one as $n$ grows. It will suffice to estimate the angle between an approximation and its target. We prove that bound in \chref{variants}.}
 

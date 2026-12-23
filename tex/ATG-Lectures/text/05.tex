@@ -3,7 +3,7 @@
 \bi{由 \chref{addition} 中 $W$ 的三项分解，$W^{\ten100}$ 可以写成 $3^{100}$ 个简单张量之和。若对 \eq{Wt} 中的参数作插值，只需 $201\cdot2^{100}$ 项。这两个数相差约十五个数量级。}{Expanding the three-term decomposition of $W$ from \chref{addition} gives $3^{100}$ terms for $W^{\ten100}$. Interpolation in the parameter of \eq{Wt} cuts this down to $201\cdot2^{100}$, a saving of about fifteen orders of magnitude.}
 
 \sct{interpolation}{多项式插值与渐近秩}{Polynomial interpolation and asymptotic rank}
-\bi{把 \eq{Wt} 右边记作 $P(t)$。它是二次多项式。$P(t)^{\ten n}$ 每个坐标都是次数至多 $2n$ 的多项式，常数项是 $W^{\ten n}$ 的相应坐标。用同一组 $2n+1$ 个互异的非零实数 $t_j$ 作 Lagrange 插值，逐坐标得到同一线性组合}{Write $P(t)$ for the right side of \eq{Wt}. Each entry of $P(t)^{\ten n}$ is a polynomial of degree at most $2n$ whose constant term is the corresponding entry of $W^{\ten n}$. Lagrange interpolation at $2n+1$ distinct nonzero real numbers $t_j$ gives the same linear combination in every coordinate,}
+\bi{在 \eq{Wt} 中令 $P(t)=W+t(e_{011}+e_{101}+e_{110})+t^2e_{111}$。$P(t)^{\ten n}$ 每个坐标都是次数至多 $2n$ 的多项式，常数项是 $W^{\ten n}$ 的相应坐标。用同一组 $2n+1$ 个互异的非零实数 $t_j$ 作 Lagrange 插值，逐坐标得到同一线性组合}{In \eq{Wt} put $P(t)=W+t(e_{011}+e_{101}+e_{110})+t^2e_{111}$. Each entry of $P(t)^{\ten n}$ is a polynomial of degree at most $2n$ whose constant term is the corresponding entry of $W^{\ten n}$. Lagrange interpolation at $2n+1$ distinct nonzero real numbers $t_j$ gives the same linear combination in every coordinate,}
 \[
            W^{\ten n}=\sum_{j=1}^{2n+1}
        \left(\prod_{i\ne j}\frac{-t_i}{t_j-t_i}\right)P(t_j)^{\ten n}.
@@ -20,7 +20,7 @@
     \widetilde R(T)=\lim_{n\to\infty}R(T^n)^{1/n},
     \qquad \widetilde Q(T)=\lim_{n\to\infty}Q(T^n)^{1/n}.
 \]
-\bi{这里的乘法与 \chref{qr} 中计算 $C^q$ 的矩阵乘法不同。}{Here powers are tensor powers. In the computation of $C^q$ in \chref{qr} we used matrix multiplication.}
+\bi{这里的乘法与 \hyperref[ch:guide]{\bi{引言}{the introduction}} 中计算 $C^q$ 的矩阵乘法不同。}{Here powers are tensor powers. In the computation of $C^q$ in \hyperref[ch:guide]{\bi{引言}{the introduction}} we used matrix multiplication.}
 
 \prop{fekete}{张量幂的增长率}{Growth rates of tensor powers}
 \bi{第一个极限是相应各项的下确界，第二个是上确界。}{The first limit is the infimum of its terms, the second their supremum.}
@@ -72,7 +72,11 @@
 \bi{特别地，$m>0$ 时秩严格大于 $2^m$，但 $\widetilde R_K(W)=2$。这里两个事实均由域内的计算得到，毋须为插值另添元素。}{Thus for $m>0$ the rank strictly exceeds $2^m$, although $\widetilde R_K(W)=2$. Both conclusions follow by calculation in the ground field, without adjoining interpolation points.}
 
 \sct{directsum}{张量直和与谱点公理}{Direct sums and the spectral axioms}
-\bi{在相同的空间中逐项相加，系数可能相消。另一种合并法是在每一点给两项各添一个不同的标记。各点的标记全为 $0$ 时填入 $T$，全为 $1$ 时填入 $U$，其余填零。所得是\term{直和}{direct sum} $T\oplus U$，位于 $\bt_{x\in S}(V_x\oplus W_x)$ 中。}{When arrays in the same spaces are added their entries may cancel. Instead give the two summands different tags at every site. Insert $T$ when all tags are $0$, $U$ when all are $1$, and zeros elsewhere. This is the \term{}{direct sum} $T\oplus U$ in $\bt_{x\in S}(V_x\oplus W_x)$.}
+\bi{逐项相加时系数可能相消。定义\term{直和}{direct sum}时，在每一点 $x$ 分别用 $\iota_x(v)=(v,0)$ 和 $\kappa_x(w)=(0,w)$ 将 $V_x,W_x$ 嵌入 $V_x\oplus W_x$，令}{Entrywise addition can cause cancellation. To define the \term{}{direct sum}, embed $V_x,W_x$ in $V_x\oplus W_x$ by $\iota_x(v)=(v,0)$ and $\kappa_x(w)=(0,w)$ at each site $x$, and put}
+\[
+ T\oplus U=\Big(\bt_{x\in S}\iota_x\Big)T+
+             \Big(\bt_{x\in S}\kappa_x\Big)U .
+\]
 \begin{diagram}{把各点的两个标记折回同一空间才得到普通和。}{Folding the two local blocks together gives ordinary addition.}
 \foreach \x/\y/\sym/\col in {0/0/T/sea,2.15/0/U/brick,5.2/.53/T/sea,6.25/-.52/U/brick,9.25/0/{T+U}/ink}{
  \filldraw[fill=\col!8,draw=\col,thick] (\x,\y) rectangle ++(1.05,1.05);
@@ -84,7 +88,11 @@
 \end{diagram}
 \bi{尤其有 $T^{\oplus m}=D_S(m)\ten T$。这里每个点都可以按同一个指标选择直和分量。}{In particular, $T^{\oplus m}=D_S(m)\ten T$. Every site can select its summand by the same index.}
 \defin{phi}{谱点}{Spectral point}
-\bi{固定域和至少两个点。谱点是定义于这些点上任意有限维张量、取非负实数值的函数 $\varphi$。它在零张量上为零，在非零简单张量上为一，并满足}{Fix a field and at least two sites. A spectral point assigns a nonnegative real number $\varphi(T)$ to every finite-dimensional tensor on these sites. It is zero on zero and one on nonzero simple tensors, and satisfies}
+\bi{固定域及点集 $S$，$|S|\ge2$。谱点在 $S$ 上的任意有限维张量上取值 $\varphi(T)\in[0,\infty)$，且满足}{Fix a field and a set $S$ of at least two sites. A spectral point assigns a value $\varphi(T)\in[0,\infty)$ to each finite-dimensional tensor on $S$ and satisfies}
+\[
+ \varphi(0)=0,\qquad\varphi\Big(\bt_{x\in S}v_x\Big)=1
+ \quad(v_x\ne0\ \forall x\in S),
+\]
 \[
  \begin{aligned}
  U\le T&\ \Longrightarrow\ \varphi(U)\le\varphi(T),\\
@@ -124,7 +132,7 @@
 \end{pf}
 
 \prop{boundedadd}{普通和的有界性判据}{A boundedness criterion for ordinary sums}
-\bi{设 $F$ 非负、单调、乘性，且 $F(0)=0$，$F(D_S(m))=m$。则 $F(T\oplus U)\ge F(T)+F(U)$。恒取等号的充要条件是存在与维数无关的常数 $C\ge1$，使一切同型张量满足}{Let $F$ be nonnegative, monotone and multiplicative, with $F(0)=0$ and $F(D_S(m))=m$. Then $F(T\oplus U)\ge F(T)+F(U)$. Equality holds identically if and only if there is a constant $C\ge1$ independent of dimensions such that tensors of the same format satisfy}
+\bi{设 $F$ 非负、单调、乘性，且 $F(0)=0$，$F(D_S(m))=m$。则 $F(T\oplus U)\ge F(T)+F(U)$。恒取等号的充要条件是存在与维数无关的常数 $C\ge1$，使任意 $T,U\in\bt_{x\in S}V_x$ 都满足}{Let $F$ be nonnegative, monotone and multiplicative, with $F(0)=0$ and $F(D_S(m))=m$. Then $F(T\oplus U)\ge F(T)+F(U)$. Equality holds identically if and only if there is a constant $C\ge1$ independent of dimensions such that all $T,U\in\bt_{x\in S}V_x$ satisfy}
 \[
               F(T+U)\le C\max\{F(T),F(U)\}.
 \]
@@ -206,15 +214,21 @@
 \end{pf}
 
 \sct{slices}{切片秩与渐近限制的不可逆性}{Slice rank and asymptotic irreversibility}
-\bi{从 $D_{ABC}(2)$ 出发可以渐近地得到 $W$。反向限制将要求 $\widetilde Q(W)\ge2$。为了估计这个次秩，允许分解中的一项形如 $u_i B_{jk}$，也允许单独提出 $j$ 或 $k$。这样的项称为切片，所需的最少项数称为切片秩。局部线性映射把切片仍映为切片或零。}{Starting with $D_{ABC}(2)$ we can obtain $W$ asymptotically. The reverse restriction would require $\widetilde Q(W)\ge2$. To bound this subrank, allow a summand to have the form $u_i B_{jk}$, or either of the two forms singling out $j$ or $k$. Such a summand is a slice. The least number of slices needed is the slice rank. A local linear map takes a slice to a slice or to zero.}
+\bi{从 $D_{ABC}(2)$ 出发可以渐近地得到 $W$。反向限制将要求 $\widetilde Q(W)\ge2$。为估计这个次秩，考虑分解}{Starting with $D_{ABC}(2)$ we can obtain $W$ asymptotically. The reverse restriction would require $\widetilde Q(W)\ge2$. To bound this subrank, consider decompositions}
+\[
+ T_{ijk}=\sum_{\alpha=1}^a u^\alpha_i A^\alpha_{jk}
+        +\sum_{\beta=1}^b v^\beta_j B^\beta_{ik}
+        +\sum_{\gamma=1}^c w^\gamma_k C^\gamma_{ij}.
+\]
+\bi{每个加数都是一个向量与一个矩阵的张量积，英文也称为 \emph{slice}。这里每项仍是三阶张量。切片秩（slice rank） $\operatorname{srk}(T)=\min(a+b+c)$，极小值取遍上述分解。局部线性映射把每项映为同一形式的项或零。}{Each summand is a vector times a matrix, also called a slice. Unlike a matrix slice with a fixed index, it is a three-tensor. The slice rank $\operatorname{srk}(T)=\min(a+b+c)$ is the minimum over all such decompositions. Local linear maps take a slice to a slice or to zero.}
 
 \prop{slice}{对角张量的切片秩}{Slice rank of a diagonal}
 \bi{$D_{ABC}(d)$ 的切片秩为 $d$。}{The slice rank of $D_{ABC}(d)$ is $d$.}
 \begin{pf}
-\bi{设三类切片分别有 $a,b,c$ 个。若 $a\ge d$ 已足够。否则在第一点选一个消去前 $a$ 个单独向量的线性泛函。可把它选成至少有 $d-a$ 个非零坐标，因为零化子维数至少为 $d-a$，在一组独立的坐标上能任意指定值。收缩以后左边是秩至少 $d-a$ 的对角矩阵，右边至多是 $b+c$ 个秩一矩阵之和。于是 $a+b+c\ge d$，另一方向由定义显然。}{Suppose there are $a,b,c$ slices of the three kinds. If $a\ge d$ we are done. Otherwise choose a functional at the first site killing the $a$ singled-out vectors. Its annihilator space has dimension at least $d-a$, so we can prescribe ones in $d-a$ independent coordinate positions. Contracting leaves a diagonal matrix of rank at least $d-a$ on one side and at most $b+c$ rank-one terms on the other. Thus $a+b+c\ge d$. The reverse bound is immediate.}
+\bi{设三类加数分别有 $a,b,c$ 个。若 $a\ge d$ 已足够。否则在第一点选一个消去前 $a$ 个单独向量的线性泛函。可把它选成至少有 $d-a$ 个非零坐标，因为零化子维数至少为 $d-a$，在一组独立的坐标上能任意指定值。收缩以后左边是秩至少 $d-a$ 的对角矩阵，右边至多是 $b+c$ 个秩一矩阵之和。于是 $a+b+c\ge d$，另一方向由定义显然。}{Suppose there are $a,b,c$ slices of the three kinds. If $a\ge d$ we are done. Otherwise choose a functional at the first site killing the $a$ singled-out vectors. Its annihilator space has dimension at least $d-a$, so we can prescribe ones in $d-a$ independent coordinate positions. Contracting leaves a diagonal matrix of rank at least $d-a$ on one side and at most $b+c$ rank-one terms on the other. Thus $a+b+c\ge d$. The reverse bound is immediate.}
 \end{pf}
 
-\bi{在 $W^n$ 的任一非零项中，三个长度 $n$ 的零一串合计恰有 $n$ 个一，故至少一串的重量不超过 $n/3$。将该项分给第一个达到此条件的点，再按该点的串分组。每组是一个切片。因此}{In every nonzero entry of $W^n$ the three binary strings of length $n$ have exactly $n$ ones in total. At least one string has weight at most $n/3$. Assign the term to the first such site, then group terms by the string at that site. Each group is a slice. Hence}
+\bi{在 $W^n$ 的任一非零项中，三个长度 $n$ 的零一串合计恰有 $n$ 个一，故至少一串的重量不超过 $n/3$。将该项分给第一个达到此条件的点，再按该点的串分组。每组是一个基向量与一个矩阵的张量积。因此}{In every nonzero entry of $W^n$ the three binary strings of length $n$ have exactly $n$ ones in total. At least one string has weight at most $n/3$. Assign the term to the first such site, then group terms by the string at that site. Each group is a slice. Hence}
 \[
    Q(W^n)\le 3\sum_{j\le n/3}\binom nj
       \le 3\cdot 2^{n/3}(1+1/2)^n .

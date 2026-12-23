@@ -2,10 +2,10 @@
 
 \bi{已知某些幂次上有高精度逼近，怎样得到每个充分大幂次上的模限制？先选定一个长度 $n$，以后只重复使用这个长度的构造。这样，依赖于 $n$ 的常数都可以吸收到高度界的系数中。困难在于，重复使用近似会产生混合误差。本章先讨论只有范数误差的情形，再引入整除误差，比较两个证明在展开张量幂时的差别。}{How can approximations at scattered powers yield modular restrictions at every sufficiently large power? Choose a single length $n$ and reuse the construction for that length. Constants depending on $n$ can then enter the coefficient of the height bound. Repetition, however, produces mixed errors. We begin with norm error alone so that the change required in the expansion when divisibility enters can be seen explicitly.}
 
-\bi{固定 $S$，记 $p=|S|\ge2$，$F=\R$ 或 $\C$。$d_V$ 表示张量 $V$ 的坐标数，$\mx V$ 表示最大坐标绝对值。于是 $\mx{V\ten W}=\mx V\mx W$。本章的提升论证见 \citeppr{atg}{19}{\textit{Arithmetic tensor geometry}, Lemma 6.2}。}{Fix $S$, put $p=|S|\ge2$ and take $F=\R$ or $\C$. Write $d_V$ for the number of entries of $V$ and $\mx V$ for their largest absolute value. Then $\mx{V\ten W}=\mx V\mx W$. Our treatment of lifting follows \citeppr{atg}{19}{\textit{Arithmetic tensor geometry}, Lemma 6.2}.}
+\bi{固定 $S$，记 $p=|S|\ge2$，$F=\R$ 或 $\C$。对 $V\in\bt_{x\in S}F^{d_x}$，令 $d_V=\prod_x d_x$，$\mx V=\max_{\mathbf i}|V_{\mathbf i}|$。于是 $\mx{V\ten W}=\mx V\mx W$。本章的提升论证见 \citeppr{atg}{19}{\textit{Arithmetic tensor geometry}, Lemma 6.2}。}{Fix $S$, put $p=|S|\ge2$ and take $F=\R$ or $\C$. For $V\in\bt_{x\in S}F^{d_x}$ put $d_V=\prod_x d_x$ and $\mx V=\max_{\mathbf i}|V_{\mathbf i}|$. Then $\mx{V\ten W}=\mx V\mx W$. Our treatment of lifting follows \citeppr{atg}{19}{\textit{Arithmetic tensor geometry}, Lemma 6.2}.}
 
 \sct{liftblock}{固定长度的谱比较}{Spectral comparison at a fixed block length}
-\bi{取非零整数张量 $T,X$，先假设 $X$ 有一个坐标等于 $1$。设沿某个无界正整数序列有与 $T^n$ 同型的 $F$ 张量 $A_n$，满足}{Let $T,X$ be nonzero integral tensors. For now assume that $X$ has an entry equal to $1$. Suppose that along an unbounded sequence of positive integers there are $F$-tensors $A_n$ of the same format as $T^n$ with}
+\bi{取非零整数张量 $T\in\bt_{x\in S}\Z^{d_x}$ 和 $X$，先假设存在 $\mathbf i_0$ 使 $X_{\mathbf i_0}=1$。设沿某个无界正整数序列存在 $A_n\in\bt_{x\in S}F^{d_x^n}$，满足}{Let $T\in\bt_{x\in S}\Z^{d_x}$ and $X$ be nonzero integral tensors. For now assume $X_{\mathbf i_0}=1$ for some $\mathbf i_0$. Suppose that along an unbounded sequence of positive integers there are tensors $A_n\in\bt_{x\in S}F^{d_x^n}$ with}
 \begin{equation}\label{eq:strictblock}
            \varphi(A_n)<\varphi(X)^n
        \qquad\text{\bi{对每个 $F$ 上的普通谱点 $\varphi$}{for every ordinary spectral point $\varphi$ over $F$}} .
@@ -19,7 +19,14 @@
 \end{pf}
 
 \lemma{boundedmaps}{局部映射的指数界}{An exponential bound on the local maps}
-\bi{设 $n$ 固定，$A=A_n$，$D\ge2$。对每个 $s\ge1$，$A^s$ 是至多 $C_n2^{\eta ns/8}$ 个 $X^{ns}$ 的限制之和，所有局部映射的系数绝对值至多为 $D^{K_n(s+1)}$。这里 $C_n,K_n$ 与 $s$ 无关。}{Fix $n$, put $A=A_n$, and take $D\ge2$. For every $s\ge1$ the tensor $A^s$ is a sum of at most $C_n2^{\eta ns/8}$ restrictions of $X^{ns}$. The local map entries have absolute value at most $D^{K_n(s+1)}$. The constants $C_n,K_n$ are independent of $s$.}
+\bi{固定 $n$，令 $A=A_n$，取 $D\ge2$。存在与 $s$ 无关的常数 $C_n,K_n$，使每个整数 $s\ge1$ 都有如下局部映射表示。}{Fix $n$, put $A=A_n$, and take $D\ge2$. There are constants $C_n,K_n$ independent of $s$ such that for each integer $s\ge1$ we can choose local maps satisfying}
+\[
+ \begin{aligned}
+ A^s&=\sum_{\nu=1}^{m_s}\Big(\bt_{x\in S}B_{x,\nu}\Big)X^{ns},\\
+ m_s&\le C_n2^{\eta ns/8},\qquad
+ \max_{x,\nu}\mx{B_{x,\nu}}\le D^{K_n(s+1)} .
+ \end{aligned}
+\]
 \begin{pf}
 \bi{若 $A=0$，用零映射。否则由 \rref{strict}，有固定的 $J$ 使 $A^s\le_F J\cdot X^{ns}$ 对所有 $s$ 成立。这个结论本身没有控制矩阵元。取 $v$ 使 $\log J<\eta nv/8$，只对长度 $1,\ldots,v$ 各选一组映射。写 $s=uv+r$，$0\le r<v$，将长度为 $v$ 的映射用 $u$ 次，再用一次余数对应的映射。于是重数至多为}{Use the zero map if $A=0$. Otherwise \rref{strict} supplies a fixed $J$ with $A^s\le_F J\cdot X^{ns}$ for every $s$. This alone gives no control over the entries. Choose $v$ with $\log J<\eta nv/8$ and select maps just for lengths $1,\ldots,v$. Write $s=uv+r$ with $0\le r<v$. Use length $v$ a total of $u$ times and then the map for the remainder. The multiplicity is at most}
 \[
@@ -55,7 +62,7 @@
 \end{pf}
 
 \sct{digitdecomp}{整系数中间张量与局部映射的数位分解}{An integral intermediate tensor and digits of local maps}
-\bi{再加入整除误差 $P$。本章其余部分固定偶整数 $D\ge2$，在 \eq{strictblock} 之外假设}{Now introduce a divisible error $P$. For the rest of the chapter fix an even integer $D\ge2$ and assume, in addition to \eq{strictblock}, that}
+\bi{再加入整除误差 $P$。本章其余部分固定 $D\in2\Z_{>0}$，在 \eq{strictblock} 之外假设}{Now introduce a divisible error $P$. For the rest of the chapter fix $D\in2\Z_{>0}$ and assume, in addition to \eq{strictblock}, that}
 \begin{equation}\label{eq:latticehp}
  \begin{aligned}
  T^n&=A+P+N,\qquad \lambda_n\to\infty,\\

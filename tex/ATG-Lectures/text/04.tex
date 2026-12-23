@@ -15,7 +15,7 @@
 \[
   v_2(x+y)\ge\min\{v_2(x),v_2(y)\}.
 \]
-\bi{两赋值不同，通分后的分子是奇数，故等号成立。等价地，$|x|_2=2^{-v_2(x)}$ 满足强三角不等式。这里有个容易忽略的区别。若 $0\ne x\in2^h\Z$，则通常绝对值 $|x|\ge 2^h$。若只知 $v_2(x)\ge h$，这个结论对 $x=2^h/3$ 就不成立。}{If the valuations differ, the numerator is odd and equality holds. Equivalently, $|x|_2=2^{-v_2(x)}$ satisfies the strong triangle inequality. There is an important distinction here. Membership of a nonzero $x$ in $2^h\Z$ implies $|x|\ge 2^h$ for the ordinary absolute value. The valuation bound $v_2(x)\ge h$ alone allows $x=2^h/3$.}
+\bi{两赋值不同，通分后的分子是奇数，故等号成立。等价地，$|x|_2=2^{-v_2(x)}$ 满足 $|x+y|_2\le\max\{|x|_2,|y|_2\}$。这里有个容易忽略的区别。若 $0\ne x\in2^h\Z$，则通常绝对值 $|x|\ge 2^h$。若只知 $v_2(x)\ge h$，这个结论对 $x=2^h/3$ 就不成立。}{If the valuations differ, the numerator is odd and equality holds. Equivalently, $|x|_2=2^{-v_2(x)}$ satisfies the strong triangle inequality $|x+y|_2\le\max\{|x|_2,|y|_2\}$. There is an important distinction here. Membership of a nonzero $x$ in $2^h\Z$ implies $|x|\ge 2^h$ for the ordinary absolute value. The valuation bound $v_2(x)\ge h$ alone allows $x=2^h/3$.}
 
 \exmp{twoSquares}{Fermat 二平方和定理}{Fermat's two-square theorem}
 \bi{素数 $p\equiv1\pmod4$ 都可以写成两个整数的平方和。}{Every prime $p\equiv1\pmod4$ is a sum of two integer squares.}
@@ -31,13 +31,18 @@
 \defin{errors}{双误差分解}{A two-error decomposition}
 \bi{给定非零整数张量 $Y$，取整数 $b\ge0,\ q\ge1$，考虑}{Given a nonzero integer tensor $Y$ and integers $b\ge0$, $q\ge1$, consider}
 \begin{equation}\label{eq:split}
- Y=Z+G+L,\quad 2^bZ\ \bi{\text{整}}{\text{integral}},\quad
- 2^{-q}G\ \bi{\text{整}}{\text{integral}},\quad
+ Y=Z+G+L,\quad
+ 2^b Z_i,\ 2^{-q} G_i\in\Z\ \ (\forall i),\quad
  \fn L\le\epsilon\fn Y .
 \end{equation}
-\bi{整性都按坐标来讲。称 $G$ 为整除误差，$L$ 为范数误差。两个误差可以出现在同一个坐标上。只有范数误差时，也可考虑任意实或复张量 $Z$。}{Integrality is understood entry by entry. We call $G$ the divisible error and $L$ the norm error. Both can occur in the same entry. When only the norm error is present, we shall also allow arbitrary real or complex tensors $Z$.}
+\bi{这里 $i$ 遍历所有坐标。称 $G$ 为整除误差，$L$ 为范数误差。两个误差可以出现在同一个坐标上。只有范数误差时，也可考虑任意实或复张量 $Z$。}{Here $i$ ranges over all entries. We call $G$ the divisible error and $L$ the norm error. Both can occur in the same entry. When only the norm error is present, we also allow arbitrary real or complex tensors $Z$.}
 
-\bi{给定 $Z$，将 $Y-Z$ 的各项舍入到最近的 $2^q$ 的倍数，就得到使 $\fn L$ 最小的 $G$。余量仍在 $2^{-b}\Z$ 中，所以 $\fn L<2^{-b}$ 蕴含 $L=0$。然而 \eq{split} 约束的是相对误差。只要 $\fn Y$ 足够大，$\epsilon$ 很小时也可能有许多非零的余量。}{For fixed $Z$, rounding each entry of $Y-Z$ to the nearest multiple of $2^q$ minimizes $\fn L$. Each remainder belongs to $2^{-b}\Z$, so $\fn L<2^{-b}$ forces $L=0$. The bound in \eq{split} is relative, however. If $\fn Y$ is large, there may be many nonzero remainders even for small $\epsilon$.}
+\bi{给定 $Z$，逐项选择}{For fixed $Z$, choose each entry by}
+\[
+ G_i\in\underset{g\in 2^q\Z}{\operatorname{argmin}}\,|Y_i-Z_i-g|,
+ \qquad L_i=Y_i-Z_i-G_i .
+\]
+\bi{这使 $\fn L$ 最小。余量仍在 $2^{-b}\Z$ 中，所以 $\fn L<2^{-b}$ 蕴含 $L=0$。然而 \eq{split} 约束的是相对误差。只要 $\fn Y$ 足够大，$\epsilon$ 很小时也可能有许多非零的余量。}{This minimizes $\fn L$. Each remainder belongs to $2^{-b}\Z$, so $\fn L<2^{-b}$ forces $L=0$. The bound in \eq{split} is relative, however. If $\fn Y$ is large, there may be many nonzero remainders even for small $\epsilon$.}
 
 \begin{diagram}{对一个坐标作最近点舍入。细刻度给出分母，粗刻度给出整除条件。}{Nearest-point rounding in one coordinate. Fine ticks describe denominators, coarse ticks describe divisibility.}
 \draw[ink,->] (-.4,0)--(10.6,0);
@@ -101,7 +106,11 @@
 \end{pf}
 
 \exmp{evalperturb}{有理扰动后的秩}{Rank after a rational perturbation}
-\bi{任取 $16$ 阶整数矩阵 $M\equiv I\pmod2$。将每项独立地改动 $0$ 或 $\pm1/16$，所得矩阵 $Z$ 的秩至少为三。}{Let $M$ be any integral matrix of order $16$ with $M\equiv I\pmod2$. Change each entry independently by $0$ or $\pm1/16$. The resulting matrix $Z$ has rank at least three.}
+\bi{设 $M\in M_{16}(\Z)$，$M\equiv I_{16}\pmod 2$。若}{Let $M\in M_{16}(\Z)$ with $M\equiv I_{16}\pmod 2$. If}
+\[
+ Z=M+E,\qquad E_{ij}\in\{0,\pm1/16\}\quad(1\le i,j\le16),
+\]
+\bi{则 $\rk Z\ge3$。}{then $\rk Z\ge3$.}
 \begin{pf}
 \bi{令 $Y=I,\ G=I-M,\ L=M-Z$。由于 $\fn L\le1$，式 \eq{robustrank} 中可取 $b=4,q=1,\epsilon=1/4$，故}{Put $Y=I$, $G=I-M$, $L=M-Z$. Since $\fn L\le1$, use $b=4$, $q=1$, $\epsilon=1/4$ in \eq{robustrank} to obtain}
 \[

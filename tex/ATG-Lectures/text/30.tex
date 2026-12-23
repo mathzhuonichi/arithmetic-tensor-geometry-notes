@@ -4,13 +4,22 @@
 \[
                    T_2=e_{000}+e_{011}+e_{101}+e_{110}.
 \]
-\bi{取单位正三角形。给 $T_2$ 的每个坐标分别加上任意偶数，所得整数张量的复谱值上确界最小是多少？原张量给出上界 $3/2$。为证明这是最小值，需要先在剩余域上构造一个谱系统。}{Place it on a unit equilateral triangle. Add an arbitrary even integer to each entry of $T_2$. How small can the supremum of the complex spectral values of the resulting tensor be? The original tensor gives an upper bound of $3/2$. To prove minimality we shall construct a spectral system over the residue field.}
+\bi{把三点放在单位正三角形的顶点。求所有模二提升中的最小值}{Place the sites at the vertices of a unit equilateral triangle. We seek the minimum over lifts modulo two,}
+\[
+ \min_{B\in\Z^{2\times2\times2}}\Pow_{\C}(T_2+2B).
+\]
+\bi{取 $B=0$ 得上界 $3/2$。为证明这是最小值，需要先在剩余域上构造一个谱系统。}{Setting $B=0$ gives the upper bound $3/2$. To prove optimality we first construct a spectral system over the residue field.}
 
 \sct{singlecuts}{多线性秩的同时提升}{Preserving multilinear rank under lifting}
 \bi{由 \rref{minmodrank}，任一矩阵模 $p$ 的秩就是它的整数提升所能达到的最小秩。把这个结论分别用在三阶张量的三个矩阵化上，会得到三个提升。能否用同一个提升同时达到这三个下界？}{By \rref{minmodrank} the rank of a matrix modulo $p$ is the minimum rank among its integer lifts. Applying this result to the three flattenings of a tensor of order three produces three lifts. Can a single lift attain all three minima?}
 
 \prop{liftcuts}{各因子的最小支撑子空间}{Minimal supporting subspaces}
-\bi{$\F_p$ 上任意张量 $T$ 都有保持多线性秩的整数提升。特别地，对三阶张量，同一个提升可使所有平坦秩同时达到最小。}{Every tensor $T$ over $\F_p$ has an integer lift preserving multilinear rank. For three factors a single lift therefore minimizes all flattening ranks simultaneously.}
+\bi{对 $\F_p$ 上的每个张量 $T$，存在一个整数张量 $Z$ 满足}{For each tensor $T$ over $\F_p$ there is an integer tensor $Z$ satisfying}
+\[
+ Z\bmod p=T,\qquad
+ \rk_{\Q}Z_{i\mid i^c}=\rk_{\F_p}T_{i\mid i^c}\quad(\forall i).
+\]
+\bi{这里 $i^c$ 表示其余指标的集合。对三阶张量，同一个提升可使所有平坦秩同时达到最小。}{Here $i^c$ denotes the set of remaining indices. For three factors a single lift thus minimizes all flattening ranks simultaneously.}
 \begin{pf}
 \bi{零张量取零提升。若 $0\ne T\in\bt_i V_i$，对第 $i$ 个因子取相应矩阵化的像}{Use the zero lift for a zero tensor. For $0\ne T\in\bt_i V_i$ let the image of the $i$th flattening be}
 \[
@@ -22,7 +31,7 @@
             T=(\bt_i A_i)T_0,\qquad
    A_i:\F_p^{r_i}\longrightarrow V_i,\qquad T_0\in\bt_i\F_p^{r_i}.
 \]
-\bi{在原坐标中分别提升 $A_i$ 和 $T_0$，再作乘积。第 $i$ 个平坦秩至多为 $r_i$，模 $p$ 的一个非零子式又保证秩至少为 $r_i$。三个因子的每个非平凡二分都有一侧是单点。}{In the original coordinates lift each $A_i$ and the core $T_0$ separately and then multiply. The $i$th flattening has rank at most $r_i$ and a nonzero minor modulo $p$ makes it at least $r_i$. With three factors every nontrivial cut has a singleton side.}
+\bi{在原坐标中取整数提升 $\widetilde A_i,\widetilde T_0$，令 $Z=(\bt_i\widetilde A_i)\widetilde T_0$。第 $i$ 个平坦秩至多为 $r_i$，模 $p$ 的一个非零子式又保证秩至少为 $r_i$。三个因子的每个非平凡二分都有一侧是单点。}{In the original coordinates take integer lifts $\widetilde A_i,\widetilde T_0$ and set $Z=(\bt_i\widetilde A_i)\widetilde T_0$. The $i$th flattening has rank at most $r_i$ and a nonzero minor modulo $p$ makes it at least $r_i$. With three factors every nontrivial cut has a singleton side.}
 \end{pf}
 
 \bi{可惜平坦秩未能决定谱值。\rref{little} 中的 $D_{ABC}(32)$ 与 $U_{32}$ 有相同的多线性秩。即使在每个二分上用子式比较，再积分得到}{The flattening ranks do not determine the spectral value. The tensors $D_{ABC}(32)$ and $U_{32}$ in \rref{little} have the same multilinear rank. Comparing minors across each cut and integrating does give}
@@ -42,7 +51,7 @@
 
 \sct{largescale}{局部泛函的大尺度极限}{The large-scale limit of a local functional}
 \exmp{pdiag}{一个非单位的对角元}{A nonunit diagonal entry}
-\bi{取相距一的两点，矩阵 $Z=\diag(1,p)$ 的局部值是 $P_\lambda(Z)=\ln(1+p^{-\lambda})$。当 $\lambda\to\infty$ 时，第二项趋于零。若把 $p$ 换成 $1+p$，则局部值恒为 $\ln2$。一般地，由 Smith 标准形，极限是模 $p$ 秩的自然对数，包括秩为零时的 $-\infty$。}{At two sites a unit apart the matrix $Z=\diag(1,p)$ has local value $P_\lambda(Z)=\ln(1+p^{-\lambda})$. As $\lambda\to\infty$ the second summand in the logarithm disappears. Replacing $p$ by $1+p$ gives the constant value $\ln2$. For any integer matrix, Smith form shows that the limit is the natural logarithm of its rank modulo $p$, with value $-\infty$ for rank zero.}
+\bi{取相距一的两点，矩阵 $Z=\diag(1,p)$ 的局部值是 $P_\lambda(Z)=\ln(1+p^{-\lambda})$。当 $\lambda\to\infty$ 时，第二项趋于零。若把 $p$ 换成 $1+p$，则局部值恒为 $\ln2$。对任意整数矩阵 $A$，由 Smith 标准形，$\lim_{\lambda\to\infty}P_\lambda(A)=\ln\rk_{\F_p}(A\bmod p)$，约定 $\ln0=-\infty$。}{At two sites a unit apart the matrix $Z=\diag(1,p)$ has local value $P_\lambda(Z)=\ln(1+p^{-\lambda})$. As $\lambda\to\infty$ the second summand in the logarithm disappears. Replacing $p$ by $1+p$ gives the constant value $\ln2$. For every integer matrix $A$, Smith form gives $\lim_{\lambda\to\infty}P_\lambda(A)=\ln\rk_{\F_p}(A\bmod p)$, with $\ln0=-\infty$.}
 
 \bi{固定素数 $p$，从 \rref{adelic} 的分布的支集中取 $(v,P_1)$，按 \eq{scaled} 取各个 $P_\lambda$。以下先用自然对数。将所有地点都移到原点，投影到绝对值最大的坐标 $c$，再用局部整向量 $Z/c$ 从该坐标恢复 $Z$，就有}{Fix a prime $p$ and take $(v,P_1)$ in the support of the law in \rref{adelic}. Use the family $P_\lambda$ from \eq{scaled}, in natural logarithms for now. With all sites at the origin, project onto a coordinate $c$ of largest absolute value and use the integral column $Z/c$ to recover $Z$. Thus}
 \[

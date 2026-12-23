@@ -12,7 +12,7 @@
 \begin{equation}\label{eq:conic}
                    z^2=ax^2+by^2.
 \end{equation}
-\bi{在所有素数和实处的可解性。Hilbert 互反律断言，局部无非零解的地方只有有限多个，且其个数为偶数。}{We ask for a nonzero solution at each prime and over the reals. Hilbert reciprocity says that only finitely many places fail the test, and that their number is even.}
+\bi{在所有素数和实处的可解性。Hilbert 互反律断言，局部无非零解的 place 只有有限多个，且其个数为偶数。}{We ask for a nonzero solution at each prime and over the reals. Hilbert reciprocity says that only finitely many places fail the test, and that their number is even.}
 
 \sct{padicsquares}{相容剩余类与局部平方}{Compatible residue classes and local squares}
 \defin{padic}{局部整数}{Local integers}
@@ -21,9 +21,17 @@
       t_k\in\Z/p^k\Z,\quad k\ge1,\qquad
          t_{k+1}\equiv t_k\pmod{p^k}.
 \]
-\bi{逐级相加、相乘，得到环 $\Z_p$。它的分式域记为 $\Q_p$。在有理数域的地方中还包括实处，记 $\Q_\infty=\R$。}{Levelwise addition and multiplication give the ring $\Z_p$. Its fraction field is $\Q_p$. The places of the rationals also include the real place, with $\Q_\infty=\R$.}
+\bi{逐级相加、相乘，得到}{With componentwise addition and multiplication we obtain}
+\[
+ \Z_p=\varprojlim_k\Z/p^k\Z,\qquad
+ \Q_p=\operatorname{Frac}(\Z_p),\qquad \Q_\infty=\R .
+\]
 
-\bi{整数逐级取余便嵌入 $\Z_p$。例如 $-1$ 的最小非负代表依次为 $p-1,p^2-1,p^3-1,\ldots$。一列局部整数收敛，恰好是说对每个固定的 $j$，模 $p^j$ 的剩余类最终稳定。}{Reduction at each level embeds the integers in $\Z_p$. For example, the least nonnegative representatives of $-1$ are $p-1,p^2-1,p^3-1,\ldots$. Convergence of a sequence of local integers means precisely that for each fixed $j$ the residues modulo $p^j$ eventually stabilize.}
+\bi{嵌入 $\Z\hookrightarrow\Z_p$ 为 $a\mapsto(a\bmod p^k)_{k\ge1}$。例如 $-1$ 的最小非负代表为 $(p^k-1)_{k\ge1}$。对 $x_n,x\in\Z_p$，}{The embedding $\Z\hookrightarrow\Z_p$ sends $a$ to $(a\bmod p^k)_{k\ge1}$. For example, the least nonnegative representatives of $-1$ are $(p^k-1)_{k\ge1}$. For $x_n,x\in\Z_p$,}
+\[
+ x_n\to x\iff
+ \forall j\ge1\ \exists N_j\ \forall n\ge N_j,\quad x_n\equiv x\pmod{p^j}.
+\]
 
 \bi{元素 $t$ 可逆当且仅当 $t_1\ne0$，因为这时每一级都有唯一的逆，因而这些逆自动相容。若 $t\ne0$，设第 $d+1$ 级第一次非零。将 $t_{d+k}$ 的代表除以 $p^d$ 后模 $p^k$ 取余，得到单位 $u$ 的第 $k$ 级。这样唯一地写成 $t=p^du$。乘积的指数相加，特别地 $\Z_p$ 无零因子。}{An element $t$ is a unit exactly when $t_1\ne0$. Indeed in that case the unique inverses at each level are automatically compatible. For $t\ne0$ suppose the first nonzero residue occurs at level $d+1$. Divide a representative of $t_{d+k}$ by $p^d$ and reduce modulo $p^k$ to get level $k$ of a unit $u$. This gives the unique factorization $t=p^du$. Exponents add under multiplication, so $\Z_p$ has no zero divisors.}
 
@@ -32,10 +40,17 @@
      v_p(a+b)\ge\min\{v_p(a),v_p(b)\},\qquad
                  |a|_p=p^{-v_p(a)} .
 \]
-\bi{当两个赋值不同时，不等式取等号。例如 $1/2$ 在 $\Z_3$ 中前三级的代表是 $2,5,14$。每个有理点都给出各个地方的局部点。}{Equality holds in the inequality when the valuations differ. For example, $1/2$ in $\Z_3$ has representatives $2,5,14$ at the first three levels. Every rational point gives a local point at every place.}
+\bi{当两个赋值不同时，不等式取等号。例如 $1/2$ 在 $\Z_3$ 中前三级的代表是 $2,5,14$。每个有理点都给出各个 place 的局部点。}{Equality holds in the inequality when the valuations differ. For example, $1/2$ in $\Z_3$ has representatives $2,5,14$ at the first three levels. Every rational point gives a local point at every place.}
 
 \lemma{localsquare}{局部平方判据}{Local square criterion}
-\bi{非零元 $p^du\in\Q_p$ 是平方，当且仅当 $d$ 为偶数且单位 $u$ 满足以下条件。对奇素数 $p$，要求 $\chi_p(u)=1$。对 $p=2$，要求 $u\equiv1\pmod8$。}{A nonzero $p^du\in\Q_p$ is a square precisely when $d$ is even and the unit $u$ satisfies the following test. For odd $p$ we require $\chi_p(u)=1$. For $p=2$ we require $u\equiv1\pmod8$.}
+\bi{对 $d\in\Z$ 和 $u\in\Z_p^\times$，}{For $d\in\Z$ and $u\in\Z_p^\times$,}
+\[
+ p^du\in(\Q_p^\times)^2\iff
+ \begin{cases}
+ d\in2\Z\ \text{\bi{且}{and}}\ \chi_p(u)=1,&p\ne2,\\
+ d\in2\Z\ \text{\bi{且}{and}}\ u\equiv1\pmod8,&p=2 .
+ \end{cases}
+\]
 \begin{pf}
 \bi{平方的赋值为偶数，所以只需处理单位。对奇素数，设 $t_k^2\equiv u\pmod{p^k}$。要让 $t_{k+1}=t_k+cp^k$ 满足下一级同余式，只需解}{A square has even valuation, so it suffices to treat units. For an odd prime suppose $t_k^2\equiv u\pmod{p^k}$. To make $t_{k+1}=t_k+cp^k$ solve the next congruence we need only solve}
 \[
@@ -62,14 +77,23 @@
 
 \sct{symbol}{Hilbert 符号与奇素数处的公式}{The Hilbert symbol at an odd prime}
 \defin{hilbert}{Hilbert 符号}{Hilbert symbol}
-\bi{对 $a,b\in\Q_v^\times$，若 \eq{conic} 在 $\Q_v^3$ 中有不全为零的解，令 $(a,b)_v=1$，否则令 $(a,b)_v=-1$。}{For $a,b\in\Q_v^\times$ set $(a,b)_v=1$ if \eq{conic} has a nonzero solution in $\Q_v^3$, and $(a,b)_v=-1$ otherwise.}
+\bi{对 $a,b\in\Q_v^\times$，用 \eq{conic} 的解集定义}{For $a,b\in\Q_v^\times$ use the solution set of \eq{conic} to define}
+\[
+ \begin{aligned}
+ C_v(a,b)&:=\{(x,y,z)\in\Q_v^3:z^2=ax^2+by^2\},\\
+ (a,b)_v&:=\begin{cases}
+ 1,& C_v(a,b)\ne\{(0,0,0)\},\\
+ -1,& C_v(a,b)=\{(0,0,0)\}.
+ \end{cases}
+ \end{aligned}
+\]
 
 \bi{交换 $x,y$ 表明符号对称。把 $a$ 换成 $ac^2$ 时，只需把 $x$ 换成 $x/c$。所以符号只依赖于 $a,b$ 在 $\Q_v^\times/(\Q_v^\times)^2$ 中的平方类。在实处，只要一个系数为正，就可将另一项置零求解。若两者皆负，只有零解，故}{Interchanging $x,y$ proves symmetry. Replacing $a$ by $ac^2$ is compensated by replacing $x$ by $x/c$. The symbol thus depends only on the classes of $a,b$ in $\Q_v^\times/(\Q_v^\times)^2$. Over the reals one positive coefficient suffices, by setting the other term to zero. Two negative coefficients allow only the zero solution. Hence}
 \begin{equation}\label{eq:hilreal}
        (a,b)_\infty=(-1)^{s(a)s(b)},\qquad s(t)=\I_{\{t<0\}} .
 \end{equation}
 
-\bi{在有限处令 $u=p^{-v_p(a)}a,\ w=p^{-v_p(b)}b$，以 $\alpha,\beta\in\{0,1\}$ 表示相应赋值的奇偶性。去掉平方因子后可设 $a=p^\alpha u,\ b=p^\beta w$，即使原赋值为负也一样。同时缩放三个坐标，便可令它们属于 $\Z_p$ 且至少有一个为单位，称这样的解为本原解。}{At a finite place put $u=p^{-v_p(a)}a,\ w=p^{-v_p(b)}b$ and let $\alpha,\beta\in\{0,1\}$ be the parities of the respective valuations. Removing square factors lets us assume $a=p^\alpha u,\ b=p^\beta w$ even for originally negative valuations. Scale all three coordinates so they belong to $\Z_p$ and at least one is a unit. We call such a solution primitive.}
+\bi{在有限处令 $u=p^{-v_p(a)}a,\ w=p^{-v_p(b)}b$，以 $\alpha,\beta\in\{0,1\}$ 表示相应赋值的奇偶性。去掉平方因子后可设 $a=p^\alpha u,\ b=p^\beta w$，即使原赋值为负也一样。将非零解同时缩放到 $\min\{v_p(x),v_p(y),v_p(z)\}=0$，称所得解为本原解。}{At a finite place put $u=p^{-v_p(a)}a,\ w=p^{-v_p(b)}b$ and let $\alpha,\beta\in\{0,1\}$ be the parities of the respective valuations. Removing square factors lets us assume $a=p^\alpha u,\ b=p^\beta w$ even for originally negative valuations. Scale a nonzero solution so that $\min\{v_p(x),v_p(y),v_p(z)\}=0$. Such a solution is called primitive.}
 
 \prop{locform}{奇素数处的局部公式}{Formula at an odd prime}
 \bi{若 $p$ 为奇素数，则}{If $p$ is odd, then}
@@ -135,7 +159,7 @@
 
 \para{双乘性与范数群}{Bimultiplicativity and norm groups}
 \prop{hilbilinear}{Hilbert 符号的双乘性}{Bimultiplicativity of the Hilbert symbol}
-\bi{在每个地方 $v$，}{At each place $v$,}
+\bi{在每个 place $v$，}{At each place $v$,}
 \[
  (a_1a_2,b)_v=(a_1,b)_v(a_2,b)_v,\qquad
  (a,b_1b_2)_v=(a,b_1)_v(a,b_2)_v.
@@ -181,7 +205,7 @@
  (p,q)&1&(-1)^{\epsilon(p)\epsilon(q)}&\chi_p(q)\chi_q(p)
  \end{array}
 \]
-\bi{前两行的乘积直接为一。第三行用 \eq{euler}，第四行用 \eq{suppl}。最后一行中，$p$ 处的因子是 $\chi_p(q)$，$q$ 处的因子是 $\chi_q(p)$，二进处的因子是 $(-1)^{h_p h_q}$。由 \rref{QR}，三者相乘为一。}{The first two products are immediate. Apply \eq{euler} in the third row and \eq{suppl} in the fourth. In the last row the factors at $p$ and $q$ are $\chi_p(q)$ and $\chi_q(p)$. At two we get $(-1)^{h_p h_q}$. Their product is one by \rref{QR}.}
+\bi{前两行的乘积直接为一。第三行用 \eq{euler}，第四行用 \eq{suppl}。最后一行中，$p$ 处的因子是 $\chi_p(q)$，$q$ 处的因子是 $\chi_q(p)$，二进处的因子是 $(-1)^{h_p h_q}$。由 \hyperref[ch:guide]{\bi{二次互反律}{quadratic reciprocity}}，三者相乘为一。}{The first two products are immediate. Apply \eq{euler} in the third row and \eq{suppl} in the fourth. In the last row the factors at $p$ and $q$ are $\chi_p(q)$ and $\chi_q(p)$. At two we get $(-1)^{h_p h_q}$. Their product is one by \hyperref[ch:guide]{\bi{二次互反律}{quadratic reciprocity}}.}
 \end{pf}
 
 \bi{反向读最后一行，乘积公式便给出二次互反律。互反律中的符号来自二进处。例如 $(3,7)_3=1,\ (3,7)_7=-1,\ (3,7)_2=-1$。}{Reading the last row backwards recovers quadratic reciprocity from the product formula. The sign comes from the place at two. For instance $(3,7)_3=1,\ (3,7)_7=-1,\ (3,7)_2=-1$.}
@@ -198,7 +222,7 @@
 \]
 \bi{这里有四个负号。少算实处就会改变乘积。}{There are four negative signs. Omitting the real place would change the product.}
 
-\bi{只要有一处符号为负，曲线就没有有理点。若只剩一处未知，乘积公式可以确定它。若所有地方的符号均为正，从局部点推出有理点还需另一个定理。}{One negative symbol rules out a rational point. If just one symbol is unknown, the product formula determines it. Passing from local points at every place to a rational point takes a further theorem.}
+\bi{只要有一处符号为负，曲线就没有有理点。若只剩一处未知，乘积公式可以确定它。若所有 place 的符号均为正，从局部点推出有理点还需另一个定理。}{One negative symbol rules out a rational point. If just one symbol is unknown, the product formula determines it. Passing from local points at every place to a rational point takes a further theorem.}
 
 \inputthm{hasseconic}{Hasse--Minkowski 定理的三元情形}{The ternary case of the Hasse--Minkowski theorem}
 \bi{有理数域上的非退化三元二次型有非平凡零点，当且仅当它在每个完备化上都有非平凡零点。见 \citeppr{serre}{51}{Serre, \textit{A Course in Arithmetic}, Ch.~IV, \S3.2, Theorem 8}。}{A nonsingular ternary quadratic form over the rationals has a nontrivial zero if and only if it has one over every completion. See \citeppr{serre}{51}{Serre, \textit{A Course in Arithmetic}, Ch.~IV, \S3.2, Theorem 8}.}
@@ -233,10 +257,14 @@
 \bi{构造这些映射无需预先判断单位是否为平方。}{Constructing the maps requires no preliminary test for squares.}
 
 \para{二进处与实处}{Two and the real place}
-\bi{对奇单位 $t$，以 $U(t),V(t)$ 分别表示它在以下两个二元集上作乘法所得的差映射，}{For an odd unit $t$ let $U(t),V(t)$ be the difference maps of multiplication on the respective two-element sets}
+\bi{对 $t\in\Z_2^\times$，令 $m_t(x)=tx$，取}{For $t\in\Z_2^\times$ let $m_t(x)=tx$ and set}
 \[
-   (\Z/4\Z)^\times=\{1,3\},\qquad
-   (\Z/8\Z)^\times/\{\pm1\}=\big\{\{1,7\},\{3,5\}\big\}.
+ \begin{aligned}
+ S_4&=(\Z/4\Z)^\times=\{1,3\},&
+ U(t)&=D(m_t|_{S_4}),\\
+ S_8&=(\Z/8\Z)^\times/\{\pm1\}=\big\{\{1,7\},\{3,5\}\big\},&
+ V(t)&=D(m_t|_{S_8}).
+ \end{aligned}
 \]
 \bi{恒等置换的差映射秩为零，对换的秩为一。查 \eq{twobits} 后的表即知 $\rk U(t)=\epsilon(t)$，$\rk V(t)=\omega(t)$。这里取商很要紧。模八乘以 $3$ 在四个单位上是偶置换 $(1\,3)(5\,7)$，在商集上却交换两个陪集。令}{The difference map has rank zero for the identity and one for a transposition. The table after \eq{twobits} gives $\rk U(t)=\epsilon(t)$ and $\rk V(t)=\omega(t)$. The quotient matters. Multiplication by $3$ modulo eight induces the even permutation $(1\,3)(5\,7)$ on the four units, but interchanges the two cosets. Set}
 \begin{equation}\label{eq:twomap}
@@ -246,7 +274,7 @@
 \bi{仍略去有 $[0]$ 的项，第一项的四维定义域始终保留。秩的奇偶就是 \eq{hiltwo} 中的指数。实处以 $S(t)$ 记 $t$ 在符号集 $\{+,-\}$ 上作乘法的差映射，令 $f_\infty=S(a)\ten S(b)$。由 $\rk S(t)=s(t)$ 同样得到 $(-1)^{\rk f_\infty}=(a,b)_\infty$。}{Again omit terms containing $[0]$, always keeping the four-dimensional domain of the first term. Rank parity is the exponent of \eq{hiltwo}. At the real place let $S(t)$ be the difference map for multiplication by $t$ on $\{+,-\}$, and set $f_\infty=S(a)\ten S(b)$. Since $\rk S(t)=s(t)$ we also get $(-1)^{\rk f_\infty}=(a,b)_\infty$.}
 
 \sct{hilinteger}{局部直和与全局整性}{Local direct sums and global integrality}
-\bi{以 $n_v$ 记 $f_v$ 的定义域维数，本节不再用它记地方权重。令}{Write $n_v$ for the dimension of the domain of $f_v$, setting aside the earlier notation for local weights. Put}
+\bi{本节用 $n_v:=\dim_{\F_2}\operatorname{dom}(f_v)$ 表示定义域维数。令}{In this section $n_v:=\dim_{\F_2}\operatorname{dom}(f_v)$ denotes the domain dimension. Put}
 \[
     f=\bigoplus_v f_v,\qquad N=\sum_v n_v,\qquad R=\sum_v\rk f_v .
 \]
@@ -283,7 +311,7 @@
        \infty&4&0&4&1
  \end{array}
 \]
-\bi{总维数为 $26$，总秩为 $14$，故全局值为 $33$。只取有限处时为 $29$。两个非整数值恰好出现在 $11$ 和 $2$，即章首找到的两个局部障碍。仅从总和是整数，还看不出这两个地方在哪里。}{The total dimension is $26$ and the total rank $14$, giving global value $33$, or $29$ at the finite places alone. The two nonintegral values occur precisely at $11$ and $2$, the obstructions found at the start. Integrality of the sum alone would not locate either place.}
+\bi{总维数为 $26$，总秩为 $14$，故全局值为 $33$。只取有限处时为 $29$。两个非整数值恰好出现在 $11$ 和 $2$，即章首找到的两个局部障碍。仅从总和是整数，还看不出是哪两个 place。}{The total dimension is $26$ and the total rank $14$, giving global value $33$, or $29$ at the finite places alone. The two nonintegral values occur precisely at $11$ and $2$, the obstructions found at the start. Integrality of the sum alone would not locate either place.}
 
 \bi{若 $k\ge16,\ \delta_k\le1/1000$，用坐标总数 $2^{66k}$ 给出的粗略估计，每份扣去的量至多为}{For $k\ge16,\ \delta_k\le1/1000$ the crude bound using the full $2^{66k}$ coordinates gives a deduction per copy of at most}
 \[
@@ -297,4 +325,4 @@
 \task{twosign}{\bi{计算 $(-1,3)_v$ 在所有处的值。由此判断 $3$ 能否写成两个有理数平方之和。}{Compute $(-1,3)_v$ at every place. Is $3$ a sum of two rational squares?}}{\bi{在 $2$ 和 $3$ 处为 $-1$，其余皆为一。若 $3=x^2+z^2$，取 $y=1$ 即得 \eq{conic} 在每个处的解，矛盾。}{The values are negative at two and three and positive elsewhere. A representation $3=x^2+z^2$ would solve \eq{conic} with $y=1$ at every place.}}
 
 \task{squarepair}{\bi{证明 $(a,a)_v=(a,-1)_v$，并用范数解释。再对 $a\ne1$ 证明 $(a,1-a)_v=1$。这两式对 $e_v$ 意味着什么？}{Show $(a,a)_v=(a,-1)_v$ and interpret it using norms. For $a\ne1$ prove $(a,1-a)_v=1$. What do the identities say about $e_v$?}}{\bi{先取 $(x,y,z)=(1,1,0)$ 得 $(a,-a)_v=1$，再用双乘性。若 $a$ 不是平方，则 $\sqrt a$ 的范数为 $-a$，故 $a,-1$ 相差一个范数。取 $(1,1,1)$ 得第二式。于是 $e_v(a,a)=e_v(a,-1)$ 且 $e_v(a,1-a)=0$。}{Take $(x,y,z)=(1,1,0)$ to get $(a,-a)_v=1$ and use bimultiplicativity. For nonsquare $a$ the norm of $\sqrt a$ is $-a$, so $a,-1$ differ by a norm. Take $(1,1,1)$ for the second identity. Hence $e_v(a,a)=e_v(a,-1)$ and $e_v(a,1-a)=0$.}}
-\task{hilnegative}{\bi{取 $a=-1,b=-3$，求所有符号为负的地方。计算各非空分量的维数和秩，比较有限处与全部地方的渐近最小值。}{For $a=-1,b=-3$ find all places with negative sign. Compute the dimension and rank of each nonempty component and compare the asymptotic minima for the finite places and for all places.}}{\bi{按 $\infty,2,3$ 的次序，维数与秩为 $(4,1),(4,0),(3,1)$。因 $-3\equiv1\pmod4$，$U(-3)$ 为零。模 $3$ 乘以 $-1$ 交换两个非零元。负号在实处与三进处。有限处之和为 $7+1/2=15/2$，计入实处后为 $11+2/2=12$。}{At $\infty,2,3$ the dimension and rank pairs are $(4,1),(4,0),(3,1)$. Since $-3\equiv1\pmod4$ we have $U(-3)$ equal to zero. Multiplication by $-1$ modulo $3$ swaps the nonzero elements. The negative signs are at infinity and three. The finite sum is $7+1/2=15/2$, and including infinity gives $11+2/2=12$.}}
+\task{hilnegative}{\bi{取 $a=-1,b=-3$，求所有符号为负的 place。计算各非空分量的维数和秩，比较有限处与全部 place 的渐近最小值。}{For $a=-1,b=-3$ find all places with negative sign. Compute the dimension and rank of each nonempty component and compare the asymptotic minima for the finite places and for all places.}}{\bi{按 $\infty,2,3$ 的次序，维数与秩为 $(4,1),(4,0),(3,1)$。因 $-3\equiv1\pmod4$，$U(-3)$ 为零。模 $3$ 乘以 $-1$ 交换两个非零元。负号在实处与三进处。有限处之和为 $7+1/2=15/2$，计入实处后为 $11+2/2=12$。}{At $\infty,2,3$ the dimension and rank pairs are $(4,1),(4,0),(3,1)$. Since $-3\equiv1\pmod4$ we have $U(-3)$ equal to zero. Multiplication by $-1$ modulo $3$ swaps the nonzero elements. The negative signs are at infinity and three. The finite sum is $7+1/2=15/2$, and including infinity gives $11+2/2=12$.}}

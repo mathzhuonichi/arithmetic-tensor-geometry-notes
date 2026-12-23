@@ -101,7 +101,11 @@
 \[
                  H_\phi(T)\le B=\sum_i\nr{x_i-o}\log q_i .
 \]
-\bi{取递增的有限集 $U_j$，含 $S\cup\{o\}$，并集在 $\R^k$ 中稠密。在 $U_j$ 的每对不同点之间放置 $j$ 个二点二元对角因子，记乘积为 $P_j$。于是}{Choose increasing finite sets $U_j$ containing $S\cup\{o\}$ with dense union in $\R^k$. Place $j$ binary diagonals between each distinct pair of $U_j$, with product $P_j$. Then}
+\bi{取递增的有限集 $U_j$，含 $S\cup\{o\}$，并集在 $\R^k$ 中稠密。每对不同点之间放 $j$ 个二点二元对角因子，令}{Choose increasing finite sets $U_j$ containing $S\cup\{o\}$ with dense union in $\R^k$. Place $j$ binary diagonals between each pair of distinct points and put}
+\[
+ P_j=\bt_{\{x,y\}\subset U_j}D_{\{x,y\}}(2)^{\ten j}.
+\]
+\bi{于是}{Then}
 \[
  \begin{aligned}
       H_\phi(T)&+H_\phi(P_j)-w(P_j)\\
@@ -114,7 +118,7 @@
        0\le\nr{x-y}-d_j(\phi_j x,\phi_j y)<\frac{B-b-\delta}j .
 \end{equation}
 
-\bi{以 $\phi_j(o)$ 为基点，沿非主超滤 $\mathcal U$ 取带基点的度量超极限。对并集内的固定点 $x$，序列 $\phi_j(x)$ 到基点的距离至多为 $\nr{x-o}$，有限个未定义的初项用基点补齐。由 \eq{probeclose}，所得映射在并集上等距。}{Take a pointed metric ultralimit at $\phi_j(o)$ along a nonprincipal ultrafilter $\mathcal U$. For a fixed $x$ in the union, the sequence $\phi_j(x)$ stays within $\nr{x-o}$ of the basepoints, using the basepoint for any missing initial terms. By \eq{probeclose} this gives an isometry on the union.}
+\bi{以 $\phi_j(o)$ 为基点，沿非主超滤 $\mathcal U$ 取带基点的度量超极限。对并集内的固定点 $x$，序列 $\phi_j(x)$ 到基点的距离至多为 $\nr{x-o}$，有限个未定义的初项用基点补齐。令 $\phi(x)=[(\phi_j(x))_j]_{\mathcal U}$。由 \eq{probeclose}，$d(\phi(x),\phi(y))=\nr{x-y}$。}{Take a pointed metric ultralimit at $\phi_j(o)$ along a nonprincipal ultrafilter $\mathcal U$. For a fixed $x$ in the union, the sequence $\phi_j(x)$ stays within $\nr{x-o}$ of the basepoints, using the basepoint for any missing initial terms. Put $\phi(x)=[(\phi_j(x))_j]_{\mathcal U}$. By \eq{probeclose}, $d(\phi(x),\phi(y))=\nr{x-y}$.}
 
 \bi{由 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3}，超极限与完备化保留谱结构及固定配置的极限谱值。故完备化中有整个 $\R^k$ 的等距像，并且 $H(T)=\lim_{\mathcal U}H_{\phi_j}(T)\ge b+\delta$，与 $\Pow(T)\le b$ 矛盾。}{By \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Proposition 3.3}, ultralimits and completion preserve spectral structure and limiting spectral values on fixed configurations. The completion thus contains an isometric copy of all $\R^k$ with $H(T)=\lim_{\mathcal U}H_{\phi_j}(T)\ge b+\delta$, contradicting $\Pow(T)\le b$.}
 \end{pf}

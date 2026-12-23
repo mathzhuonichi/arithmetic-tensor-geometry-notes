@@ -1,4 +1,4 @@
-\ch{places}{有理函数域的地方与除子}{Places and divisors of a rational function field}
+\ch{places}{有理函数域的 place 与除子}{Places and divisors of a rational function field}
 
 \bi{在 $\F_5$ 中将各个元素代入两个多项式，得到}{Evaluate two polynomials at all elements of $\F_5$.}
 \[
@@ -10,7 +10,7 @@
 \]
 \bi{看第一行，似乎一个零点也没有。看第二行，又仿佛得到了零多项式。将系数域扩大一步，这两个印象便都要修正。}{The first row shows no zeros at all. The second looks just like the zero polynomial. What happens to these two rows if we enlarge the field?}
 
-\bi{令 $\theta$ 是 $t$ 在 $\F_5[t]/(t^2+2)$ 中的像。每个元素唯一地写成 $a+b\theta$，其中 $a,b\in\F_5$。由于 $\theta^2=3$，}{Let $\theta$ be the image of $t$ in $\F_5[t]/(t^2+2)$. Each element is uniquely $a+b\theta$ with $a,b\in\F_5$. Since $\theta^2=3$,}
+\bi{在 $\F_5[t]/(t^2+2)$ 中令 $\theta:=t\bmod(t^2+2)$。每个元素唯一地写成 $a+b\theta$，其中 $a,b\in\F_5$。由于 $\theta^2=3$，}{In $\F_5[t]/(t^2+2)$ put $\theta:=t\bmod(t^2+2)$. Each element is uniquely $a+b\theta$ with $a,b\in\F_5$. Since $\theta^2=3$,}
 \[
              (a+b\theta)(a-b\theta)=a^2-3b^2 .
 \]
@@ -18,7 +18,7 @@
 
 \bi{域自同构 $a+b\theta\mapsto a-b\theta$ 交换这两个根。相对于基域而言，这一对共轭根合起来构成一个次数为二的闭点。为说明这个说法，以下取任意有限域 $k=\F_q$，记 $K=k(t)$。}{The automorphism $a+b\theta\mapsto a-b\theta$ interchanges the two roots. Over the ground field we regard this pair of conjugates as one closed point of degree two. To explain this terminology let $k=\F_q$ be any finite field and put $K=k(t)$.}
 
-\sct{placesline}{不可约多项式与有限地方}{Irreducible polynomials and finite places}
+\sct{placesline}{不可约多项式与有限 place}{Irreducible polynomials and finite places}
 \lemma{polbezout}{多项式除法与 Bézout 等式}{Polynomial division and Bézout's identity}
 \bi{对 $A,B\in k[t]$，$B\ne0$，存在唯一的 $Q,R\in k[t]$ 满足 $A=BQ+R$ 且 $R=0$ 或 $\deg R<\deg B$。首一最大公因式可写成 $UA+VB$。}{Given $A,B\in k[t]$ with $B\ne0$, there are unique $Q,R\in k[t]$ such that $A=BQ+R$ with $R=0$ or $\deg R<\deg B$. The monic greatest common divisor has the form $UA+VB$.}
 \begin{pf}
@@ -40,8 +40,8 @@
 \bi{若 $P\nmid A$，则 \rref{polbezout} 给出 $UP+VA=1$，所以 $A$ 模 $P$ 可逆。因而 $P\mid AB$ 蕴含 $P\mid B$。对次数归纳可将多项式写成常数与首一不可约多项式的积，由刚证的素性逐个约去因子即得唯一性。分子分母分解后将指数相减。若 $A/B=C/D$，则 $AD=BC$，两边的因子分解说明指数差与常数都相同。}{If $P\nmid A$ then \rref{polbezout} gives $UP+VA=1$, so $A$ is invertible modulo $P$. Hence $P\mid AB$ implies $P\mid B$. Induction on degree factors a polynomial into a constant and monic irreducibles. Their primality gives uniqueness by cancellation. Subtract denominator exponents from numerator exponents. If $A/B=C/D$, factor both sides of $AD=BC$ to see that both the differences and the constant agree.}
 \end{pf}
 
-\defin{finiteplace}{有限地方与剩余域}{Finite places and residue fields}
-\bi{与 $P$ 对应的有限地方是离散赋值 $v_P(f)=m_P$，约定 $v_P(0)=+\infty$。称 $v_P(f)\ge0$ 的函数在 $P$ 处正则，令}{The finite place attached to $P$ is the discrete valuation $v_P(f)=m_P$, with $v_P(0)=+\infty$. Functions with $v_P(f)\ge0$ are regular at $P$. Set}
+\defin{finiteplace}{有限 place 与剩余域}{Finite places and residue fields}
+\bi{与 $P$ 对应的有限 place 是离散赋值 $v_P(f)=m_P$，约定 $v_P(0)=+\infty$。称 $v_P(f)\ge0$ 的函数在 $P$ 处正则，令}{The finite place attached to $P$ is the discrete valuation $v_P(f)=m_P$, with $v_P(0)=+\infty$. Functions with $v_P(f)\ge0$ are regular at $P$. Set}
 \[
           \oh_P=\{f:v_P(f)\ge0\},\qquad
           \mi_P=\{f:v_P(f)>0\}.
@@ -56,7 +56,7 @@
 \[
         f(P)=\bar A\bar B^{-1}\in k(P)=k[t]/(P).
 \]
-\bi{交叉相乘可知取值与表示无关。约化映射是满射，核恰为 $\mi_P$，于是 $\oh_P/\mi_P\simeq k(P)$，称为该点的剩余域。若 $d=\deg P$，以 $\theta$ 记 $t$ 的像，则 $1,\theta,\ldots,\theta^{d-1}$ 是一组基，剩余域有 $q^d$ 个元素。称 $d$ 为闭点的次数。一次点 $P=t-a$ 的取值就是通常的代入 $t=a$。}{Cross multiplication shows that the value is well defined. Reduction is onto with kernel $\mi_P$, so $\oh_P/\mi_P\simeq k(P)$ is the residue field of the point. If $d=\deg P$ and $\theta$ is the image of $t$, a basis is $1,\theta,\ldots,\theta^{d-1}$ and the field has $q^d$ elements. We call $d$ the degree of the closed point. Evaluation at a degree-one point $P=t-a$ is ordinary substitution of $t=a$.}
+\bi{交叉相乘可知取值与表示无关。约化映射是满射，核恰为 $\mi_P$，于是 $\oh_P/\mi_P\simeq k(P)$，称为该点的剩余域。若 $d=\deg P$，$\theta:=t\bmod P$，则 $1,\theta,\ldots,\theta^{d-1}$ 是一组基，剩余域有 $q^d$ 个元素。称 $d$ 为闭点的次数。一次点 $P=t-a$ 的取值就是通常的代入 $t=a$。}{Cross multiplication shows that the value is well defined. Reduction is onto with kernel $\mi_P$, so $\oh_P/\mi_P\simeq k(P)$ is the residue field of the point. If $d=\deg P$ and $\theta:=t\bmod P$, a basis is $1,\theta,\ldots,\theta^{d-1}$ and the field has $q^d$ elements. We call $d$ the degree of the closed point. Evaluation at a degree-one point $P=t-a$ is ordinary substitution of $t=a$.}
 
 \sct{lineinfty}{射影直线与无穷远处}{The projective line and the place at infinity}
 \bi{在任一扩域 $L/k$ 上，$\PP^1(L)$ 的点是齐次坐标 $[X:Y]$，即非零向量在同时乘以非零标量下的等价类。若 $Y\ne0$，取 $t=X/Y$。若 $X\ne0$，取 $s=Y/X$。在交集上 $ts=1$。}{Over any extension $L/k$ a point of $\PP^1(L)$ is given by homogeneous coordinates $[X:Y]$, a nonzero vector up to multiplication by a common nonzero scalar. For $Y\ne0$ use $t=X/Y$, and for $X\ne0$ use $s=Y/X$. On the overlap $ts=1$.}
@@ -75,7 +75,7 @@
 \]
 \bi{右端分式在 $s=0$ 处是单位。因此 $v_\infty(f)=\deg B-\deg A$。当 $a=b$ 时，$f(\infty)=a_0/b_0$，当 $a<b$ 时取值为零，当 $a>b$ 时有极点。无穷远处的剩余域仍为 $k$，次数为一。}{The fraction on the right is a unit at $s=0$. Thus $v_\infty(f)=\deg B-\deg A$. For $a=b$ we have $f(\infty)=a_0/b_0$. For $a<b$ the value is zero, and for $a>b$ there is a pole. The residue field at infinity is $k$ and the degree is one.}
 
-\thm{placesclass}{有理函数域的地方分类}{Classification of places of the rational function field}
+\thm{placesclass}{有理函数域的 place 分类}{Classification of places of the rational function field}
 \bi{若离散赋值 $v$ 满足 $v(K^\times)=\Z$，则它是 $v_\infty$ 或者某个唯一的 $v_P$。}{A discrete valuation $v$ with $v(K^\times)=\Z$ is either $v_\infty$ or a unique $v_P$.}
 \begin{pf}
 \bi{由 $c^{q-1}=1$ 知非零常数的赋值为零。若 $v(f)<v(g)$ 则 $v(f+g)=v(f)$，否则对 $f=(f+g)-g$ 应用赋值不等式即得矛盾。}{Since $c^{q-1}=1$, every nonzero constant has valuation zero. When $v(f)<v(g)$ we have $v(f+g)=v(f)$, as otherwise applying the valuation inequality to $f=(f+g)-g$ gives a contradiction.}
@@ -125,9 +125,14 @@
 
 \sct{linediv}{主除子与函数在除子上的取值}{Principal divisors and evaluation on a divisor}
 \defin{linediv}{除子与次数}{Divisors and degree}
-\bi{射影直线上的除子是闭点的有限整数线性组合，支集为系数非零的点集。定义}{A divisor on the projective line is a finite integral combination of closed points. Its support consists of the points with nonzero coefficient. Write}
+\bi{设 $x$ 遍历射影直线的闭点。除子群及除子 $D$ 的支集为}{Let $x$ run through the closed points of the projective line. The divisor group and the support of a divisor $D$ are given by}
 \[
-    D=\sum_x n_x[x],\qquad \deg D=\sum_x n_x\deg x,
+ \operatorname{Div}(\PP^1_k)=\bigoplus_x\Z[x],\qquad
+ \supp D:=\{x:n_x\ne0\}\quad\Bigl(D=\sum_x n_x[x]\Bigr).
+\]
+\bi{直和要求支集有限。定义次数和主除子为}{The direct sum requires finite support. Define the degree and principal divisor by}
+\[
+    \deg D=\sum_x n_x\deg x,
         \qquad \divi f=\sum_x v_x(f)[x]\quad(f\in K^\times).
 \]
 \bi{称 $\divi f$ 为 $f$ 的主除子。各和都包括无穷远点，一次点 $t-a$ 简记为 $[a]$。}{We call $\divi f$ the principal divisor of $f$. All sums include infinity. Write $[a]$ for the point given by $t-a$.}
@@ -152,7 +157,10 @@
 \begin{equation}\label{eq:diveval}
                    g(D)=\prod_{n_x\ne0}N_x(g(x))^{n_x}.
 \end{equation}
-\bi{负重数表示取倒数。这个配对将函数的乘法和除子的加法都变成乘法，特别地 $c(D)=c^{\deg D}$。}{Negative multiplicities give reciprocals. Both multiplication of functions and addition of divisors become multiplication of values. In particular $c(D)=c^{\deg D}$.}
+\bi{在各取值均有定义且非零时，对 $c\in k^\times$ 有}{Whenever all evaluations are defined and nonzero, for $c\in k^\times$ we have}
+\[
+ (gh)(D)=g(D)h(D),\quad g(D+E)=g(D)g(E),\quad c(D)=c^{\deg D}.
+\]
 
 \bi{仍用上面的 $f$，取 $g=(t-2)/(t-3)$。则 $g(\infty)=1$，$g(1)=3$，在二次点 $P=t^2+2$ 处有}{Keep the same $f$ and take $g=(t-2)/(t-3)$. We have $g(\infty)=1$ and $g(1)=3$. At the quadratic point $P=t^2+2$,}
 \[

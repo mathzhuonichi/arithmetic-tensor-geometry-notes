@@ -24,14 +24,24 @@
 \bi{在 $t=2,3$ 的两个纤维上，Frobenius 都是四阶循环，转向相反。在 $t=4$ 处，乘以 $-1$ 给出两个对换。要知道各纤维的分解型，算出乘子的阶就够了。要知道具体的自同构，还得算出乘子本身。}{On the fibers at $t=2,3$ Frobenius gives four-cycles in opposite directions. At $t=4$ multiplication by $-1$ gives two transpositions. The order of the multiplier suffices for the splitting type. To identify the automorphism we need the multiplier itself.}
 
 \sct{rayline}{射影直线上两点的射线类群}{Ray classes at two points of the projective line}
-\bi{取 $k=\F_q,\ K=k(t)$。有效除子 $\mathfrak n=\sum_x m_x[x]$ 的各个系数均非负。以它为模，$h\equiv1\pmod{\mathfrak n}$ 是指每个 $m_x>0$ 处都有 $v_x(h-1)\ge m_x$。本章取}{Let $k=\F_q,\ K=k(t)$. An effective divisor $\mathfrak n=\sum_x m_x[x]$ has nonnegative coefficients. The congruence $h\equiv1\pmod{\mathfrak n}$ means that $v_x(h-1)\ge m_x$ at every point with $m_x>0$. Our modulus will be}
+\bi{取 $k=\F_q,\ K=k(t)$。对有效除子 $\mathfrak n=\sum_xm_x[x]$（各 $m_x\ge0$）和 $h\in K^\times$，定义}{Take $k=\F_q,\ K=k(t)$. For an effective divisor $\mathfrak n=\sum_xm_x[x]$ with $m_x\ge0$ and $h\in K^\times$, define}
+\[
+ h\equiv1\pmod{\mathfrak n}
+ \iff v_x(h-1)\ge m_x\quad(\forall x\in\supp\mathfrak n).
+\]
+\bi{本章取}{In this chapter take}
 \[
                   \mathfrak m=[0]+[\infty].
 \]
 \bi{因此模条件就是 $h$ 在两点正则且 $h(0)=h(\infty)=1$。}{Thus the congruence asks that $h$ be regular at both points with $h(0)=h(\infty)=1$.}
 
 \defin{raygroup}{射线类群及其零次子群}{Ray class group and its degree-zero subgroup}
-\bi{记 $\mathcal D_{\mathfrak m}$ 为支集避开 $0,\infty$ 的除子群，$\mathcal D_{\mathfrak m}^0$ 为其中次数为零的子群。令}{Let $\mathcal D_{\mathfrak m}$ be the group of divisors supported away from $0,\infty$ and $\mathcal D_{\mathfrak m}^0$ its degree-zero subgroup. Set}
+\bi{记避开模的除子群及其零次子群为}{Write the divisor group away from the modulus and its degree-zero subgroup as}
+\[
+ \mathcal D_{\mathfrak m}:=\bigoplus_{x\notin\{0,\infty\}}\Z[x],
+ \qquad \mathcal D_{\mathfrak m}^0:=\ker(\deg:\mathcal D_{\mathfrak m}\to\Z).
+\]
+\bi{令}{Set}
 \[
  \begin{aligned}
      \mathcal R_{\mathfrak m}
@@ -91,7 +101,7 @@
           \sigma_c(h(y))=h(cy),\qquad \mu_m=\{c\in k^\times:c^m=1\}.
 \]
 \begin{pf}
-\bi{有限域的乘法群是循环群。事实上，设该群的指数为 $e$，即各元素阶的最小公倍数。对 $e$ 的每个素数幂因子 $\ell^a\parallel e$，选一个阶含该因子的元素，取适当的幂便得阶恰为 $\ell^a$ 的元素。因群交换，将这些元素相乘就得到阶为 $e$ 的元素。另一方面，所有元素都是 $X^e-1$ 的根，故群的阶不超过 $e$。于是群为循环群，$\#\mu_m=m$。}{The multiplicative group of a finite field is cyclic. Let $e$ be its exponent, the least common multiple of the element orders. For each prime power $\ell^a\parallel e$ exactly dividing $e$, take an appropriate power of an element whose order is divisible by that prime power. The result has order $\ell^a$. The product of these elements has order $e$ by commutativity and coprimality. All elements are roots of $X^e-1$, so the group has at most $e$ elements. This proves cyclicity and gives $\#\mu_m=m$.}
+\bi{有限域的乘法群是循环群。事实上，记 $e:=\lcm_{a\in k^\times}\ord(a)$。对 $e$ 的每个素数幂因子 $\ell^a\parallel e$，选一个阶含该因子的元素，取适当的幂便得阶恰为 $\ell^a$ 的元素。因群交换，将这些元素相乘就得到阶为 $e$ 的元素。另一方面，所有元素都是 $X^e-1$ 的根，故群的阶不超过 $e$。于是群为循环群，$\#\mu_m=m$。}{The multiplicative group of a finite field is cyclic. Put $e:=\lcm_{a\in k^\times}\ord(a)$. For each prime power $\ell^a\parallel e$ exactly dividing $e$, take an appropriate power of an element whose order is divisible by that prime power. The result has order $\ell^a$. The product of these elements has order $e$ by commutativity and coprimality. All elements are roots of $X^e-1$, so the group has at most $e$ elements. This proves cyclicity and gives $\#\mu_m=m$.}
 
 \bi{若 $1,y,\ldots,y^{m-1}$ 有 $K$ 线性关系，清去分母便有 $\sum_{j=0}^{m-1}A_j(y^m)y^j=0$。第 $j$ 项中的幂次都模 $m$ 余 $j$，不能与别项相消，故各 $A_j=0$。这些向量的张成空间由 $y^m=t$ 知对乘法封闭。乘以其中非零元是单射，因有限维也是满射，故逆元也在其中。它们于是构成 $L$ 的一组基。}{Suppose the powers $1,y,\ldots,y^{m-1}$ satisfy a linear relation over $K$. Clearing denominators gives $\sum_{j=0}^{m-1}A_j(y^m)y^j=0$. Every power in term $j$ is congruent to $j$ modulo $m$ and cannot cancel a power from another term. Thus $A_j=0$ for each index. The relation $y^m=t$ makes the span closed under multiplication. Multiplication by any nonzero member is injective and hence surjective in finite dimension, giving its inverse in the span. We have a basis of $L$.}
 
@@ -123,7 +133,7 @@
 \begin{pf}
 \bi{在 $k(P)$ 的扩域上，相对算术 Frobenius 是 $q^d$ 次幂。因 $m\mid q-1$，将 $\beta^{q^d-1}$ 写成 $\alpha^{(q^d-1)/m}$，再用 \eq{resnorm} 即得 \eq{powfrob}。最后的等式是首一多项式全部根的乘积公式。将 $\beta$ 换成另一个根，或将 $\alpha$ 换成共轭元，比值均不变。}{Arithmetic Frobenius relative to $k(P)$ acts on extensions by raising to the $q^d$th power. Since $m\mid q-1$ we can write $\beta^{q^d-1}$ as $\alpha^{(q^d-1)/m}$ and use \eq{resnorm} to obtain \eq{powfrob}. The last equality multiplies the roots of a monic polynomial. Changing $\beta$ to another root or $\alpha$ to a conjugate leaves the ratio unchanged.}
 
-\bi{还要核对域自同构在剩余域上的作用。若 $Q$ 是 $\beta$ 对应的闭点，则 $\zeta_P\beta=\beta^{q^d}$ 仍是 $Q$ 的根，所以 $\sigma_{\zeta_P}$ 保持此地方。对在该处正则的函数 $h$，有}{To check the induced residue action, let $Q$ be the closed point of $\beta$. Since $\zeta_P\beta=\beta^{q^d}$ is still a root of $Q$, the automorphism $\sigma_{\zeta_P}$ preserves this place. For any function $h$ regular there,}
+\bi{还要核对域自同构在剩余域上的作用。若 $Q$ 是 $\beta$ 对应的闭点，则 $\zeta_P\beta=\beta^{q^d}$ 仍是 $Q$ 的根，所以 $\sigma_{\zeta_P}$ 保持这个 place。对在该处正则的函数 $h$，有}{To check the induced residue action, let $Q$ be the closed point of $\beta$. Since $\zeta_P\beta=\beta^{q^d}$ is still a root of $Q$, the automorphism $\sigma_{\zeta_P}$ preserves this place. For any function $h$ regular there,}
 \[
           (\sigma_{\zeta_P}h)(\beta)
                =h(\zeta_P\beta)=h(\beta)^{q^d}.
@@ -239,7 +249,7 @@
 \[
               \operatorname{ev}_a\circ\sigma_c=\operatorname{ev}_{ca}.
 \]
-\bi{按这个约定，在 $t=1$ 上方的根集 $k^\times$ 上取置换 $a\mapsto ca$，记二元置换矩阵为 $P_c$。这里不计零。若如上一章那样添入固定点零，定义域和核的维数各增加一，差映射的秩不变，渐近最小值则增加一。}{Accordingly use the permutation $a\mapsto ca$ on the roots $k^\times$ above $t=1$, with binary permutation matrix $P_c$. Adjoining zero as a fixed point, as in the previous chapter, would add one to each of the domain and kernel dimensions. The rank of the difference would be unchanged and the asymptotic minimum would increase by one.}
+\bi{在 $t=1$ 上方的根集 $k^\times$ 上，按 $P_c e_a=e_{ca}$（$a\in k^\times$）定义 $\F_2$ 上的置换矩阵。若如上一章那样添入固定点零，定义域和核的维数各增加一，差映射的秩不变，渐近最小值则增加一。}{On the roots $k^\times$ above $t=1$, define the permutation matrix over $\F_2$ by $P_c e_a=e_{ca}$ for $a\in k^\times$. Adjoining zero as a fixed point, as in the previous chapter, would add one to each of the domain and kernel dimensions. The rank of the difference would be unchanged and the asymptotic minimum would increase by one.}
 
 \prop{multorder}{乘子的阶与带标号的比较}{Orders of multipliers and labeled comparisons}
 \bi{给定同一根集上的参照乘子 $b$，令 $C_b(c)=\cmin(B(P_c-P_b))$。则}{Given a reference multiplier $b$ on the same root set, put $C_b(c)=\cmin(B(P_c-P_b))$. Then}

@@ -31,7 +31,12 @@
 \bi{在 $\Z/4\Z$ 上取支集 $(i,i),(i,i+1)$。知道第一坐标后，第二坐标有两个相邻的可能值，奇偶性即可区分。若改为 $\Z/5\Z$，则四和零的奇偶性相同。不过将五个元素依次映到 $0,1,0,1,2$，仍可区分任意循环相邻的两项。}{On $\Z/4\Z$ take the support $(i,i),(i,i+1)$. Given the first coordinate there are two consecutive possibilities for the second, distinguished by parity. On $\Z/5\Z$, four and zero have the same parity, but assigning colors $0,1,0,1,2$ in order separates all cyclically adjacent pairs.}
 
 \lemma{localcolor}{用局部标号区分纤维中的点}{Separating points of fibers by local labels}
-\bi{设 $\mathcal G\subseteq\mathcal R\subseteq\prod_{j=1}^m Q_j$。给定 $s$ 个投影 $p_{I_v}$，假定经过每个 $u\in\mathcal G$ 的每个投影纤维在整个 $\mathcal R$ 中至多有 $L$ 个元素。则存在函数}{Let $\mathcal G\subseteq\mathcal R\subseteq\prod_{j=1}^m Q_j$. Given $s$ projections $p_{I_v}$, suppose that for each $u\in\mathcal G$ every fiber through it has at most $L$ points in the full set $\mathcal R$. There are maps}
+\bi{设 $\mathcal G\subseteq\mathcal R\subseteq\prod_{j=1}^m Q_j$。给定 $s$ 个投影 $p_{I_v}$，假设}{Let $\mathcal G\subseteq\mathcal R\subseteq\prod_{j=1}^m Q_j$. Given $s$ projections $p_{I_v}$, assume}
+\[
+ \#\{z\in\mathcal R:p_{I_v}(z)=p_{I_v}(u)\}\le L
+ \qquad(u\in\mathcal G,\ 1\le v\le s).
+\]
+\bi{则存在函数}{Then there are maps}
 \[
         \chi_j:Q_j\longrightarrow\{1,\ldots,2sL\}
 \]
@@ -40,7 +45,7 @@
               \big(p_{I_v}(u),\chi_1(u_1),\ldots,\chi_m(u_m)\big).
 \]
 \begin{pf}
-\bi{对每个端口的每个指标独立均匀地选一种颜色，共有 $K=2sL$ 种。不同两点至少有一个坐标不同，所有颜色都相同的概率至多为 $1/K$。固定 $u\in\mathcal G$，每个投影至多有 $L-1$ 个其他候选者。对所有投影和候选者取并集界，至少有一个投影仍不能区分 $u$ 的概率至多为}{Independently color each value at each port uniformly with one of $K=2sL$ colors. Distinct points differ in at least one coordinate, so their entire color lists coincide with probability at most $1/K$. Fix $u\in\mathcal G$. For each projection there are at most $L-1$ other candidates. A union bound over projections and candidates bounds the probability that $u$ fails for some projection by}
+\bi{对每个端口的每个指标独立均匀地选一种颜色，共有 $K=2sL$ 种。对 $u\ne z$，令 $h=\#\{j:u_j\ne z_j\}$。所有颜色都相同的概率为 $K^{-h}\le1/K$。固定 $u\in\mathcal G$，每个投影至多有 $L-1$ 个其他候选者。对所有投影和候选者取并集界，至少有一个投影仍不能区分 $u$ 的概率至多为}{Independently color each value at each port uniformly with one of $K=2sL$ colors. For $u\ne z$ put $h=\#\{j:u_j\ne z_j\}$. Their color lists coincide with probability $K^{-h}\le1/K$. Fix $u\in\mathcal G$. For each projection there are at most $L-1$ other candidates. A union bound over projections and candidates bounds the probability that $u$ fails for some projection by}
 \[
                          s(L-1)/K\le\tfrac12.
 \]

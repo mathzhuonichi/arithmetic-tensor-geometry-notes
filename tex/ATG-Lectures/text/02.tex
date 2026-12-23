@@ -38,7 +38,11 @@
 \end{diagram}
 
 \sct{coordinates}{有限关系的指示张量}{Indicator tensors of finite relations}
-\bi{设 $K$ 为域，$E$ 为有限集。空间 $K^E$ 的标准基记为 $(e_i)_{i\in E}$。两个列向量 $u,v$ 的外积是矩阵 $uv^{\mathsf T}$，其 $(i,j)$ 元为 $u_iv_j$。同样，由三个向量可作出数组 $(u_i v_j w_k)$，称为\term{简单张量}{simple tensor}，记作 $u\ten v\ten w$。}{Let $K$ be a field and $E$ a finite set. Write $(e_i)_{i\in E}$ for the standard basis of $K^E$. The outer product of two columns $u,v$ is the matrix $uv^{\mathsf T}$ with entries $u_iv_j$. With three columns the analogous array $(u_iv_jw_k)$ is called a \term{简单张量}{simple tensor} and is denoted by $u\ten v\ten w$.}
+\bi{设 $K$ 为域，$E$ 为有限集。空间 $K^E$ 的标准基为 $(e_i)_{i\in E}$，其中 $e_i(j)=\mathbf1_{i=j}$。两个列向量的外积和三个列向量的\term{简单张量}{simple tensor}分别由下式定义。}{Let $K$ be a field and $E$ a finite set. The standard basis of $K^E$ is $(e_i)_{i\in E}$, where $e_i(j)=\mathbf1_{i=j}$. For column vectors, define the outer product of two and the \term{}{simple tensor} of three by}
+\[
+ (uv^{\mathsf T})_{ij}=u_i v_j,\qquad
+ (u\ten v\ten w)_{ijk}=u_i v_j w_k .
+\]
 
 \bi{任意三阶张量在这组基下的展开式为}{An arbitrary three-tensor has the unique expansion}
 \[
@@ -51,7 +55,7 @@
 \[
  D_I(d)=\sum_{i=1}^d\bt_{x\in I}e_i,\qquad d\ge1.
 \]
-\bi{未列出的位置带一维因子 $1$。两点间的 $D_{AB}(d)$ 是单位矩阵，画成标有 $d$ 的线。三个点共用一个指标时，$D_{ABC}(d)$ 只有 $i=j=k$ 的项取值一。指标从 $0$ 或 $1$ 开始仅是编号的差别。}{Sites outside $I$ carry a trivial factor $1$. The two-site tensor $D_{AB}(d)$ is the identity matrix, drawn as a wire marked $d$. For $D_{ABC}(d)$ the only nonzero entries are the ones with $i=j=k$, each equal to one. Numbering labels from zero or one is immaterial.}
+\bi{未列出的位置带一维因子 $1$。两点时 $D_{AB}(d)=I_d$，画成标有 $d$ 的线。三点时 $(D_{ABC}(d))_{ijk}=\mathbf1_{i=j=k}$。指标从 $0$ 或 $1$ 开始仅是编号的差别。}{Sites outside $I$ carry a trivial factor $1$. For two sites $D_{AB}(d)=I_d$, drawn as a wire marked $d$. For three sites $(D_{ABC}(d))_{ijk}=\mathbf1_{i=j=k}$. Numbering labels from zero or one is immaterial.}
 
 \bi{在同一点有两个指标时，用有序对作新指标，把 $e_i\ten e_j$ 写成 $e_{(i,j)}$。以后两个张量相乘，总是先作张量积，再合并同一点上的因子。例如 $D_I(m)\ten D_I(n)$ 经重编号后就是 $D_I(mn)$。}{When two indices occur at a site we use the ordered pair as a single index and write $e_i\ten e_j=e_{(i,j)}$. In multiplying tensors we always regroup the factors at each site. Thus $D_I(m)\ten D_I(n)$ becomes $D_I(mn)$ after relabeling.}
 
@@ -69,9 +73,9 @@
 \[
                T'=\Big(\bt_{x\in S}A_x\Big)T ,
 \]
-\bi{就称 $T'$ 是 $T$ 的一个\term{限制}{restriction}，记作 $T'\le_K T$。若二者互为限制，就称它们等价。}{we call $T'$ a \term{限制}{restriction} of $T$ and write $T'\le_K T$. Two tensors are equivalent if each is a restriction of the other.}
+\bi{就称 $T'$ 是 $T$ 的一个\term{限制}{restriction}，记作 $T'\le_K T$。局部等价定义为 $T\sim_K T'\iff T\le_K T'\ \text{且}\ T'\le_K T$。}{we call $T'$ a \term{限制}{restriction} of $T$ and write $T'\le_K T$. Local equivalence means $T\sim_K T'\iff T\le_K T'\ \text{and}\ T'\le_K T$.}
 
-\bi{在上例中，取 $A_X e_x=1$，其余映射取恒等，左图的张量就是右图的一个限制。一般地，把基向量映到零相当于删去一张切片，把几个基向量映到同一个基向量相当于将相应的切片相加。}{In our example, take $A_Xe_x=1$ and use identity maps elsewhere. This exhibits the tensor on the left as a restriction of the one on the right. Mapping a basis vector to zero deletes a slice. Mapping several basis vectors to the same basis vector adds their slices.}
+\bi{在上例中，取 $A_X e_x=1$，其余映射取恒等，左图的张量就是右图的一个限制。一般地，把基向量 $e_i$ 映到零相当于删去 $i$ 切片，把几个基向量映到同一个基向量相当于将相应的切片相加。}{In our example, take $A_Xe_x=1$ and use identity maps elsewhere. This exhibits the tensor on the left as a restriction of the one on the right. Mapping $e_i$ to zero deletes the $i$th slice. Mapping several basis vectors to the same basis vector adds their slices.}
 
 \bi{同一点的两个指标可以一起\term{收缩}{contract}，例如取 $e_i\ten e_j\mapsto\mathbf1_{i=j}$。若分居两点，分别取两个线性泛函，只能得到 $a_i b_j$。因为这个矩阵的秩至多为一，当 $d>1$ 时就不能实现上述收缩。}{At a single site we can \term{收缩}{contract} two indices, for instance by $e_i\ten e_j\mapsto\mathbf1_{i=j}$. At distinct sites a pair of linear forms yields only $a_i b_j$. The resulting matrix has rank at most one, so it cannot realize the same contraction when $d>1$.}
 
@@ -109,7 +113,15 @@
 
 \ifdefined\ATGEnglish\Needspace{36\baselineskip}\fi
 \sct{cut}{张量的矩阵化与平坦秩}{Matrix flattenings and flattening rank}
-\bi{设 $J$ 是 $S$ 的非空真子集。把 $J$ 中的指标合成行指标，其余指标合成列指标。所得矩阵的秩 $r_T(J)$ 称为 $T$ 关于这一二分的\term{平坦秩}{flattening rank}（flattening rank）。对于三阶张量，依次以各单个指标为行指标，所得三个秩组成的有序三元组称为多线性秩。}{Let $J$ be a nonempty proper subset of $S$. Combine the indices in $J$ into a row index and the remaining ones into a column index. The resulting matrix is a \emph{flattening}. Its rank $r_T(J)$ is the \emph{flattening rank} of $T$ for this bipartition. For a three-way tensor, the ordered triple of ranks obtained by taking each index in turn as the row index is the multilinear rank.}
+\bi{设 $\varnothing\ne J\subsetneq S$，$J^c=S\setminus J$。把多重指标 $\mathbf i$ 分为行指标 $\mathbf i_J$ 和列指标 $\mathbf i_{J^c}$，定义矩阵化及其\term{平坦秩}{flattening rank}为}{For $\varnothing\ne J\subsetneq S$ put $J^c=S\setminus J$. Split the multi-index $\mathbf i$ into row index $\mathbf i_J$ and column index $\mathbf i_{J^c}$. The flattening and its \term{}{flattening rank} are defined by}
+\[
+ (T_{J\mid J^c})_{\mathbf i_J,\mathbf i_{J^c}}=T_{\mathbf i},
+ \qquad r_T(J)=\rk_K T_{J\mid J^c}.
+\]
+\bi{当 $S=\{A,B,C\}$ 时，多线性秩为}{For $S=\{A,B,C\}$ the multilinear rank is}
+\[
+ \bigl(r_T(\{A\}),r_T(\{B\}),r_T(\{C\})\bigr).
+\]
 
 \bi{矩阵的局部限制形如 $M\mapsto AMB\topm$，故秩不会增大。反过来，秩为 $r$ 的矩阵经初等行列变换，可化为在 $I_r$ 上补零行、零列所得的矩阵。因此它能限制到任一秩不超过 $r$ 的矩阵。}{For matrices a restriction has the form $M\mapsto AMB\topm$, so rank cannot increase. Conversely, elementary row and column operations reduce any matrix of rank $r$ to $I_r$ padded with zero rows and columns. It therefore restricts to every matrix of rank at most $r$.}
 

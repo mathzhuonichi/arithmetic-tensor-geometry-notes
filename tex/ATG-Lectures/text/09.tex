@@ -22,7 +22,7 @@
 \[
         \hgt(t)=\log\max\{1,|t|,\den(t)\}.
 \]
-\bi{矩阵的高度取各项高度的最大值。例如 $\hgt(7/8)=3$，$\hgt(32)=5$。\eq{shear} 中两个行变换的 $n$ 次张量幂的非零项均为 $\pm s^j$，$0\le j\le n$。因 $|s|<2^9$、$\den(s)=16$，其高度至多为 $9n$。}{The height of a matrix is the maximum height of its entries. For instance $\hgt(7/8)=3$ and $\hgt(32)=5$. The nonzero entries of the $n$-th tensor powers of the two operations in \eq{shear} are $\pm s^j$ with $0\le j\le n$. Since $|s|<2^9$ and $\den(s)=16$, their heights are at most $9n$.}
+\bi{对矩阵 $A$ 令 $\hgt(A)=\max_{i,j}\hgt(A_{ij})$。例如 $\hgt(7/8)=3$，$\hgt(32)=5$。\eq{shear} 中两个行变换的 $n$ 次张量幂的非零项均为 $\pm s^j$，$0\le j\le n$。因 $|s|<2^9$、$\den(s)=16$，其高度至多为 $9n$。}{For a matrix $A$ set $\hgt(A)=\max_{i,j}\hgt(A_{ij})$. For instance $\hgt(7/8)=3$ and $\hgt(32)=5$. The nonzero entries of the $n$-th tensor powers of the two operations in \eq{shear} are $\pm s^j$ with $0\le j\le n$. Since $|s|<2^9$ and $\den(s)=16$, their heights are at most $9n$.}
 
 \bi{若 $X=P+G+L$，其中 $G$ 逐项属于 $2^q\Z$，$\mx L\le2^{-q}$，线性算子 $U$ 的分母整除 $2^h$，每行绝对值和至多为 $2^k$，则}{Suppose $X=P+G+L$, where $G$ has entries in $2^q\Z$ and $\mx L\le2^{-q}$. If a linear operator $U$ has denominators dividing $2^h$ and absolute row sums at most $2^k$, then}
 \begin{equation}\label{eq:transporterror}
@@ -61,7 +61,12 @@
 
 \sct{modrank}{复合映射与行列式估计}{Composition and a determinant estimate}
 \prop{trans}{有理限制与模比较的传递性}{Rational restrictions and transitivity}
-\bi{二进有理张量间的精确有理限制蕴含模比较。模比较具有传递性，因而可以清除分母，将定义推广到有理张量的等价类。}{Exact rational restriction between dyadic tensors implies modular comparison. Modular comparison is transitive, so clearing denominators extends it to equivalence classes of rational tensors.}
+\bi{对二进有理张量 $X,Y,Z$，有}{For dyadic tensors $X,Y,Z$,}
+\[
+ X\le_{\Q}Y\ \Longrightarrow\ X\modle Y,\qquad
+ X\modle Y,\ Y\modle Z\ \Longrightarrow\ X\modle Z .
+\]
+\bi{因此可以清除分母，将定义推广到有理张量的等价类。}{Thus clearing denominators extends the definition to equivalence classes of rational tensors.}
 \begin{pf}
 \bi{若 $X\le_{\Q} Y$，取实现限制的固定映射的 $n$ 次张量幂，将各项舍入到 $hn$ 位二进小数。设点数为 $p$，输入和映射的各项绝对值、每个输出的求和项数均不超过 $2^{Bn}$。在每个乘积中逐个替换映射系数，输出误差至多为}{If $X\le_{\Q} Y$, take the $n$-th powers of fixed maps realizing the restriction. Round their entries to $hn$ binary places. Let $p$ be the number of sites and bound the magnitudes of input and map entries and the number of summands per output by $2^{Bn}$. Replacing one coefficient at a time in each product bounds the error by}
 \[
@@ -140,14 +145,22 @@
 \end{pf}
 
 \cor{evenbase}{偶数底的充分条件}{An even-base criterion}
-\bi{设 $D\ge2$ 为偶整数。在整数代表上，把 \eq{mod} 的两种精度换为 $D^{cn},D^{-cn}$，允许局部映射的分母整除 $D^{Kn}$ 且绝对值至多为 $D^{Kn}$。若这些条件对每个 $\eta,c$ 成立，则 $X\modle Y$。}{Fix an even integer $D\ge2$. With integral representatives replace the two scales in \eq{mod} by $D^{cn},D^{-cn}$, allowing denominators dividing $D^{Kn}$ and magnitudes at most $D^{Kn}$ in the local maps. If these conditions hold for every $\eta,c$, then $X\modle Y$.}
+\bi{固定 $D\in2\Z_{>0}$。对整数代表，在 \eq{mod} 中用以下条件代替原来的两种精度与高度条件，}{Fix $D\in2\Z_{>0}$. For integral representatives replace the two precision conditions and the height bound in \eq{mod} by}
+\[
+ \begin{aligned}
+ (G_n)_i&\in D^{cn}\Z\quad(\forall i),&\mx{L_n}&\le D^{-cn},\\
+ D^{Kn}(A_{s,n})_{ij}&\in\Z\quad(\forall s,i,j),&
+ \mx{A_{s,n}}&\le D^{Kn}\quad(\forall s).
+ \end{aligned}
+\]
+\bi{若对每个 $\eta>0$ 和 $c\in\Z_{>0}$ 都有这样的分解，则 $X\modle Y$。}{If such decompositions exist for every $\eta>0$ and $c\in\Z_{>0}$, then $X\modle Y$.}
 \begin{pf}
 \bi{以底 $D$ 取精度率 $c+1$。因 $2^{cn}\mid D^{(c+1)n}$，整除误差可原样保留。由 \rref{trans} 中的舍入估计，用 $O(n)$ 位二进小数将新增误差控制在 $2^{-(c+1)n}$ 以内即可。}{Use base $D$ at rate $c+1$. Keep the divisible error since $2^{cn}\mid D^{(c+1)n}$. By the rounding estimate in \rref{trans}, $O(n)$ binary places suffice to bound the new absolute error by $2^{-(c+1)n}$.}
 \end{pf}
 
 \sct{modspace}{模谱空间与线段上的插点}{Modular spectral spaces and subdivision of a segment}
 \defin{modspace}{模谱空间}{Modular spectral space}
-\bi{若一个谱空间在每个正直径有限集 $I$ 上的归一化谱点 $2^{H/\delta(I)}$ 都是模谱点，就称它为模谱空间。若其底空间为整个 $\R^k$，则称为 $k$ 维模谱平坦空间。由 \rref{rescale} 和 \rref{modops}，单个模谱点在度量商上给出这样的相容系统。}{A spectral space is \emph{modular} if on every finite set $I$ of positive diameter the normalized point $2^{H/\delta(I)}$ is modular. If the underlying space is all of $\R^k$ we speak of a $k$-dimensional modular spectral flat. By \rref{rescale} and \rref{modops} a single modular point gives a compatible system on its metric quotient.}
+\bi{若一个谱空间在每个正直径有限集 $I$ 上的归一化谱点 $\varphi_I(T)=2^{H_I(T)/\delta(I)}$ 都是模谱点，就称它为模谱空间。若其底空间为整个 $\R^k$，则称为 $k$ 维模谱平坦空间。由 \rref{rescale} 和 \rref{modops}，单个模谱点在度量商上给出这样的相容系统。}{A spectral space is \emph{modular} if on every finite set $I$ of positive diameter the normalized point $\varphi_I(T)=2^{H_I(T)/\delta(I)}$ is modular. If the underlying space is all of $\R^k$ we speak of a $k$-dimensional modular spectral flat. By \rref{rescale} and \rref{modops} a single modular point gives a compatible system on its metric quotient.}
 
 \exmp{norm458}{二点与三点的归一化}{Normalization on two and three sites}
 \bi{在平面上取 $AB=4,AC=3,BC=5$，将 \eq{shear} 中的 $Y,Z$ 在 $C$ 处用全一向量收缩，得到 $I_8,I_8+sN$。两者在任意相容系统中都有谱值 $4\log 8=12$。但同一个 $D_{AB}(8)$ 在二点、三点的谱点上的值分别是}{Place $AB=4,AC=3,BC=5$ in the plane. Contract $Y,Z$ at $C$ in \eq{shear} with the all-ones vector to obtain $I_8,I_8+sN$. Both have spectral value $4\log 8=12$ in every compatible system. Yet the two-site and three-site spectral points evaluate the same $D_{AB}(8)$ as}

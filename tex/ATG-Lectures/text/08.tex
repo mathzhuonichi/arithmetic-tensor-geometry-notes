@@ -11,13 +11,13 @@
 \bi{群只给基向量编号。码字的加法与系数的加法是两回事。将 $C$ 平移只会重排各处的基。}{The groups label basis vectors. Adding words and adding coefficients are separate operations. Translating $C$ merely permutes the local bases.}
 
 \prop{staterank}{平坦秩的群指数公式}{A group-index formula for cut rank}
-\bi{设 $S\sqcup S'=J$，$\pi_S$ 表示坐标投影。任意域上都有}{For $S\sqcup S'=J$, let $\pi_S$ denote coordinate projection. Over every field,}
+\bi{设 $S\sqcup S'=J$，$\pi_S((c_j)_{j\in J})=(c_j)_{j\in S}$。任意域上都有}{Let $S\sqcup S'=J$ and $\pi_S((c_j)_{j\in J})=(c_j)_{j\in S}$. Over every field,}
 \begin{equation}\label{eq:states}
  r_C(S):=\rk (T_C)_{S\mid S'}
     =\frac{|\pi_S C|\,|\pi_{S'} C|}{|C|}.
 \end{equation}
 \begin{pf}
-\bi{把一行记为前半字 $u\in\pi_SC$，其可接的后半字为 $F(u)$。若 $(u,v)\in C$，则 $F(u)=v+K$，其中 $K=\{w:(0,w)\in C\}$。于是两行的支集或相等，或不交。重排后，每个非零块全是一，贡献秩一。块数是 $|\pi_{S'}C|/|K|$，而 $|K|=|C|/|\pi_SC|$。}{Index a row by a first part $u\in\pi_SC$ and call its allowable continuations $F(u)$. If $(u,v)\in C$ then $F(u)=v+K$, where $K=\{w:(0,w)\in C\}$. Row supports are equal or disjoint. After reordering, each nonzero block is all ones and contributes rank one. There are $|\pi_{S'}C|/|K|$ blocks and $|K|=|C|/|\pi_SC|$.}
+\bi{把一行记为前半字 $u\in\pi_SC$，令 $F(u)=\{v:(u,v)\in C\}$。若 $(u,v)\in C$，则 $F(u)=v+K$，其中 $K=\{w:(0,w)\in C\}$。于是两行的支集或相等，或不交。重排后，每个非零块全是一，贡献秩一。块数是 $|\pi_{S'}C|/|K|$，而 $|K|=|C|/|\pi_SC|$。}{Index a row by a first part $u\in\pi_SC$ and put $F(u)=\{v:(u,v)\in C\}$. If $(u,v)\in C$ then $F(u)=v+K$, where $K=\{w:(0,w)\in C\}$. Row supports are equal or disjoint. After reordering, each nonzero block is all ones and contributes rank one. There are $|\pi_{S'}C|/|K|$ blocks and $|K|=|C|/|\pi_SC|$.}
 \end{pf}
 
 \begin{diagram}{偶校验码切成两对位。相同的行只须一个状态，两个状态的名称可取“偶”和“奇”。}{An even parity code split in two pairs. Equal rows use a single state, here even or odd.}
@@ -91,7 +91,15 @@
 \bi{分母使线段的值等于其长度。平面上分母为 $2/\pi$，已由 \rref{plane} 与 \eq{width} 证明了这个情形。记 $h_K(g)=\max_{x\in K}g\cdot x$，则 $h_{K+L}=h_K+h_L$。故 $\D$ 对凸体的 Minkowski 和可加。}{The denominator normalizes a segment by its length. It is $2/\pi$ in the plane, the case proved in \rref{plane} and \eq{width}. For the support function $h_K(g)=\max_{x\in K}g\cdot x$ we have $h_{K+L}=h_K+h_L$. Thus $\D$ is additive under Minkowski sums of convex bodies.}
 
 \defin{readable}{可读指标}{Readable label}
-\bi{在非空点集 $P$ 的每一点，将局部空间分为 $q$ 个子空间的直和。若 $T$ 只有在这些点的分量指标全相等时才有非零项，就说这个共同指标在 $P$ 上可读。记第 $i$ 块为 $T_i$，保留所有点的原有坐标。将指标也复制到 $B$ 上，所得张量记作 $T^+_B$。}{At every site in a nonempty set $P$ split the local space into a direct sum of $q$ subspaces. If $T$ has support only where the block indices at these sites agree, the common index is \emph{readable} on $P$. Write $i$ for block $T_i$, retaining the original coordinates at every site. Denote by $T^+_B$ the tensor obtained by copying the index also to $B$.}
+\bi{给定非空点集 $P$，对 $x\in P$ 取分解 $V_x=\bigoplus_{i=1}^q V_{x,i}$。若 $T$ 可写成}{For a nonempty set $P$ take $V_x=\bigoplus_{i=1}^q V_{x,i}$ at each $x\in P$. An index is \emph{readable} on $P$ if}
+\[
+ T=\sum_{i=1}^q T_i,\qquad
+ T_i\in\Big(\bt_{x\in P}V_{x,i}\Big)\ten\Big(\bt_{x\notin P}V_x\Big),
+\]
+\bi{则称共同指标 $i$ 在 $P$ 上可读。将它复制到 $B$ 上，得到}{so all sites in $P$ have the same block index $i$. Copying it to $B$ gives}
+\[
+ T^+_B=\sum_{i=1}^q T_i\ten\Big(\bt_{y\in B}e_i\Big).
+\]
 
 \prop{readcopy}{复制估计与分块下界}{Copying bound and block lower bound}
 \bi{设 $p$ 是非零块上的概率向量，记 $h(p)=-\sum_{p_i>0}p_i\log p_i$。在任意谱空间中，}{For any probability vector $p=(p_i)$ on the nonzero blocks put $h(p)=-\sum_{p_i>0}p_i\log p_i$. In any spectral space,}
@@ -114,7 +122,12 @@
 \bi{这两个估计见 \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Corollary 4.1}。这里的分块下界也可直接用来估计群码中一个坐标的贡献。}{Both estimates appear in \citeppr{atg}{9}{\textit{Arithmetic tensor geometry}, Corollary 4.1}. The second gives a direct way to estimate the contribution of a single coordinate of a code.}
 
 \sct{extrusion}{群码在平移点集上的复制}{Copies of a code on translated sets}
-\bi{记 $H_C(x)=H(T_C;x)$。对有限非空集 $V\subset\R^k$，在每个 $x_j+u$（$u\in V$）处放同一码字的第 $j$ 个符号 $c_j$，所得张量记为 $T_C^V(x)$。所有平移副本共用一个码字，求和仍只有 $|C|$ 项。以下论证改写自 \citeppr{atg}{93}{\textit{Arithmetic tensor geometry}, Appendix A.1}。}{Write $H_C(x)=H(T_C;x)$. For a nonempty finite set $V\subset\R^k$ put symbol $c_j$ of coordinate $j$ at each $x_j+u$ with $u\in V$. Denote the resulting tensor by $T_C^V(x)$. All translates carry the same word, so the sum still has only $|C|$ terms. The argument follows \citeppr{atg}{93}{\textit{Arithmetic tensor geometry}, Appendix A.1}.}
+\bi{对非空有限集 $V\subset\R^k$，定义}{For a nonempty finite set $V\subset\R^k$ define}
+\[
+ H_C(x):=H(T_C;x),\qquad
+ T_C^V(x):=\sum_{c\in C}\bt_{u\in V}\bt_{j\in J}e_{c_j}^{(x_j+u)} .
+\]
+\bi{上标表示位置。所有平移副本共用一个码字，求和仍只有 $|C|$ 项。以下论证改写自 \citeppr{atg}{93}{\textit{Arithmetic tensor geometry}, Appendix A.1}。}{Superscripts indicate locations. All translates carry the same word, so the sum still has only $|C|$ terms. The argument follows \citeppr{atg}{93}{\textit{Arithmetic tensor geometry}, Appendix A.1}.}
 
 \lemma{extrude}{沿线段的复制公式}{Copying along a segment}
 \bi{对任意 $v\in\R^k$，}{For every $v\in\R^k$,}
@@ -167,7 +180,7 @@
 \end{pf}
 
 \sct{gaussian}{投影次序与 Gaussian 切割公式}{Projection orders and the Gaussian cut formula}
-\bi{设 $u_j=g\cdot x_j$，按 $u_j$ 递减的顺序读取码字，平手按事先固定的顺序处理。记 $S_j(g)$ 为排在 $j$ 之前的坐标集。沿用 $f(S)=\log|\pi_SC|$，令}{Put $u_j=g\cdot x_j$ and read in descending order of $u_j$, breaking ties in a fixed order. Let $S_j(g)$ be the coordinates preceding $j$. With $f(S)=\log|\pi_SC|$ as before, put}
+\bi{设 $u_j=g\cdot x_j$，按 $u_j$ 递减的顺序读取码字，相等时按固定顺序 $\prec$ 处理。令 $S_j(g)=\{i:u_i>u_j\}\cup\{i:u_i=u_j,\ i\prec j\}$。沿用 $f(S)=\log|\pi_SC|$，令}{Put $u_j=g\cdot x_j$ and read in descending order of $u_j$, breaking ties by a fixed order $\prec$. Set $S_j(g)=\{i:u_i>u_j\}\cup\{i:u_i=u_j,\ i\prec j\}$. With $f(S)=\log|\pi_SC|$ as before, put}
 \[
      a_j(g)=f(S_j(g)\cup\{j\})-f(S_j(g)),\qquad L=f(J).
 \]
@@ -263,7 +276,7 @@
 \bi{这两个张量在直线能分出的所有二分上有相同的平坦秩。按 $AC\mid BD$ 作矩阵化，则分别得到秩 $9$ 与秩 $1$。由于两条对角线相交，这个二分不能由直线严格分离，因而不出现在切割积分中。}{The flattening ranks agree across every cut induced by a line. Across $AC\mid BD$ the ranks are $9$ and $1$. Since the diagonals intersect, no line strictly separates this partition, so it does not enter the cut integral.}
 
 \para{特征二中的偶校验码}{The parity code in characteristic two}
-\bi{第三章的 $T$ 是偶校验码的表，三个平坦秩都是 $2$。它和一个公共比特在每种 Euclidean 放置下谱值相同。在特征二中 $T$ 又与 $W$ 等价。若三点不全重合，相容系统在该三点给出的归一化谱点因而满足 $\varphi(W)=2$。但第 \ref{ch:spectrum} 章证明了 $\widetilde Q(W)<2$。由定理 \sref{minspec}，在一个固定域上，所有 Euclidean 放置也可能漏掉判别次秩所需的谱点。}{The tensor $T$ of Chapter 3 is the even parity code. All three nontrivial ranks are $2$. Its spectral value in every Euclidean placement equals that of a common bit. In characteristic two, $T$ is equivalent to $W$. For three sites not all coincident, the induced normalized spectral point therefore satisfies $\varphi(W)=2$. Yet Chapter \ref{ch:spectrum} proved $\widetilde Q(W)<2$. By Theorem \sref{minspec}, even all Euclidean placements over a fixed field can miss spectral points needed to detect subrank.}
+\bi{\chref{addition} 的 $T$ 是偶校验码的表，三个平坦秩都是 $2$。它和一个公共比特在每种 Euclidean 放置下谱值相同。在特征二中 $T$ 又与 $W$ 等价。若三点不全重合，相容系统在该三点给出的归一化谱点因而满足 $\varphi(W)=2$。但第 \ref{ch:spectrum} 章证明了 $\widetilde Q(W)<2$。由定理 \sref{minspec}，在一个固定域上，所有 Euclidean 放置也可能漏掉判别次秩所需的谱点。}{The tensor $T$ of \chref{addition} is the even parity code. All three nontrivial ranks are $2$. Its spectral value in every Euclidean placement equals that of a common bit. In characteristic two, $T$ is equivalent to $W$. For three sites not all coincident, the induced normalized spectral point therefore satisfies $\varphi(W)=2$. Yet Chapter \ref{ch:spectrum} proved $\widetilde Q(W)<2$. By Theorem \sref{minspec}, even all Euclidean placements over a fixed field can miss spectral points needed to detect subrank.}
 
 
 \sct{repeatcode}{重复坐标与四点加法张量}{Repeated coordinates and a four-site addition tensor}

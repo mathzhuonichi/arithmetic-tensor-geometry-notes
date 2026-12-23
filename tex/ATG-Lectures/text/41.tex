@@ -24,7 +24,12 @@
 \bi{记 $\mathfrak H=\{\tau\in\C:\operatorname{Im}\tau>0\}$，$\Lambda_\tau=\Z+\Z\tau$，$E_\tau=\C/\Lambda_\tau$。对任一格，取正向基 $(\omega_1,\omega_2)$，除以 $\omega_1$ 便得到这种表示，$\tau=\omega_2/\omega_1$。}{Write $\mathfrak H=\{\tau\in\C:\operatorname{Im}\tau>0\}$, $\Lambda_\tau=\Z+\Z\tau$ and $E_\tau=\C/\Lambda_\tau$. Starting with any lattice, divide an oriented basis $(\omega_1,\omega_2)$ by $\omega_1$ to obtain this description with $\tau=\omega_2/\omega_1$.}
 
 \prop{torusmaps}{复环面的全纯群同态}{Holomorphic homomorphisms of complex tori}
-\bi{每个全纯群同态 $\C/\Lambda\to\C/\Lambda'$ 都由唯一的复数 $\alpha$ 乘法给出，其中 $\alpha\Lambda\subseteq\Lambda'$。它是同构当且仅当 $\alpha\Lambda=\Lambda'$。}{Every holomorphic group homomorphism $\C/\Lambda\to\C/\Lambda'$ is multiplication by a unique complex number $\alpha$ satisfying $\alpha\Lambda\subseteq\Lambda'$. It is an isomorphism precisely when $\alpha\Lambda=\Lambda'$.}
+\bi{每个全纯群同态 $f:\C/\Lambda\to\C/\Lambda'$ 唯一地写成}{Every holomorphic group homomorphism $f:\C/\Lambda\to\C/\Lambda'$ has a unique expression}
+\[
+ f(z+\Lambda)=\alpha z+\Lambda',\qquad
+ \alpha\in\C,\quad\alpha\Lambda\subseteq\Lambda'.
+\]
+\bi{它是同构当且仅当 $\alpha\Lambda=\Lambda'$。}{It is an isomorphism precisely when $\alpha\Lambda=\Lambda'$.}
 \begin{pf}
 \bi{在原点附近提升成全纯函数 $F$，使 $F(0)=0$。当 $z,w$ 充分小时，差 $F(z+w)-F(z)-F(w)$ 连续且落在离散的 $\Lambda'$ 中，故为零。在 $w=0$ 处求导得 $F'(z)=F'(0)=\alpha$。对任意 $z$，先将公式用于 $z/m$，再乘回充分大的整数 $m$。代表元的选择无关性给出格的包含关系。若 $\alpha\ne0$，映射满射，核为 $\alpha^{-1}\Lambda'/\Lambda$。}{Lift locally to a holomorphic function $F$ with $F(0)=0$. For small $z,w$ the difference $F(z+w)-F(z)-F(w)$ varies continuously in the discrete set $\Lambda'$ and hence vanishes. Differentiating at $w=0$ gives $F'(z)=F'(0)=\alpha$. For arbitrary $z$ apply the formula to $z/m$ for a sufficiently large integer $m$ and multiply back. Independence of representatives gives the lattice inclusion. For $\alpha\ne0$ the map is onto with kernel $\alpha^{-1}\Lambda'/\Lambda$.}
 \end{pf}
@@ -75,7 +80,15 @@
 \end{pf}
 
 \sct{level}{全级结构与连通分支}{Full level structures and connected components}
-\bi{取 $N\ge2$，$R=\Z/N\Z$。由格表示，$E_\tau[N]=N^{-1}\Lambda_\tau/\Lambda_\tau\simeq R^2$，标准基为 $P_0=1/N,\ Q_0=\tau/N$。点 $aP_0+bQ_0$ 的阶为 $N/\gcd(a,b,N)$，因为其 $k$ 倍为零恰好要求 $N$ 同时整除 $ka,kb$。}{Let $N\ge2$ and $R=\Z/N\Z$. The lattice model gives $E_\tau[N]=N^{-1}\Lambda_\tau/\Lambda_\tau\simeq R^2$ with standard basis $P_0=1/N,\ Q_0=\tau/N$. The order of $aP_0+bQ_0$ is $N/\gcd(a,b,N)$, since its $k$th multiple vanishes precisely when $N$ divides both $ka,kb$.}
+\bi{取 $N\ge2$，$R=\Z/N\Z$。格表示给出}{Let $N\ge2$ and $R=\Z/N\Z$. The lattice description gives}
+\[
+ \begin{aligned}
+ E_\tau[N]&:=\ker([N]:E_\tau\to E_\tau)=N^{-1}\Lambda_\tau/\Lambda_\tau,\\
+ R^2&\xrightarrow{\sim}E_\tau[N],\quad
+ (a,b)\mapsto aP_0+bQ_0,\quad (P_0,Q_0)=(1/N,\tau/N).
+ \end{aligned}
+\]
+\bi{因 $k(aP_0+bQ_0)=0\iff N\mid ka,\ N\mid kb$，故 $\ord(aP_0+bQ_0)=N/\gcd(a,b,N)$。}{Since $k(aP_0+bQ_0)=0$ exactly when $N\mid ka$ and $N\mid kb$, we have $\ord(aP_0+bQ_0)=N/\gcd(a,b,N)$.}
 
 \bi{在下表中，同构须保持所给标记。稳定子由 \eq{torusgamma} 中 $A_\gamma$ 的两列读出，表内同余均模 $N$。}{An isomorphism must preserve the indicated marking. Read the stabilizers off the columns of $A_\gamma$ in \eq{torusgamma}, reducing modulo $N$.}
 \begin{ctable}{cccl}
@@ -86,6 +99,15 @@ $Y_1(N)$&$P_0$&$\Gamma_1(N)$&$c=0,\ a=d=1$\\
 $Y(N)$&$(P_0,Q_0)$&$\Gamma(N)$&$c=b=0,\ a=d=1$\\
 \bottomrule
 \end{ctable}
+\bi{当 $N\ge3$ 时，为什么固定一组基就排除了非平凡的自同构？设 $\gamma=I+NA\in\Gamma(N)$ 有限阶，其中 $A\in M_2(\Z)$。由行列式为一，}{Why does fixing an ordered basis rule out nontrivial automorphisms for $N\ge3$? Suppose $\gamma=I+NA\in\Gamma(N)$ has finite order, with $A\in M_2(\Z)$. Its determinant is one, so}
+\[
+ 1=\det(I+NA)=1+N\Tr A+N^2\det A,\qquad
+ \Tr\gamma=2-N^2\det A\equiv2\pmod{N^2}.
+\]
+\bi{有限阶矩阵在 $\C$ 上可对角化，特征值为单位根。因而 $|\Tr\gamma|\le2$。由 $N^2>4$ 得 $\Tr\gamma=2$，两个特征值都是 $1$，故 $\gamma=I$。}{A finite-order matrix is diagonalizable over $\C$ with roots of unity as eigenvalues. Thus $|\Tr\gamma|\le2$. Since $N^2>4$, we have $\Tr\gamma=2$. Both eigenvalues are one, so $\gamma=I$.}
+
+\bi{事实上，若 $\alpha\Lambda_\tau=\Lambda_\tau$，则乘以 $\alpha$ 保持基本平行四边形的面积，故 $|\alpha|=1$。一个非零格向量在同一圆周上只有有限个可能的像，故自同构必有有限阶。它若固定 $E_\tau[N]$ 的一组基，在格上的矩阵就属于 $\Gamma(N)$。当 $N=2$ 时，$-I$ 固定所有二挠点。}{Indeed, a complex scalar preserving the lattice preserves its covolume and hence has modulus one. A nonzero lattice vector has only finitely many possible images on its circle, so the automorphism has finite order. If it fixes a basis of $E_\tau[N]$, its matrix on the lattice lies in $\Gamma(N)$. At $N=2$, $-I$ fixes every point of order dividing two.}
+
 \lemma{SLsur}{约化映射的满射性}{Surjectivity of reduction}
 \bi{$\mathrm{SL}_2(\Z)\to\mathrm{SL}_2(R)$ 满射。}{The map $\mathrm{SL}_2(\Z)\to\mathrm{SL}_2(R)$ is surjective.}
 \begin{pf}
@@ -104,7 +126,12 @@ $Y(N)$&$(P_0,Q_0)$&$\Gamma(N)$&$c=b=0,\ a=d=1$\\
 \prop{levelcomp}{全级模曲线的连通分支}{Components of the full level curve}
 \bi{把所有有序基 $(P,Q)=(P_0,Q_0)M$ 都计入，得到 $Y_{\rm full}(N)$。它的复连通分支由 $\det M\in R^\times$ 分类，每个分支都同构于 $\Gamma(N)\backslash\mathfrak H$。}{Allowing all ordered bases $(P,Q)=(P_0,Q_0)M$ gives $Y_{\rm full}(N)$. Its complex connected components are classified by $\det M\in R^\times$, and each is isomorphic to $\Gamma(N)\backslash\mathfrak H$.}
 \begin{pf}
-\bi{给每个 $M\in\GL_2(R)$ 一份上半平面，按 $(\gamma\tau,M)\sim(\tau,A_\gamma M)$ 取商。行列式连续，值域离散。由 \rref{SLsur}，两个矩阵的行列式相同，便可将其中一个标记换成另一个。因此每个纤维都是一份上半平面的像，连通。固定标记后稳定子恰为 $\Gamma(N)$。}{Take one copy of the upper half-plane for each $M\in\GL_2(R)$ and impose $(\gamma\tau,M)\sim(\tau,A_\gamma M)$. Determinant is continuous with discrete target. By \rref{SLsur} any two markings of the same determinant can be carried into one another. Each fiber is therefore the image of a single upper half-plane and is connected. The stabilizer of a fixed marking is exactly $\Gamma(N)$.}
+\bi{用标记矩阵表示这个商空间，}{In terms of the marking matrix this quotient is}
+\[
+ Y_{\rm full}(N)(\C)=(\mathfrak H\times\GL_2(R))/{\sim},\qquad
+ (\gamma\tau,M)\sim(\tau,A_\gamma M).
+\]
+\bi{行列式连续，值域离散。由 \rref{SLsur}，两个矩阵的行列式相同，便可将其中一个标记换成另一个。因此每个纤维都是一份上半平面的像，连通。固定标记后稳定子恰为 $\Gamma(N)$。}{Determinant is continuous with discrete target. By \rref{SLsur} any two markings of the same determinant can be carried into one another. Each fiber is therefore the image of a single upper half-plane and is connected. The stabilizer of a fixed marking is exactly $\Gamma(N)$.}
 \end{pf}
 
 \exmp{levelcount}{五级标记的同构类数}{Counting level-five markings}

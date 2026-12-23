@@ -16,7 +16,7 @@
 \]
 \bi{各符号在 $U$ 内恒定，且 $v_U\cdot g=L\sum_i|n_i\cdot g|\ge L\sum_j|g_j|\ge L$。每个符号型给出若干开半空间的交，是凸的。不同区域至少差一个符号。改变这个符号会严格减小相应项的投影，其他项也不能增加。}{The signs are constant on $U$ and $v_U\cdot g=L\sum_i|n_i\cdot g|\ge L\sum_j|g_j|\ge L$. Each sign pattern describes an intersection of open half-spaces, hence a convex set. Different chambers differ in at least one sign. Changing that sign strictly decreases the corresponding projection, and none of the other terms can increase.}
 \end{pf}
-\bi{这些点都是 $\conv P$ 的暴露点，称为极点，记对应输入集为 $I(v_U)$。例如平面中取两条坐标轴，再加上 $g_1=g_2$，取法向量 $n=(1,-1)$。第一象限的两个极点除以 $L$ 后为 $(1,1)\pm n$，投影差为 $2(g_1-g_2)$。}{These exposed points of $\conv P$ are called poles. Write $I(v_U)$ for the corresponding inputs. For example, in the plane take the axes and $g_1=g_2$, with extra normal $n=(1,-1)$. The two poles for the first quadrant, divided by $L$, are $(1,1)\pm n$. Their projections differ by $2(g_1-g_2)$.}
+\bi{这些点都是 $\conv P$ 的暴露点，称为极点，令 $I(v_U)=I_g$（$g\in U$）。例如平面中取两条坐标轴，再加上 $g_1=g_2$，取法向量 $n=(1,-1)$。第一象限的两个极点除以 $L$ 后为 $(1,1)\pm n$，投影差为 $2(g_1-g_2)$。}{These exposed points of $\conv P$ are called poles. Put $I(v_U)=I_g$ for $g\in U$. For example, in the plane take the axes and $g_1=g_2$, with extra normal $n=(1,-1)$. The two poles for the first quadrant, divided by $L$, are $(1,1)\pm n$. Their projections differ by $2(g_1-g_2)$.}
 
 \begin{diagram}{左图为方向分区，右图为六个极点的凸包。两幅图中标出的方向相同。}{The chambers and the convex hull of the six poles. The marked directions agree in both drawings.}
 \begin{scope}[scale=.85]
@@ -42,7 +42,7 @@
 \[
                       E_j=\{v\in P:j\in I(v)\}.
 \]
-\bi{仅当 $(x_j,E_j)$ 完全相同时，才把若干端口合为一个。维数相乘，位数相加。因每区要么选取整组，要么一项都不选，通量及输入集的双射性都保留。若只按位置合并，可能会在某些区域多选了指标。}{Group ports only when $(x_j,E_j)$ agree. Dimensions multiply and bit lengths add. A chamber uses all of a group or none of it, so the flux and bijectivity are unchanged. Grouping by position alone might force unwanted labels into the inputs of a chamber.}
+\bi{仅当 $(x_j,E_j)$ 完全相同时，才把若干端口合为一个。合并一组端口 $J$ 后，$d_J=\prod_{j\in J}d_j$，$r_J=\sum_{j\in J}r_j$。因每区要么选取整组，要么一项都不选，通量及输入集的双射性都保留。若只按位置合并，可能会在某些区域多选了指标。}{Group ports only when $(x_j,E_j)$ agree. For a group $J$ we have $d_J=\prod_{j\in J}d_j$ and $r_J=\sum_{j\in J}r_j$. A chamber uses all of a group or none of it, so the flux and bijectivity are unchanged. Grouping by position alone might force unwanted labels into the inputs of a chamber.}
 
 \bi{合并后至多有 $|S_0|2^{|P|}$ 个端口，可加一维因子补成固定个数 $m$。这时每个端口以 $h$ 位分块，补零至多损失 $mh$ 位。若给 $N$ 个一位端口各自补零，则要多出 $(h-1)N$ 位。}{At most $|S_0|2^{|P|}$ ports remain. Add trivial factors to reach a fixed number $m$. Coding each port in blocks of $h$ bits uses at most $mh$ extra bits, whereas padding $N$ one-bit ports separately would use $(h-1)N$ extra bits.}
 
@@ -129,7 +129,7 @@
 \bi{若 $S_0=\{x\}$，被积函数为 $a_Nx\cdot g$，故 $F_N=0$。以下假定至少有两个端点。固定 $\tau,\epsilon$ 和相应的分块参数，取 $S$ 为所有原地点、放大后的端点、中点、外层极点及辅助端点的并集。该集合有限且与 $N$ 无关。}{If $S_0=\{x\}$ the integrand is $a_Nx\cdot g$, so $F_N=0$. Otherwise there are at least two terminals. Fix $\tau,\epsilon$ and the corresponding block parameters. Let $S$ include all original sites, scaled endpoints, midpoints, outer poles and auxiliary endpoints. The set is finite and independent of $N$.}
 
 \prstep{解码。}{Decoding.}
-\bi{先用 \rref{midpole}，再按 \eq{Etau} 复制。固定支集 $\mathcal R$ 的一个枚举。在 $(\tau+1)v$ 用 $p_{I(v)}^{-1}$ 把收到的指标组映到相应支集元素的基向量，编码范围外取零。对目标张量，每个极点都得到同一个 $u$。在一个极点再乘 $\varepsilon_u$，原符号因 $\varepsilon_u^2=1$ 而消去。在中点处所有余下端口施以全一线性泛函。每个输出编号只来自一个 $u$，故没有重数。}{Apply \rref{midpole} and copy as in \eq{Etau}. Enumerate $\mathcal R$ once. At $(\tau+1)v$ map the incoming tuple by $p_{I(v)}^{-1}$ to the basis vector for its support point, sending unused encodings to zero. On the ideal tensor every pole recovers the same $u$. Multiply by $\varepsilon_u$ at one pole to remove the sign, since $\varepsilon_u^2=1$. Apply the all-ones functional at all remaining midpoint ports. Each output number comes from just one $u$, so there is no multiplicity.}
+\bi{先用 \rref{midpole}，再按 \eq{Etau} 复制。固定支集 $\mathcal R$ 的一个枚举。在 $(\tau+1)v$ 定义解码映射 $B_v e_{p_{I(v)}(u)}=e_u$（$u\in\mathcal R$），其余基向量映到零。对目标张量，每个极点都得到同一个 $u$。在一个极点再乘 $\varepsilon_u$，原符号因 $\varepsilon_u^2=1$ 而消去。在中点处所有余下端口施以全一线性泛函。每个输出编号只来自一个 $u$，故没有重数。}{Apply \rref{midpole} and copy as in \eq{Etau}. Enumerate $\mathcal R$ once. At $(\tau+1)v$ define $B_v e_{p_{I(v)}(u)}=e_u$ for $u\in\mathcal R$ and send all other basis vectors to zero. On the ideal tensor every pole recovers the same $u$. Multiply by $\varepsilon_u$ at one pole to remove the sign, since $\varepsilon_u^2=1$. Apply the all-ones functional at all remaining midpoint ports. Each output number comes from just one $u$, so there is no multiplicity.}
 
 \prstep{比较。}{Comparison.}
 \bi{设 $V_N$ 为全部独立辅助对角因子的乘积。理想输出及其权重为}{Let $V_N$ be the product of all independent auxiliary diagonals. The ideal output and its weight are}

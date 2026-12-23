@@ -20,7 +20,11 @@
 \prop{Wfinite}{每个有限幂次上的严格秩差}{A strict rank gap at every finite power}
 \bi{令 $D=D_{ABC}(2)$。有 $W\modle D$，但在任何域上，任意 $n\ge1$ 都有 $R(W^n)>2^n$。}{Let $D=D_{ABC}(2)$. We have $W\modle D$, yet over every field and for every $n\ge1$ we have $R(W^n)>2^n$.}
 \begin{pf}
-\bi{记 $E_n$ 为 $W^n$ 在第一因子上的切片空间。按后两个因子的首个指标分块，有}{Let $E_n$ be the slice space of $W^n$ in the first factor. Splitting the last two factors by their first indices gives}
+\bi{令 $V=(K^2)^{\ten n}$。沿第一方向的各个 $i$ 切片张成矩阵空间}{Put $V=(K^2)^{\ten n}$. The slice space in the first factor is}
+\[
+ E_n=\{(\ell\ten\id_V\ten\id_V)W^n:\ell\in V^*\}.
+\]
+\bi{按后两个因子的首个指标分块，有}{Splitting the last two factors by their first indices gives}
 \[
  E_1=\left\{\begin{pmatrix}b&a\\a&0\end{pmatrix}:a,b\in K\right\},\qquad
  E_n=\left\{\begin{pmatrix}B&A\\A&0\end{pmatrix}:A,B\in E_{n-1}\right\}.
@@ -34,7 +38,7 @@
 \]
 \bi{每个 $V(j)$ 的秩至多为二，于是有重数 $3n+1$ 的精确有理限制。为控制高度，固定 $l$ 使 $\log(3l+1)<\eta l/2$。只在长度 $l$ 插值。写 $n=lt+r$，$0\le r<l$，将余下因子逐项展开，重数至多为 $(3l+1)^t3^r$，最终小于 $2^{\eta n}$。这些映射来自有限组固定矩阵的张量积，系数至多指数增长。由 \rref{trans} 中的舍入估计即得结论。}{Each $V(j)$ has rank at most two, yielding an exact rational restriction of multiplicity $3n+1$. To control height fix $l$ with $\log(3l+1)<\eta l/2$. Interpolate only at length $l$. Write $n=lt+r$ with $0\le r<l$ and expand the remainder by coordinates. The multiplicity is at most $(3l+1)^t3^r$, eventually less than $2^{\eta n}$. The maps come from tensor products of finitely many fixed matrices with at most exponential growth in their entries. The rounding estimate of \rref{trans} finishes the proof.}
 \end{pf}
-\bi{这个切片论证排除的是每次只用一份输入的精确限制。允许误差后，子式不再保持，因而尚不能据此判断有误差时能否去掉额外重数。}{The slice argument rules out an exact restriction from a single copy at each power. It does not settle the necessity of extra multiplicity in the presence of errors, where the minors can change.}
+\bi{这个关于矩阵空间的论证排除的是每次只用一份输入的精确限制。允许误差后，子式不再保持，因而尚不能据此判断有误差时能否去掉额外重数。}{The slice argument rules out an exact restriction from a single copy at each power. It does not settle the necessity of extra multiplicity in the presence of errors, where the minors can change.}
 
 \sct{fixedrates}{固定精度率的反例}{Counterexamples at fixed precision}
 \bi{把整除精度率固定为正整数 $c_0$，从零就能逼近标量 $2^{c_0}$ 的各次幂，误差全部归入整除项。该标量可精确限制到一，但零不能在同样精度下逼近一。若固定范数精度率，把标量改成 $2^{-c_0}$ 即可。下面的例子在非零本原整数矩阵之间也产生秩的增长。}{Fix the divisibility rate at a positive integer $c_0$. Zero now approximates all powers of $2^{c_0}$ by putting the entire difference into the divisible error. That scalar restricts exactly to one, yet zero cannot approximate one at the same precision. For a fixed norm rate use $2^{-c_0}$ instead. Rank can increase even between nonzero primitive integral matrices.}
@@ -50,7 +54,7 @@
 \prop{normfixed}{固定范数精度下的单位矩阵}{Identity matrices at a fixed norm rate}
 \bi{设 $s=2^{2c_0+1}$。对每个充分大的 $n$，有从一份 $I_s^n$ 到 $I_{2s}^n$ 的近似限制，整除误差为零，范数误差至多为 $2^{-c_0n}$，高度至多为 $(2c_0+1)n$。}{Let $s=2^{2c_0+1}$. For every sufficiently large $n$ there is an approximate restriction from a single $I_s^n$ to $I_{2s}^n$ with zero divisible error, norm error at most $2^{-c_0n}$ and height at most $(2c_0+1)n$.}
 \begin{pf}
-\bi{置 $m=s^n$，取 $(2s)^n\times m$ 矩阵 $C$，各项独立等概率取 $\pm1$。不同两行的归一化内积 $B$ 是 $m$ 个独立随机符号的平均。由 $\cosh t\le\exp(t^2/2)$ 和 Markov 不等式，对 $t>0$ 有}{Put $m=s^n$. Take an $(2s)^n\times m$ matrix $C$ with independent uniform entries in $\pm1$. The normalized inner product $B$ of two distinct rows is the mean of $m$ independent random signs. Using $\cosh t\le\exp(t^2/2)$ and Markov’s inequality gives, for $t>0$,}
+\bi{置 $m=s^n$，取 $(2s)^n\times m$ 矩阵 $C$，各项独立等概率取 $\pm1$。对 $i\ne j$，归一化内积 $B=m^{-1}\sum_{k=1}^m C_{ik}C_{jk}$ 是 $m$ 个独立随机符号的平均。由 $\cosh t\le\exp(t^2/2)$ 和 Markov 不等式，对 $t>0$ 有}{Put $m=s^n$. Take an $(2s)^n\times m$ matrix $C$ with independent uniform entries in $\pm1$. For $i\ne j$ the normalized inner product $B=m^{-1}\sum_{k=1}^m C_{ik}C_{jk}$ is the mean of $m$ independent random signs. Using $\cosh t\le\exp(t^2/2)$ and Markov’s inequality gives, for $t>0$,}
 \[
         \Pr(B>u)\le \exp(-tmu+mt^2/2).
 \]
@@ -63,10 +67,10 @@
 
 \sct{heightone}{高度的单侧条件}{One-sided height bounds}
 \prop{heightone}{分母界与绝对值界}{Denominator and magnitude bounds}
-\bi{在 \rref{mod} 中，可以将高度条件换为下列任一条件而不改变模比较。}{Either of the following conditions can replace the height condition in \rref{mod} without changing modular comparison.}
+\bi{在 \rref{mod} 中，可取 $K\in\Z_{>0}$，将高度条件换为下列任一条件而不改变模比较。}{With $K\in\Z_{>0}$, either of the following conditions can replace the height condition in \rref{mod} without changing modular comparison.}
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=2pt,leftmargin=2em]
-\item \bi{所有局部矩阵为实矩阵，各项绝对值至多为 $2^{Kn}$。}{All local maps are real with entries bounded in absolute value by $2^{Kn}$.}
-\item \bi{所有局部矩阵为二进有理矩阵，各项分母整除 $2^{Kn}$。}{All local maps are dyadic with denominators dividing $2^{Kn}$.}
+\item \bi{每个局部矩阵 $A$ 满足 $A_{ij}\in\R$ 且 $\mx A\le 2^{Kn}$。}{Each local matrix $A$ satisfies $A_{ij}\in\R$ and $\mx A\le 2^{Kn}$.}
+\item \bi{每个局部矩阵 $A$ 满足 $2^{Kn}A_{ij}\in\Z$ 对所有 $i,j$ 成立。}{For each local matrix $A$, $2^{Kn}A_{ij}\in\Z$ for all $i,j$.}
 \end{enumerate}
 \begin{pf}
 \bi{原条件显然蕴含两者。设 $p=|S|$，$v=d_Y$，输入 $Y$ 的高度至多为整数 $a$，$K$ 也取整数。每个输出坐标至多合并 $2^{\eta n}v^n$ 项，每项含 $p$ 个局部系数和一个输入坐标。}{The original condition implies both. Put $p=|S|$, $v=d_Y$ and bound the height of the input $Y$ by an integer $a$. Take $K$ integral as well. Each output combines at most $2^{\eta n}v^n$ terms with $p$ local entries and one input entry each.}
@@ -105,7 +109,11 @@
 \bi{故精度仍足够。这个办法适用于相对间隔趋于零的序列。对于 $2^j$ 等更稀疏的序列，余下的部分可能占固定比例，须另作处理。}{The precision therefore suffices. This argument works when relative gaps tend to zero. For sparser sequences such as $2^j$ the remainder can occupy a fixed fraction of the target power.}
 
 \thm{sparsebound}{重数与分母的定量判据}{Quantitative bounds from multiplicity and denominators}
-\bi{设 $X,Y$ 为同一有限点集上的非零整数张量。沿一个无界幂次序列，设 $A_n$ 为 $m_n\cdot Y^n$ 的实限制，局部映射不受高度约束。若}{Let $X,Y$ be nonzero integral tensors on the same sites. Along an unbounded sequence of powers let $A_n$ be a real restriction of $m_n\cdot Y^n$ with no height bound on the maps. Suppose that}
+\bi{设 $X,Y$ 为同一有限点集 $S$ 上的非零整数张量。沿一个无界幂次序列，令}{Let $X,Y$ be nonzero integral tensors on the same finite set $S$ of sites. Along an unbounded sequence of powers put}
+\[
+ A_n=\Big(\bt_{s\in S}U_{s,n}\Big)(m_n\cdot Y^n),
+\]
+\bi{其中 $U_{s,n}$ 为无高度约束的实线性映射。若}{where the $U_{s,n}$ are real linear maps with no height bound. Suppose that}
 \begin{equation}\label{eq:sparse}
 \begin{aligned}
  X^n&=A_n+G_n+L_n,\quad (G_n)_i\in2^{d_n}\Z,\quad

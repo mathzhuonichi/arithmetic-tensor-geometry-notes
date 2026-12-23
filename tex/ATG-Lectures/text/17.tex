@@ -18,7 +18,7 @@
 \defin{adjusted}{辅助对角张量与调整后的上界}{Auxiliary diagonals and the adjusted bound}
 \bi{固定一个含有全部操作地点的有限端点集 $S$。采用 \rref{terminalbound} 的端点谱上界。若所构造的近似张量有上界 $c$，而相应的目标是 $U\ten V$，其中 $V$ 是独立的对角张量乘积，则把 $V$ 称为辅助因子或催化剂，记调整后的上界为}{Fix a finite terminal set $S$ containing every site used, and use the bound of \rref{terminalbound}. Suppose the constructed approximation has bound $c$ and its ideal target is $U\ten V$, where $V$ is an independent product of diagonals. We call $V$ an auxiliary factor or catalyst. The adjusted bound is}
 \begin{equation}\label{eq:adj}
-                              c-w(V).
+ c_{\rm adj}:=c-w(V),\qquad V=\bt_\nu D_{I_\nu}(d_\nu),\quad w(V)=\sum_\nu\D(I_\nu)\log d_\nu .
 \end{equation}
 \bi{这里的独立是张量积意义下的独立。若原指标 $i$ 和辅助指标 $v$ 都是二元的，则对每个 $i$ 应当都容许 $v=0,1$，且系数相同。只有 $(0,0),(1,1)$ 两种配置时，$v$ 虽能取遍两值，却不能从张量中提出一个独立因子。}{Independence here means an actual tensor product. With binary labels $i$ and $v$, each $i$ must allow both $v=0,1$ with the same coefficient. If only $(0,0),(1,1)$ occur, $v$ takes both values but cannot be factored off.}
 
@@ -26,7 +26,7 @@
 
 \sct{sumzero}{局部整数函数的零检验}{Zero tests for sums of local integers}
 \lemma{vandermonde}{Vandermonde 插值}{Vandermonde interpolation}
-\bi{若 $t=\sum_{x\in P}t_x$ 是各点局部整数函数之和，在全部基指标上有 $|t|\le B$，$B$ 为非负整数，则在 $\R$ 或 $\C$ 上只用一个 $D_P(2B+1)$ 和局部线性映射，即可使每个系数乘以 $[t=0]$。}{Let $t=\sum_{x\in P}t_x$ be a sum of local integer-valued functions with $|t|\le B$ on every basis tuple, where $B$ is a nonnegative integer. Over $\R$ or $\C$, a single $D_P(2B+1)$ and local linear maps suffice to multiply each entry by $[t=0]$.}
+\bi{若 $t(q)=\sum_{x\in P}t_x(q_x)$ 是各点局部整数函数之和，在全部基指标上有 $|t|\le B$，$B$ 为非负整数，则在 $\R$ 或 $\C$ 上只用一个 $D_P(2B+1)$ 和局部线性映射，即可使每个系数乘以 $[t=0]$。}{Let $t(q)=\sum_{x\in P}t_x(q_x)$ be a sum of local integer-valued functions with $|t|\le B$ on every basis tuple, where $B$ is a nonnegative integer. Over $\R$ or $\C$, a single $D_P(2B+1)$ and local linear maps suffice to multiply each entry by $[t=0]$.}
 \begin{pf}
 \bi{选 $2B+1$ 个互异正实数 $z_\ell$，解线性方程组}{Choose $2B+1$ distinct positive real numbers $z_\ell$ and solve}
 \[
@@ -189,7 +189,7 @@
 \end{pf}
 
 \sct{bisect}{恒等映射的逐次分解}{Successive decompositions of the identity}
-\bi{把一个 $h$ 位指标的恒等映射写成若干项之和，每一项称为一个分支。给一个分支标记区间 $[l,r]$，表示它有下列三种实现方式。每一步取整所增加的误差另计。}{Write the identity on an $h$-bit label as a sum and refer to a summand as a branch. An interval $[l,r]$ assigned to a branch records the following three bounds. We count rounding errors separately.}
+\bi{将 $h$ 位指标上的恒等映射写为 $I_{2^h}=\sum_\nu B_\nu$，称每项 $B_\nu$ 为一个分支。给一个分支标记区间 $[l,r]$，表示它有下列三种实现方式。每一步取整所增加的误差另计。}{Write the identity on an $h$-bit label as $I_{2^h}=\sum_\nu B_\nu$ and call each $B_\nu$ a branch. An interval $[l,r]$ assigned to a branch records the following three bounds. We count rounding errors separately.}
 \begin{ctable}{ccc}
 \toprule
 \bi{起点}{Start}&\bi{终点}{Finish}&\bi{调整后增量的上界}{Upper bound on the adjusted increment}\\\midrule

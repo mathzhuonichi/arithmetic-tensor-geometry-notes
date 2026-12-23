@@ -31,7 +31,13 @@
 \bi{取 $V=(2,0)$。两列范数平方的均值为二。但无论怎样变号，第一基向量的输出范数平方都是四。再以相同概率交换或保留两列，期望才变为二。}{Take $V=(2,0)$. The mean squared column norm is two. Changing signs leaves the squared output norm for the first basis vector at four. Interchanging or retaining the columns with equal probabilities brings the expectation down to two.}
 
 \lemma{gramid}{局部 Gram 矩阵的期望}{Expected local Gram matrix}
-\bi{按给定的输入和输出将局部张量矩阵化，所得矩阵为 $V$，输入维数为 $d_{\rm in}$。每个端口独立取均匀随机置换，对每个基指标再取独立均匀符号，所有符号与置换相互独立。所得矩阵 $\widetilde V$ 满足}{Form the matrix $V$ of a local tensor with the given inputs and outputs, and write $d_{\rm in}$ for the input dimension. At each port take a uniform random permutation and one uniform sign per basis label, all mutually independent. The resulting matrix $\widetilde V$ satisfies}
+\bi{以输出为行、输入为列，将局部张量写成矩阵 $V$，记输入维数为 $d_{\rm in}$。对各端口 $j$ 独立取均匀随机置换 $\pi_j$，对每个基指标取独立均匀符号 $\sigma_{j,i}$，与置换独立。令}{Write the local tensor as a matrix $V$ with output rows and input columns of total input dimension $d_{\rm in}$. Choose independent uniform permutations $\pi_j$ at all ports and independent uniform signs $\sigma_{j,i}$ for all basis labels, independent of the permutations. Put}
+\[
+ P_j e_i=\sigma_{j,i}e_{\pi_j(i)},\qquad
+ \widetilde V=\Big(\bt_{j\in\mathrm{out}}P_j\Big)V
+               \Big(\bt_{j\in\mathrm{in}}P_j\Big).
+\]
+\bi{则}{Then}
 \begin{equation}\label{eq:gramid}
              \E(\widetilde V^*\widetilde V)
                     =\frac{\fn V^2}{d_{\rm in}}\id .
@@ -66,7 +72,12 @@ $V$&\bi{校验}{Check}&$Y\ten W$&$L\ten W$&$B\ten W$\\\midrule
 $\fn V^2/d_{\rm in}$&$1$&$1$&$\varepsilon^2$&$\rho^2$\\\bottomrule
 \end{ctable}
 \prop{netmoment}{给定误差位置时的二阶矩}{Second moment for prescribed error positions}
-\bi{将 $n$ 个中心副本编号。对 $J\subseteq\{1,\ldots,n\}$，在 $J$ 内用 $L$，在其余中心用 $B$，每处保留 $W$。记收缩结果为 $U_J$。当 $|J|=j$ 时，}{Number the $n$ center copies. Given $J\subseteq\{1,\ldots,n\}$ put $L$ on $J$ and $B$ on its complement, keeping $W$ everywhere. Write $U_J$ for the contraction. For $|J|=j$,}
+\bi{将 $n$ 个中心副本编号，记网络收缩为 $\mathcal C$。对 $J\subseteq\{1,\ldots,n\}$，令}{Number the $n$ center copies and write $\mathcal C$ for network contraction. For $J\subseteq\{1,\ldots,n\}$ put}
+\[
+ X_i(J)=\begin{cases}L,&i\in J,\\ B,&i\notin J,\end{cases}
+ \qquad U_J=\mathcal C\left(\bt_{i=1}^n(X_i(J)\ten W)\right).
+\]
+\bi{当 $|J|=j$ 时，}{For $|J|=j$,}
 \begin{equation}\label{eq:secondmoment}
                  \E\fn{U_J}^2=2^{a_N}\varepsilon^{2j}\rho^{2(n-j)}.
 \end{equation}
@@ -111,12 +122,23 @@ $\fn V^2/d_{\rm in}$&$1$&$1$&$\varepsilon^2$&$\rho^2$\\\bottomrule
 \bi{从现在起固定这组变换。对任意 $c>0$，只要 $R>(c+C/2)/\kappa$，就有 $\mx{L_N^{\rm out}}\le2^{-cN}$。求二阶矩之前若对每个内部求和项都取绝对值，符号的作用就消失了。}{Fix this choice. For any $c>0$, once $R>(c+C/2)/\kappa$ we have $\mx{L_N^{\rm out}}\le2^{-cN}$. Taking absolute values of all interior summands before computing the second moment would lose the cancellation by signs.}
 
 \prop{divtail}{整除误差的截断}{Truncating the divisible error}
-\bi{设 $D\ge2$ 为固定偶整数，$b\ge0,q\ge1$ 为整数，$D^bZ$ 和 $D^{-q}G$ 均为整数张量。令}{Let $D\ge2$ be a fixed even integer and let $b\ge0,q\ge1$ be integers such that $D^bZ$ and $D^{-q}G$ are integral. Put}
+\bi{设 $D\in2\Z_{>0}$，$b\in\Z_{\ge0}$，$q\in\Z_{>0}$，逐项有 $D^bZ_i,D^{-q}G_i\in\Z$。令}{Let $D\in2\Z_{>0}$, $b\in\Z_{\ge0}$ and $q\in\Z_{>0}$ satisfy $D^b Z_i,D^{-q}G_i\in\Z$ at every entry. Put}
 \[
                 \beta=\frac b{b+q},\qquad u>\beta,\qquad
                 \mu=(b+q)u-b>0.
 \]
-\bi{在第一次保留的项中展开 $B=Z+G$。再舍去含有超过 $un$ 份 $G$ 的项，记剩余收缩之和为 $A_N$。则 $A_N$ 相对于 $T_N$ 满足 \eq{boundarymixed}。}{Expand $B=Z+G$ in the terms retained at the first step. Discard those containing more than $un$ copies of $G$, and write $A_N$ for the remaining sum of contractions. Then $A_N$ approximates $T_N$ as in \eq{boundarymixed}.}
+\bi{在第一次保留的项中展开 $B=Z+G$。对不交的 $J,K\subseteq\{1,\ldots,n\}$，定义}{Expand $B=Z+G$ in the retained terms. For disjoint $J,K\subseteq\{1,\ldots,n\}$ define}
+\[
+ X_i(J,K):=\begin{cases}
+ L,&i\in J,\\G,&i\in K,\\Z,&i\notin J\cup K,
+ \end{cases}
+ \qquad U_{J,K}:=\mathcal C\left(\bt_{i=1}^n(X_i(J,K)\ten W)\right).
+\]
+\bi{令}{Set}
+\[
+ A_N=\sum_{\substack{J,K\subseteq\{1,\ldots,n\}\\J\cap K=\varnothing\\|J|\le\ell n,\ |K|\le un}} U_{J,K}.
+\]
+\bi{则 $A_N$ 相对于 $T_N$ 满足 \eq{boundarymixed}。}{Then $A_N$ approximates $T_N$ as in \eq{boundarymixed}.}
 \begin{pf}
 \bi{因 $L=Y-Z-G$，$L$ 和 $B$ 的分母都整除 $D^b$。辅助张量、校验和带符号的置换全是整数，故 $D^{bn}L_N^{\rm out}$ 逐项为整数。}{Since $L=Y-Z-G$, the denominators of $L$ and $B$ divide $D^b$. All auxiliary tensors, checks and signed permutations are integral, so $D^{bn}L_N^{\rm out}$ is integral.}
 

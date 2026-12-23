@@ -16,14 +16,24 @@
 \bi{交换两组根后，每个差都变号，共有 $de$ 对。各因子的排列次序无关紧要。例如在 $\F_5$ 上取 $P=t^2+2,\ Q=t-1$，则 $N_P(Q\bmod P)=(\theta-1)(-\theta-1)=3=P(1)$。若取 $P=t-a,\ Q=t-b$，得到的则是 $a-b$ 和 $b-a$。}{Exchanging the two sets of roots reverses all $de$ differences. The order of factors in each product is immaterial. For example over $\F_5$ take $P=t^2+2,\ Q=t-1$. Then $N_P(Q\bmod P)=(\theta-1)(-\theta-1)=3=P(1)$. For $P=t-a,\ Q=t-b$ the values are $a-b$ and $b-a$.}
 
 \defin{resultant}{结式}{Resultant}
-\bi{设 $F,G\in k[t]$ 的次数分别为 $m,n>0$，首项系数为 $a,b$。以 $V_j$ 记次数小于 $j$ 的多项式空间，取有序基 $1,t,\ldots,t^{j-1}$。在 $V_m\simeq k[t]/(F)$ 上记乘以 $G$ 再取余的映射为 $M_{G\mid F}$。定义}{Let $F,G\in k[t]$ have degrees $m,n>0$ and leading coefficients $a,b$ respectively. Write $V_j$ for the polynomials of degree less than $j$ with ordered basis $1,t,\ldots,t^{j-1}$. On $V_m\simeq k[t]/(F)$ let $M_{G\mid F}$ be multiplication by $G$ followed by reduction. Define}
+\bi{设 $F,G\in k[t]$ 的次数分别为 $m,n>0$，首项系数为 $a,b$。取}{Let $F,G\in k[t]$ have degrees $m,n>0$ and leading coefficients $a,b$, respectively. Put}
+\[
+ V_j:=\bigoplus_{i=0}^{j-1} k t^i,\qquad
+ M_{G\mid F}:V_m\to V_m,\quad H\mapsto GH\bmod F .
+\]
+\bi{余式按有序基 $(1,t,\ldots,t^{m-1})$ 展开。定义}{Expand the remainder in the ordered basis $(1,t,\ldots,t^{m-1})$. Define}
 \begin{equation}\label{eq:resdet}
                 \Resu(F,G)=a^n\det M_{G\mid F}.
 \end{equation}
 \bi{当 $F=P$ 首一不可约时，\rref{normdet} 给出 $\Resu(P,G)=N_P(G\bmod P)$。一般地，结式非零恰当 $F,G$ 互素。若互素，Bézout 等式给出 $G$ 模 $F$ 的逆。若有正次数公因子 $H$，则 $F/H$ 在商环中非零而被 $G$ 消去。}{When $F=P$ is monic irreducible, \rref{normdet} gives $\Resu(P,G)=N_P(G\bmod P)$. In general the resultant is nonzero precisely when $F,G$ are coprime. In that case Bézout's identity inverts $G$ modulo $F$. A common factor $H$ of positive degree would make $F/H$ a nonzero class annihilated by $G$.}
 
 \prop{sylvester}{Sylvester 矩阵与换序公式}{The Sylvester matrix and interchange of arguments}
-\bi{令 $L_{F,G}:V_m\oplus V_n\to V_{m+n}$ 将 $(B,A)$ 送到 $BG+AF$。在上述有序基下，}{Let $L_{F,G}:V_m\oplus V_n\to V_{m+n}$ send $(B,A)$ to $BG+AF$. In the indicated bases,}
+\bi{对映射}{Consider the map}
+\[
+ L_{F,G}:V_m\oplus V_n\longrightarrow V_{m+n},\qquad
+ (B,A)\longmapsto BG+AF .
+\]
+\bi{在各空间按幂次递增排列的基下，有}{Using bases in ascending order of powers, we obtain}
 \[
        \det L_{F,G}=\Resu(F,G)=(-1)^{mn}\Resu(G,F).
 \]
@@ -95,7 +105,7 @@
                   \prod_x N_x(\partial_x(f,g))=1 .
 \end{equation}
 \begin{pf}
-\bi{两主除子的支集之外，两个函数均为单位，故只有有限多个因子不等于一。把左端记为 $W(f,g)$。由 \rref{tameproperties} 和 \eq{ratfactor}，只须计算常数和首一不可约多项式间的配对。}{Outside the two divisor supports both functions are units. Thus only finitely many factors can differ from one. Write $W(f,g)$ for the left side. By \rref{tameproperties} and \eq{ratfactor} it suffices to pair constants and monic irreducibles.}
+\bi{两主除子的支集之外，两个函数均为单位，故只有有限多个因子不等于一。记 $W(f,g):=\prod_xN_x(\partial_x(f,g))$。由 \rref{tameproperties} 和 \eq{ratfactor}，只须计算常数和首一不可约多项式间的配对。}{Outside the two divisor supports both functions are units. Thus only finitely many factors can differ from one. Put $W(f,g):=\prod_xN_x(\partial_x(f,g))$. By \rref{tameproperties} and \eq{ratfactor} it suffices to pair constants and monic irreducibles.}
 
 \bi{当 $f=c\in k^\times$ 时，局部因子为 $c^{v_x(g)\deg x}$，故 $W(c,g)=c^{\deg\divi g}=1$。若 $f=P,g=Q$ 是不同的首一不可约多项式，次数分别为 $d,e$，则有限处的贡献是}{For $f=c\in k^\times$ the local factors are $c^{v_x(g)\deg x}$ and $W(c,g)=c^{\deg\divi g}=1$. For distinct monic irreducibles $f=P,g=Q$ of degrees $d,e$, the finite contribution is}
 \[
@@ -148,7 +158,7 @@
 
 \sct{polyrecip}{多项式二次互反律与局部乘子}{Polynomial quadratic reciprocity and local multipliers}
 \thm{polyrecip}{多项式二次互反律}{Polynomial quadratic reciprocity}
-\bi{设 $q$ 为奇数，$P,Q$ 是 $k[t]$ 中不同的首一不可约多项式，次数为 $d,e$。记 $\chi_P(Q)$ 为 $Q\bmod P$ 在 $k(P)$ 中的二次特征。则}{Let $q$ be odd and let $P,Q$ be distinct monic irreducible polynomials in $k[t]$ of degrees $d,e$. Write $\chi_P(Q)$ for the quadratic character of $Q\bmod P$ in $k(P)$. Then}
+\bi{设 $q$ 为奇数，$P,Q$ 是 $k[t]$ 中不同的首一不可约多项式，次数为 $d,e$。以 $\chi_P(Q):=(Q\bmod P)^{(q^d-1)/2}\in\{\pm1\}$ 表示二次特征。则}{Let $q$ be odd and let $P,Q$ be distinct monic irreducible polynomials in $k[t]$ of degrees $d,e$. Write $\chi_P(Q):=(Q\bmod P)^{(q^d-1)/2}\in\{\pm1\}$ for the quadratic character. Then}
 \[
                   \chi_P(Q)\chi_Q(P)=(-1)^{de(q-1)/2}.
 \]

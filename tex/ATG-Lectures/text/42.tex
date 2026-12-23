@@ -10,7 +10,10 @@
 \bi{要计算 Galois 作用，还有个困难。域自同构未必连续，不能让它逐项作用在复指数的幂级数上。为此先用曲线上的有理函数重新构造配对，再比较两个公式。}{There is a difficulty with using this formula to compute the Galois action. Field automorphisms need not be continuous, so we cannot apply one term by term to the exponential series. We first construct a pairing with rational functions on the curve, then compare the formulas.}
 
 \sct{weildiv}{椭圆曲线上的主除子}{Principal divisors on an elliptic curve}
-\bi{令 $E$ 为代数闭域上的椭圆曲线，特征为零。用 $[A]$ 表示点除子。例如 $[A]+[B]$ 的次数是二，$[A+B]$ 的次数是一。}{Let $E$ be an elliptic curve over an algebraically closed field of characteristic zero. Write $[A]$ for the divisor of a point. Thus $[A]+[B]$ has degree two and $[A+B]$ has degree one.}
+\bi{设 $E$ 为特征零代数闭域上的椭圆曲线，$[A]$ 为点除子。注意}{Let $E$ be an elliptic curve over an algebraically closed field of characteristic zero, and let $[A]$ denote the point divisor. Note that}
+\[
+ \deg([A]+[B])=2,\qquad \deg([A+B])=1 .
+\]
 
 \lemma{weilprincipal}{群和相等的两列点}{Two lists with equal group sums}
 \bi{若两列点长度相同，且 $\sum A_i=\sum B_i$ 在 $E$ 中成立，则 $\sum[A_i]-\sum[B_i]$ 为主除子。}{If two lists have the same length and $\sum A_i=\sum B_i$ in $E$, then $\sum[A_i]-\sum[B_i]$ is principal.}
@@ -79,7 +82,15 @@
 \begin{equation}\label{eq:wpdet}
  e_N(aP+cQ,bP+dQ)=e_N(P,Q)^{ad-bc}.
 \end{equation}
-\bi{这就是外平方 $\bigwedge^2_{\Z/N\Z}E[N]\simeq\mu_N$。对 $E/\Q$，在此基中记 Galois 表示为 $\rho_N$，并令 $\sigma(\zeta_N)=\zeta_N^{\chi_N(\sigma)}$。}{This identifies $\bigwedge^2_{\Z/N\Z}E[N]\simeq\mu_N$. For $E/\Q$ write $\rho_N$ for the Galois representation in this basis and define the cyclotomic character by $\sigma(\zeta_N)=\zeta_N^{\chi_N(\sigma)}$.}
+\bi{这给出同构 $\bigwedge^2_{\Z/N\Z}E[N]\simeq\mu_N$。对 $E/\Q$ 及 $\sigma\in\Gal(\overline{\Q}/\Q)$，在基 $(P,Q)$ 下定义}{This gives an isomorphism $\bigwedge^2_{\Z/N\Z}E[N]\simeq\mu_N$. For $E/\Q$ and $\sigma\in\Gal(\overline{\Q}/\Q)$ define the two actions by}
+\[
+ \begin{aligned}
+ (\sigma P,\sigma Q)&=(P,Q)\rho_N(\sigma),&
+ \rho_N(\sigma)&\in\GL_2(\Z/N\Z),\\
+ \sigma(\zeta_N)&=\zeta_N^{\chi_N(\sigma)},&
+ \chi_N(\sigma)&\in(\Z/N\Z)^\times .
+ \end{aligned}
+\]
 \cor{weildet}{分圆特征}{The cyclotomic character}
 \bi{$\det\rho_N=\chi_N$。}{We have $\det\rho_N=\chi_N$.}
 \begin{pf}
@@ -87,7 +98,12 @@
 \end{pf}
 
 \inputthm{weilmodel}{全级模曲线的有理模型}{A rational model for full level}
-\bi{全级有序基的粗模曲线定义在 $\Q$ 上。Galois 在几何点上将曲线与标记同时共轭。Weil 配对给出到本原 $N$ 次单位根概形的态射。见 \citeppr{modmodel}{100}{Milne，第 8 节}及 \citeppr{rszb}{9}{Rouse、Sutherland 和 Zureick-Brown 关于几何分支的讨论}。}{The coarse moduli curve of all ordered bases of full level is defined over $\Q$. Galois acts on geometric points by conjugating curve and marking together. The Weil pairing gives a morphism to the scheme of primitive $N$th roots. See \citeppr{modmodel}{100}{Milne, §8} and \citeppr{rszb}{9}{Rouse, Sutherland and Zureick-Brown on geometric components}.}
+\bi{全级有序基的粗模曲线定义在 $\Q$ 上。几何点上的 Galois 作用与到本原 $N$ 次单位根概形的配对映射分别为}{The coarse moduli curve of ordered bases of full level is defined over $\Q$. On geometric points the Galois action and the pairing map to the scheme of primitive $N$th roots are}
+\[
+ \sigma[E,P,Q]=[{}^\sigma E,\sigma P,\sigma Q],\qquad
+ [E,P,Q]\longmapsto e_{N,E}(P,Q).
+\]
+\bi{见 \citeppr{modmodel}{100}{Milne，第 8 节}及 \citeppr{rszb}{9}{Rouse、Sutherland 和 Zureick-Brown 关于几何分支的讨论}。}{See \citeppr{modmodel}{100}{Milne, §8} and \citeppr{rszb}{9}{Rouse, Sutherland and Zureick-Brown on geometric components}.}
 
 \cor{weilfrob}{连通分支的定义域与 Frobenius}{Fields of definition and Frobenius on components}
 \bi{在这个模型中，标号为 $\zeta$ 的几何分支的最小定义域为 $\Q(\zeta)$。写 $\zeta=\zeta_N^u$，则对 $\ell\nmid N$，算术 Frobenius 在分支上的作用是 $u\mapsto\ell u$。}{In this model the component labeled by $\zeta$ has minimal field of definition $\Q(\zeta)$. Write $\zeta=\zeta_N^u$. At $\ell\nmid N$ arithmetic Frobenius acts on components by $u\mapsto\ell u$.}

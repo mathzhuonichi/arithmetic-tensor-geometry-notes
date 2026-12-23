@@ -119,7 +119,7 @@
 \end{equation}
 
 \begin{pf}
-\bi{在 $S$ 的任一点将指标复制一份，所得张量与原张量局部等价，故谱值不变。把副本的位置看作变量，由 \eq{joint}，这个变量在 $K$ 内时，谱值不超过它在各顶点处的值。反过来，删去副本总是一个限制。因此 $\delta(S)$ 只依赖于凸包，可记为 $\delta(K)$。}{Copy the label at any one site of $S$. This gives a locally equivalent tensor. Now vary the position of the copy. By \eq{joint} its value anywhere in $K$ is bounded by the common value at the vertices. Conversely we may always delete the copy. Thus $\delta(S)$ depends only on the convex hull and we may write $\delta(K)$.}
+\bi{在 $S$ 的任一点将指标复制一份，所得张量与原张量局部等价，故谱值不变。把副本的位置看作变量，由 \eq{joint}，这个变量在 $K$ 内时，谱值不超过它在各顶点处的值。反过来，删去副本总是一个限制。故 $\conv S=\conv S_1\Rightarrow\delta(S)=\delta(S_1)$，可记作 $\delta(K)$。}{Copy the label at any one site of $S$. This gives a locally equivalent tensor. Now vary the position of the copy. By \eq{joint} its value anywhere in $K$ is bounded by the common value at the vertices. Conversely we may always delete the copy. Thus $\conv S=\conv S_1\Rightarrow\delta(S)=\delta(S_1)$, and we may write $\delta(K)$.}
 
 \para{三角剖分给出的上界}{Upper bound by triangulation}
 \bi{从一个顶点引对角线作三角剖分。依次并入各三角形，由 \eq{submod} 可减去公共边的长度。由 \rref{behrend}，每条内边在相邻两个三角形中各计一半，又在合并时减去一次，恰好抵消。余下的是外周长的一半。}{Triangulate from one vertex. Adjoin the triangles in order, subtracting the length of the common edge by \eq{submod}. By \rref{behrend} each interior edge is counted with weight one half in each of its two triangles and subtracted once upon gluing. This leaves half the outer perimeter.}
@@ -227,7 +227,7 @@
 \bi{固定法向量平行于 $AB$，却会得到不同的比例。由 $x^2-(9-x)^2=8^2-7^2$ 得 $C$ 的投影坐标 $x=16/3$。三段可能的平移区间长度依次为 $16/3,11/3,0$。上面的概率同时对方向和平移取了平均。}{Fixing the normal parallel to $AB$ gives different proportions. The equation $x^2-(9-x)^2=8^2-7^2$ places the projection of $C$ at $x=16/3$. The three intervals of offsets have lengths $16/3,11/3,0$. The probabilities above average over both orientation and offset.}
 
 \sct{cutintegral}{对数平坦秩的积分}{Integrating logarithmic flattening ranks}
-\bi{对 $T\ne0$，设 $J(\theta,t)=\{x\in S:x\cdot u_\theta>t\}$，平凡二分的秩规定为一。定义}{For $T\ne0$ set $J(\theta,t)=\{x\in S:x\cdot u_\theta>t\}$, with rank one on the trivial cuts. Define}
+\bi{对 $T\ne0$，设 $J(\theta,t)=\{x\in S:x\cdot u_\theta>t\}$，规定 $r_T(\varnothing)=r_T(S)=1$。定义}{For $T\ne0$ set $J(\theta,t)=\{x\in S:x\cdot u_\theta>t\}$, with $r_T(\varnothing)=r_T(S)=1$. Define}
 \[
  C(T)=\frac12\int_0^\pi\int_{\R}\log r_T(J(\theta,t))\,dt\,d\theta.
 \]

@@ -1,6 +1,6 @@
 \ch{variants}{相关性不等式与正交误差}{Correlation and orthogonal errors}
 
-\bi{将 $I_{100}$ 的最后一个对角元改成零。两点相距一个单位时，谱值减少 $\log(100/99)$，相对 Frobenius 误差为 $1/10$。在 \eq{main} 中，$K_L=K_G=0$，若去掉熵项，便会得到 $\log100\le\log99$。保留这一项又使所得上界远大于实际的损失。}{Set the last diagonal entry of $I_{100}$ equal to zero. At two sites a unit apart this reduces the spectral value by $\log(100/99)$. The relative Frobenius error is $1/10$. Since $K_L=K_G=0$ in \eq{main}, dropping the entropy term would give $\log100\le\log99$. Keeping it gives an upper bound much larger than the actual loss.}
+\bi{取 $Y=I_{100}$，$Z=\diag(I_{99},0)$。两点相距一个单位时，谱值减少 $\log(100/99)$，相对 Frobenius 误差为 $1/10$。在 \eq{main} 中，$K_L=K_G=0$，若去掉熵项，便会得到 $\log100\le\log99$。保留这一项又使所得上界远大于实际的损失。}{Take $Y=I_{100}$ and $Z=\diag(I_{99},0)$. At two sites a unit apart this reduces the spectral value by $\log(100/99)$. The relative Frobenius error is $1/10$. Since $K_L=K_G=0$ in \eq{main}, dropping the entropy term would give $\log100\le\log99$. Keeping it gives an upper bound much larger than the actual loss.}
 
 \bi{一般地，从 $I_r$ 中保留 $s$ 个对角元，$1\le s\le r$，得}{More generally, keeping $s$ diagonal entries of $I_r$, with $1\le s\le r$, gives}
 \begin{equation}\label{eq:erase}
@@ -20,12 +20,12 @@
 \bi{两个行列式依次为 $2,0$，而 $Z$ 左上角的二阶子式为一。这是阶数最小的零一方阵反例，因为一阶和二阶的非零子式都只能是 $\pm1$。}{The determinants are $2,0$, respectively, and the leading two by two minor of $Z$ is one. This is the smallest square zero-one counterexample, since every nonzero minor of order one or two in a zero-one matrix is $\pm1$.}
 
 \prop{minmodrank}{素数模同余类的最小秩}{Minimum rank in a congruence class modulo a prime}
-\bi{若 $Y$ 为整数矩阵，$p$ 为素数，则}{For an integer matrix $Y$ and a prime $p$,}
+\bi{若 $Y\in M_{m,n}(\Z)$，$p$ 为素数，则}{Fix a prime $p$. For each $Y\in M_{m,n}(\Z)$ we have}
 \begin{equation}\label{eq:minmodrank}
        \min_{Z\equiv Y\bmod p}\rk_{\Q} Z=\rk_{\F_p}\bar Y,
        \qquad\bar Y=Y\bmod p ,
 \end{equation}
-\bi{其中 $Z$ 遍历同型整数矩阵。}{where $Z$ ranges over integer matrices of the same size.}
+\bi{其中 $Z\in M_{m,n}(\Z)$。}{where $Z\in M_{m,n}(\Z)$.}
 \begin{pf}
 \bi{设右边为 $s$。一个模 $p$ 非零的 $s$ 阶子式在任何提升中都非零。反过来，从 $\bar Y$ 中选 $s$ 个基列组成 $U$，用 $V$ 记录全部列在这组基下的坐标。将分解 $\bar Y=UV$ 的两个因子分别提升到整数上再相乘，所得秩至多为 $s$。若 $s=0$，取零矩阵。}{Write $s$ for the right side. A minor of order $s$ nonzero modulo $p$ is nonzero in every lift. Conversely choose $s$ basis columns of $\bar Y$ to form $U$ and let $V$ record the coordinates of all the columns in this basis. Lift the factors in $\bar Y=UV$ separately to integer matrices and multiply. This gives rank at most $s$. For $s=0$ use the zero matrix.}
 \end{pf}
@@ -81,7 +81,7 @@
 \bi{回到 \eq{erase}。沿着 $Z$ 所在的直线寻找最好的近似，只需知道 $Z$ 与 $Y$ 的夹角。以下内积对第一个变量共轭线性。}{Return to \eq{erase}. For the best approximation along the line through $Z$ we need only the angle between $Z$ and $Y$. We take the inner product conjugate-linear in the first variable.}
 
 \thm{correlation}{相关性与最优系数}{Correlation with sharp coefficient}
-\bi{取 \eq{target} 中的 $Y$，令 $\Delta=\D(S)$。设 $X$ 是同型的非零实或复张量，}{For $Y$ as in \eq{target}, put $\Delta=\D(S)$. Let $X$ be a nonzero real or complex tensor of the same format, and suppose}
+\bi{取 \eq{target} 中的 $Y$，令 $\Delta=\D(S)$。设 $F=\R$ 或 $\C$，$0\ne X\in\bt_{x\in S}F^{\prod_{\nu:x\in I_\nu}d_\nu}$，且}{For $Y$ as in \eq{target}, put $\Delta=\D(S)$. Let $F=\R$ or $\C$ and $0\ne X\in\bt_{x\in S}F^{\prod_{\nu:x\in I_\nu}d_\nu}$. Suppose}
 \[
              \gamma=\frac{|\langle X,Y\rangle|}{\fn X\fn Y}>0.
 \]
@@ -100,7 +100,11 @@
 \bi{正交投影给出 $(1-\gamma^2)\fn Y^2=\min_a\fn{Y-aX}^2$，这就证明了第二个不等号。为证 \eq{cor}，须把可能很小的相关系数转化为 \eq{main} 能用的近似精度。}{Orthogonal projection gives $(1-\gamma^2)\fn Y^2=\min_a\fn{Y-aX}^2$, proving the second inequality. To prove \eq{cor} we must turn a possibly small correlation into an approximation accurate enough for \eq{main}.}
 
 \prstep{带符号的置换平均。}{Averaging signed permutations.}
-\bi{考虑一个由 $a$ 个点共享的指标。在前 $a-1$ 个点，给每个基向量独立乘上等概率的随机正负号。在最后一点，对每个基向量乘以前面各点同一指标的符号之积。最后在各点施行同一个均匀随机置换。}{Consider a label shared by $a$ sites. At the first $a-1$ sites multiply each basis vector by an independent fair sign. At the last site use, for each index, the product of the preceding signs at that index. Then apply the same uniform random permutation at all sites.}
+\bi{设一个指标由 $a$ 个点共享。取独立的均匀随机符号 $\sigma_{j,i}\in\{-1,1\}$（$1\le j<a$），另取独立的均匀随机置换 $\pi$。各点的变换为}{For a label shared by $a$ sites take independent fair signs $\sigma_{j,i}\in\{-1,1\}$ for $1\le j<a$ and an independent uniform permutation $\pi$. Use the maps}
+\[
+ \sigma_{a,i}=\prod_{j=1}^{a-1}\sigma_{j,i},\qquad
+ U_je_i=\sigma_{j,i}e_{\pi(i)}\quad(1\le j\le a).
+\]
 
 \bi{若指标不全相同，必有一点与末点不同，该处的一个独立符号只出现一次，故平均为零。各指标相同时符号相消，置换使对角系数平均。若 $a=1$，只用置换即可。对所有共享指标独立施行这些变换，平均就是向 $F Y$ 的正交投影，其中 $F=\R$ 或 $\C$。}{If the indices disagree, some site differs from the last, leaving an independent sign that occurs just once. Its mean vanishes. On equal indices the signs cancel, and the permutation averages the diagonal coefficients. For $a=1$ the permutation alone suffices. Acting independently on all labels gives the orthogonal projection onto $F Y$ in expectation, for $F=\R$ or $\C$.}
 
@@ -110,7 +114,7 @@
           \E V=Y^m,\quad \fn V=\gamma^{-m}\fn{Y^m},\quad
           \E\fn{V-Y^m}^2=(\gamma^{-2m}-1)\fn{Y^m}^2 .
 \]
-\bi{给定 $\tau>0$，以 $A$ 表示 $M=\lceil\tau^{-2}\gamma^{-2m}\rceil$ 个独立样本的平均。中心化后交叉项的期望为零，均方误差除以 $M$，故可选一次实现使}{Given $\tau>0$, let $A$ be the average of $M=\lceil\tau^{-2}\gamma^{-2m}\rceil$ independent samples. The centered cross terms have zero expectation, so averaging divides the mean squared error by $M$. Some realization therefore satisfies}
+\bi{给定 $\tau>0$，取 $M=\lceil\tau^{-2}\gamma^{-2m}\rceil$ 个独立样本 $V_1,\ldots,V_M$，令 $A=M^{-1}\sum_{j=1}^M V_j$。中心化后交叉项的期望为零，均方误差除以 $M$，故可选一次实现使}{Given $\tau>0$, take $M=\lceil\tau^{-2}\gamma^{-2m}\rceil$ independent samples $V_1,\ldots,V_M$ and put $A=M^{-1}\sum_{j=1}^M V_j$. The centered cross terms have zero expectation, so averaging divides the mean squared error by $M$. Some realization therefore satisfies}
 \begin{equation}\label{eq:averageX}
    \fn{A-Y^m}\le\tau\fn{Y^m},\qquad
    H(A)\le mH(X)+\Delta\log M\quad\bi{\text{对每个 }H}{\text{for every }H}.
@@ -198,7 +202,7 @@
 \bi{分母条件保持不变。再展开 $B=Z+G$ 并取 $u>\beta$，使 $\ell+u<1$。在 \rref{arith} 的证明中，\eq{localentropy} 及其后的网格估计只用了两种误差所占比例的上界。令 $\ell\downarrow p$，$u\downarrow\beta$ 即得 \eq{ortherror}。若 $G=0$，照旧取 $u=0$。由 $p<1$ 知 $Z\ne0$。}{The denominator bound is unchanged. Now expand $B=Z+G$ and take $u>\beta$ with $\ell+u<1$. In the proof of \rref{arith}, \eq{localentropy} and the ensuing net estimates use only the upper bounds on the two proportions. Let $\ell\downarrow p$ and $u\downarrow\beta$ to obtain \eq{ortherror}. As before, if $G=0$ keep $u=0$. The condition $p<1$ ensures $Z\ne0$.}
 
 \prstep{单点指标。}{One-site labels.}
-\bi{按某一指标取切片未必保持正交性，两个切片的内积可以分别为 $1,-1$。若一个 $d$ 值指标只出现在一点，就保留整个端口，在相邻中心之前执行一个只有此端口的校验。校验无输入，唯一输出为符号零。中心从该端口读入，全一向量在这个输入上的值为一。}{Taking a slice can destroy orthogonality, as two slices might give inner products $1,-1$. For a $d$-valued label at one site, retain the full port and insert a one-port check before the adjacent center. It has no input and its unique output is the symbol zero. The center reads this port, on which the all-ones vector takes value one.}
+\bi{固定一个下标未必保持正交性，两组对应子数组的内积可以分别为 $1,-1$。若一个 $d$ 值指标只出现在一点，就保留整个端口，在相邻中心之前执行一个只有此端口的校验。校验无输入，唯一输出为符号零。中心从该端口读入，全一向量在这个输入上的值为一。}{Taking a slice can destroy orthogonality, as two slices might give inner products $1,-1$. For a $d$-valued label at one site, retain the full port and insert a one-port check before the adjacent center. It has no input and its unique output is the symbol zero. The center reads this port, on which the all-ones vector takes value one.}
 
 \bi{校验的输入维数与范数平方均为一。中心的输入维数与 $\fn Y^2$ 都乘以 $d$，两端独立变换使 \eq{mixgram} 仍在全部 $d$ 个坐标上平均。没有新增的边界端口，单点宽度与通量贡献都为零。若所有指标都是单点指标，则 $w=0$，由非零性即得结论。}{Both the input dimension and squared norm of this check are one. The center’s input dimension and $\fn Y^2$ acquire the same factor $d$. Independent transformations at the two ends make \eq{mixgram} average over all $d$ coordinates. There is no extra boundary port, and both width and flux contributions vanish. If all labels occur at single sites, $w=0$ and nonvanishing suffices.}
 \end{pf}

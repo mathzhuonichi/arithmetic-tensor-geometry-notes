@@ -137,7 +137,12 @@
 \eq{circerror} \bi{与}{and} \eq{signedgap}&$0.03125$&$3.82347$&$15$\\
 \bottomrule
 \end{ctable}
-\bi{第三行向上取整前约为 $7.029$。第四行怎样算出？令 $a=1/16$，$z=1-x-y$，记 \eq{signedgap} 的商为 $f(x,y)$。微分得}{Before rounding, the third row gives about $7.029$. To obtain the fourth, let $a=1/16$, $z=1-x-y$ and denote the quotient in \eq{signedgap} by $f(x,y)$. Differentiation gives}
+\bi{第三行向上取整前约为 $7.029$。为计算第四行，令 $a=1/16$，$z=1-x-y$。由 \eq{signedgap}，需极大化}{Before rounding, the third row gives about $7.029$. For the fourth row put $a=1/16$ and $z=1-x-y$. By \eq{signedgap} we must maximize}
+\[
+ f(x,y)=\frac{\binh(z,x,y)-4(x+y)}{z},
+ \qquad 0\le x\le 1/32,\quad 0\le y\le 1/5 .
+\]
+\bi{微分得}{Differentiation gives}
 \[
       z^2 f_x=(1-y)\log(a/x)+y\log(a/y),\qquad
       z^2 f_y=(1-x)\log(a/y)+x\log(a/x).

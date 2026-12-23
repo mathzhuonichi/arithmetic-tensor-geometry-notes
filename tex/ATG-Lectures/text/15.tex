@@ -126,7 +126,12 @@ $c$&11&23&23&15&230\\\bottomrule
 \[
                 \sum_{j\in K}r_j\,g\cdot p_j\le W(g).
 \]
-\bi{等号成立当且仅当在每个投影高度上，$K$ 与 $I_g$ 所选端口的总权重相等。}{Equality holds precisely when $K$ and $I_g$ select equal total weights at each projection height.}
+\bi{等号成立当且仅当各投影高度上的权重相等，即}{Equality holds precisely when the weights agree at every projection height, i.e.}
+\[
+ \sum_{\substack{j\in K\\g\cdot p_j=h}}r_j
+ =\sum_{\substack{j\in I_g\\g\cdot p_j=h}}r_j
+ \qquad(h\in\R).
+\]
 \begin{pf}
 \bi{取实数 $h$，令 $J_h=\{j:g\cdot p_j>h\}$。先看 $I_g\cap J_h$ 上的输入能否决定 $J_h$ 的全部指标。校验 $y$ 若从中心 $o=y-e_x$ 取得一项输入，决定该项的校验为 $y'=o+e_{x_\nu}$，而}{Fix $h$ and let $J_h=\{j:g\cdot p_j>h\}$. We claim that the inputs on $I_g\cap J_h$ determine all labels on $J_h$. If check $y$ takes an input from center $o=y-e_x$, this input is determined by check $y'=o+e_{x_\nu}$, and}
 \[
@@ -156,7 +161,7 @@ $c$&11&23&23&15&230\\\bottomrule
 \sct{netmove}{端点位置的扰动}{Perturbing terminal positions}
 \bi{立方体中每个坐标缩放后都在 $[0,2]$ 中，故所有 $p_j$ 均落在一个与 $R$ 无关的有界集内。选定这个集合的有限 $\delta$ 网，将每个端口移到相距不超过 $\delta$ 的网点。即使移到同一点，端口仍保留各自的指标。}{Each scaled coordinate of a check in the cube belongs to $[0,2]$. Thus the positions $p_j$ stay in a bounded set independent of $R$. Choose a finite $\delta$-net in this set and move each port to a net point within distance $\delta$. Ports that come to coincide retain separate labels.}
 
-\bi{仍沿用原来的方向分区及输入集。由 \xref{fluxmove}，通量的改变量至多为 $\delta B\le\delta CN$。移动后无须再证极大性。若要在每个中心再添几个二点对角因子，可先定好新增的地点与维数，再取 $R$ 趋于无穷。每加一个二元指标，$w$ 增加两点间的距离，$F$ 就增加这个距离的 $N$ 倍。}{Keep the original partition of directions and the original input sets. By \xref{fluxmove} the flux changes by at most $\delta B\le\delta CN$. Maximality at the new positions is unnecessary. We can also add two-site diagonals at each center by fixing the extra sites and dimensions before sending $R$ to infinity. Each binary label adds its distance to $w$ and $N$ times its distance to $F$.}
+\bi{仍沿用原来的方向分区及输入集。由 \xref{fluxmove}，移动后的通量 $F'$ 满足 $|F'-F|\le\delta B\le\delta CN$。移动后无须再证极大性。若要在每个中心再添几个二点对角因子，可先定好新增的地点与维数，再取 $R$ 趋于无穷。每加一个二元指标，$w$ 增加两点间的距离，$F$ 就增加这个距离的 $N$ 倍。}{Keep the original partition of directions and the original input sets. By \xref{fluxmove} the new flux $F'$ satisfies $|F'-F|\le\delta B\le\delta CN$. Maximality at the new positions is unnecessary. We can also add two-site diagonals at each center by fixing the extra sites and dimensions before sending $R$ to infinity. Each binary label adds its distance to $w$ and $N$ times its distance to $F$.}
 
 \exercises{flux}
 \task{fluxhole}{\bi{任意删去一些中心及不再邻接中心的校验，余下 $m$ 个中心。证明 $F=mw/R$。是否仍有 $A=O(R^{r-1})$？}{Delete some centers and all checks left without a neighbor. If $m$ centers remain, prove $F=mw/R$. Must we still have $A=O(R^{r-1})$?}}{\bi{\rref{widthid} 对任何中心集成立，积分即得。反之在二元二点模型中，$R$ 为偶数时只留第一坐标为奇数的中心。它们互不相邻，每个中心各成一路，故 $A=R^2/2$。}{Integrate \rref{widthid}, valid for arbitrary sets of centers. In the two-site binary model with $R$ even, keep only centers whose first coordinate is odd. Each has a path to itself, so $A=R^2/2$.}}

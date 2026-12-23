@@ -1,7 +1,7 @@
 # Lectures on Arithmetic Tensor Geometry · 算术张量几何讲义
 
 The English and Chinese editions each contain the full course in one volume.
-The 44 chapters share section, theorem, equation and exercise numbers. Page
+The 43 chapters share section, theorem, equation and exercise numbers. Page
 numbers depend on the language. Each exercise links to its solution at the back,
 and the solution links back to the exercise.
 
@@ -10,15 +10,13 @@ and the solution links back to the exercise.
 
 ## Reading the lectures · 阅读建议
 
-Start with the two tensors in the introduction. Page iv explains how to
-follow the example through Theorem 22.6 and Section 23.3. The opening
-chapters assume linear algebra, elementary congruences and calculus.
-Parts IV and V use finite probability and entropy. Parts VI and VII assume
-field extensions and Galois theory. Part VIII also uses complex analysis.
+The introduction derives quadratic reciprocity from the matrix case of
+simultaneous adelic comparison. Chapter 1 starts with the Chinese remainder
+theorem and tensor restriction. Chapter 27 returns to the Paley matrix, and
+Theorem 28.6 gives the general comparison theorem.
 
-初读可从引言中的两个三阶张量入手。第 iv 页说明怎样用定理 22.6 读第 23.3 节，
-再回头追溯证明。开篇用到线性代数、初等同余与微积分。第四、五编用到有限概率
-空间与熵，第六、七编假定读者学过域扩张与 Galois 理论，第八编还用到单复变函数。
+引言从同时 adelic 比较定理的矩阵特例推出二次互反律。第一章从中国剩余定理
+和张量限制讲起。第 27 章重访 Paley 矩阵，定理 28.6 陈述一般的比较定理。
 
 ## Building the books · 编译
 
@@ -41,7 +39,9 @@ sh build.sh both
 
 The two entry points are `en.tex` and `zh.tex`. The common book structure
 is in `book.tex`. Typography and notation are defined in `style.tex`.
-Each chapter in `text/01.tex` through `text/44.tex` carries both languages.
+Each chapter in `text/02.tex` through `text/44.tex` carries both languages.
+Chapter 1 uses `text/02.tex` to keep existing source paths stable.
+第一章从 `text/02.tex` 开始，后续章节的源文件名保持不变。
 Bibliographic URLs are defined in `sources.tex`. The generated files
 `text/contents.tex` and `text/sequence.tex` are included.
 

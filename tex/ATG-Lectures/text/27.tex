@@ -63,10 +63,15 @@
 
 
 \lemma{dyadicround}{多项式参数的统一舍入}{Uniform rounding of polynomial parameters}
-\bi{设实张量 $A=\Phi(t)$ 有 $N$ 个坐标，每个坐标都是整系数多项式，总次数至多为 $d\ge1$，系数的绝对值之和至多为 $C$。假设对所有实参数 $t'$ 都有 $\Pow(\Phi(t'))\le u$，而给定参数满足 $\mx t\le2^H$，$H$ 为非负整数。给定正整数 $s,b$，存在张量 $Z$ 使}{Suppose the $N$ entries of a real tensor $A=\Phi(t)$ are integral polynomials of total degree at most $d\ge1$ and coefficient $\ell^1$ norm at most $C$. Assume $\Pow(\Phi(t'))\le u$ for all real parameters $t'$ and $\mx t\le2^H$ at the given assignment, with $H$ a nonnegative integer. For positive integers $s,b$ there exists a tensor $Z$ such that}
+\bi{设 $A=\Phi(t)$ 有 $N$ 个坐标，$t\in\R^m$。设 $d\ge1$，对每个 $i$ 要求}{Let $A=\Phi(t)$ have $N$ coordinates, with $t\in\R^m$. For $d\ge1$ require, for every $i$,}
+\[
+ \Phi_i(t)=\sum_{|\alpha|\le d}c_{i,\alpha}t^\alpha,\qquad
+ c_{i,\alpha}\in\Z,\qquad \sum_\alpha|c_{i,\alpha}|\le C .
+\]
+\bi{假设 $\Pow(\Phi(t'))\le u$ 对一切 $t'\in\R^m$ 成立，且 $\mx t\le2^H$，$H$ 为非负整数。给定正整数 $s,b$，存在张量 $Z$ 使}{Assume $\Pow(\Phi(t'))\le u$ for every $t'\in\R^m$ and $\mx t\le2^H$ for a nonnegative integer $H$. For positive integers $s,b$ there exists a tensor $Z$ such that}
 \begin{equation}\label{eq:roundbound}
  \begin{aligned}
-    2^bZ&\ \text{\bi{逐项为整数}{is integral entrywise}},\\
+    2^bZ_i&\in\Z\quad(1\le i\le N),\\
     \fn{A-Z}&\le\sqrt N\, C\big(d\,2^{(d-1)(H+1)-s}+(s+H+2)^d 2^{-b}\big),\\
     \Pow(Z)&\le u+\D(S)\log\big(d(s+H+1)+1\big).
  \end{aligned}
@@ -76,7 +81,7 @@
 
 \bi{将每个舍入值写成带整体符号的有限二进展开，把所有底数二同时换成同一个 $z$，得到}{Give each rounded parameter a finite binary expansion with an overall sign. Replace every radix two by the same variable $z$. This gives}
 \[
- W(z)=\sum_{j=-ds}^{d(H+1)}W_jz^j,\quad W_j\ \text{\bi{为整数张量}{integral}},
+ W(z)=\sum_{j=-ds}^{d(H+1)}W_jz^j,\quad W_j\in\Z^N,
       \qquad Z=\sum_{j\ge-b}2^j W_j.
 \]
 \bi{一个参数至多有 $s+H+2$ 位。每个单项式展开后至多有 $(s+H+2)^d$ 项，被删去的每项在 $z=2$ 时的绝对值都小于 $2^{-b}$，这里不计多项式的系数。乘回系数并求和即得第二项误差。}{Each parameter uses at most $s+H+2$ digits. Each monomial expands into at most $(s+H+2)^d$ terms. Before multiplication by the polynomial coefficient each discarded term at $z=2$ has magnitude below $2^{-b}$. Restoring the coefficients and summing proves the second error estimate.}
@@ -93,7 +98,7 @@
 \bi{由 \rref{little}，$X,U$ 的三个平坦秩都是 $32$，而 $U$ 的谱值至多为 $u$。由 $31^2\cdot27<32^3$ 知 $\delta=w-u>0.1683$。令 $X_m=X^m$。}{By \rref{little} all three flattening ranks of both $X,U$ are $32$, while the spectral value of $U$ is bounded by $u$. Since $31^2\cdot27<32^3$ we have $\delta=w-u>0.1683$. Write $X_m=X^m$.}
 
 \thm{twoplaces}{两个共轭张量的近似}{Approximating two conjugate tensors}
-\bi{当 $m$ 充分大时，不存在与 $X_m$ 同型的 $\mathcal O$ 张量 $T$ 及三个 $32^m$ 阶实矩阵 $A,B,C$，使矩阵各项绝对值至多为 $2^{m^3}$ 并同时满足}{For all sufficiently large $m$ there is no choice of a tensor $T$ over $\mathcal O$ of the same format as $X_m$ and three real matrices $A,B,C$ of order $32^m$ with entries bounded by $2^{m^3}$ in absolute value for which}
+\bi{当 $m$ 充分大时，不存在 $T\in(\mathcal O^{32^m})^{\ten_{\mathcal O}3}$ 及三个 $32^m$ 阶实矩阵 $A,B,C$，使矩阵各项绝对值至多为 $2^{m^3}$ 并同时满足}{For all sufficiently large $m$ there is no choice of $T\in(\mathcal O^{32^m})^{\ten_{\mathcal O}3}$ and three real matrices $A,B,C$ of order $32^m$ with entries bounded by $2^{m^3}$ in absolute value for which}
 \begin{equation}\label{eq:opposite}
  \begin{aligned}
        \fn{T_+-X_m}&\le \fn{X_m}/128,\\
@@ -146,14 +151,19 @@
           \Pow(\Phi(z'))\le u\qquad
                  \text{\bi{对每一组复赋值 }{for every complex assignment }}z'.
 \]
-\bi{这里 $\Pow$ 取普通复谱系统的上确界，实张量可用 \rref{realcomplex}。对于以 $J$ 为指标的序列，要求每个坐标的总次数和 $\log(1+\nr{\Phi_i}_1)$ 都有统一的关于 $J$ 的多项式上界，$\nr{\Phi_i}_1$ 指系数绝对值之和。给定赋值还须满足 $\log^+|z_i|\le2^{\mathrm{poly}(J)}$，其中 $\log^+ x=\max(0,\log x)$，在零点取零。赋值大小的条件只对原来的 $z$ 提出。见 \citeppr{atg}{76}{\textit{Arithmetic tensor geometry}, Definition 16.1}。}{Here $\Pow$ is the supremum over ordinary complex systems. For real tensors use \rref{realcomplex}. In a sequence indexed by $J$ the total degrees and $\log(1+\nr{\Phi_i}_1)$ must be bounded by a fixed polynomial in $J$, where $\nr{\Phi_i}_1$ is the sum of absolute coefficients. Require also $\log^+|z_i|\le2^{\mathrm{poly}(J)}$ for the given assignment, with $\log^+ x=\max(0,\log x)$ and value zero at the origin. The size constraint applies only to the original $z$. See \citeppr{atg}{76}{\textit{Arithmetic tensor geometry}, Definition 16.1}.}
-
-\exmp{threecert}{三个切片之和}{A sum of three slices}
-\bi{设 $V$ 为三项之和，第一项的坐标是}{Let $V$ be a sum of three terms, the first having entries}
+\bi{这里 $\Pow$ 取普通复谱系统的上确界，实张量可用 \rref{realcomplex}。设 $\Phi_i(z)=\sum_\alpha c_{i,\alpha}z^\alpha$，记 $\nr{\Phi_i}_1=\sum_\alpha|c_{i,\alpha}|$。对以 $J$ 为指标的证书序列，要求存在一个多项式 $P$，使对一切 $J$、坐标 $i$ 和参数 $j$ 有}{Here $\Pow$ is the supremum over ordinary complex systems. For real tensors use \rref{realcomplex}. Write $\Phi_i(z)=\sum_\alpha c_{i,\alpha}z^\alpha$ and $\nr{\Phi_i}_1=\sum_\alpha|c_{i,\alpha}|$. For a sequence of certificates indexed by $J$, require a single polynomial $P$ such that for every $J$, coordinate $i$ and parameter $j$,}
 \[
-                    a_i\sum_{\nu=1}^{31} b_{\nu j}c_{\nu k}.
+ \max\{\deg\Phi_i,\log(1+\nr{\Phi_i}_1)\}\le P(J),\qquad
+ \log^+|z_j|\le 2^{P(J)} .
 \]
-\bi{另两项对三个位置循环置换，并另取独立参数。每个坐标至多有 $93$ 个三次单项式，故系数条件以 $\log94$ 为界。对所有复赋值，每项都是一个向量与秩至多为 $31$ 的矩阵的张量积。由 \eq{sum} 得 $\Pow(V)\le u$。取三个向量均为 $e_0$，三个矩阵都在指标 $1,\ldots,31$ 上为单位阵，其余条目为零，就得到 $U_{32}$，三个平坦秩均为 $32$。}{Cyclically permute the sites for the other two terms and choose fresh parameters. Each entry contains at most $93$ cubic monomials, so the logarithmic coefficient bound is $\log94$. At every complex assignment each term is a vector tensored with a matrix of rank at most $31$. By \eq{sum}, $\Pow(V)\le u$. Taking all three vectors equal to $e_0$ and the three matrices equal to the identity on indices $1,\ldots,31$ and zero elsewhere gives $U_{32}$, of flattening rank $32$ on every cut.}
+\bi{这里 $\log^+x=\log\max\{1,x\}$，后一条件只对原赋值 $z$ 提出。见 \citeppr{atg}{76}{\textit{Arithmetic tensor geometry}, Definition 16.1}。}{Here $\log^+x=\log\max\{1,x\}$ and the second bound applies only to the original assignment $z$. See \citeppr{atg}{76}{\textit{Arithmetic tensor geometry}, Definition 16.1}.}
+
+\exmp{threecert}{三个向量与矩阵的张量积之和}{A sum of three vector–matrix products}
+\bi{令 $i_1=i,\ i_2=j,\ i_3=k$，下标按模三循环。取三组独立参数，令}{Write $i_1=i,\ i_2=j,\ i_3=k$, reading subscripts cyclically modulo three. With three independent parameter sets put}
+\[
+ V_{ijk}=\sum_{s=1}^3 a^{(s)}_{i_s}\sum_{\nu=1}^{31} b^{(s)}_{\nu,i_{s+1}}c^{(s)}_{\nu,i_{s+2}} .
+\]
+\bi{每个坐标至多有 $93$ 个三次单项式，故系数条件以 $\log94$ 为界。对所有复赋值，每项都是一个向量与秩至多为 $31$ 的矩阵的张量积。由 \eq{sum} 得 $\Pow(V)\le u$。取三个向量均为 $e_0$，三个矩阵都在指标 $1,\ldots,31$ 上为单位阵，其余条目为零，就得到 $U_{32}$，三个平坦秩均为 $32$。}{Each entry contains at most $93$ cubic monomials, so the logarithmic coefficient bound is $\log94$. At every complex assignment each term is a vector tensored with a matrix of rank at most $31$. By \eq{sum}, $\Pow(V)\le u$. Taking all three vectors equal to $e_0$ and the three matrices equal to the identity on indices $1,\ldots,31$ and zero elsewhere gives $U_{32}$, of flattening rank $32$ on every cut.}
 
 \thm{fixedtrace}{固定格式的跨嵌入估计}{Transfer with fixed format}
 \bi{给定正整数 $J$，令 $H=2^{5J},\ Q=2J^4H$。设 $T$ 是 $32\times32\times32$ 的 $\mathcal O$ 张量，在两个实嵌入下各坐标绝对值都不超过 $2^H$。设 $V$ 如 \rref{threecert}，实参数绝对值也至多为 $2^H$。当 $J$ 充分大时，以下两个不等式不能同时成立，}{Given a positive integer $J$ put $H=2^{5J},\ Q=2J^4H$. Let $T$ be a tensor of format $32\times32\times32$ over $\mathcal O$, with entries of absolute value at most $2^H$ at both embeddings. Let $V$ be as in \rref{threecert} with real parameters bounded in absolute value by $2^H$. For all sufficiently large $J$ the following inequalities are incompatible,}
@@ -190,7 +200,7 @@
 \]
 \bi{所有代入仍有谱上界 $tu$。因 $s\ge H+1$，由 \eq{roundbound} 得}{Every evaluation still has spectral bound $tu$. Since $s\ge H+1$, equation \eq{roundbound} gives}
 \[
-      X^t=Z+G+L,\quad \fn L=o(1),\quad 2^b Z\ \text{\bi{整}{integral}},\qquad
+      X^t=Z+G+L,\quad \fn L=o(1),\quad 2^b Z_i\in\Z\ \ (\forall i),\qquad
       \frac{\Pow(Z)}t\le u+\frac{3\log(2ds+1)}{2t}.
 \]
 \bi{插值项为 $O((J+\log t)/t)=o(1)$。另一方面 $\alpha=\log(1+3\fn L/\fn{X^t})\to0$，$\beta=b/(b+q)\to0$。由 \eq{chi} 可粗略取 $K_L,K_G\le 15t$，故 \eq{main} 给出}{The interpolation term is $O((J+\log t)/t)=o(1)$. On the other hand $\alpha=\log(1+3\fn L/\fn{X^t})\to0$ and $\beta=b/(b+q)\to0$. Even the coarse estimate $K_L,K_G\le 15t$ from \eq{chi} suffices in \eq{main}, giving}
@@ -209,7 +219,7 @@
 \[
                \frac{2k(1+g)}{tg}\le2g(1+g).
 \]
-\bi{选择这些位置的对数重数也只有 $O(tg^2\log(1/g))=o(tg)$。在一般数域中须按各个地方的局部次数加权。引入这些权重以后，\sectref{archtransfer} 将给出一般的 Archimedean 转移定理。}{The logarithm of the number of position choices is only $O(tg^2\log(1/g))=o(tg)$. In a number field we must weight the places by their local degrees. Once these weights are available, \sectref{archtransfer} gives the general Archimedean transfer theorem.}
+\bi{选择这些位置的对数重数也只有 $O(tg^2\log(1/g))=o(tg)$。在一般数域中须按各个 place 的局部次数加权。引入这些权重以后，\sectref{archtransfer} 将给出$v\mid\infty$ 时的一般转移定理。}{The logarithm of the number of position choices is only $O(tg^2\log(1/g))=o(tg)$. In a number field we must weight the places by their local degrees. Once these weights are available, \sectref{archtransfer} gives the general transfer theorem at the infinite places.}
 
 \exercises{trace}
 \task{fieldnorm}{\bi{若 $x\in\mathcal O$ 且 $|x_+|,|x_-|<1$，证明 $x=0$。若去掉一个条件呢？}{Show that $x\in\mathcal O$ with $|x_+|,|x_-|<1$ is zero. What if one condition is dropped?}}{\bi{整数 $N(x)$ 的绝对值小于一，只能为零。若只限一处，用 $3-2\sqrt2$ 或其共轭即可。}{The integer $N(x)$ has absolute value below one and is zero. With one bound use $3-2\sqrt2$ or its conjugate.}}

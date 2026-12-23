@@ -13,7 +13,7 @@
 \bi{秩的次可加性给出三角不等式，左右乘置换均不改变秩。这是置换群上的双不变距离。}{Subadditivity of rank gives the triangle inequality. Multiplying on either side by a permutation preserves rank, giving a bi-invariant distance.}
 
 \prop{cycrank}{循环数公式}{Cycle formula}
-\bi{记 $\rho=\tau^{-1}\sigma$，以 $c(\rho)$ 计所有循环，包括不动点。则}{Write $\rho=\tau^{-1}\sigma$ and count all cycles in $c(\rho)$, including fixed points. Then}
+\bi{记 $\rho:=\tau^{-1}\sigma$，$c(\rho):=\#(\langle\rho\rangle\backslash\Omega)$，其中单点轨道也计入。则}{Put $\rho:=\tau^{-1}\sigma$ and $c(\rho):=\#(\langle\rho\rangle\backslash\Omega)$, counting singleton orbits as well. Then}
 \begin{equation}\label{eq:cycrank}
         d(\sigma,\tau)=n-c(\rho),\qquad
         \operatorname{sgn}(\rho)=(-1)^{d(\sigma,\tau)} .
@@ -22,7 +22,11 @@
 \bi{左乘 $P_\tau^{-1}$ 得 $P_\rho-I$。其核由在每条循环上为常数的向量组成。长度 $s$ 的循环有符号 $(-1)^{s-1}$，逐个相乘即得第二式。符号在整数中取值。}{Left multiplication by $P_\tau^{-1}$ gives $P_\rho-I$. Its kernel consists of vectors constant on each cycle. A cycle of length $s$ has sign $(-1)^{s-1}$. Multiplying gives the second formula, with signs taken in the integers.}
 \end{pf}
 
-\bi{若群 $\Gamma$ 在 $\Omega$ 上正则作用，即任意两点间有唯一的群元素把前者送到后者，则任取基点可把 $\Omega$ 标记为 $\Gamma$。记左乘 $g$ 的置换为 $T_g$。若 $h^{-1}g$ 的阶为 $s$，每条循环都长 $s$，故}{Suppose $\Gamma$ acts regularly on $\Omega$, so a unique group element sends any given point to any other. A choice of base point identifies $\Omega$ with $\Gamma$. Write $T_g$ for left translation. If $h^{-1}g$ has order $s$, all cycles have length $s$, giving}
+\bi{设群 $\Gamma$ 在 $\Omega$ 上正则作用，即}{Suppose $\Gamma$ acts regularly on $\Omega$, meaning}
+\[
+ \forall x,y\in\Omega\quad\exists!\,g\in\Gamma,\quad gx=y .
+\]
+\bi{固定 $x_0\in\Omega$，由双射 $g\mapsto gx_0$ 将 $\Omega$ 与 $\Gamma$ 等同。令 $T_g(x):=gx$。若 $\ord(h^{-1}g)=s$，每条循环都长 $s$，故}{Fix $x_0\in\Omega$ and identify $\Gamma$ with $\Omega$ via $g\mapsto gx_0$. Set $T_g(x):=gx$. If $\ord(h^{-1}g)=s$, every cycle has length $s$, giving}
 \begin{equation}\label{eq:regular}
  d(T_g,T_h)=n(1-1/s),\qquad
        g\ne h\ \Longrightarrow\ d(T_g,T_h)\ge n/2 .
@@ -38,7 +42,7 @@
 \bi{等式由 \rref{binprice} 给出。以下 $\Pow$ 仍指复数域上平面谱泛函的谱值上确界，二元域只用来标记基向量。}{The equality follows from \rref{binprice}. Here $\Pow$ is still the supremum over complex planar spectral functionals evaluated at the tensor. The binary field supplies the basis labels.}
 \bi{取 $Y=B(f)^{\ten k}$，$k\ge1$。固定整数 $b\ge0$、$q\ge1$ 和实数 $e\ge0$，考虑所有分解}{Let $Y=B(f)^{\ten k}$ for $k\ge1$. Fix integers $b\ge0$, $q\ge1$ and a real number $e\ge0$. Consider all decompositions}
 \begin{equation}\label{eq:decompperm}
-       Y=Z+L+G,\qquad 2^bZ,\ 2^{-q}G\ \bi{\text{为整数张量}}{\text{integral}},
+       Y=Z+L+G,\qquad 2^bZ_i,\ 2^{-q}G_i\in\Z\ \ (\forall i),
                 \qquad \fn L\le e\fn Y .
 \end{equation}
 \bi{置 $\delta=\log(1+3e)+b/(b+q)$，记 $h_2(u)=\mathsf h(u,1-u)$。}{Put $\delta=\log(1+3e)+b/(b+q)$ and $h_2(u)=\mathsf h(u,1-u)$.}
@@ -144,7 +148,13 @@
 \bi{两个投影都满，然而 $(1,2)\notin H$。这里必须保留两个特征的乘积。}{Both projections are onto, yet $(1,2)\notin H$. The product of the characters is essential.}
 
 \prop{raytest}{Artin 映射经射线类群分解的判据}{Factorization through a ray class group}
-\bi{设 $L/K$ 是有限 Abel 扩张，模 $\mi$ 包含所有分歧处，$\rho:I_{\mi}\to\Gal(L/K)$ 由算术 Frobenius 乘法延拓而得。令 Galois 群正则作用于自身，阶为 $n$。则 $\rho$ 经射线类群分解，当且仅当对每个射线主理想 $\mathfrak a\in P_{\mi,1}$，张量}{Let $L/K$ be a finite abelian extension, $\mi$ a modulus containing all ramified places, and $\rho:I_{\mi}\to\Gal(L/K)$ the multiplicative extension of arithmetic Frobenius. Let the group of order $n$ act regularly on itself. Then $\rho$ factors through the ray class group if and only if for each ray principal ideal $\mathfrak a\in P_{\mi,1}$ the tensor}
+\bi{设 $L/K$ 是有限 Abel 扩张，模 $\mi$ 包含所有分歧处。定义}{Let $L/K$ be a finite abelian extension and let $\mi$ contain all ramified places. Define}
+\[
+ \rho:I_{\mi}\to\Gal(L/K),\qquad
+ \prod_{\pl\nmid\mi}\pl^{a_{\pl}}\longmapsto
+ \prod_{\pl\nmid\mi}\Frob_{\pl}^{\,a_{\pl}} .
+\]
+\bi{令 Galois 群正则作用于自身，阶为 $n$。则 $\rho$ 经射线类群分解，当且仅当对每个射线主理想 $\mathfrak a\in P_{\mi,1}$，张量}{Let the group of order $n$ act regularly on itself. Then $\rho$ factors through the ray class group if and only if for each ray principal ideal $\mathfrak a\in P_{\mi,1}$ the tensor}
 \[
                   B(P_{T_{\rho(\mathfrak a)}}-I)^{\ten k}
 \]
@@ -153,7 +163,7 @@
 \bi{由 \rref{regtest}，逐个理想的条件正是 $\rho(\mathfrak a)=1$。合起来就是 $P_{\mi,1}\subseteq\ker\rho$。}{By \rref{regtest} the condition on a single ideal says exactly $\rho(\mathfrak a)=1$. Together these conditions say $P_{\mi,1}\subseteq\ker\rho$.}
 \end{pf}
 
-\bi{回到开头提出的二次互反律。交换两个素数所产生的符号来自 \chref{qr} 的矩阵恒等式，也可由 \chref{hilbert} 的乘积公式求得。这里三点比较定理多给出了一条结论。即使允许同余误差与范数误差，两个不同的正则作用仍对每个近似张量强制给出 \eq{permLB} 的下界。若要用 \rref{raytest} 独立证明互反律的这一部分，仍须从生成元的局部条件构造满足上界的分解。先假定主理想的作用平凡再取精确分解，会循环论证。}{Return to quadratic reciprocity. The sign on interchanging two primes comes from the matrix identity in \chref{qr}, or from the product formula in \chref{hilbert}. The three-site comparison theorem adds a quantitative conclusion. Even with both congruence and norm errors, distinct regular actions force the lower bound \eq{permLB} on every admissible approximation. An independent proof of this part of reciprocity via \rref{raytest} would still have to construct the required decomposition from the local conditions on a generator. Assuming triviality on ray principal ideals and then taking the exact decomposition would be circular.}
+\bi{回到开头提出的二次互反律。交换两个素数所产生的符号来自 \hyperref[ch:guide]{\bi{引言}{the introduction}} 的矩阵恒等式，也可由 \chref{hilbert} 的乘积公式求得。这里三点比较定理多给出了一条结论。即使允许同余误差与范数误差，两个不同的正则作用仍对每个近似张量强制给出 \eq{permLB} 的下界。若要用 \rref{raytest} 独立证明互反律的这一部分，仍须从生成元的局部条件构造满足上界的分解。先假定主理想的作用平凡再取精确分解，会循环论证。}{Return to quadratic reciprocity. The sign on interchanging two primes comes from the matrix identity in \hyperref[ch:guide]{\bi{引言}{the introduction}}, or from the product formula in \chref{hilbert}. The three-site comparison theorem adds a quantitative conclusion. Even with both congruence and norm errors, distinct regular actions force the lower bound \eq{permLB} on every admissible approximation. An independent proof of this part of reciprocity via \rref{raytest} would still have to construct the required decomposition from the local conditions on a generator. Assuming triviality on ray principal ideals and then taking the exact decomposition would be circular.}
 
 \exercises{actions}
 \task{cproper}{\bi{若 $\tau^{-1}\sigma$ 是一个换位，求 $d(\sigma,\tau)$。这如何说明正则性假设的作用？}{Compute $d(\sigma,\tau)$ for a transposition $\tau^{-1}\sigma$. Why does regularity matter?}}{\bi{共有 $n-1$ 条循环，故距离为一。一般作用中不同置换不必有与 $n$ 成正比的距离。}{There are $n-1$ cycles, hence distance one. Distinct permutations in general need not have distance proportional to $n$.}}

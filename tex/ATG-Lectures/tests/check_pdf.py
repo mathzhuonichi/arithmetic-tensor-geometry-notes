@@ -16,7 +16,7 @@ urls = dict(re.findall(r'\\def\\url(\w+)\{([^\n{}]+)\}', (ROOT/'sources.tex').re
 unescape = lambda s: re.sub(r'\\([%#_&])', r'\1', s)
 sites = {unescape(s) for s in re.findall(r'\\href\{(https://[^}]+)\}', text)}
 sites |= {unescape(urls[key]) + '#page=' + num for key, num in target_pages}
-expected = {'ch':50, 'sc':219, 'st':378, 'eq':257, 'ex':153, 'sol':153}
+expected = {'ch':49, 'sc':215, 'st':375, 'eq':256, 'ex':150, 'sol':150}
 bad = []
 def verify(cond, *args):
     if not cond:
@@ -104,9 +104,9 @@ def check(lang):
                 if top>495:
                     ys=[w[1] for w in doc[pn-1].get_text('words') if top-8<w[1]<655]
                     verify(ys and max(ys)-min(ys)>15,lang,pn,'orphan heading',title)
-        verify(Counter(l for l,_,_ in doc.get_toc())=={1:50,2:219,3:378},lang,'outline counts')
+        verify(Counter(l for l,_,_ in doc.get_toc())=={1:expected['ch'],2:expected['sc'],3:expected['st']},lang,'outline counts')
         first=pages[table['ch:contents'][1]]
-        last=pages[table['ch:qr'][1]]
+        last=pages[table['ch:crt'][1]]
         toc=set.union(*(targets[i] for i in range(first,last)))
         for key,(num,lab,anchor) in table.items():
             verify(anchor in dest and dest[anchor]['page']==pages[lab],lang,key,'label destination',lab,anchor)

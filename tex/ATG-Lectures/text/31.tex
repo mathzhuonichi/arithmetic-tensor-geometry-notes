@@ -27,7 +27,14 @@
 \bi{第一步是把正部写成尾概率积分。推广到一般维数时，保留下来的是这个取随机最大值的表达式。}{The first step integrates the tail of the positive part. It is this expected maximum that survives in higher dimensions.}
 
 \sct{colors}{多重次数与带权外幂公式}{Multidegrees and the scored exterior power formula}
-\bi{令 $v_1,\ldots,v_s$ 张成 $K^r$。给每列 $n$ 种颜色，颜色 $j$ 的副本为 $v_i\ten e_j\in K^r\ten K^n$。第 $i$ 处只说明自己选了哪些颜色 $S_i\subset[n]$。若总数恰为 $rn$，将所选列按 $(i,j)$ 的字典序送入行列式，否则系数取零。}{Let $v_1,\ldots,v_s$ span $K^r$. Give each column $n$ colors, with color $j$ represented by $v_i\ten e_j\in K^r\ten K^n$. Site $i$ reports just its chosen colors $S_i\subset[n]$. If exactly $rn$ columns have been selected, take their determinant in lexicographic order $(i,j)$. Otherwise set the coefficient to zero.}
+\bi{令 $v_1,\ldots,v_s$ 张成 $K^r$。第 $i$ 列可选颜色集 $S_i\subseteq[n]$。把 $J=\{(i,j):1\le i\le s,\ j\in S_i\}$ 按字典序排列。定义}{Let $v_1,\ldots,v_s$ span $K^r$. Select colors $S_i\subseteq[n]$ for column $i$ and order $J=\{(i,j):1\le i\le s,\ j\in S_i\}$ lexicographically. Define}
+\[
+ (T_n)_{S_1,\ldots,S_s}=
+ \begin{cases}
+ \det[\,v_i\ten e_j\,]_{(i,j)\in J},& |J|=rn,\\
+ 0,&|J|\ne rn.
+ \end{cases}
+\]
 
 \begin{diagram}{三列为 $e_1,e_2,e_1+e_2$。左图按行读出所选集合，右图按颜色分块计算。}{The columns are $e_1,e_2,e_1+e_2$. Read the chosen sets by rows on the left and the color blocks on the right.}
 \foreach \i/\j in {1/1,2/1,1/2,3/2,2/3,3/3}{\fill[sea!20]({\j*.66-.3},{-\i*.66-.3})rectangle({\j*.66+.3},{-\i*.66+.3});}
@@ -89,7 +96,7 @@
 \end{pf}
 
 \para{位置的齐次化}{Homogeneity in the positions}
-\bi{对 $T\ne0$，\eq{joint} 的凸性和 $P_0(T)=0$ 表明 $P_{\lambda x}(T)/\lambda$ 随 $\lambda>0$ 单调不减。\eq{transport} 给出一致上界，故在零和无穷处都可取极限。所得两个系统都对位置正齐次，且前者不大于 $P_x$，后者不小于它。}{For $T\ne0$, convexity \eq{joint} and $P_0(T)=0$ imply that $P_{\lambda x}(T)/\lambda$ is nondecreasing in $\lambda>0$. The transport bound \eq{transport} is uniform after division by the scale. The limits at zero and infinity are therefore finite. Both are positively homogeneous in the positions. They bound $P_x$ from below and above, respectively.}
+\bi{对 $T\ne0$，\eq{joint} 的凸性和 $P_0(T)=0$ 表明 $P_{\lambda x}(T)/\lambda$ 随 $\lambda>0$ 单调不减。\eq{transport} 给出一致上界，故可分别取 $\lambda\downarrow0$ 和 $\lambda\to\infty$ 时的极限。所得两个系统都对位置正齐次，且前者不大于 $P_x$，后者不小于它。}{For $T\ne0$, convexity \eq{joint} and $P_0(T)=0$ imply that $P_{\lambda x}(T)/\lambda$ is nondecreasing in $\lambda>0$. The transport bound \eq{transport} is uniform after division by the scale. The limits at zero and infinity are therefore finite. Both are positively homogeneous in the positions. They bound $P_x$ from below and above, respectively.}
 
 \bi{相容性和乘法公理直接取极限即可。在正宽度的点集上，$\exp(P_{\lambda x}/(\lambda\D_x))$ 是归一化谱点，其直和等式也可取极限。零宽度时非零张量的值为零。若能证明一切齐次系统的 $\Phi$ 都等于 \eq{scored} 的 $F$，逐个次数分量比较就得到一般情形。以下暂设系统齐次。}{Compatibility and the product law pass directly to both limits. On a set of positive width the normalized point $\exp(P_{\lambda x}/(\lambda\D_x))$ satisfies the direct sum law, which also passes to the limit. At zero width every nonzero tensor has value zero. Once we identify $\Phi$ with $F$ in \eq{scored} for all homogeneous systems, comparison on each sector will prove the general case. For now fix a homogeneous system.}
 
@@ -153,7 +160,10 @@
       \Phi_1(K)=\E h_K(Z,1).
 \end{equation}
 \begin{pf}
-\bi{当 $d=0$ 时取最大的权重即可。设 $d>0$，令 $S_+$ 为 $\R^{d+1}$ 中最后坐标非负的闭单位半球。}{For $d=0$ simply take the largest weight. Suppose $d>0$ and let $S_+$ be the closed upper unit hemisphere in $\R^{d+1}$.}
+\bi{当 $d=0$ 时取最大的权重即可。设 $d>0$，令}{For $d=0$ take the largest weight. For $d>0$ use the closed upper unit hemisphere}
+\[
+ S_+=\{(\xi,\tau)\in\R^d\times\R:\nr\xi^2+\tau^2=1,\ \tau\ge0\}.
+\]
 
 \prstep{支撑测度。}{A supporting measure.}
 \bi{若 $h_K\le h_L$ 在 $S_+$ 上成立，则 $K$ 包含在 $L$ 加上竖直向下的射线中，否则严格分离的法向量必有非负的最后坐标，与假设矛盾。所以 $\Phi_1(K)\le\Phi_1(L)$。事实上，在 $K$ 中取内接多胞体，将每个顶点沿竖直方向提高到 $L$ 中，权重只会增加。令多胞体趋近 $K$ 即可。}{If $h_K\le h_L$ on $S_+$ then $K$ lies in the sum of $L$ and the downward vertical ray. Indeed any strictly separating normal would have nonnegative last coordinate, a contradiction. Consequently $\Phi_1(K)\le\Phi_1(L)$. To see this, inscribe a polytope in $K$ and move each vertex vertically upward into $L$, increasing only the weight. Approximate $K$ from within.}
@@ -179,7 +189,7 @@
      \int\tau\,d\mu=1,\qquad
      \int(v\cdot\xi-z\tau)_+\,d\mu=\ln(1+e^{-z}).
 \]
-\bi{令 $z\to+\infty$，取 $v=\pm e_i$。在赤道上被积函数与 $z$ 无关，所以 $\mu$ 在赤道上为零。将概率测度 $\tau\,d\mu$ 由映射 $\xi/\tau$ 推前，记所得分布的随机向量为 $Z$。则 $\E\nr Z\le\int\nr\xi\,d\mu$，且}{Let $z\to+\infty$ and take $v=\pm e_i$. On the equator the integrand is independent of $z$, so $\mu$ gives the equator mass zero. Push the probability measure $\tau\,d\mu$ forward by $\xi/\tau$, and let $Z$ have the resulting law. Then $\E\nr Z\le\int\nr\xi\,d\mu$ and}
+\bi{令 $z\to+\infty$，取 $v=\pm e_i$。在赤道上被积函数与 $z$ 无关，所以 $\mu$ 在赤道上为零。令 $Z$ 的分布为 $\mathcal L(Z)=f_*(\tau\,d\mu)$，其中 $f(\xi,\tau)=\xi/\tau$（$\tau>0$）。则 $\E\nr Z\le\int\nr\xi\,d\mu$，且}{Let $z\to+\infty$ and take $v=\pm e_i$. On the equator the integrand is independent of $z$, so $\mu$ gives the equator mass zero. Let $\mathcal L(Z)=f_*(\tau\,d\mu)$ with $f(\xi,\tau)=\xi/\tau$ for $\tau>0$. Then $\E\nr Z\le\int\nr\xi\,d\mu$ and}
 \[
         \E(v\cdot Z-z)_+=\ln(1+e^{-z}).
 \]
@@ -256,7 +266,7 @@
 \end{pf}
 
 \sct{treemax}{生成树的最大权重}{Maximum weight of a spanning tree}
-\bi{取一个至少有两个顶点的连通简单图。任意定向各边，在关联矩阵中删去一个顶点对应的行，记所得矩阵为 $M$。一个圈给出列的带符号的线性关系。反之，若所选的 $|V|-1$ 条边无圈，则构成生成树。在树上选一个异于删去顶点的叶子，沿该行展开行列式，只剩一项，系数为 $\pm1$。逐次去掉叶子便知树对应的子式总为 $\pm1$。}{Orient the edges of a connected simple graph on at least two vertices. Delete one vertex row from its incidence matrix to obtain $M$. A cycle gives a signed dependence among the columns. Conversely, $|V|-1$ edges with no cycle form a spanning tree. Choose a leaf other than the deleted vertex and expand along its row. A single term survives, with coefficient $\pm1$. Successive removal of leaves shows that the minor of a tree is always $\pm1$.}
+\bi{取一个至少有两个顶点的连通简单图。任意定向各边，固定顶点 $o$。删去该行后的关联矩阵为 $M_{v,(a,b)}=\I_{v=b}-\I_{v=a}$（$v\ne o$，边由 $a$ 指向 $b$）。一个圈给出列的带符号的线性关系。反之，若所选的 $|V|-1$ 条边无圈，则构成生成树。在树上选一个异于删去顶点的叶子，沿该行展开行列式，只剩一项，系数为 $\pm1$。逐次去掉叶子便知树对应的子式总为 $\pm1$。}{Orient the edges of a connected simple graph on at least two vertices. Fix a vertex $o$. The incidence matrix with that row deleted has entries $M_{v,(a,b)}=\I_{v=b}-\I_{v=a}$ for $v\ne o$ and edges directed from $a$ to $b$. A cycle gives a signed dependence among the columns. Conversely, $|V|-1$ edges with no cycle form a spanning tree. Choose a leaf other than the deleted vertex and expand along its row. A single term survives, with coefficient $\pm1$. Successive removal of leaves shows that the minor of a tree is always $\pm1$.}
 
 \bi{因此，对 $M$ 的列应用 \rref{scored}，在每个域上都有}{Applying \rref{scored} to the columns of $M$ therefore gives, over every field,}
 \[

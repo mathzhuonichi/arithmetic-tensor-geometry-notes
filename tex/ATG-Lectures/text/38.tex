@@ -30,7 +30,7 @@
 \lemma{gaussmonic}{首一多项式的 Gauss 引理}{Gauss's lemma for monic factors}
 \bi{若首一整系数多项式在 $\Q[X]$ 中分解为两个首一因子的乘积，则这两个因子都有整数系数。}{If a monic integral polynomial is a product of two monic polynomials in $\Q[X]$, both factors are integral.}
 \begin{pf}
-\bi{称系数互素的整系数多项式为本原多项式。两个本原多项式的乘积仍本原，因为对任何素数，两个因子约化后均非零，乘积在域上的多项式环中也非零。}{Call an integral polynomial primitive if its coefficients have greatest common divisor one. A product of primitive polynomials is primitive. Modulo any prime the two reductions are nonzero, so their product is nonzero in the polynomial ring over the residue field.}
+\bi{称 $f=\sum_{j=0}^n a_jX^j\in\Z[X]$ 为本原多项式，若 $\gcd(a_0,\ldots,a_n)=1$。两个本原多项式的乘积仍本原，因为对任何素数，两个因子约化后均非零，乘积在域上的多项式环中也非零。}{Call $f=\sum_{j=0}^n a_jX^j\in\Z[X]$ primitive if $\gcd(a_0,\ldots,a_n)=1$. A product of primitive polynomials is primitive. Modulo any prime the two reductions are nonzero, so their product is nonzero in the polynomial ring over the residue field.}
 
 \bi{各因子先清分母再除去系数公因子，写成 $A/a,B/b$，其中 $A,B$ 本原，$a,b$ 为各自的正首项系数。若原多项式为 $F$，则 $AB=abF$。左端本原，右端的系数公因数为 $ab$，故 $a=b=1$。}{Clear denominators and remove the common divisors of coefficients to write the factors as $A/a,B/b$ with $A,B$ primitive and $a,b$ their respective positive leading coefficients. For the original polynomial $F$ we have $AB=abF$. The left side is primitive, whereas the content on the right is $ab$. Thus $a=b=1$.}
 \end{pf}
@@ -75,7 +75,11 @@
 \bi{回忆代数整数是首一整系数多项式的根。若 $x,y$ 分别满足次数为 $r,s$ 的首一方程，单项式 $x^iy^j$，$0\le i<r,\ 0\le j<s$，生成的整数模在乘以 $x,y$ 下都封闭，故在乘以 $x+y$ 或 $xy$ 下也封闭。将各生成元的像写成整系数线性组合。由 Cayley--Hamilton 定理，所得矩阵的特征多项式消去相应的乘法作用，施于 $1$ 即得整性方程。因此代数整数构成环。将最简分数代入首一方程，还知有理的代数整数必在 $\Z$ 中。}{Recall that an algebraic integer satisfies a monic integral equation. If $x,y$ satisfy such equations of degrees $r,s$, the monomials $x^iy^j$ for $0\le i<r,\ 0\le j<s$ generate an integral module stable under multiplication by $x,y$, hence also by $x+y$ and $xy$. Express the images of the generators as integral linear combinations. By Cayley--Hamilton the characteristic polynomial of the resulting matrix annihilates the induced multiplication on the module. Apply it to $1$ to obtain an equation of integrality. Thus algebraic integers form a ring. Substitution of a fraction in lowest terms shows that any rational algebraic integer lies in $\Z$.}
 
 \prop{cyclocal}{未分歧素数处的整结构}{A local integral basis}
-\bi{设 $\oh_m$ 为 $E_m$ 的整数环。若 $\ell\nmid m$，则}{Let $\oh_m$ be the ring of integers of $E_m$. If $\ell\nmid m$, then}
+\bi{记 $E_m$ 的整数环为}{Write the ring of integers of $E_m$ as}
+\[
+ \oh_m:=\{x\in E_m:\exists f\in\Z[X],\ f\ \text{\bi{首一}{monic}},\ f(x)=0\}.
+\]
+\bi{若 $\ell\nmid m$，则}{If $\ell\nmid m$, then}
 \begin{equation}\label{eq:cyclocal}
     \Z_{(\ell)}\oh_m=A,\qquad
       \oh_m/\ell\oh_m\simeq A/\ell A\simeq\prod_i\F_\ell[X]/(h_i).
@@ -96,7 +100,19 @@
 \bi{由此可见，为计算 $\ell\nmid m$ 的分解，不必预先知道整个分圆域的整数环。}{Thus splitting at $\ell\nmid m$ can be computed without first determining the full ring of integers of the cyclotomic field.}
 
 \sct{cycprime}{Frobenius 与剩余次数}{Frobenius and the residue degree}
-\bi{在有理数域的有限 Galois 扩张中，取素数 $\ell$ 上方的一个素理想 $\mathfrak l$。它的稳定子称为分解群，其中在剩余域上作用平凡的子群称为惯性群。当素数未分歧时，诱导剩余域上 $\ell$ 次幂的唯一元素称为算术 Frobenius。换一个上方素理想，所得元素与原来共轭。在 Abel 扩张中两者相等。下一定理将直接找出这个元素。}{In a finite Galois extension of the rationals choose a prime ideal $\mathfrak l$ above $\ell$. Its stabilizer is the decomposition group. The subgroup acting trivially on the residue field is the inertia group. At an unramified prime the unique element inducing the $\ell$th power on the residue field is arithmetic Frobenius. Changing the prime ideal above it conjugates the element, which leaves it unchanged in an abelian extension. We now find this element directly.}
+\bi{设 $L/\Q$ 是有限 Galois 扩张，$G=\Gal(L/\Q)$，取素理想 $\mathfrak l\mid\ell$。分解群与惯性群分别为}{Let $L/\Q$ be finite Galois with $G=\Gal(L/\Q)$ and choose a prime $\mathfrak l\mid\ell$. The decomposition and inertia groups are}
+\[
+ \begin{aligned}
+ D_{\mathfrak l}&:=\{\sigma\in G:\sigma\mathfrak l=\mathfrak l\},\\
+ I_{\mathfrak l}&:=\{\sigma\in D_{\mathfrak l}:\sigma x\equiv x\pmod{\mathfrak l}
+                 \ \ (\forall x\in\oh_L)\}.
+ \end{aligned}
+\]
+\bi{若 $I_{\mathfrak l}=\{1\}$，算术 Frobenius 是唯一满足下式的 $\sigma\in D_{\mathfrak l}$，}{If $I_{\mathfrak l}=\{1\}$, arithmetic Frobenius is the unique $\sigma\in D_{\mathfrak l}$ satisfying}
+\[
+ \sigma x\equiv x^\ell\pmod{\mathfrak l}\qquad(\forall x\in\oh_L).
+\]
+\bi{换一个上方素理想，所得元素与原来共轭。在 Abel 扩张中两者相等。}{Changing the prime above $\ell$ conjugates the element, which leaves it unchanged in an abelian extension.}
 
 \thm{cycord}{分圆域中素理想的分解}{Prime decomposition in a cyclotomic field}
 \bi{若 $\ell\nmid m$ 是素数，令 $r=\ord_{U_m}(\ell)$。则 $\ell$ 在 $E_m$ 中未分歧，并且}{For a prime $\ell\nmid m$ put $r=\ord_{U_m}(\ell)$. Then $\ell$ is unramified in $E_m$ and}
@@ -148,7 +164,7 @@
 \[
                 \Leg{\ell}{p}=\Leg{p^\ast}{\ell}.
 \]
-\bi{这正是\chref{qr}的二次互反律。两个符号是同一 Frobenius 在二次子域上作用的两种计算。}{This is quadratic reciprocity from \chref{qr}. The two signs compute the action of the same Frobenius on the quadratic subfield.}
+\bi{这正是\hyperref[ch:guide]{\bi{引言}{the introduction}}的二次互反律。两个符号是同一 Frobenius 在二次子域上作用的两种计算。}{This is quadratic reciprocity from \hyperref[ch:guide]{\bi{引言}{the introduction}}. The two signs compute the action of the same Frobenius on the quadratic subfield.}
 
 \bi{回到 $m=5$，$\sigma_2\sigma_3=\sigma_1$，而 $\sigma_2^2=\sigma_4$。只知道两次的剩余次数都是四，不能判定乘积。要同时处理素数及其乘积，最方便的定义域是分式理想群。}{Return to $m=5$. We have $\sigma_2\sigma_3=\sigma_1$ but $\sigma_2^2=\sigma_4$. Knowing just the two residue degrees, both four, would not determine the product. To treat primes and their products together we pass to the group of fractional ideals.}
 

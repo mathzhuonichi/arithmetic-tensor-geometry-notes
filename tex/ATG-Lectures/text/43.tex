@@ -1,8 +1,9 @@
 \ch{complex}{复乘与三次多项式的分解}{Complex multiplication and the splitting of a cubic}
 
-\bi{多项式 $F(T)=T^3-T-1$ 模 $2$ 没有根，模 $5$ 恰有一个根，模 $59$ 却有三个根。判别式 $-23$ 告诉我们 Frobenius 的奇偶性，分不出恒等置换与三循环。区分这两者的条件是}{The polynomial $F(T)=T^3-T-1$ has no root modulo $2$, one root modulo $5$ and three roots modulo $59$. Its discriminant $-23$ tells us the sign of Frobenius but does not distinguish the identity from a three-cycle. The extra condition is representability by the form}
+\bi{多项式 $F(T)=T^3-T-1$ 模 $2$ 没有根，模 $5$ 恰有一个根，模 $59$ 却有三个根。判别式 $-23$ 只能告诉我们 Frobenius 的奇偶性。对 $p\ne23$，怎样区别恒等置换与三循环？本章将证明}{The polynomial $F(T)=T^3-T-1$ has no root modulo $2$, one root modulo $5$ and three roots modulo $59$. Its discriminant $-23$ gives only the sign of Frobenius. How do we distinguish the identity from a three-cycle? For primes $p\ne23$ we shall prove}
 \[
-                         x^2+xy+6y^2.
+ \#\{t\in\F_p:F(t)=0\}=3
+ \iff \exists x,y\in\Z,\quad p=x^2+xy+6y^2 .
 \]
 \bi{先用理想类解释这个二次型的来源，再由三条复椭圆曲线算出 Frobenius 的作用。}{We first locate this form in an ideal class calculation. Three complex elliptic curves will then determine the action of Frobenius.}
 
@@ -24,17 +25,26 @@
 
 \bi{记 $E_{\mathfrak a}=\C/\mathfrak a$，$j_{\mathfrak a}=j(E_{\mathfrak a})$。对非零整理想 $\mathfrak b$，由包含 $\mathfrak a\subseteq\mathfrak b^{-1}\mathfrak a$ 取商，得到}{Write $E_{\mathfrak a}=\C/\mathfrak a$ and $j_{\mathfrak a}=j(E_{\mathfrak a})$. For a nonzero integral ideal $\mathfrak b$ the inclusion $\mathfrak a\subseteq\mathfrak b^{-1}\mathfrak a$ induces}
 \begin{equation}\label{eq:cmideal}
- E_{\mathfrak a}\longrightarrow E_{\mathfrak b^{-1}\mathfrak a},
+ \phi_{\mathfrak b}:E_{\mathfrak a}\longrightarrow E_{\mathfrak b^{-1}\mathfrak a},
  \qquad T_{\mathfrak b}(j_{\mathfrak a})=j_{\mathfrak b^{-1}\mathfrak a}.
 \end{equation}
-\bi{核是同时被 $\mathfrak b$ 中所有元素消去的点，阶为格的指数 $N\mathfrak b$。这解释了逆理想的出现。该作用经理想类群分解，且自由传递。特别地，}{The kernel consists of the points killed by every element of $\mathfrak b$ and has order equal to the lattice index $N\mathfrak b$. This explains the inverse ideal. The resulting ideal class action is simply transitive. In particular,}
+\bi{具体地，}{Explicitly,}
+\[
+ \begin{aligned}
+ \phi_{\mathfrak b}(z+\mathfrak a)&=z+\mathfrak b^{-1}\mathfrak a,\\
+ \ker\phi_{\mathfrak b}&=\mathfrak b^{-1}\mathfrak a/\mathfrak a
+ =\{P\in E_{\mathfrak a}:\alpha P=0\ \ (\forall\alpha\in\mathfrak b)\},\\
+ \#\ker\phi_{\mathfrak b}&=N\mathfrak b .
+ \end{aligned}
+\]
+\bi{这解释了逆理想的出现。该作用经理想类群分解，且自由传递。特别地，}{This explains the inverse ideal. The resulting ideal class action is simply transitive. In particular,}
 \[
  T_{\pl}:\quad j_{\oh}\longmapsto j_{\bar{\pl}}\longmapsto j_{\pl}\longmapsto j_{\oh}.
 \]
 \bi{由共轭素理想得到反向循环。要确定给定素理想上的 Frobenius 究竟是哪一个，还须辨认这三个代数数。}{The conjugate prime gives the reverse cycle. To determine which one is Frobenius at a specified prime we must first identify the three numbers.}
 
 \sct{classpoly}{判别式 \texorpdfstring{$-23$}{−23} 的 Hilbert 类多项式}{The Hilbert class polynomial of discriminant \texorpdfstring{$-23$}{−23}}
-\bi{记 $L$ 为 $F$ 的分裂域。由有理根判别，$F$ 不可约。三根差积的平方是 $-23$，故传递群中有奇置换。因而 $\Gal(L/\Q)=S_3$，$K=L^{A_3}$ 是唯一的二次子域。}{Let $L$ be the splitting field of $F$. The rational root test shows that $F$ is irreducible. The squared product of root differences is $-23$, so the transitive group contains an odd permutation. Thus $\Gal(L/\Q)=S_3$ and $K=L^{A_3}$ is the unique quadratic subfield.}
+\bi{写 $F(T)=\prod_{i=1}^3(T-t_i)$，令 $L:=\Q(t_1,t_2,t_3)$。由有理根判别，$F$ 不可约。三根差积的平方是 $-23$，故传递群中有奇置换。因而 $\Gal(L/\Q)=S_3$，$K=L^{A_3}$ 是唯一的二次子域。}{Write $F(T)=\prod_{i=1}^3(T-t_i)$ and set $L:=\Q(t_1,t_2,t_3)$. The rational root test shows that $F$ is irreducible. The squared product of root differences is $-23$, so the transitive group contains an odd permutation. Thus $\Gal(L/\Q)=S_3$ and $K=L^{A_3}$ is the unique quadratic subfield.}
 
 \thm{cmhilbertpoly}{三个复乘不变量}{Three singular moduli}
 \bi{三个 $j_{\mathfrak a}$ 是下列 $H$ 的根，且与 $F$ 的根由 $J$ 对应。}{The three values $j_{\mathfrak a}$ are the roots of $H$ below. The map $J$ takes the roots of $F$ to these values.}

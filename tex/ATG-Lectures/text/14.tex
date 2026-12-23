@@ -40,7 +40,10 @@
 \[
  J=\{(\nu,y,x):y\in A_\nu,\ x\in I_\nu,\ y-e_x\notin B\}.
 \]
-\bi{固定 $\nu,x$，共有 $|A_\nu|$ 个校验端口，其中恰有 $|B|$ 个已配对。因此同一因子的每种类型在边界上都出现 $b_\nu$ 次。}{Of the $|A_\nu|$ check ports for fixed $\nu,x$, exactly $|B|$ are paired. Every type of a given factor thus occurs $b_\nu$ times on the boundary.}
+\bi{固定 $\nu$ 和 $x\in I_\nu$。已配对的校验端口对应于 $B+e_x$，故}{Fix $\nu$ and $x\in I_\nu$. The paired check ports correspond to $B+e_x$, so}
+\[
+ \#\{y:(\nu,y,x)\in J\}=|A_\nu\setminus(B+e_x)|=b_\nu .
+\]
 
 \sct{cubeexample}{立方体上的消元}{Elimination on a cube}
 \exmp{eightcentre}{八个中心与十九个校验}{Eight centers and nineteen checks}
@@ -121,7 +124,11 @@ $122$&$222$&$x_{212}$&$x_{221}$&$1$&$213$&$1$&$x_{212}$&$2$\\
 \bi{例如 $I_1=\{a,b,c\}$、$I_2=\{a,b\}$。若第一因子从 $a$ 输入，第二因子从 $b$ 输入，则 $121$ 要等 $211$，而 $211$ 又要等 $121$。给所有地点规定同一个次序，每个因子都取所含地点中最大的一个作输入，就不会有这种冲突。}{For example let $I_1=\{a,b,c\}$ and $I_2=\{a,b\}$. If the first factor takes its input at $a$ and the second at $b$, then $121$ must wait for $211$ and $211$ must wait for $121$. Order all sites once and for all and choose the greatest site of each factor as its input. This avoids the conflict.}
 
 \thm{latticeorder}{投影方向与边界输入集}{Directions and boundary input sets}
-\bi{在 \rref{boxgeneral} 中取单位向量 $g$，使 $g\cdot x$ 在每个 $I_\nu$ 上有唯一最大点 $x_\nu$。令}{In \rref{boxgeneral} choose a unit vector $g$ such that $g\cdot x$ has a unique maximizer $x_\nu$ on each $I_\nu$. Put}
+\bi{在 \rref{boxgeneral} 中取 $\nr g=1$，使每个因子都有唯一的最大点，即}{In \rref{boxgeneral} take $\nr g=1$ with a unique maximizer for each factor, so that}
+\[
+ \{x_\nu\}=\operatorname*{arg\,max}_{x\in I_\nu}g\cdot x .
+\]
+\bi{令}{Put}
 \begin{equation}\label{eq:Ig}
  I_g=\{(\nu,y,x)\in J:x\ne x_\nu\},\qquad h(o)=g\cdot\pi(o).
 \end{equation}

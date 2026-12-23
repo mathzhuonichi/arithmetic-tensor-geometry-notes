@@ -34,7 +34,11 @@
 \bi{但 $a^2+5b^2=2$ 无整数解。这就说明，在数域上应保留理想群。它对主理想群的商是通常的理想类群。}{But $a^2+5b^2=2$ has no integral solution. This is why the ideal group matters over a number field. Its quotient by principal ideals is the ordinary ideal class group.}
 
 \defin{rayq}{有理数域的射线类群}{Ray classes of the rationals}
-\bi{以 $I(m)$ 记所有 $\mathfrak a(D)$ 的群。对正生成元 $r=a/b$，定义}{Let $I(m)$ be the group of all $\mathfrak a(D)$. Using the positive generator $r=a/b$, put}
+\bi{取}{Put}
+\[
+ I(m):=\{r\Z:r\in\Q_{>0},\ v_p(r)=0\ \ (\forall p\mid m)\}.
+\]
+\bi{把正生成元写成最简分数 $r=a/b$，定义}{For the positive generator $r=a/b$ in lowest terms, define}
 \[
        \rho_m(r\Z)=ab^{-1}\bmod m,\qquad
        P_{m,+}=\{r\Z\in I(m):r>0,\ r\equiv1\pmod m\}.
@@ -101,7 +105,12 @@
 \bi{我们将用到数域整数环的两条基本性质。整数环是自由有限秩的 $\Z$ 模，也是 Dedekind 整环。因此非零理想唯一地分解成素理想的乘积，在每个非零素理想处的局部化是离散赋值环。先说明在分解群与剩余域之间如何传递自同构。}{We use two basic facts about the ring of integers of a number field. It is a finite free $\Z$-module and a Dedekind domain. In particular, nonzero ideals factor uniquely into prime ideals, and localization at a nonzero prime ideal gives a discrete valuation ring. We first describe how automorphisms pass from a decomposition group to the residue field.}
 
 \lemma{decompprimes}{分解群与惯性群}{Decomposition and inertia}
-\bi{设 $L/K$ 是数域的有限 Galois 扩张，$\mathfrak P\mid\pl$，$G=\Gal(L/K)$。记 $D_{\mathfrak P}$ 为稳定 $\mathfrak P$ 的子群，$I_{\mathfrak P}$ 为其在剩余域上作用平凡的子群。则 $G$ 在 $\pl$ 上方的素理想集上传递，且有正合列}{Let $L/K$ be a finite Galois extension of number fields, $\mathfrak P\mid\pl$ and $G=\Gal(L/K)$. Write $D_{\mathfrak P}$ for the stabilizer of $\mathfrak P$ and $I_{\mathfrak P}$ for its subgroup acting trivially on the residue field. Then $G$ acts transitively on the primes above $\pl$, and there is an exact sequence}
+\bi{设 $L/K$ 是数域的有限 Galois 扩张，$\mathfrak P\mid\pl$，$G=\Gal(L/K)$。令}{Let $L/K$ be a finite Galois extension of number fields, $\mathfrak P\mid\pl$ and $G=\Gal(L/K)$. Put}
+\[
+ D_{\mathfrak P}:=\{\sigma\in G:\sigma\mathfrak P=\mathfrak P\},\quad
+ I_{\mathfrak P}:=\ker(D_{\mathfrak P}\to\operatorname{Aut}(\oh_L/\mathfrak P)).
+\]
+\bi{则 $G$ 在 $\pl$ 上方的素理想集上传递，且有正合列}{Then $G$ acts transitively on the primes above $\pl$, and there is an exact sequence}
 \begin{equation}\label{eq:inertseq}
     1\longrightarrow I_{\mathfrak P}\longrightarrow D_{\mathfrak P}
      \longrightarrow\Gal\big(k(\mathfrak P)/k(\pl)\big)\longrightarrow1 .
@@ -132,7 +141,13 @@
 \bi{于是每个包含 $P_{m,+}$ 的子群 $C\le I(m)$ 都是唯一中间域的互反核。只需取 $H=\rho_m(C)$。}{Consequently every subgroup $C\le I(m)$ containing $P_{m,+}$ is the Artin kernel of a unique subfield. Take $H=\rho_m(C)$.}
 
 \sct{dirichlet}{等差数列中的素数}{Primes in arithmetic progressions}
-\bi{设 $I_F(m)$ 为 $F$ 中支集避开 $m$ 上方各素理想的分式理想群。若 $\pl\mid p$ 的剩余次数为 $f$，定义 $N_{F/\Q}\pl=p^f\Z$，再按乘法延拓。由 \rref{subartin}，$p^f\bmod m\in H$，故}{Write $I_F(m)$ for the fractional ideals of $F$ supported away from the primes over $m$. For $\pl\mid p$ of residue degree $f$ set $N_{F/\Q}\pl=p^f\Z$ and extend multiplicatively. By \rref{subartin} we have $p^f\bmod m\in H$, so}
+\bi{对避开 $m$ 的分式理想，令 $f_{\pl}=[\oh_F/\pl:\F_p]$（$\pl\mid p$），定义}{For fractional ideals away from $m$, set $f_{\pl}=[\oh_F/\pl:\F_p]$ for $\pl\mid p$ and define}
+\[
+ I_F(m):=\Big\{\prod_{\pl\nmid m}\pl^{a_{\pl}}:a_{\pl}\in\Z,\
+ \#\{\pl:a_{\pl}\ne0\}<\infty\Big\},
+ \qquad N_{F/\Q}\pl=p^{f_{\pl}}\Z .
+\]
+\bi{将范数按乘法延拓。由 \rref{subartin}，$p^{f_{\pl}}\bmod m\in H$，故}{Extend the norm multiplicatively. By \rref{subartin}, $p^{f_{\pl}}\bmod m\in H$, so}
 \begin{equation}\label{eq:norminc}
               P_{m,+}\,N_{F/\Q} I_F(m)\subseteq C_H .
 \end{equation}
@@ -145,7 +160,12 @@
                   =\frac1{\varphi(m)}\ln\frac1{s-1}+O(1).
 \end{equation}
 \begin{pf}
-\bi{令 $h=|U_m|$。取 $U_m$ 的全部复特征 $\chi$，将它们在与 $m$ 不互素的整数上延拓为零。对 $\Re s>1$，由唯一分解与绝对收敛，}{Put $h=|U_m|$. Take all complex characters $\chi$ of $U_m$ and extend them by zero on integers not prime to $m$. For $\Re s>1$ unique factorization and absolute convergence give}
+\bi{令 $h=|U_m|$。对每个复特征 $\chi:U_m\to\C^\times$，定义}{Put $h=|U_m|$. For each complex character $\chi:U_m\to\C^\times$ set}
+\[
+ \chi(n):=\begin{cases}\chi(n\bmod m),&\gcd(n,m)=1,\\
+ 0,&\gcd(n,m)>1.\end{cases}
+\]
+\bi{对 $\Re s>1$，由唯一分解与绝对收敛，}{For $\Re s>1$ unique factorization and absolute convergence give}
 \[
    L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
        =\prod_{p\nmid m}(1-\chi(p)p^{-s})^{-1}.
@@ -236,7 +256,11 @@
 
 \ifdefined\ATGEnglish\else\Needspace{18\baselineskip}\fi
 \cor{conductorq}{分圆子域的导子}{The conductor of a cyclotomic subfield}
-\bi{若 $F\subseteq E_m$，则 $F\subseteq E_d$ 当且仅当下列条件成立。每个与 $md$ 互素、正生成元模 $d$ 余一的理想在 $F$ 上的 Artin 作用均为恒等。使 $F\subseteq E_f$ 的最小正整数 $f$ 整除所有这样的 $d$。}{Suppose $F\subseteq E_m$. Then $F\subseteq E_d$ if and only if the Artin action on $F$ is trivial for every ideal prime to $md$ with positive generator congruent to one modulo $d$. The least positive integer $f$ for which $F\subseteq E_f$ divides every such $d$.}
+\bi{设 $F\subseteq E_m$，$d\ge1$，约定 $P_{1,+}=I(1)$。则}{Let $F\subseteq E_m$ and $d\ge1$, with $P_{1,+}=I(1)$. Then}
+\[
+ F\subseteq E_d\iff I(md)\cap P_{d,+}\subseteq\ker\Psi_F .
+\]
+\bi{若 $f:=\min\{j\ge1:F\subseteq E_j\}$，则 $F\subseteq E_d$ 蕴含 $f\mid d$。}{If $f:=\min\{j\ge1:F\subseteq E_j\}$, then $f\mid d$ whenever $F\subseteq E_d$.}
 \begin{pf}
 \bi{在 $E_M$ 中工作，其中 $M=\lcm(m,d)$。对核 $\ker(U_M\to U_d)$ 中任一元素取正整数代表 $r$。由 \rref{qreciprocity}，$\sigma_r$ 限制到 $F$ 后便是 $r\Z$ 的 Artin 作用。若它总是恒等，则 $F$ 包含在该核的固定域 $E_d$ 中。反向由限制相容性立即得到。又若 $F\subseteq E_f\cap E_d$，由 \eq{cycintersection} 和最小性，$\gcd(f,d)=f$。}{Work in $E_M$ with $M=\lcm(m,d)$. Represent any element of $\ker(U_M\to U_d)$ by a positive integer $r$. By \rref{qreciprocity}, the restriction of $\sigma_r$ to $F$ is the Artin action of $r\Z$. If this is always trivial then $F$ lies in the fixed field $E_d$ of the kernel. The converse follows by compatibility with restriction. Finally, if $F\subseteq E_f\cap E_d$, equation \eq{cycintersection} and minimality give $\gcd(f,d)=f$.}
 \end{pf}

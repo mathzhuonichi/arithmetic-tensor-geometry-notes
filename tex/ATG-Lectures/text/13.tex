@@ -34,7 +34,10 @@
  \else\node[left]at(-1.04,.82){$1$};\node[left]at(-1.04,-.82){$2$};\node[above]at(.54,.05){$2$};\fi\fi
 \end{scope}}
 \end{diagram}
-\bi{一般地，已配对的两个端口组成一条内边，未配对的端口称为边界端口。对每条内边引入一个独立的求和指标，将所有局部张量的系数相乘，再对内边指标求和，即得边界张量 $T_\partial$。求和次序可以改变，配对关系则在给定网络时已固定。}{In general, each pair of matched ports forms an internal edge. The unmatched ones are boundary ports. Give each internal edge a separate summation index, multiply all local entries, and sum over these indices to form the boundary tensor $T_\partial$. The summation order may change, but the pairing belongs to the specification of the network.}
+\bi{已配对的两个端口组成一条内边，未配对的端口称为边界端口。设节点集为 $V$，内边集为 $E$，内边 $e$ 的字母表为 $Q_e$。记边界指标为 $b$，内边指标为 $z$，以 $(b,z)|_v$ 表示节点 $v$ 各端口的指标。局部张量 $T_v$ 收缩得到的边界张量定义为}{Each pair of matched ports forms an internal edge. The remaining ports are boundary ports. Write $V$ for the nodes, $E$ for the internal edges and $Q_e$ for the alphabet on edge $e$. For boundary labels $b$ and internal labels $z$, let $(b,z)|_v$ list the labels at the ports of node $v$. The boundary tensor obtained by contracting the local tensors $T_v$ is}
+\[
+ T_\partial(b)=\sum_{z\in\prod_{e\in E}Q_e}\prod_{v\in V}T_v\big((b,z)|_v\big).
+\]
 
 \defin{inputset}{支集的输入集}{Input set of a support}
 \bi{设 $J$ 为端口集，第 $j$ 个端口的字母表为 $Q_j$。若坐标投影}{Let $J$ be the set of ports, with alphabet $Q_j$ at port $j$. A subset $I\subseteq J$ is an \emph{input set} if the coordinate projection}
@@ -49,11 +52,11 @@
 \bi{在 \eq{localcheck} 中，$\{u,v\}$ 和 $\{u,j\}$ 都是输入集。指定 $j,k$ 则可能无解，也可能有 $d$ 个解。输入集的补集未必仍是输入集。对于 $D_3$，支集到前两坐标的投影单而不满。对于 $C_3$，到第一坐标的投影满而不单。}{In \eq{localcheck} both $\{u,v\}$ and $\{u,j\}$ are input sets. Prescribing $j,k$ gives either no solution or $d$ solutions. The complement of an input set need not be an input set. The first two coordinates of the support of $D_3$ give an injective projection that is not onto. The first coordinate for $C_3$ gives a surjective projection that is not injective.}
 
 \lemma{checklatin}{三元校验与拉丁方}{Ternary checks and Latin squares}
-\bi{设 $\Omega$ 为 $z=f(u,v)$ 的图。任意两个坐标都是输入集，当且仅当 $f$ 的值表为拉丁方。}{Let $\Omega$ be the graph of $z=f(u,v)$. Every pair of coordinates is an input set precisely when the table of $f$ is a Latin square.}
+\bi{设 $f:Q^2\to Q$，$\Omega=\{(u,v,f(u,v)):u,v\in Q\}$。任意两个坐标都是输入集，当且仅当 $f$ 的值表为拉丁方。}{Let $f:Q^2\to Q$ and $\Omega=\{(u,v,f(u,v)):u,v\in Q\}$. Every pair of coordinates is an input set precisely when the table of $f$ is a Latin square.}
 \begin{pf}
 \bi{投影到 $(u,v)$ 自动为双射。投影到 $(u,z)$ 是双射当且仅当每行都是置换。对 $(v,z)$ 同理考察每列即可。}{Projection onto $(u,v)$ is automatically bijective. Projection onto $(u,z)$ is bijective exactly when each row is a permutation. For $(v,z)$ use the columns.}
 \end{pf}
-\bi{在 $\Z/6\Z$ 上，方程 $u+v+2z=0$ 对 $u=v=0$ 有两个解 $z=0,3$，对 $u=1,v=0$ 却无解。一般地，线性校验能由其余坐标唯一解出任一指定坐标，恰当该坐标的系数为单位。如果几何位置只要求某些投影，就只需相应的可解性。例如 $z=u$ 可由 $(u,v)$ 或 $(v,z)$ 唯一补全。}{Over $\Z/6\Z$ the equation $u+v+2z=0$ has two solutions $z=0,3$ for $u=v=0$ and none for $u=1,v=0$. A linear check solves uniquely for a specified coordinate given the others exactly when its coefficient is a unit. Some placements require only certain projections. For example $z=u$ admits unique completion from $(u,v)$ or $(v,z)$.}
+\bi{在 $\Z/6\Z$ 上，方程 $u+v+2z=0$ 对 $u=v=0$ 有两个解 $z=0,3$，对 $u=1,v=0$ 却无解。一般地，在 $\Z/d\Z$ 中，给定其余坐标后，校验 $\sum_i a_i x_i=0$ 总能唯一解出 $x_j$ 当且仅当 $\gcd(a_j,d)=1$。如果几何位置只要求某些投影，就只需相应的可解性。例如 $z=u$ 可由 $(u,v)$ 或 $(v,z)$ 唯一补全。}{Over $\Z/6\Z$ the equation $u+v+2z=0$ has two solutions $z=0,3$ for $u=v=0$ and none for $u=1,v=0$. Over $\Z/d\Z$, the check $\sum_i a_i x_i=0$ determines $x_j$ uniquely for every choice of the other coordinates exactly when $\gcd(a_j,d)=1$. Some placements require only certain projections. For example $z=u$ admits unique completion from $(u,v)$ or $(v,z)$.}
 
 \sct{twoportbox}{二点格子的局部收缩}{Local contraction on a two-site lattice}
 \bi{取不同的两点 $a,b\in\R^2$。一份对角张量平移 $p$ 后，两端位于 $p+a,p+b$。若要使下一份的 $a$ 端口与这一份的 $b$ 端口同地，下一次的平移量必须满足 $p'+a=p+b$。因此，相邻中心的位移是 $b-a$。用两个整数分别记录 $a,b$ 的系数，置}{Take distinct sites $a,b\in\R^2$. A copy of the diagonal translated by $p$ has endpoints $p+a,p+b$. For the $a$-port of the next copy to coincide with the $b$-port of this one, its translation must satisfy $p'+a=p+b$. Thus consecutive centers differ in position by $b-a$. Keep track of the coefficients of $a,b$ with two integers, writing}

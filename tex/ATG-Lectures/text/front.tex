@@ -1,95 +1,122 @@
 \input{text/cover}
-\backpart{guide}{引言\texorpdfstring{\quad}{ }从矩阵到三阶张量}{Introduction\texorpdfstring{\quad}{ }From matrices to three-tensors}
+\backpart{guide}{引言\texorpdfstring{\quad}{ }从 adelic 比较到二次互反律}{Introduction\texorpdfstring{\quad}{ }From adelic comparison to quadratic reciprocity}
+\begingroup
+\renewcommand{\theequation}{I.\arabic{equation}}
 
-\noindent\bi{给定两个同型矩阵 $U,D$，什么时候可以找到矩阵 $A,B$，使 $AUB^{\mathsf T}=D$？只须比较秩。必要性显然。反过来，把两个矩阵各自化成左上角为单位阵、其余元素全为零的标准形。若 $U$ 的秩较大，删去多余的几个对角元，再把 $D$ 变回原形即可。}{Given two matrices $U,D$ of the same size, when can we solve $AUB^{\mathsf T}=D$ for $A$ and $B$? The rank of $D$ cannot exceed that of $U$. This is the only condition. Reduce each matrix to a block of ones on the diagonal with zeros elsewhere. Erase the surplus ones in the normal form of $U$ and undo the changes of basis made on $D$.}
+\noindent\bi{模 $7$ 的非零平方是 $1,2,4$，所以 $x^2\equiv3\pmod7$ 无解。交换两个素数，$x^2\equiv7\pmod3$ 却有解。什么时候交换两个奇素数会改变方程的可解性？}{The nonzero squares modulo $7$ are $1,2,4$, so $x^2\equiv3\pmod7$ has no solution. Interchange the primes and $x^2\equiv7\pmod3$ does have a solution. When does swapping two odd primes change solvability?}
 
-\bi{现在给矩阵添一个下标。写 $e_{ijk}=e_i\ten e_j\ten e_k$，下标由 $0$ 起算。考虑两个 $d\times d\times d$ 的数组，其中 $d\ge3$，}{Add a third index. Write $e_{ijk}=e_i\ten e_j\ten e_k$, with indices starting at zero, and consider the following two arrays of size $d\times d\times d$, where $d\ge3$.}
+\bi{设 $p$ 为奇素数，$\F_p=\Z/p\Z$。对 $a\in\F_p$，定义 Legendre 符号为}{For an odd prime $p$ put $\F_p=\Z/p\Z$. For $a\in\F_p$ define the Legendre symbol by}
 \[
- U_d=\sum_{j=1}^{d-1}(e_{0jj}+e_{j0j}+e_{jj0}),\qquad
- D_d=\sum_{j=0}^{d-1}e_{jjj}.
-\]
-\bi{能否在三个方向上各作一次线性变换，使}{Can we find three linear maps satisfying}
-\[
-             (A\ten B\ten C)U_d=D_d\,?
-\]
-\bi{以 $i$ 为行号，以 $(j,k)$ 为列号，两个矩阵都有 $d$ 个非零行，各行的支集互不相交。所以二者的秩都是 $d$。换用 $j$ 或 $k$ 作行号也一样。这三次秩的比较虽未解决问题，却说明 $A,B,C$ 必须都可逆。}{Take $i$ as row index and $(j,k)$ as column index. Each of the two matrices has $d$ nonzero rows with disjoint supports, and hence rank $d$. By symmetry the same holds for the other two choices of row index. The three rank tests do tell us something. All of $A,B,C$ would have to be invertible.}
-
-\bi{沿第一个方向取线性组合，系数为 $x_0,\ldots,x_{d-1}$。令 $v=(x_1,\ldots,x_{d-1})^{\mathsf T}$，所得的两个矩阵分别为}{Take a linear combination of the slices perpendicular to the first axis with coefficients $x_0,\ldots,x_{d-1}$. Writing $v=(x_1,\ldots,x_{d-1})^{\mathsf T}$, we obtain}
-\[
- \begin{pmatrix}0&v^{\mathsf T}\\ v&x_0 I_{d-1}\end{pmatrix},
- \qquad \diag(x_0,x_1,\ldots,x_{d-1}) .
-\]
-\bi{右边可以取到秩一的矩阵，左边却不能。若 $x_j\ne0$，其中 $j>0$，则左边有二阶子式 $-x_j^2$。若 $v=0$ 而 $x_0\ne0$，则秩为 $d-1$。可逆的 $A$ 只不过给线性组合换了一组参数，可逆的 $B,C$ 又不改变矩阵的秩。因此所求的变换不存在。}{The second family contains a matrix of rank one. The first contains none. If $x_j\ne0$ for some $j>0$, there is a minor of order two equal to $-x_j^2$. If $v=0$ and $x_0\ne0$, the rank is $d-1$. An invertible $A$ merely reparametrizes the family. Invertible $B$ and $C$ preserve the rank of each member. This proves that the equation has no solution.}
-
-\para{带有整除条件的逼近}{Approximation with a divisibility condition}
-\bi{假如只要求近似相等，刚才的证明还能用吗？一个秩二矩阵可以任意接近秩一矩阵。更麻烦的是，把数组的每个元素都改动一个偶整数，切片的秩还可能完全改变。仍以刚才的两个张量为例。}{How much of this argument survives an error in the equation? Matrices of rank two can approach a matrix of rank one. And changing entries by arbitrary even integers may alter the ranks of the slices beyond recognition. Here is one version of the problem in which we can still prove a separation.}
-
-\bi{取 $d=32$。把 $n$ 份张量的同名因子合并，记 $Z=(A\ten B\ten C)U_{32}^{\ten n}$，其中 $A,B,C$ 为任意 $32^n$ 阶复矩阵。若 $n\ge22$ 且 $2Z$ 的各项都是整数，则对任意同型整数张量 $G$ 有}{Take $d=32$. Group corresponding factors of $n$ copies and set $Z=(A\ten B\ten C)U_{32}^{\ten n}$ for arbitrary complex matrices of order $32^n$. If $n\ge22$ and $2Z$ has integral entries, then for every integral tensor $G$ of the same size,}
-\[
-       \big\|D_{32}^{\ten n}-Z-2^{31}G\big\|_{\mathrm F}
-               >\tfrac1{64}\big\|D_{32}^{\ten n}\big\|_{\mathrm F}.
-\]
-\bi{这里的范数是所有坐标的平方模之和的平方根。证明在 \sectref{robustlittle}。指数 $31$ 与常数 $64$ 只是方便计算的一组取值。}{The norm is the square root of the sum of squared moduli of the entries. We prove the inequality in \sectref{robustlittle}. The numbers $31$ and $64$ are convenient choices for the calculation.}
-\clearpage
-
-\para{三角形的半周长}{Half the perimeter of a triangle}
-\bi{为什么这个问题会牵涉几何？把三个向量空间分别放在三点 $A,B,C$，先看最简单的两种情形。一个二值指标由 $A,B$ 共用，或者由三点共用。相应的张量为}{Where does geometry enter? Place our three vector spaces at points $A,B,C$. A binary index can be shared by $A,B$ alone, or by all three sites. The corresponding tensors are}
-\[
-       D_{AB}(2)=\sum_{i=0}^1 e_{ii0},\qquad
-       D_{ABC}(2)=\sum_{i=0}^1 e_{iii}.
+ \chi_p(a)=\Leg{a}{p}:=
+ \begin{cases}
+  0 & a=0,\\
+  1 & a\in(\F_p^\times)^2,\\
+ -1 & a\in\F_p^\times\setminus(\F_p^\times)^2 .
+ \end{cases}
 \]
 
-\begin{diagram}{二元对角张量的谱值在两点上等于距离，在三点上等于三角形的半周长。}{The spectral value of a shared bit is the distance for two sites and the half-perimeter for three.}
-\foreach \x in {0,5.5}{
- \draw[sea,thick](\x,0)--(\x+2.54,0);
- \fill[ink](\x,0)circle(1.8pt)node[below]{$A$};
- \fill[ink](\x+2.54,0)circle(1.8pt)node[below]{$B$};}
-\draw[ink!35,dashed](0,0)--(1.27,2.2)--(2.54,0);
-\draw[ink!50,fill=white](1.27,2.2)circle(1.8pt)node[above]{$C$};
-\draw[sea,thick](5.5,0)--(6.77,2.2)--(8.04,0);
-\fill[ink](6.77,2.2)circle(1.8pt)node[above]{$C$};
-\node[ink] at (1.27,.53){$1$};
-\node[ink] at (6.77,.6){$3/2$};
-\end{diagram}
-
-\bi{设想给每个非零张量 $T$ 赋一个实数 $H(T)$。逐因子施行线性映射时，这个数不能增大。作张量积时，两个数相加。直和另有一条加法律。约定两点共享一个二值指标时，谱值等于两点的距离。能否在平面的一切有限点集上相容地选取这样的谱泛函 $H$？\rref{flat} 给出肯定的回答。看似还可以自由指定三个点的谱值。其实由 \rref{plane}，必有}{We seek a spectral functional $H$ whose value $H(T)$ on nonzero tensors cannot increase under separate linear maps, adds under tensor product, and satisfies an addition law for direct sums. For a binary index shared by two sites we prescribe their distance as its value. Can we make these choices compatibly on all finite subsets of the plane? By \rref{flat} we can. It seems we might still prescribe the value at three sites, but \rref{plane} forces}
+\para{二次互反律}{Quadratic reciprocity}
+\bi{对不同的奇素数 $p,q$，有}{For distinct odd primes $p,q$,}
 \[
-        H(D_{ABC}(2))=\tfrac12\bigl(|AB|+|BC|+|CA|\bigr).
+ \boxed{\qquad \Leg{q}{p}\Leg{p}{q}=(-1)^{(p-1)(q-1)/4}.\qquad}
 \]
-\bi{在边长为一的正三角形上，把 $U_d$ 按零下标所在的位置分成三项。每一项只在一条边上共享一个取 $d-1$ 个值的指标。先作直和再将各块映回原空间，由 \eq{sum} 得}{On a unit equilateral triangle, split $U_d$ into three sums according to the position of the zero index. Each sum shares one label with $d-1$ possible values along a single edge. Taking the direct sum and mapping the blocks back into the original spaces gives, by \eq{sum},}
+\bi{当且仅当 $p,q$ 除以 $4$ 都余 $3$ 时，$x^2\equiv q\pmod p$ 与 $x^2\equiv p\pmod q$ 中恰有一个方程有解。下面把模 $p$ 的平方剩余排成一个整数矩阵。adelic 比较定理把它模 $p$ 的秩与实数域上各行的长度联系起来。等号将迫使各行正交。最后再把矩阵模 $q$ 约化，两个素数就出现在同一个等式里。}{Exactly one of $x^2\equiv q\pmod p$ and $x^2\equiv p\pmod q$ is solvable if and only if both primes are $3$ modulo $4$. We arrange the quadratic residues modulo $p$ in an integer matrix. Adelic comparison relates its rank modulo $p$ to the lengths of its rows over the reals. Equality will force orthogonality. Reducing a matrix identity modulo $q$ then brings the two primes together.}
+
+\para{平方剩余表}{The table of quadratic residues}
+\bi{令 $h=(p-1)/2$。当 $a\ne0$ 时，乘以 $a$ 重排 $\F_p^\times$，比较所有元素的乘积得 $a^{2h}=1$。恰有 $h$ 个非零平方，它们正好是 $X^h-1$ 的全部根。故 $a^h$ 在其余非零元上等于 $-1$。由此得到 Euler 判别法及其两个推论，}{Put $h=(p-1)/2$. Multiplication by $a\ne0$ permutes $\F_p^\times$. Comparing products gives $a^{2h}=1$. The $h$ nonzero squares account for every root of $X^h-1$, so $a^h=-1$ on nonsquares. This gives Euler's criterion and two consequences,}
+\begin{equation}\label{eq:euler}
+ \chi_p(a)\equiv a^h\pmod p,\qquad
+ \chi_p(ab)=\chi_p(a)\chi_p(b),\qquad
+ \varepsilon:=\chi_p(-1)=(-1)^h .
+\end{equation}
+\bi{令 $\mathbf e$ 为全一列向量，给平方剩余表 $C$ 添一行一列，得到加边 Paley 矩阵 $M$，}{With $\mathbf e$ the column of ones, border the table $C$ to obtain the Paley matrix $M$,}
 \[
-       H(U_d)\le\log_2(d-1)+\tfrac32\log_2 3,\qquad
-       H(D_d)=\tfrac32\log_2 d .
+ C=(\chi_p(i-j))_{i,j\in\F_p},\qquad
+ M=\begin{pmatrix} C&\mathbf e\\ \mathbf e^{\mathsf T}&0\end{pmatrix},
+ \qquad n=p+1 .
 \]
-\bi{当 $d=32$ 时，$27\cdot31^2<32^3$，两边的差随张量幂次成正比。要证明开头的范数不等式，还须知道两类误差会使这个差缩小多少。第四、五编的边界通量和熵估计正是为此而作。}{For $d=32$ we have $27\cdot31^2<32^3$. The gap grows linearly with the tensor power. To recover the opening norm inequality we have to estimate how much of this gap the two errors can erase. This is the purpose of the boundary flux and entropy estimates in Parts IV and V.}
+\bi{每行有一个零，其余各项都是 $\pm1$，所以长度平方为 $p$。记 $J_n$ 为全一矩阵。模 $2$ 后，$M=I_n+J_n$，而 $J_n^2=nJ_n=0$，故 $M^2=I_n$。特别地，$\det M$ 是奇数。}{Each row contains one zero and $p$ signs, so its squared length is $p$. Write $J_n$ for the all-ones matrix. Modulo $2$ we have $M=I_n+J_n$ and $J_n^2=nJ_n=0$, hence $M^2=I_n$. In particular $\det M$ is odd.}
 
-\clearpage
-\para{比较定理的证明次序}{The proof of the comparison theorem}
-
-\bi{上面的计算还差一步。单凭谱泛函的单调性，可以把 $U_{32}$ 的上界传给 $Z$。但要获得矛盾，还得从 $D_{32}$ 的谱值给 $Z$ 一个下界。何以能隔着误差把一个张量的谱值传给另一个？}{There is still a gap in the argument. Monotonicity transfers the upper bound for $U_{32}$ to $Z$. To obtain a contradiction we also need a lower bound on $Z$ from the value of $D_{32}$. How can we compare the two tensors across an error term?}
-
-\bi{先看 \rref{arith} 在平面上的结论。设 $Y$ 由若干共享指标组成，$w$ 是它的谱值。若 $Y=Z+L+G$，其中 $2^bZ$ 与 $2^{-q}G$ 逐项为整数，记}{Here is the planar case of \rref{arith}. Let $Y$ be a product of shared labels, with spectral value $w$. Write $Y=Z+L+G$, where $2^bZ$ and $2^{-q}G$ are integral entrywise. Set}
+\bi{模 $p$ 后，由 \eq{euler}，$M$ 的前 $p$ 列和末列分别是 $(X-j)^h$ 和 $1$ 在下列映射下的像，}{Modulo $p$, by \eq{euler}, the first $p$ columns of $M$ and its last column are the images of $(X-j)^h$ and $1$, respectively, under}
 \[
-  \alpha=\log_2(1+3\fn L/\fn Y),\qquad
-  \beta=b/(b+q),\qquad\theta=1-\alpha-\beta .
+ \F_p[X]_{\le h}\longrightarrow\F_p^{\,n},\qquad
+ f\longmapsto\big((f(i))_{i\in\F_p},[X^h]f\big).
 \]
-\bi{则当 $b\ge0,\ q\ge1$ 为整数且 $\theta>0$ 时，}{For integers $b\ge0,\ q\ge1$ with $\theta>0$ we have}
+\bi{末坐标取 $X^h$ 的系数。因此 $\rk_{\F_p}(M\bmod p)\le h+1=n/2$。这至少一半的秩损失，为什么能决定任意两行的内积？}{The last coordinate takes the coefficient of $X^h$. Thus $\rk_{\F_p}(M\bmod p)\le h+1=n/2$. How can losing at least half the rank determine every pairwise inner product?}
+
+\Needspace{11\baselineskip}
+\para{同时 adelic 比较定理的矩阵特例}{Simultaneous adelic comparison for matrices}
+\bi{设 $B\in M_n(\Z)$，$\det B\ne0$。固定素数 $\ell$。用初等行、列变换把 $B$ 化为对角阵，系数取自 $R_\ell$，乘一行或一列时只许用 $R_\ell^\times$ 中的数，其中}{Let $B\in M_n(\Z)$ with $\det B\ne0$. Fix a prime $\ell$. Allow row or column swaps, addition of a multiple of another row or column, and scaling by a unit. Take all coefficients in}
 \[
-   \theta\big(w-\Pow(Z)\big)
-       \le (\alpha+\beta)\chi+\D(S)\binh(\theta,\alpha,\beta).
+ R_\ell=\{a/b:a,b\in\Z,\ \ell\nmid b\},\qquad
+ R_\ell^\times=\{a/b:a,b\in\Z,\ \ell\nmid ab\}.
 \]
-\bi{其中 $\Pow(Z)$ 是所有相容平面谱泛函在 $Z$ 上的谱值上确界，$\D(S)$ 是点集凸包的半周长，$\binh$ 是三项熵。几何量 $\chi$ 在 \eq{chi} 中由距离给出。若各共享指标都只连接两点，且这些线段经过同一点，就有 $\chi=0$。此时固定误差参数后，即使增大指标的取值范围，右端也不随之增长。}{Here $\Pow(Z)$ is the supremum of the values of all compatible planar spectral functionals at $Z$, $\D(S)$ is half the perimeter of the convex hull of the sites, and $\binh$ is the entropy of the three proportions. The geometric term $\chi$ is a sum of weighted distances minus the target value, minimized as in \eq{chi}. If the labels join pairs of sites and the segments all pass through one point, $\chi=0$. Increasing the alphabet sizes then leaves the right side unchanged for fixed error parameters.}
+\bi{每次选分子中 $\ell$ 的指数最小的非零元作主元，就能在 $R_\ell$ 中消去同行、同列的其余项。除去主元的可逆因子后，得到}{At each step choose a nonzero pivot with the smallest exponent of $\ell$ in its numerator. It divides every remaining entry in $R_\ell$. Clear its row and column and remove its unit factor to obtain}
+\[
+ B\ \sim\ \diag(\ell^{b_{\ell,1}},\ldots,\ell^{b_{\ell,n}}),
+ \qquad b_{\ell,i}\in\Z_{\ge0}.
+\]
+\bi{对每个实数 $\lambda>0$，有}{For every real $\lambda>0$,}
+\[
+ \boxed{\quad \sum_{\ell\ \bi{\text{素数}}{\text{prime}}}
+ \ln\frac{n}{\sum_{i=1}^n\ell^{-\lambda b_{\ell,i}}}
+ \ \le\ \lambda\ln\fn B,\qquad
+ \fn B=\Big(\sum_{i,j}|B_{ij}|^2\Big)^{1/2}.\quad}
+\]
+\bi{这就是 \rref{adelic} 在两点相距为一时的求和不等式，见 \citeppr{sim}{3}{原文定理 1.3}。分子是有理数域上的秩，分母在 $\lambda\to\infty$ 时趋于模 $\ell$ 的秩。这里需要的是 $\lambda$ 趋于零时的变化率。}{This is the sum inequality of \rref{adelic} for two sites at distance one, stated in \citeppr{sim}{3}{Theorem 1.3 of the paper}. The numerator is the rank over $\Q$. The denominator tends to the rank modulo $\ell$ as $\lambda\to\infty$. Here we need its rate of change at zero.}
 
-\para{精度、通量和熵}{Precision, flux and entropy}
-\bi{\chref{modular} 开头的例子说明，直接把近似式相乘时，误差中的分母会抵消整除因子。\rref{liftmixed} 先将局部映射按数位分解，使两种误差能分别估计。由此得到固定端点上的高精度比较 \eq{hp}。}{The example opening \chref{modular} shows what goes wrong when we multiply approximations. Denominators in one error cancel divisibility in the other. The digit decomposition in \rref{liftmixed} separates the two estimates and leads to the high-precision comparison \eq{hp} for fixed terminals.}
+\para{从秩损失到行长}{From lost rank to row lengths}
+\bi{只有 $\ell\mid\det B$ 时该项才可能非零。两边除以 $\lambda$，令 $\lambda\downarrow0$。每项的极限为 $(\ln\ell)\sum_i b_{\ell,i}/n$。取指数，记 $r_\ell=\rk_{\F_\ell}(B\bmod\ell)$，便有}{Only primes dividing $\det B$ can contribute. Divide by $\lambda$ and let $\lambda\downarrow0$. Each term tends to $(\ln\ell)\sum_i b_{\ell,i}/n$. Exponentiating and writing $r_\ell=\rk_{\F_\ell}(B\bmod\ell)$ gives}
+\[
+ \prod_\ell \ell^{1-r_\ell/n}
+ \le L(B):=\prod_\ell \ell^{(\sum_i b_{\ell,i})/n}
+ \le\fn B .
+\]
+\bi{将对角阵模 $\ell$ 约化，恰有 $n-r_\ell$ 个对角元消失，故得左边的不等式。又因 $\sum_i b_{\ell,i}$ 等于 $\ell$ 在 $\det B$ 中的指数，$L(B)=|\det B|^{1/n}$，所以$L(B_1B_2)=L(B_1)L(B_2)$。}{The left inequality counts the $n-r_\ell$ diagonal entries vanishing modulo $\ell$. Since $\sum_i b_{\ell,i}$ is the exponent of $\ell$ in $\det B$, we have $L(B)=|\det B|^{1/n}$ and hence $L(B_1B_2)=L(B_1)L(B_2)$.}
 
-\bi{端点个数随区域一起增大时，\eq{hp} 不能直接套用。先读 \rref{boxcount} 的正方形算例，再看 \rref{flux} 如何把区域边界上许多指标归并到固定数目的点。\rref{netmoment} 估计多次收缩后范数误差的大小。\rref{localentropy} 则数出不同误差位置的排列数。这正是上式中出现熵的缘故。}{When the number of terminals grows with the region, \eq{hp} no longer applies directly. Start with the square in \rref{boxcount}. Then \rref{flux} reduces the many boundary indices to a fixed number of sites. The second moment in \rref{netmoment} bounds the norm error after repeated contraction. The count of possible arrangements of the error positions in \rref{localentropy} accounts for the entropy term above.}
+\bi{要把右端改成各行长度的均方根，在两个矩阵之间插入带符号的置换矩阵 $S$。对所有排列和所有独立的正负号取平均，符号消去交叉项，每列与每行配对的概率是 $1/n$，故}{To obtain the root mean square row length, insert a signed permutation matrix $S$ between two matrices. Average uniformly over all permutations and independent signs. The signs cancel cross terms and each column is paired with each row with probability $1/n$, giving}
+\[
+ \E_S\fn{X S Y}^2=\fn X^2\fn Y^2/n .
+\]
+\bi{每一步都选取不超过平均值的排列和符号。因 $L(S)=1$，将 $k$ 份 $B$ 这样相乘，得到}{At each step choose signs and a permutation giving at most the average. Since $L(S)=1$, using $k$ copies of $B$ gives}
+\[
+ L(B)^k\le\fn{B S_1 B\cdots S_{k-1}B}
+ \le\sqrt n\bigl(\fn B/\sqrt n\bigr)^k .
+\]
+\bi{取 $k$ 次方根，令 $k\to\infty$，得 $L(B)\le\fn B/\sqrt n$。}{Taking $k$th roots and letting $k\to\infty$ gives $L(B)\le\fn B/\sqrt n$.}
 
-\bi{初读时可以先用这个不等式读 \sectref{robustlittle}，看看 $1/64$ 的误差怎样影响结论，再回来读证明。若关心数论应用，可接着读 \chref{trace} 的两个实嵌入。若关心三个点能分辨什么，\sectref{binmap} 与 \sectref{marked} 给出有限集上的例子。}{On a first reading, try the inequality in \sectref{robustlittle} to see the effect of an error of $1/64$ before going through the proof. For a number-theoretic application, continue to the two real embeddings in \chref{trace}. For examples of what three sites can detect on finite sets, see \sectref{binmap} and \sectref{marked}.}
+\Needspace{7\baselineskip}
+\para{等号迫使各行正交}{Equality forces orthogonality}
+\bi{取 $B=M$。只计素数 $p$ 这一项就已达到上界，}{Take $B=M$. The prime $p$ alone reaches the upper bound,}
+\[
+ \sqrt p\le p^{1-r_p/n}\le L(M)\le\fn M/\sqrt n=\sqrt p.
+\]
+\bi{设 $u,v$ 是 $M$ 的任意两条不同行。把 $u$ 换成 $u+tv$，其中 $t$ 是有理数，所得矩阵记作 $M_t$。取正整数 $d$ 使 $dt\in\Z$。由于 $\det(dM_t)=\det(dM)$，}{Let $u,v$ be any two distinct rows of $M$. Replace $u$ by $u+tv$ for rational $t$, obtaining $M_t$. Choose a positive integer $d$ with $dt\in\Z$. Since $\det(dM_t)=\det(dM)$,}
+\[
+ d\fn M=\sqrt n\,L(dM)=\sqrt n\,L(dM_t)\le d\fn{M_t}.
+\]
+\bi{取 $t=-\langle u,v\rangle/p$ 即知 $\langle u,v\rangle=0$，否则行长会缩短。因此}{Taking $t=-\langle u,v\rangle/p$ would shorten the row unless $\langle u,v\rangle=0$. Hence}
+\[
+ MM^{\mathsf T}=pI_n,\qquad CC^{\mathsf T}=pI_p-J_p .
+\]
 
-\para{预备知识与记号}{Prerequisites and conventions}
-\bi{开篇只需线性代数、初等同余和微积分，张量积从 \sectref{coordinates} 的坐标定义讲起。第四、五编用到有限概率空间上的期望和熵。第六、七编假定读者学过域扩张与 Galois 理论，第八编还用到单复变函数。引用的专门定理在使用处列明假设和结论。}{Linear algebra, elementary congruences and calculus suffice to begin. Tensor products start in coordinates in \sectref{coordinates}. Parts IV and V use expectation and entropy on finite spaces. Parts VI and VII assume field extensions and Galois theory. Part VIII also uses complex analysis. More specialized results are stated where they enter the proofs.}
-
-\bi{除特别说明外，$\log=\log_2$，$\ln$ 为自然对数。对张量 $T$，$T^n$ 简记第 $n$ 个张量幂，同名因子合并。作线性算子复合时用通常的矩阵幂。在张量限制式中，两因子张量也沿用张量幂的约定。$\F_q$ 表示有 $q$ 个元素的域。Frobenius 取算术约定，在剩余域扩张上为 $x\mapsto x^q$。}{Unless otherwise indicated, $\log=\log_2$ and $\ln$ is the natural logarithm. For a tensor $T$, we abbreviate the grouped tensor power by $T^n$. Powers of linear operators denote composition. In tensor restrictions the grouped-power convention includes two-site tensors. The field with $q$ elements is denoted by $\F_q$. We use arithmetic Frobenius, acting as $x\mapsto x^q$ on extensions of the residue field.}
-
+\Needspace{15\baselineskip}
+\para{在模 $q$ 下计算 $C^q$}{Computing $C^q$ modulo $q$}
+\bi{由 \eq{euler} 有 $C^{\mathsf T}=\varepsilon C$。每列中两个符号的个数相等，故 $J_pC=0$。于是对任意奇素数 $q\ne p$，}{By \eq{euler}, $C^{\mathsf T}=\varepsilon C$. The signs occur equally often in every column, so $J_pC=0$. Thus for any odd prime $q\ne p$,}
+\begin{equation}\label{eq:Csquare}
+ C^2=\varepsilon(pI_p-J_p),\qquad C^q=(\varepsilon p)^{(q-1)/2}C .
+\end{equation}
+\bi{另一方面，令 $Se_j=e_{j+1}$，下标模 $p$。各次幂彼此交换，故模 $q$ 展开后再作换元 $x\mapsto qx$，得到}{On the other hand, let $Se_j=e_{j+1}$ with indices modulo $p$. The powers of $S$ commute. Expand modulo $q$ and reindex by $x\mapsto qx$ to get}
+\[
+ C^q=\left(\sum_{x\in\F_p}\chi_p(x)S^x\right)^q
+ \equiv\sum_{x\in\F_p}\chi_p(x)S^{qx}
+ =\chi_p(q)C\pmod q .
+\]
+\bi{这里用到 $\chi_p(q^{-1})=\chi_p(q)$。矩阵 $C$ 的行和为零，不能约去 $C$，但可以比较两式的 $(1,0)$ 元。因为 $C_{1,0}=1$，再用一次 Euler 判别法，得到}{Here $\chi_p(q^{-1})=\chi_p(q)$. The row sums of $C$ vanish, so we cannot cancel $C$. Compare the $(1,0)$ entries instead. Since $C_{1,0}=1$, another application of Euler's criterion gives}
+\[
+ \chi_p(q)\equiv(\varepsilon p)^{(q-1)/2}
+ \equiv(-1)^{(p-1)(q-1)/4}\chi_q(p)\pmod q.
+\]
+\bi{两端都是 $\pm1$，而 $q$ 是奇素数，故这也是整数等式。两边乘以 $\chi_q(p)$，二次互反律得证。}{Both sides are signs and $q$ is odd, so they agree as integers. Multiplying by $\chi_q(p)$ proves quadratic reciprocity.}\hfill\qedsymbol
+\endgroup
 \input{text/contents}

@@ -1,10 +1,10 @@
 # 算术张量几何讲义 · Lectures on Arithmetic Tensor Geometry
 
-[中文完整版（235 页）](pdf/算术张量几何讲义.pdf) · [English edition (250 pages)](pdf/Lectures-on-Arithmetic-Tensor-Geometry.pdf) · [LaTeX 源码](tex/ATG-Lectures/) · [下载源码包](outputs/ATG-Lectures-TeX.zip)
+[中文完整版（240 页）](pdf/算术张量几何讲义.pdf) · [English edition (253 pages)](pdf/Lectures-on-Arithmetic-Tensor-Geometry.pdf) · [LaTeX 源码](tex/ATG-Lectures/) · [下载源码包](outputs/ATG-Lectures-TeX.zip)
 
-中英文各一册，共八编四十四章，含 153 道习题及解答。两版的章节、定理、公式与习题编号一致。引言从两个三阶张量出发，讨论各个平坦秩都相等时，三个点上的局部线性映射还能区分什么。第 iv 页列出先修知识，并说明怎样从[双误差比较定理](tex/ATG-Lectures/text/22.tex)读到[第 23.3 节的三点算例](tex/ATG-Lectures/text/23.tex)。
+中英文各一册，共八编四十三章，含 150 道习题及解答。两版的章节、定理、公式与习题编号一致。[引言](tex/ATG-Lectures/text/front.tex)从同时 adelic 比较定理的矩阵特例推出二次互反律。[第一章](tex/ATG-Lectures/text/02.tex)从中国剩余定理与张量限制讲起。一般的比较定理见[第 28 章](tex/ATG-Lectures/text/29.tex)定理 28.6。
 
-Each language edition contains all 44 chapters and 153 exercises with solutions. The numbering is shared across editions. Page iv outlines the prerequisites and traces the argument from the opening example to Theorem 22.6 and Section 23.3.
+Each edition contains 43 chapters in eight parts and 150 exercises with solutions. Both editions share the same numbering. The introduction derives quadratic reciprocity from the matrix case of simultaneous adelic comparison. Chapter 1 begins with the Chinese remainder theorem and tensor restriction. Theorem 28.6 gives the general comparison theorem.
 
 在 [tex/ATG-Lectures](tex/ATG-Lectures/) 目录运行 `sh build.sh both` 可编译两版。详见[编译和校验说明](tex/ATG-Lectures/README.md)。
 

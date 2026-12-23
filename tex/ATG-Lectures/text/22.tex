@@ -21,14 +21,14 @@
 \bi{若各嵌入之和可写为 $Y+A+R$，就有 $Y=(-A)+G-R$。要把 $-A$ 换成分母受控的近似，还须保持它的谱上界。逐项舍入可能增加秩。\chref{trace} 再来处理这个问题。}{If the sum of the conjugates has the form $Y+A+R$, then $Y=(-A)+G-R$. Approximating $-A$ with controlled denominators must also preserve a spectral upper bound. Entrywise rounding can increase rank. We return to this problem in \chref{trace}.}
 
 \defin{errorparams}{双误差分解}{A two-error decomposition}
-\bi{固定非空有限集 $S\subset\R^k$，系数域取 $\R$ 或 $\C$。设}{Fix a finite nonempty set $S\subset\R^k$, with coefficient field $\R$ or $\C$. Let}
+\bi{固定非空有限集 $S\subset\R^k$，系数域取 $F=\R$ 或 $\C$。设}{Fix a finite nonempty set $S\subset\R^k$, with coefficient field $F=\R$ or $\C$. Let}
 \begin{equation}\label{eq:target}
           Y=\bt_\nu D_{I_\nu}(d_\nu),\qquad
           w=w(Y)=\sum_\nu\D(I_\nu)\log d_\nu ,
 \end{equation}
-\bi{其中 $\varnothing\ne I_\nu\subseteq S$，$d_\nu\ge1$，允许同一子集重复出现。由 \rref{widthinput}，每个相容的 Euclidean 谱系统在 $Y$ 上都取值 $w$。取固定偶整数 $D\ge2$ 和整数 $b\ge0,q\ge1$。设有分解}{where $\varnothing\ne I_\nu\subseteq S$ and $d_\nu\ge1$, allowing repeated subsets. By \rref{widthinput} every compatible Euclidean spectral system gives $Y$ the value $w$. Fix an even integer $D\ge2$ and integers $b\ge0,q\ge1$. Consider a decomposition}
+\bi{其中 $\varnothing\ne I_\nu\subseteq S$，$d_\nu\ge1$，允许同一子集重复出现。由 \rref{widthinput}，每个相容的 Euclidean 谱系统在 $Y$ 上都取值 $w$。固定 $D\in2\Z_{>0}$ 和整数 $b\ge0,q\ge1$。设有分解}{where $\varnothing\ne I_\nu\subseteq S$ and $d_\nu\ge1$, allowing repeated subsets. By \rref{widthinput} every compatible Euclidean spectral system gives $Y$ the value $w$. Fix $D\in2\Z_{>0}$ and integers $b\ge0,q\ge1$. Consider a decomposition}
 \begin{equation}\label{eq:Ysplit}
-      Y=Z+L+G,\qquad D^b Z,\ D^{-q}G\ \text{\bi{逐项为整数}{integral entrywise}} .
+      Y=Z+L+G,\qquad D^b Z_i,\ D^{-q}G_i\in\Z\quad(\forall i).
 \end{equation}
 \bi{令}{Put}
 \begin{equation}\label{eq:params}
@@ -39,7 +39,11 @@
 \[
                K_A=(\Pow(A)-w)_+\quad(A\ne0),\qquad K_0=0.
 \]
-\bi{给定 $Y,Z,q,D$，若只求 $\fn L$ 最小，每个坐标取最接近 $Y_i-Z_i$ 的 $D^q$ 的倍数即可。稍后的定理还要用到 $K_L,K_G$，故容许其他分解。}{Given $Y,Z,q,D$, minimizing $\fn L$ alone amounts to choosing at each coordinate a multiple of $D^q$ nearest to $Y_i-Z_i$. The theorem also uses $K_L,K_G$, so we allow other decompositions.}
+\bi{给定 $Y,Z,q,D$，若只求 $\fn L$ 最小，可逐项选取}{Given $Y,Z,q,D$, to minimize $\fn L$ alone we may choose}
+\[
+ G_i\in\operatorname*{arg\,min}_{g\in D^q\Z}|Y_i-Z_i-g|,\qquad L=Y-Z-G .
+\]
+\bi{稍后的定理还要用到 $K_L,K_G$，故容许其他分解。}{The theorem also uses $K_L,K_G$, so we allow other decompositions.}
 
 \bi{参数 $\beta$ 是 \rref{divtail} 中使分母恰好抵消整除性的比例。$\alpha$ 来自 \eq{tail}。要使保留的每项都含正比例的 $Z$，须有 $\theta>0$。例如 $b/q=1/2$ 时，$\beta=1/3$，条件成为 $\varepsilon<(2^{2/3}-1)/3$。}{The number $\beta$ is the proportion at which denominators exactly offset divisibility in \rref{divtail}. The parameter $\alpha$ comes from \eq{tail}. To guarantee a positive fraction of $Z$ in every retained term we require $\theta>0$. For example, $b/q=1/2$ gives $\beta=1/3$ and the condition becomes $\varepsilon<(2^{2/3}-1)/3$.}
 
@@ -64,7 +68,12 @@
 \sct{entropy}{局部排列与熵}{Local arrangements and entropy}
 \bi{由 \eq{Tsplit}，保留项中 $L$ 和 $G$ 的出现次数分别不超过 $\ell n$ 和 $un$。若直接在边界上对所有排列求和，记录排列所需的位数可能与 $n$ 同阶。边界的尺度却只有 $N=n/R$。为此先固定每个中心的次数，再在该中心的各层之间求和。}{In the expansion retained in \eq{Tsplit}, the counts of $L$ and $G$ are at most $\ell n$ and $un$ respectively. If we sum all arrangements on the boundary, recording an arrangement may take order $n$ bits. The boundary has scale only $N=n/R$. We first fix the counts at each center and sum over arrangements of its layers there.}
 
-\bi{每个中心 $o$ 有 $t$ 层。记 $n_Z(o)+n_L(o)+n_G(o)=t$，用 $\mathbf n$ 表示整个格点区域的次数表。位置相同而格点标号不同的中心仍分开记录。设 $\Sigma_o$ 为符合这一行次数的排列集，$U_{o,\sigma}$ 为相应的中心张量，$\mathcal C$ 表示由全部校验给定的收缩。固定次数表后，各中心可以独立选取排列，故}{Each center $o$ has $t$ layers. Write $n_Z(o)+n_L(o)+n_G(o)=t$ and let $\mathbf n$ denote the count table for the whole lattice. Distinct lattice centers are recorded separately even if their positions coincide. Let $\Sigma_o$ be the arrangements satisfying a row, $U_{o,\sigma}$ the corresponding center tensor and $\mathcal C$ the contraction specified by the checks. Once the table is fixed the centers can choose their arrangements independently, so}
+\bi{每个中心 $o$ 有 $t$ 层。记 $n_Z(o)+n_L(o)+n_G(o)=t$，用 $\mathbf n$ 表示整个格点区域的次数表。位置相同而格点标号不同的中心仍分开记录。把 $Z,L,G$ 看作三个不同的标号。设 $\Sigma_o$ 为满足下式的排列集，$U_{o,\sigma}$ 为相应的中心张量，$\mathcal C$ 表示由全部校验给定的收缩。}{Each center $o$ has $t$ layers. Write $n_Z(o)+n_L(o)+n_G(o)=t$ and let $\mathbf n$ denote the count table for the whole lattice. Distinct lattice centers are recorded separately even if their positions coincide. Treat $Z,L,G$ as distinct labels. Let $\Sigma_o$ be the arrangements satisfying a row, $U_{o,\sigma}$ the corresponding center tensor and $\mathcal C$ the contraction specified by the checks.}
+\[
+ \Sigma_o=\{\sigma\in\{Z,L,G\}^t:
+ \#\{j:\sigma_j=X\}=n_X(o)\ \ (\forall X\in\{Z,L,G\})\}.
+\]
+\bi{固定次数表后，各中心可以独立选取排列，故}{Once the table is fixed the centers can choose their arrangements independently, so}
 \begin{equation}\label{eq:counttable}
        A_{\mathbf n}=\mathcal C\left(\bt_o\sum_{\sigma\in\Sigma_o}
                             U_{o,\sigma}\right),\qquad
@@ -159,9 +168,9 @@
 \bi{这是 \citeppr{atg}{27}{\textit{Arithmetic tensor geometry}, Theorem 8.1}。所需的模谱平坦空间由 \rref{modflat} 给出。}{This is \citeppr{atg}{27}{\textit{Arithmetic tensor geometry}, Theorem 8.1}. The required modular flat is supplied by \rref{modflat}.}
 \begin{pf}
 \prstep{非零性与几何上界。}{Nonvanishing and the geometric bound.}
-\bi{若 $Z=0$，在每个 $Y_i=1$ 的坐标上都有 $|L_i|=|1-G_i|\ge1$，因为 $G_i$ 为偶整数，纯范数情形则有 $G_i=0$。于是 $\varepsilon\ge1$，与 $\theta>0$ 矛盾。}{If $Z=0$, at each entry with $Y_i=1$ we have $|L_i|=|1-G_i|\ge1$ since $G_i$ is even, or $G_i=0$ in the norm-only case. This gives $\varepsilon\ge1$, contradicting $\theta>0$.}
+\bi{若 $Z=0$，在每个 $Y_i=1$ 的坐标上都有 $|L_i|=|1-G_i|\ge1$，因为 $G_i\in D^q\Z\subseteq 2\Z$，纯范数情形则有 $G_i=0$。于是 $\varepsilon\ge1$，与 $\theta>0$ 矛盾。}{If $Z=0$, at each entry with $Y_i=1$ we have $|L_i|=|1-G_i|\ge1$ since $G_i\in D^q\Z\subseteq 2\Z$, or $G_i=0$ in the norm-only case. This gives $\varepsilon\ge1$, contradicting $\theta>0$.}
 
-\bi{将所有指标从 $o$ 沿二点对角因子送到各自地点，在 $o$ 给定系数，可以得到任意同型张量。于是 \eq{chi} 中的和是它们共同的谱上界，取 $Y$ 知 $\chi\ge0$，再取 $L,G$ 即得所需估计。只要有一个 $d_\nu>1$，此和在 $\nr o\to\infty$ 时趋于无穷，故最小值达到。若所有维数均为一，结论显然。}{Send all labels from $o$ to their sites using two-site diagonals. Prescribing coefficients at $o$ produces any tensor of this format. The sum in \eq{chi} therefore bounds their spectral values. Taking $Y$ proves $\chi\ge0$ and taking $L,G$ gives the required bounds. If some $d_\nu>1$ the sum tends to infinity as $\nr o\to\infty$, so the minimum is attained. When all dimensions equal one the assertion is immediate.}
+\bi{将所有指标从 $o$ 沿二点对角因子送到各自地点，在 $o$ 给定系数，可以得到 $\bt_{x\in S}F^{\prod_{\nu:x\in I_\nu}d_\nu}$ 中的任意张量。于是 \eq{chi} 中的和是它们共同的谱上界，取 $Y$ 知 $\chi\ge0$，再取 $L,G$ 即得所需估计。只要有一个 $d_\nu>1$，此和在 $\nr o\to\infty$ 时趋于无穷，故最小值达到。若所有维数均为一，结论显然。}{Send all labels from $o$ to their sites using two-site diagonals. Prescribing coefficients at $o$ produces any tensor in $\bt_{x\in S}F^{\prod_{\nu:x\in I_\nu}d_\nu}$. The sum in \eq{chi} therefore bounds their spectral values. Taking $Y$ proves $\chi\ge0$ and taking $L,G$ gives the required bounds. If some $d_\nu>1$ the sum tends to infinity as $\nr o\to\infty$, so the minimum is attained. When all dimensions equal one the assertion is immediate.}
 
 \prstep{严格不等式。}{A strict gap.}
 \bi{暂设 $d_\nu,|I_\nu|\ge2$。若 \eq{main} 不成立，取 $\Delta=\D(S)$，便有 $s=w-\Pow(Z)>\Psi(\alpha,\beta)$。由连续性，可选 $\ell>\alpha,u>\beta$，$\ell+u<1$ 及 $\xi>0$，使}{Assume first $d_\nu,|I_\nu|\ge2$. Failure of \eq{main} with $\Delta=\D(S)$ means $s=w-\Pow(Z)>\Psi(\alpha,\beta)$. By continuity choose $\ell>\alpha,u>\beta$ with $\ell+u<1$ and choose $\xi>0$ so that}
@@ -188,7 +197,7 @@
 \bi{缩放后的边界位置都在一个固定有界区域内。由 $b_N\le CN$，可选固定有限 $\tau$ 网，使 $C\tau<\eta/4$。按 \rref{fluxnet} 的证明，把每个端口移至相距不超过 $\tau$ 的网点。每张表的上界至多增加 $\tau b_N$，理想通量至多降低 $\tau b_N$。保持原来的端口及各方向输入集，双射性及误差条件均不改变。}{The scaled boundary positions stay in a fixed bounded region. Since $b_N\le CN$ choose a fixed finite $\tau$-net with $C\tau<\eta/4$. As in the proof of \rref{fluxnet}, move each port to a net point within $\tau$. The bound for a table increases by at most $\tau b_N$ and the ideal flux decreases by at most $\tau b_N$. Keep the original ports and directional input sets. Bijectivity and the error conditions persist.}
 
 \prstep{次数表的求和。}{Summing over count tables.}
-\bi{每行至多有 $(t+1)^3$ 种取法，故表数至多为 $(t+1)^{3R^r}$。在网点上选一棵生成树，记 Euclidean 总长为 $D_0$。在每条边放一个二点二元对角张量，各顶点令相邻边指标相等，就得到网点上共享的二元指标。任何非扩张像中，它的谱值至多为 $D_0$。若只有一个网点，取 $D_0=0$。由 \eq{sum}，求和的上界增量至多为}{There are at most $(t+1)^3$ choices per row and hence at most $(t+1)^{3R^r}$ tables. Choose a spanning tree of the net points with total Euclidean length $D_0$. Put a binary two-site diagonal on each edge and equate incident labels at each vertex to produce a binary label shared by all net points. Its value on any nonexpansive image is at most $D_0$. For a single point take $D_0=0$. By \eq{sum} the increase due to summation is at most}
+\bi{每行至多有 $(t+1)^3$ 种取法，故表数至多为 $(t+1)^{3R^r}$。在网点上选一棵生成树，记其边集为 $E$，令 $D_0=\sum_{\{x,y\}\in E}\nr{x-y}$。在每条边放一个二点二元对角张量，各顶点令相邻边指标相等，就得到网点上共享的二元指标。任何非扩张像中，它的谱值至多为 $D_0$。若只有一个网点，取 $D_0=0$。由 \eq{sum}，求和的上界增量至多为}{There are at most $(t+1)^3$ choices per row and hence at most $(t+1)^{3R^r}$ tables. Choose a spanning tree on the net points with edge set $E$ and put $D_0=\sum_{\{x,y\}\in E}\nr{x-y}$. Put a binary two-site diagonal on each edge and equate incident labels at each vertex to produce a binary label shared by all net points. Its value on any nonexpansive image is at most $D_0$. For a single point take $D_0=0$. By \eq{sum} the increase due to summation is at most}
 \begin{equation}\label{eq:tableloss}
       3D_0R^r\log(t+1)
        =N\,\frac{3D_0R\log(t+1)}t=o(N),
@@ -204,7 +213,7 @@
 \bi{端点集和方向分区均固定。\rref{signorder} 保证系数与双射条件，\rref{normtail} 与 \rref{divtail} 保证高精度。纯范数情形只需前一次截断。故 \rref{flux} 给出 $F'_N-M'_N\le o(N)$，矛盾。}{Both the terminals and the chambers are fixed. \rref{signorder} gives the coefficients and bijections, and \rref{normtail} and \rref{divtail} give high precision. Only the first truncation is needed for a norm error alone. Thus \rref{flux} gives $F'_N-M'_N\le o(N)$, a contradiction.}
 
 \prstep{单点因子。}{One-site factors.}
-\bi{删去维数为一的因子。将仅在一个地点出现的各指标同时固定，记切片为 $Y_j,Z_j,L_j,G_j$。每个 $Y_j$ 的权重仍为 $w$，且}{Remove factors of dimension one. Fix all labels confined to a single site and denote the slices by $Y_j,Z_j,L_j,G_j$. Each $Y_j$ still has weight $w$ and}
+\bi{删去维数为一的因子。将仅在一个地点出现的各指标同时固定，记所得的子数组为 $Y_j,Z_j,L_j,G_j$。每个 $Y_j$ 的权重仍为 $w$，且}{Remove factors of dimension one. Fix all labels confined to a single site and denote the slices by $Y_j,Z_j,L_j,G_j$. Each $Y_j$ still has weight $w$ and}
 \[
                  \varepsilon^2
                  =\sum_j\frac{\fn{Y_j}^2}{\fn Y^2}

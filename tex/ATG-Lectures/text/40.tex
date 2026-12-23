@@ -15,11 +15,19 @@
 
 \bi{固定 $\overline{\Q}_p$。以下用到完备离散赋值域的一个基本定理。赋值唯一延拓到有限扩张，扩域仍完备，值群仍离散。见 Sutherland，\citeppr{localfield}{1}{第 10 讲，定理 10.1 及推论 10.5}。}{Fix $\overline{\Q}_p$. We use the following basic theorem on complete discretely valued fields. The valuation extends uniquely to any finite extension, which is again complete with discrete value group. See Sutherland, \citeppr{localfield}{1}{Lecture 10, Theorem 10.1 and Corollary 10.5}.}
 
-\bi{设 $L/K$ 为局部域的有限扩张，其中 $K$ 是 $\Q_p$ 的有限扩张。把两域上的赋值分别规范为取遍 $\Z$。写 $\oh_L$ 为赋值环，$\pi$ 为素元，即 $v_L(\pi)=1$，$k_L=\oh_L/(\pi)$。若 $\varpi$ 为 $K$ 的素元，则}{Let $L/K$ be a finite extension of local fields over $\Q_p$. Normalize both valuations to have value group $\Z$. Write $\oh_L$ for the valuation ring, $\pi$ for a uniformizer, so $v_L(\pi)=1$, and put $k_L=\oh_L/(\pi)$. For a uniformizer $\varpi$ of $K$ we have}
+\bi{取有限扩张 $\Q_p\subseteq K\subseteq L$。对 $F=K,L$，规范赋值使 $v_F(F^\times)=\Z$。记}{Take a tower of finite extensions $\Q_p\subseteq K\subseteq L$. Normalize $v_F(F^\times)=\Z$ for $F=K,L$. Put}
+\[
+ \oh_F:=\{x\in F:v_F(x)\ge0\},\quad k_F:=\oh_F/\{x\in\oh_F:v_F(x)>0\}.
+\]
+\bi{取素元 $\pi,\varpi$ 满足 $v_L(\pi)=v_K(\varpi)=1$。则}{Choose uniformizers $\pi,\varpi$ with $v_L(\pi)=v_K(\varpi)=1$. Then}
 \[
        \varpi=u\pi^e,\qquad u\in\oh_L^\times,\qquad f=[k_L:k_K].
 \]
-\bi{分歧指数 $e$ 与剩余次数 $f$ 在塔中分别相乘。若 $e=1$，称扩张未分歧。若 $f=1$，称扩张完全分歧。}{Both the ramification index $e$ and the residue degree $f$ multiply in towers. The extension is unramified if $e=1$ and totally ramified if $f=1$.}
+\bi{对局部域塔 $K\subseteq L\subseteq M$，}{In a tower of local fields $K\subseteq L\subseteq M$,}
+\[
+ e_{M/K}=e_{M/L}e_{L/K},\qquad f_{M/K}=f_{M/L}f_{L/K}.
+\]
+\bi{若 $e=1$，称扩张未分歧。若 $f=1$，称扩张完全分歧。}{The extension is unramified if $e=1$ and totally ramified if $f=1$.}
 
 \lemma{kwbasis}{局部扩张的整基}{An integral basis for a local extension}
 \bi{取 $b_1,\ldots,b_f\in\oh_L$，使约化后成为 $k_L/k_K$ 的一组基。则}{Lift a basis of $k_L/k_K$ to elements $b_1,\ldots,b_f\in\oh_L$. Then}
@@ -34,7 +42,12 @@
 \bi{对固定的 $j$，非零线性组合 $\sum_i c_i b_i$ 的赋值等于 $e\min_i v_K(c_i)$。除去公因子后，这是剩余类线性无关的直接推论。因此乘上 $\pi^j$ 后，不同组的最低赋值模 $e$ 互异，不能相消。同一论证也说明任何有限组线性无关的剩余类提升后仍线性无关，故 $f$ 有限。}{For fixed $j$ the valuation of a nonzero sum $\sum_i c_i b_i$ is $e\min_i v_K(c_i)$, by reduction after removing the common power of the uniformizer. Multiplication by $\pi^j$ gives distinct valuations modulo $e$ for distinct groups of terms, precluding cancellation. The same independence argument with any finite set of independent residue classes shows that $f$ is finite.}
 \end{pf}
 
-\bi{特别地，完全分歧扩张由任一素元生成。反过来，设首一 $n$ 次多项式满足 Eisenstein 条件，即除首项外所有系数均被 $\varpi$ 整除，常数项的赋值恰为一。以 $v(\varpi)=1$ 计，一个根 $\alpha$ 必有正赋值，否则首项独有最小赋值。于是常数项只能与 $\alpha^n$ 同为最低项，故 $v(\alpha)=1/n$。从而 $n\le e\le[K(\alpha):K]\le n$。这同时证明了不可约性、完全分歧及 $\alpha$ 是素元。}{In particular, any uniformizer generates a totally ramified extension. Conversely, let a monic polynomial of degree $n$ be Eisenstein, with all lower coefficients divisible by $\varpi$ and constant term of valuation one. Normalize by $v(\varpi)=1$. A root $\alpha$ must have positive valuation, for otherwise the leading term alone would have least valuation. The only term that can tie the constant term for the minimum is now $\alpha^n$. Thus $v(\alpha)=1/n$ and $n\le e\le[K(\alpha):K]\le n$. This proves irreducibility and total ramification and shows that $\alpha$ is a uniformizer.}
+\bi{特别地，完全分歧扩张由任一素元生成。反过来，设 $P$ 满足 Eisenstein 条件}{In particular, any uniformizer generates a totally ramified extension. Conversely, suppose $P$ satisfies the Eisenstein conditions}
+\[
+ P(X)=X^n+\sum_{j=0}^{n-1}a_jX^j,\quad v_K(a_0)=1,\quad
+ v_K(a_j)\ge1\quad(1\le j<n).
+\]
+\bi{以 $v(\varpi)=1$ 计，一个根 $\alpha$ 必有正赋值，否则首项独有最小赋值。于是常数项只能与 $\alpha^n$ 同为最低项，故 $v(\alpha)=1/n$。从而 $n\le e\le[K(\alpha):K]\le n$。这同时证明了不可约性、完全分歧及 $\alpha$ 是素元。}{Normalize by $v(\varpi)=1$. A root $\alpha$ must have positive valuation, for otherwise the leading term alone would have least valuation. The only term that can tie the constant term for the minimum is now $\alpha^n$. Thus $v(\alpha)=1/n$ and $n\le e\le[K(\alpha):K]\le n$. This proves irreducibility and total ramification and shows that $\alpha$ is a uniformizer.}
 
 \prop{kwunram}{未分歧扩张与剩余域}{Unramified extensions and residue fields}
 \bi{对每个 $d\ge1$，$\Q_p$ 有唯一的 $d$ 次未分歧扩张}{For each $d\ge1$ the unique unramified extension of $\Q_p$ of degree $d$ is}
@@ -229,7 +242,7 @@ $\ell=p=2$&$2^{2r+1}$&$R_{2^r}T_{r+2}$&$C_{2^r}\times C_2\times C_{2^r}$\\
 \bi{完备化时，Galois 群换成分解群，惯性群不变。事实上，保持给定素理想的自同构保持赋值，唯一延拓到完备化。反过来，由正规性，每个局部自同构都将原数域映到自身，且保持该素理想。局部扩张也是正规可分的，因为它仍是原分裂多项式的分裂域。固定相容的嵌入后，合成域的完备化就是完备化的合成，因后者是同时包含两个数域的最小完备子域。}{On completion the Galois group becomes the decomposition group and inertia stays the same. An automorphism preserving the chosen prime preserves the valuation and extends uniquely to the completion. Conversely, normality ensures that every local automorphism preserves the original field, and it fixes the chosen prime. The local field extension is again Galois since it is a splitting field of the same separable polynomial. With compatible embeddings, completion commutes with composita, since the compositum of the completions is the smallest complete subfield containing both fields.}
 
 \prstep{\rref{globalKW} 的证明。}{Proof of \rref{globalKW}.}
-\bi{记 $S$ 为 $K$ 中分歧的有限素数集。由 \rref{kwdisc}，$S$ 有限。对每个 $p\in S$ 取一处完备化。其 Galois 群交换，故由 \rref{localKW} 可取}{Let $S$ be the set of finite primes ramified in $K$. By \rref{kwdisc}, $S$ is finite. At each $p\in S$ choose a completion. Its Galois group is abelian, so by \rref{localKW} we can arrange that}
+\bi{记 $S:=\{p:\exists\pl\mid p,\ e(\pl/p)>1\}$。由 \rref{kwdisc}，$S$ 有限。对每个 $p\in S$ 取一处完备化。其 Galois 群交换，故由 \rref{localKW} 可取}{Put $S:=\{p:\exists\pl\mid p,\ e(\pl/p)>1\}$. By \rref{kwdisc}, $S$ is finite. At each $p\in S$ choose a completion. Its Galois group is abelian, so by \rref{localKW} we can arrange that}
 \[
  K_v\subseteq R_{d_p}T_{a_p},\qquad
  m=\prod_{p\in S}p^{a_p},\qquad L=K\Q(\zeta_m).
